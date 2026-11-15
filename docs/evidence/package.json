@@ -1,0 +1,30 @@
+[
+  {
+    "name": "production payload equivalence and excluded test hooks",
+    "status": "PASS",
+    "detail": "identical app.asar SHA256 99113d603957232390e9f75ec49429a8b4acfb97a940d7598514e4fbb7e9ea11; no source/test roots shipped"
+  },
+  {
+    "name": "automation-package",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/dev/content/artifacts/automation-package-45b96e9b-ab28-400c-92fe-68c2c639d4ad/report.json"
+  },
+  {
+    "name": "scratchpad-crud-restart",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-2b236bcc-33ce-490c-8873-978ffee82ed5/report.json"
+  },
+  {
+    "name": "hardened fuse audit",
+    "status": "PASS",
+    "detail": "{\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}"
+  },
+  {
+    "name": "native hardened launch/render/close",
+    "status": "PASS",
+    "detail": "Native visible titled window, host screenshot and clean process exit without inspector",
+    "path": "/home/micha/dev/content/artifacts/package-a0498ded-8f08-4fa4-89af-cafe15bf1eac/hardened.png"
+  }
+]

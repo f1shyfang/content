@@ -1,0 +1,9 @@
+{
+  "name": "canonical resource and principal boundary (AC12 amendment pending)",
+  "status": "PASS",
+  "entry": "tests/electron/security/canonical-boundary.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"name\":\"canonical-boundary-regression\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/dev/content/artifacts/canonical-boundary-regression-6b591734-0fe6-443b-bd67-f087c9cdbe44/report.json\"}\n",
+  "stderr": ""
+}

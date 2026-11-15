@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "count": 3,
+  "records": [
+    {
+      "name": "equivalent archived classified payload",
+      "status": "PASS"
+    },
+    {
+      "name": "additional unclassified packaged JavaScript rejected",
+      "status": "PASS",
+      "diagnostic": "ARCH-CLASS-001"
+    },
+    {
+      "name": "changed executable bytes with unchanged provenance rejected",
+      "status": "PASS",
+      "diagnostic": "ARCH-BUNDLE-001"
+    }
+  ]
+}

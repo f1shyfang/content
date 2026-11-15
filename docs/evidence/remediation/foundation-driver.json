@@ -1,0 +1,9 @@
+{
+  "name": "foundation",
+  "status": "FAIL",
+  "entry": "scripts/verify.ts",
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "{\"mode\":\"electron\",\"checks\":[{\"name\":\"foundation\",\"status\":\"FAIL\",\"detail\":\"Protocol attacks returned success: app://desktop:123/index.html\",\"path\":\"/home/micha/dev/content/artifacts/foundation-083ca37d-0db8-4e44-a790-43b7359525b3/report.json\"}],\"reportPath\":\"/home/micha/dev/content/artifacts/verify-electron-3b9ae4bf-43e7-470d-9bc4-a810440ff58e/report.json\"}\n",
+  "stderr": ""
+}

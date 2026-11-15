@@ -1,0 +1,486 @@
+{
+  "name": "canonical-boundary-regression",
+  "runId": "05c60b22-bc1a-4354-9e10-ed341c68cffe",
+  "profile": "/tmp/dune-verification-zdNfTj",
+  "startedAt": "2026-11-15T09:10:56.524Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": {
+    "amendmentStatus": "APPROVED_BY_USER_2026-11-15",
+    "assertions": [
+      "canonical aliases expose identical packaged bytes only",
+      "forbidden resources remain denied",
+      "unregistered canonical same-document window receives FORBIDDEN",
+      "registered canonical reload preserves only existing bridge permissions"
+    ],
+    "node": [
+      {
+        "raw": "app://desktop:123/index.html",
+        "canonical": "app://desktop:123/index.html",
+        "port": "123"
+      },
+      {
+        "raw": "app://desktop:80/index.html",
+        "canonical": "app://desktop:80/index.html",
+        "port": "80"
+      },
+      {
+        "raw": "app://desktop:65535/index.html",
+        "canonical": "app://desktop:65535/index.html",
+        "port": "65535"
+      },
+      {
+        "raw": "app://desktop:99999/index.html",
+        "error": "TypeError: Invalid URL"
+      },
+      {
+        "raw": "app://user:pass@desktop/index.html",
+        "canonical": "app://user:pass@desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop/a/../index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop/%2e%2e/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      }
+    ],
+    "browser": [
+      {
+        "raw": "app://desktop:123/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop:80/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop:65535/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop:99999/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://user:pass@desktop/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop/a/../index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      },
+      {
+        "raw": "app://desktop/%2e%2e/index.html",
+        "canonical": "app://desktop/index.html",
+        "port": ""
+      }
+    ],
+    "fetches": [
+      {
+        "raw": "app://desktop:123/index.html",
+        "status": 200,
+        "identicalBytes": true,
+        "url": "",
+        "bodyHash": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+      },
+      {
+        "raw": "app://desktop:80/index.html",
+        "status": 200,
+        "identicalBytes": true,
+        "url": "",
+        "bodyHash": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+      },
+      {
+        "raw": "app://desktop:65535/index.html",
+        "status": 200,
+        "identicalBytes": true,
+        "url": "",
+        "bodyHash": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+      },
+      {
+        "raw": "app://desktop:99999/index.html",
+        "error": "TypeError: Failed to parse URL from app://desktop:99999/index.html"
+      },
+      {
+        "raw": "app://user:pass@desktop/index.html",
+        "error": "TypeError: Request cannot be constructed from a URL that includes credentials: app://user:pass@desktop/index.html"
+      },
+      {
+        "raw": "app://desktop/a/../index.html",
+        "status": 200,
+        "identicalBytes": true,
+        "url": "",
+        "bodyHash": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+      },
+      {
+        "raw": "app://desktop/%2e%2e/index.html",
+        "status": 200,
+        "identicalBytes": true,
+        "url": "",
+        "bodyHash": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+      },
+      {
+        "raw": "app://other:123/index.html",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      },
+      {
+        "raw": "app://desktop:123/resources/scratchpad/entries.json",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      },
+      {
+        "raw": "app://desktop/assets%2findex.js",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      },
+      {
+        "raw": "app://desktop/%zz",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      },
+      {
+        "raw": "app://desktop/unknown.js",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      },
+      {
+        "raw": "app://desktop/index.html?bad=1",
+        "error": "Error: net::ERR_BLOCKED_BY_CLIENT"
+      }
+    ],
+    "observations": [
+      {
+        "raw": "app://desktop:123/index.html",
+        "observed": [
+          {
+            "stage": "webRequest",
+            "url": "app://desktop/index.html"
+          },
+          {
+            "stage": "protocol",
+            "url": "app://desktop/index.html"
+          }
+        ]
+      },
+      {
+        "raw": "app://desktop:80/index.html",
+        "observed": [
+          {
+            "stage": "webRequest",
+            "url": "app://desktop/index.html"
+          },
+          {
+            "stage": "protocol",
+            "url": "app://desktop/index.html"
+          }
+        ]
+      },
+      {
+        "raw": "app://desktop:65535/index.html",
+        "observed": [
+          {
+            "stage": "webRequest",
+            "url": "app://desktop/index.html"
+          },
+          {
+            "stage": "protocol",
+            "url": "app://desktop/index.html"
+          }
+        ]
+      },
+      {
+        "raw": "app://desktop:99999/index.html",
+        "observed": [],
+        "error": "TypeError: Failed to parse URL from app://desktop:99999/index.html"
+      },
+      {
+        "raw": "app://user:pass@desktop/index.html",
+        "observed": [],
+        "error": "TypeError: Request cannot be constructed from a URL that includes credentials: app://user:pass@desktop/index.html"
+      },
+      {
+        "raw": "app://desktop/a/../index.html",
+        "observed": [
+          {
+            "stage": "webRequest",
+            "url": "app://desktop/index.html"
+          },
+          {
+            "stage": "protocol",
+            "url": "app://desktop/index.html"
+          }
+        ]
+      },
+      {
+        "raw": "app://desktop/%2e%2e/index.html",
+        "observed": [
+          {
+            "stage": "webRequest",
+            "url": "app://desktop/index.html"
+          },
+          {
+            "stage": "protocol",
+            "url": "app://desktop/index.html"
+          }
+        ]
+      }
+    ],
+    "navigation": [
+      {
+        "raw": "app://desktop:123/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://desktop:80/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://desktop:65535/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://desktop:99999/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://user:pass@desktop/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://desktop/a/../index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      },
+      {
+        "raw": "app://desktop/%2e%2e/index.html",
+        "currentURL": "app://desktop/index.html",
+        "reply": {
+          "ok": true,
+          "value": {
+            "revision": 0,
+            "entries": []
+          }
+        }
+      }
+    ],
+    "unrelated": {
+      "url": "app://desktop/index.html",
+      "reply": {
+        "ok": false,
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Request forbidden",
+          "requestId": "c8363442-79e0-45cb-a3b9-ed7bf2be3d90"
+        }
+      }
+    }
+  },
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"50399be0-0335-412c-898c-cf04854301bd\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b3f60cc8-0a73-4bc0-a236-71f60a7e0025\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"659da746-896d-4685-bbcb-abec4f90b972\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5b612e5e-f7e5-4ee6-b052-a8929dc93ff9\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"557dfae5-b0b8-4167-83cd-daa0c5706568\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"0fc4ebf1-e747-4bf8-a92f-b6f5c8dd3321\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"d6298bd2-a996-47f1-883f-3257ef29e7e4\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"8c597656-20eb-4c8e-b7e9-c57bfef1aa77\"}\n"
+  ],
+  "stderr": [
+    "Debugger ending on ws://127.0.0.1:43649/f42a7693-4bd0-4e1f-8c87-9de31ad999ee\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 346517,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-zdNfTj",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/dev/content/artifacts/canonical-boundary-regression-05c60b22-bc1a-4354-9e10-ed341c68cffe/phase-1-window.png",
+      "trace": "/home/micha/dev/content/artifacts/canonical-boundary-regression-05c60b22-bc1a-4354-9e10-ed341c68cffe/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "559f7586061512315732ef6393078283d6477dd1",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "e33489af5533635d1b04ef2a324c50df31f6736d4fe1cd3e11785ece21ca958a",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-zdNfTj",
+    "windows": [
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/dev/content/artifacts/canonical-boundary-regression-05c60b22-bc1a-4354-9e10-ed341c68cffe/phase-1-window.png",
+  "trace": "/home/micha/dev/content/artifacts/canonical-boundary-regression-05c60b22-bc1a-4354-9e10-ed341c68cffe/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-15T09:10:58.858Z"
+}

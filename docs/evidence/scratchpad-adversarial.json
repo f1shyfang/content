@@ -1,0 +1,316 @@
+{
+  "name": "scratchpad-multiwindow-timeout",
+  "runId": "c8396c6b-0da6-4c58-88c6-b3ebd30e8977",
+  "profile": "/tmp/dune-verification-IbJfN8",
+  "startedAt": "2026-11-15T06:19:25.423Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": {
+    "assertions": [
+      "both registered documents survive legitimate feature-hash reload before mutations",
+      "production Preload timeout after commit reconciles one create without retry; draft retained",
+      "two registered sandboxed windows converge on committed revision",
+      "same-revision concurrent writes yield one success and one CONFLICT",
+      "editing draft retains its base revision despite hints; UI conflict preserves draft and requires explicit resubmission",
+      "second real Main process exits0 without initializing owner",
+      "reload reconciles current snapshot without duplicate writes",
+      "idempotent event unsubscribe removes only its callback; remaining callback fires once",
+      "destroyed sending window cannot undo an accepted committed write"
+    ],
+    "concurrent": [
+      {
+        "ok": true,
+        "value": {
+          "revision": 2,
+          "entry": {
+            "id": "cb6bfb95-0a6e-4e06-9731-ee93f8b7ff4c",
+            "text": "Race A"
+          }
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "message": "The document changed",
+          "requestId": "f0098d02-2fc5-4ee6-9ff0-b6ed7c3218b1"
+        }
+      }
+    ],
+    "snapshot": {
+      "ok": true,
+      "value": {
+        "revision": 5,
+        "entries": [
+          {
+            "id": "3f70dec7-8e72-47d6-be0d-72f429cf06c3",
+            "text": "Retained local draft"
+          },
+          {
+            "id": "cb6bfb95-0a6e-4e06-9731-ee93f8b7ff4c",
+            "text": "Race A"
+          },
+          {
+            "id": "bf04a252-bdfd-4e28-92ce-216963f2c1e1",
+            "text": "Committed after sender closes"
+          }
+        ]
+      }
+    },
+    "persisted": {
+      "schemaVersion": 1,
+      "revision": 5,
+      "entries": [
+        {
+          "id": "3f70dec7-8e72-47d6-be0d-72f429cf06c3",
+          "text": "Retained local draft"
+        },
+        {
+          "id": "cb6bfb95-0a6e-4e06-9731-ee93f8b7ff4c",
+          "text": "Race A"
+        },
+        {
+          "id": "bf04a252-bdfd-4e28-92ce-216963f2c1e1",
+          "text": "Committed after sender closes"
+        }
+      ]
+    },
+    "listenerCounts": {
+      "removed": 0,
+      "active": 1
+    },
+    "secondProcess": {
+      "exit": 0,
+      "output": ""
+    }
+  },
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"9c748197-ff62-42ff-890e-9533298c8b98\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"bddd1e8e-500e-4e36-ba3e-bea3300470c6\"}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":true,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":2,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":true,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":2,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"0b8e2057-012a-4486-9fac-02d882d22785\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"aa0fe3c3-0ea0-4f6b-99db-e27130fecf12\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":24,\"requestId\":\"ff4a7c58-c2f7-4981-8347-0120e85c900e\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"03c6f17f-325c-4962-b566-7678785dec08\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"41b6015b-0956-4f92-b36b-24f9248a75b6\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e154614d-1e60-44c1-a29e-cb33b3bd66a3\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"1f6dfef7-6979-4f92-a456-2820def3a63d\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":14,\"requestId\":\"99d706a7-091a-49e8-8de7-2fe9c4e1893a\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"CONFLICT\",\"duration\":13,\"requestId\":\"f0098d02-2fc5-4ee6-9ff0-b6ed7c3218b1\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"1943d26e-7266-4816-8a93-1ecc798c54cb\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"53c3dd38-f8d1-4918-91ba-ad05f40d2109\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3d950419-e7da-455a-8d18-650fa0309e4a\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"2d5036b8-41d3-426e-815e-790db7d00f9c\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"df0ecdf7-de34-41df-9c3c-fa8baf0adf2f\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"84408d48-3697-423b-9632-d3be24ea9440\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"CONFLICT\",\"duration\":0,\"requestId\":\"47e5327a-ec85-4be9-ba32-0c1fd0a9156b\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"e0aae9f2-f4cd-4457-bf8c-44ed9fd13d58\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"36057361-64be-4f77-9a54-315d9f3b168b\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"571ac4e9-ad8c-4029-8a6a-f897a7469ab6\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"1737668b-dbc6-4fc9-875f-6fd96b120a5d\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ae8b3a85-bba2-4879-af5a-5b94687de5d8\"}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"72fe5c88-be3f-4095-9be1-5deef57a3f8e\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":13,\"requestId\":\"2ed3e6f9-5ab8-457a-a659-207c03f2519f\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"6589fdba-0600-4138-998a-37a8fb15d809\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"994d53c2-bf6e-4518-8416-6140e3df85bb\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"98ce323a-befd-4497-b97f-2ab2acc88306\"}\n"
+  ],
+  "stderr": [
+    "[120459:1115/171925.785439:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization\n",
+    "[120487:1115/171925.856022:ERROR:cc/raster/one_copy_raster_buffer_provider.cc:285] Creation of StagingBuffer's SharedImage failed.\n",
+    "Debugger ending on ws://127.0.0.1:43705/2655cec6-a37e-4ee4-9075-0f180cf7a984\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 120390,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-IbJfN8",
+        "windows": [
+          {
+            "url": "",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          },
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/dev/content/artifacts/scratchpad-multiwindow-timeout-c8396c6b-0da6-4c58-88c6-b3ebd30e8977/phase-1-window.png",
+      "trace": "/home/micha/dev/content/artifacts/scratchpad-multiwindow-timeout-c8396c6b-0da6-4c58-88c6-b3ebd30e8977/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "559f7586061512315732ef6393078283d6477dd1",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "e05170a2b2e457833d85727cfb6fb838239f71f1f44641ab5d8176ed3bc59c01",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-IbJfN8",
+    "windows": [
+      {
+        "url": "",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      },
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/dev/content/artifacts/scratchpad-multiwindow-timeout-c8396c6b-0da6-4c58-88c6-b3ebd30e8977/phase-1-window.png",
+  "trace": "/home/micha/dev/content/artifacts/scratchpad-multiwindow-timeout-c8396c6b-0da6-4c58-88c6-b3ebd30e8977/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-15T06:19:38.067Z"
+}

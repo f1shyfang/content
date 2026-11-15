@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "foundation",
+      "status": "FAIL",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-529813cb-d157-420d-a2ca-2f44aa347194/1.json"
+    },
+    {
+      "name": "canonical resource and principal boundary (AC12 amendment pending)",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-529813cb-d157-420d-a2ca-2f44aa347194/2.json"
+    },
+    {
+      "name": "sender and lifecycle security",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-529813cb-d157-420d-a2ca-2f44aa347194/3.json"
+    },
+    {
+      "name": "process crash atomic replacement",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-529813cb-d157-420d-a2ca-2f44aa347194/4.json"
+    },
+    {
+      "name": "feature scratchpad",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-529813cb-d157-420d-a2ca-2f44aa347194/5.json"
+    }
+  ]
+}

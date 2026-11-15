@@ -1,0 +1,672 @@
+{
+  "status": "PASS",
+  "checker": "scripts/arch-boundaries.ts",
+  "count": 133,
+  "records": [
+    {
+      "name": "approved isolated process roots",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "electron-main -> electron-preload: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-preload: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-main -> electron-renderer: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-main: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-preload -> electron-renderer: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-main: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "electron-renderer -> electron-preload: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "shared -> electron-main: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-main: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-preload: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: value import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: inline type import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: type reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: star reexport",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: import type expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: typeof import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: import equals",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: ambient module",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: JSDoc import",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared -> electron-renderer: triple slash",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "generated declaration has no exemption",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "unknown production directory",
+      "status": "PASS",
+      "diagnostic": "ARCH-CLASS-001"
+    },
+    {
+      "name": "tooling laundering",
+      "status": "PASS",
+      "diagnostic": "ARCH-UNRESOLVED-001"
+    },
+    {
+      "name": "tooling resolved laundering",
+      "status": "PASS",
+      "diagnostic": "ARCH-DEP-001"
+    },
+    {
+      "name": "shared global window",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global document",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global process",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global Buffer",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global URL",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global navigator",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external node:fs",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external fs",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external electron",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external react",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external react-dom",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "browser persistence window.localStorage",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "browser persistence window['indexedDB']",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "browser persistence const {localStorage:cache}=window;void cache;",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "computed Desktop access",
+      "status": "PASS",
+      "diagnostic": "ARCH-DESKTOP-001"
+    },
+    {
+      "name": "raw Node write",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "nonliteral dynamic loader",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "inline suppression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SUPPRESS-001"
+    },
+    {
+      "name": "config alias weakening",
+      "status": "PASS",
+      "diagnostic": "ARCH-CONFIG-001"
+    },
+    {
+      "name": "DOM ambient config weakening",
+      "status": "PASS",
+      "diagnostic": "ARCH-CONFIG-001"
+    },
+    {
+      "name": "nonexemptible wildcard exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "expired exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "unused self-reported exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "source symlink",
+      "status": "PASS",
+      "diagnostic": "ARCH-SYMLINK-001"
+    },
+    {
+      "name": "duplicate resource owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "owner outside feature namespace",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "owner path escape",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "unauthorized owner import",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "duplicate owner instantiation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    }
+  ]
+}

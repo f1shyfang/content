@@ -1,0 +1,1 @@
+{"mode":"electron","checks":[{"name":"foundation","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/dev/content/artifacts/foundation-4feae930-4414-4527-9f96-5872a4d97b33/report.json"}],"reportPath":"/home/micha/dev/content/artifacts/verify-electron-0a08cf0b-bbe1-4cc5-ac46-24e4b119601d/report.json"}

@@ -1,0 +1,23 @@
+{
+  "criterion": "AC12",
+  "status": "PASS",
+  "approval": {
+    "date": "2026-11-15",
+    "authority": "user explicit instruction in this Codex chat",
+    "quote": "Go with option 1. I approve the narrow AC12 amendment\u2014update the docs and test, then rerun verification."
+  },
+  "contract": "docs/ac12-amendment.md",
+  "productionSourceFiles": 38,
+  "productionSourceHashesMatchPriorManifest": true,
+  "lockfileSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "evidence": [
+    "foundation.json",
+    "canonical-boundary.json",
+    "packaged-foundation-runtime.json",
+    "e2e.json",
+    "doctor.json",
+    "commands.json"
+  ],
+  "scopeNote": "AC15 is being handled in another chat, confirmed by the user. Concurrent removal of hosted inspection from doctor is preserved; doctor exit 0 describes its current local checks and does not certify hosted protection.",
+  "historicalOriginalWordingFailure": "docs/evidence/remediation/foundation.json"
+}

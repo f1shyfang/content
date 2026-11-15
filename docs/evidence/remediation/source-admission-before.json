@@ -1,0 +1,20 @@
+[
+  {
+    "command": "npm run generate:check",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "npm run typecheck",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "npm run arch:check",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

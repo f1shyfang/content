@@ -1,0 +1,50 @@
+[
+  {
+    "file": ".vite/audit/main.json",
+    "sha256": "747d7a6a8934b554f2fda4aeaf0536a5db10d53bbb90652a8ff05b70ec2dd30b"
+  },
+  {
+    "file": ".vite/audit/preload.json",
+    "sha256": "c4c0a359a7a41bd5ff09bf5249394bb9f80d95629c4a0bdbe7a4018a1f53e346"
+  },
+  {
+    "file": ".vite/audit/renderer.json",
+    "sha256": "00a703498100c3da383d9417aae6c4a53ba122f6847c57af523bafb39498ce2f"
+  },
+  {
+    "file": ".vite/build/bootstrap.cjs",
+    "sha256": "c864ec04457937d041bc4ac0371507b66e68530a2971db8c9dee90044f66a99a"
+  },
+  {
+    "file": ".vite/build/preload.cjs",
+    "sha256": "210a8cf88abefa29c26389d20e9a6617ee1c0635f8bb979a76776a3753f52d82"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint-oz1BH_jO.js",
+    "sha256": "2e8912443c4f4325ac19ab3fa91494241764594d1c373e357e761960318f2e62"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint.css",
+    "sha256": "98de27ba24aaf919a30d5a7dea8a477645d49a75dde910865ebb2f39618fa67c"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/index.css",
+    "sha256": "de5829b3b4bb20cffb411f45a18e1839a4e951eef5842037a77281e061880318"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/index.js",
+    "sha256": "bda9e369a1e09f81e1ea6ae9f4c7c2f48e74972934728934122727cd3d2f975e"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets.manifest.json",
+    "sha256": "cb0022546184ca23f1fb7c28deea32eddc748caf4897cc5e4ac21867e3385177"
+  },
+  {
+    "file": ".vite/renderer/desktop/index.html",
+    "sha256": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+  },
+  {
+    "file": "package.json",
+    "sha256": "1a1d0f7291a042dc7ab9339629d084362fdd8887e72cabeac6f2d24185cf1932"
+  }
+]

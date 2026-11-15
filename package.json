@@ -1,0 +1,61 @@
+{
+  "name": "dune-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure Electron foundation and scratchpad",
+  "author": "Dune contributors",
+  "license": "UNLICENSED",
+  "main": ".vite/build/bootstrap.cjs",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "npm run generate && npm run arch:boundaries && electron-forge start",
+    "build": "npm run generate && npm run typecheck && electron-forge package && node --import tsx scripts/arch-check.ts --bundles",
+    "package": "npm run build",
+    "typecheck": "npm run arch:boundaries && tsc -p tsconfig.shared.json && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json",
+    "lint": "eslint src",
+    "arch:boundaries": "node --import tsx scripts/arch-boundaries.ts",
+    "arch:check": "node --import tsx scripts/arch-check.ts",
+    "arch:test-negative": "node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts",
+    "generate": "node --import tsx scripts/generate.ts",
+    "generate:check": "node --import tsx scripts/generate.ts --check",
+    "feature:create": "node --import tsx scripts/create-feature.ts",
+    "test": "vitest run && vitest run --config tests/electron/security/vitest.config.ts && node --import tsx tests/generator/generator.check.ts",
+    "test:e2e": "node --import tsx scripts/e2e.ts",
+    "test:package": "node --import tsx scripts/package-test.ts",
+    "verify": "node --import tsx scripts/verify.ts",
+    "test:scaffold": "node --import tsx tests/generator/scaffold-electron.check.ts",
+    "test:verification-runtime": "node --import tsx tests/verification/runtime-regressions.check.ts",
+    "setup:electron": "install-electron"
+  },
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/plugin-vite": "8.0.1",
+    "@electron/fuses": "2.1.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "dependency-cruiser": "18.7.2",
+    "electron": "45.3.2",
+    "eslint": "10.15.0",
+    "playwright": "1.65.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "allowScripts": {
+    "esbuild": true
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "3.25.76"
+  },
+  "type": "module"
+}

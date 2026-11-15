@@ -1,0 +1,458 @@
+{
+  "status": "PASS",
+  "checker": "scripts/arch-boundaries.ts",
+  "profile": "integration-only",
+  "count": 90,
+  "records": [
+    {
+      "name": "approved isolated process roots",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "generated declaration has no exemption",
+      "status": "PASS",
+      "diagnostic": "ARCH-PROC-001"
+    },
+    {
+      "name": "unknown production directory",
+      "status": "PASS",
+      "diagnostic": "ARCH-CLASS-001"
+    },
+    {
+      "name": "tooling laundering",
+      "status": "PASS",
+      "diagnostic": "ARCH-UNRESOLVED-001"
+    },
+    {
+      "name": "tooling resolved laundering",
+      "status": "PASS",
+      "diagnostic": "ARCH-DEP-001"
+    },
+    {
+      "name": "shared global window",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global document",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global process",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global Buffer",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global URL",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared global navigator",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external node:fs",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external fs",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external electron",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external react",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared external react-dom",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "browser persistence window.localStorage",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "browser persistence window['indexedDB']",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "browser persistence const {localStorage:cache}=window;void cache;",
+      "status": "PASS",
+      "diagnostic": "ARCH-STORAGE-001"
+    },
+    {
+      "name": "computed Desktop access",
+      "status": "PASS",
+      "diagnostic": "ARCH-DESKTOP-001"
+    },
+    {
+      "name": "raw Node write",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "nonliteral dynamic loader",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "inline suppression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SUPPRESS-001"
+    },
+    {
+      "name": "config alias weakening",
+      "status": "PASS",
+      "diagnostic": "ARCH-CONFIG-001"
+    },
+    {
+      "name": "DOM ambient config weakening",
+      "status": "PASS",
+      "diagnostic": "ARCH-CONFIG-001"
+    },
+    {
+      "name": "nonexemptible wildcard exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "expired exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "unused self-reported exception",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXCEPTION-001"
+    },
+    {
+      "name": "source symlink",
+      "status": "PASS",
+      "diagnostic": "ARCH-SYMLINK-001"
+    },
+    {
+      "name": "duplicate resource owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "owner outside feature namespace",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "owner path escape",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "unauthorized owner import",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "duplicate owner instantiation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "own feature cannot instantiate entrypoint",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "unrelated index cannot instantiate owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "secure preference nodeIntegration",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference nodeIntegrationInWorker",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference nodeIntegrationInSubFrames",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference contextIsolation",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference sandbox",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference webSecurity",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference allowRunningInsecureContent",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "secure preference webviewTag",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "spread cannot override security",
+      "status": "PASS",
+      "diagnostic": "ARCH-SECURITY-001"
+    },
+    {
+      "name": "alternate window constructor alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "multi-hop shared barrel laundering",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "neutral approved external declarations positive",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "neutral-looking external reexports process declaration",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "external declaration symlink realpath cannot launder process types",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "namespace writer alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "destructured writer alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "constant computed writer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "writer wrapper",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "sync namespace writer alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "handle method alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "destructured handle method",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "computed handle method",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "equivalent executor writer and declared-owner handle references allowed",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "shared top-level throw",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared arbitrary expression",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared helper executes at initialization",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared unsafe constructor",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "shared getter initialization",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "statically pure shared helper initialization allowed",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "strict Zod wire object positive",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "loose Zod object",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod object named alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod object namespace alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod object destructured alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod object computed alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod passthrough",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod passthrough computed",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod strip",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod catch default",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod catch alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod nonstrict alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod default alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod transform alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod preprocess named alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Zod coerce computed",
+      "status": "PASS",
+      "diagnostic": "ARCH-SHARED-001"
+    },
+    {
+      "name": "Electron namespace IPC alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Electron namespace IPC destructuring",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Electron computed IPC alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Electron namespace bridge alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "factory namespace alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "factory destructured alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "factory computed alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "exact IPC adapter, generated factory and erased capability types positive",
+      "status": "PASS",
+      "diagnostic": "none"
+    },
+    {
+      "name": "unclassified JavaScript cannot evade compiler audit",
+      "status": "PASS",
+      "diagnostic": "ARCH-CLASS-001"
+    }
+  ]
+}

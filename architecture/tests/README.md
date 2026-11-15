@@ -1,0 +1,9 @@
+# Architecture verification
+
+Run `npm run arch:boundaries` before TypeScript emit and `npm run arch:check` for ownership, build graph and emitted Preload checks. `node --import tsx scripts/arch-check.ts --bundles` requires complete Main, Preload and Renderer graph evidence after a build.
+
+`npm run arch:test-negative` executes the production audit against isolated temporary source/config trees under this directory, with actual TypeScript programs and dependency-cruiser. Fixtures are mutations of a passing baseline; each asserts its diagnostic ID, then restores the file. They cover every directed process pair and erased/reference forms, generated declarations, source symlinks, classification, tooling laundering, shared platform globals/dependencies, browser persistence, Desktop access, raw filesystem writes, nonliteral loading, suppressions, config aliases and ambient drift, exceptions, resource ownership and secure window preferences. The final baseline must still pass. `--integration-only` omits the expensive process-pair matrix for focused owner/window regression work; it does not substitute for the complete suite.
+
+Machine evidence is written under docs/evidence. Tests classify static source failures independently from runtime Electron security evidence. The sole human maintainer reviews architecture changes; hosted code-owner approval and branch protection are not acceptance requirements. A reviewer string in exceptions.json cannot suppress a diagnostic. Exceptions for process separation and shared neutrality are prohibited.
+
+These guards constrain source shortcuts under trusted build tooling; they are not a sandbox for malicious Main code or a contributor able to replace protected policy/CI. The runtime sandbox, sender validation and resource queue still require their own real Electron tests.

@@ -1,0 +1,32 @@
+
+ RUN  v5.1.0 /home/micha/dev/content
+
+
+ Test Files  11 passed (11)
+      Tests  78 passed (78)
+   Start at  20:10:03
+   Duration  3.77s (tests 85%, import 10%, transform 4%, worker 1%)
+
+
+ RUN  v5.1.0 /home/micha/dev/content
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  20:10:07
+   Duration  103ms (import 46%, tests 25%, transform 20%, worker 9%)
+
+✔ zero-feature outputs, complete consistency and stale/missing/extra rejection (106.621089ms)
+✔ two additive scaffolds, sorted deterministic output, null API, syntax and side effects (602.863598ms)
+✔ IDs, case collision, symlink, orphan and interrupted discovery fail closed (281.646159ms)
+✔ missing exports, missing and extra handlers, duplicate channel names and literal contract enforcement (282.302631ms)
+✔ strict ownership namespaces, duplicate resources, owner file validation and concrete generated handles (333.381375ms)
+✔ scaffold exclusive lock and rollback removes only newly created files (163.823556ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1774.567374

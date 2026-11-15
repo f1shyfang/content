@@ -1,0 +1,141 @@
+PASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "ordinary production entry and all process programs",
+      "status": "PASS"
+    },
+    {
+      "name": "AUD-01 exact independent-audit HTML and erased Main type",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "HTML outside-root erased dependency ./src/electron-main/features/scratchpad/store",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "HTML outside-root erased dependency ./src/electron-preload/transport",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "indirect import outside Renderer root",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-PROC-001",
+        "ARCH-CLASS-001",
+        "ARCH-DEP-001"
+      ]
+    },
+    {
+      "name": "alternate HTML Vite input",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "changed effective Vite lib entry",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "shadowed pre-emit plugin name cannot replace protected imported binding",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "config helper cannot supply an unchecked plugin",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "package cannot select another process artifact as Main",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "inline module HTML",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "HTML entity source confusion",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "unclassified public executable copy",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "worker URL source outside root",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "watch fingerprints cover same-size HTML edits and imported configuration helper changes",
+      "status": "PASS"
+    },
+    {
+      "name": "complete module role admission rejects unknown local and virtual modules",
+      "status": "PASS"
+    },
+    {
+      "name": "dev optimizer requires metadata plus audited source provenance; unknown output, rogue source, arbitrary unmapped code and production cache imports rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual typecheck",
+      "command": "npm run typecheck",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual build",
+      "command": "npm run build",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual package",
+      "command": "npm run package",
+      "exit": 1,
+      "status": "PASS"
+    }
+  ],
+  "directory": "/tmp/dune-executable-sources-gD6hGQ"
+}
+PASS 36 storage ownership fixtures; docs/evidence/storage-ownership-production.json
+PASS 3 actual shared-barrel checker fixtures; /home/micha/dev/content/artifacts/shared-barrel-8400c4de-1b7a-4c5f-b7ac-8a1f2fb43643/report.json
+PASS 173 shared purity/feature policy fixtures; /home/micha/dev/content/artifacts/shared-policy-34bee664-bc5e-48da-b776-c18049e2a749/report.json

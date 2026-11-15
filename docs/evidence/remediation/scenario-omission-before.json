@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "name": "foundation",
+      "status": "UNAVAILABLE",
+      "evidence": "/tmp/dune-remediation-baseline/artifacts/e2e-46d577dc-f24f-485e-8ca5-80c1ee21f25b/1.json"
+    },
+    {
+      "name": "sender and lifecycle security",
+      "status": "UNAVAILABLE",
+      "evidence": "/tmp/dune-remediation-baseline/artifacts/e2e-46d577dc-f24f-485e-8ca5-80c1ee21f25b/2.json"
+    },
+    {
+      "name": "scratchpad CRUD restart multiwindow timeout lock",
+      "status": "UNAVAILABLE",
+      "evidence": "/tmp/dune-remediation-baseline/artifacts/e2e-46d577dc-f24f-485e-8ca5-80c1ee21f25b/3.json"
+    },
+    {
+      "name": "process crash atomic replacement",
+      "status": "UNAVAILABLE",
+      "evidence": "/tmp/dune-remediation-baseline/artifacts/e2e-46d577dc-f24f-485e-8ca5-80c1ee21f25b/4.json"
+    }
+  ]
+}

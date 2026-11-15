@@ -1,0 +1,23 @@
+{
+  "mutation": "/tmp/dune-audit-evidence/structural-writer.ts",
+  "evidence": [
+    {
+      "name": "architecture",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "main typecheck",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

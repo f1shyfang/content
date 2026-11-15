@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "name": "foundation",
+      "status": "FAIL",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-1ac4fff1-e82d-4e30-976e-f6a3f55c7c9a/1.json"
+    },
+    {
+      "name": "sender and lifecycle security",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-1ac4fff1-e82d-4e30-976e-f6a3f55c7c9a/2.json"
+    },
+    {
+      "name": "scratchpad CRUD restart multiwindow timeout lock",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-1ac4fff1-e82d-4e30-976e-f6a3f55c7c9a/3.json"
+    },
+    {
+      "name": "process crash atomic replacement",
+      "status": "PASS",
+      "evidence": "/home/micha/dev/content/artifacts/e2e-1ac4fff1-e82d-4e30-976e-f6a3f55c7c9a/4.json"
+    }
+  ]
+}

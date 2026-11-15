@@ -1,0 +1,5 @@
+PASS foundation: /home/micha/dev/content/artifacts/e2e-62e0e1b9-5b42-4539-8205-da5691794b78/1.json
+PASS canonical resource and principal boundary (approved AC12): /home/micha/dev/content/artifacts/e2e-62e0e1b9-5b42-4539-8205-da5691794b78/2.json
+PASS sender and lifecycle security: /home/micha/dev/content/artifacts/e2e-62e0e1b9-5b42-4539-8205-da5691794b78/3.json
+PASS process crash atomic replacement: /home/micha/dev/content/artifacts/e2e-62e0e1b9-5b42-4539-8205-da5691794b78/4.json
+PASS feature scratchpad: /home/micha/dev/content/artifacts/e2e-62e0e1b9-5b42-4539-8205-da5691794b78/5.json

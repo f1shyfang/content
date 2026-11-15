@@ -1,0 +1,58 @@
+{
+  "cwd": "/tmp/dune-fresh-verified-acks3wp9",
+  "steps": [
+    {
+      "name": "fresh locked install",
+      "argv": [
+        "npm",
+        "ci",
+        "--cache",
+        "/tmp/dune-npm-cache"
+      ],
+      "exitCode": 0,
+      "stdout": "\nadded 294 packages, and audited 295 packages in 6s\n\n97 packages are looking for funding\n  run `npm fund` for details\n\n8 vulnerabilities (7 moderate, 1 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+      "stderr": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "name": "missing binary diagnosis without download",
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "scripts/verify.ts",
+        "electron",
+        "--json"
+      ],
+      "exitCode": 2,
+      "stdout": "{\"mode\":\"electron\",\"checks\":[{\"name\":\"foundation\",\"status\":\"UNAVAILABLE\",\"detail\":\"UNAVAILABLE: Electron executable cannot run: Error: ENOENT: no such file or directory, access '/tmp/dune-fresh-verified-acks3wp9/node_modules/electron/dist/electron'\",\"path\":\"/tmp/dune-fresh-verified-acks3wp9/artifacts/foundation-e38550d1-7096-4cc0-8e76-bad685ea1ad4/report.json\"}],\"reportPath\":\"/tmp/dune-fresh-verified-acks3wp9/artifacts/verify-electron-5c564956-e7d2-4f08-8a01-111105b15871/report.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "explicit pinned native setup",
+      "argv": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 setup:electron\nnpm notice run install-electron\n"
+    },
+    {
+      "name": "fresh real sandboxed IPC",
+      "argv": [
+        "xvfb-run",
+        "-a",
+        "node",
+        "--import",
+        "tsx",
+        "fresh-native.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\":\"PASS\",\"profile\":\"/tmp/dune-fresh-native-profile-PQTrQp\",\"binary\":\"/tmp/dune-fresh-verified-acks3wp9/node_modules/electron/dist/electron\",\"bridge\":{\"reply\":{\"ok\":true,\"value\":{\"revision\":0,\"entries\":[]}},\"node\":\"undefined\",\"process\":\"undefined\"},\"runtime\":{\"versions\":{\"node\":\"24.22.2\",\"acorn\":\"8.18.0\",\"ada\":\"4.0.0\",\"amaro\":\"1.1.11\",\"ares\":\"1.34.9\",\"brotli\":\"1.2.0\",\"cldr\":\"48.0\",\"icu\":\"78.2\",\"llhttp\":\"9.4.3\",\"merve\":\"1.2.2\",\"modules\":\"150\",\"napi\":\"10\",\"nbytes\":\"0.1.4\",\"ncrypto\":\"0.0.1\",\"nghttp2\":\"1.70.0\",\"nghttp3\":\"\",\"ngtcp2\":\"\",\"openssl\":\"0.0.0\",\"simdjson\":\"4.6.11\",\"simdutf\":\"7.7.0\",\"sqlite\":\"3.53.4\",\"tz\":\"2026e\",\"undici\":\"7.30.1\",\"unicode\":\"17.0\",\"uv\":\"1.52.1\",\"uvwasi\":\"0.0.23\",\"v8\":\"15.6.75.57-electron.0\",\"zlib\":\"1.3.2.1-motley\",\"zstd\":\"1.6.0\",\"electron\":\"45.3.2\",\"chrome\":\"156.0.8078.100\"},\"preferences\":{\"allowRunningInsecureContent\":false,\"contextIsolation\":true,\"disableDialogs\":false,\"disablePopups\":false,\"disableWakeLocks\":false,\"enableBlinkFeatures\":\"\",\"experimentalFeatures\":false,\"javascript\":true,\"nodeIntegration\":false,\"nodeIntegrationInSubFrames\":false,\"nodeIntegrationInWorker\":false,\"safeDialogs\":false,\"safeDialogsMessage\":\"\",\"sandbox\":true,\"webSecurity\":true,\"webviewTag\":false}},\"exited\":{\"code\":0,\"signal\":null},\"assertions\":[\"fresh pinned binary launches unchanged built app\",\"sandbox and isolation enabled\",\"named list crosses actual bridge\",\"Renderer Node authority absent\",\"normal process exit0\"]}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS",
+  "observedAt": "2026-11-15T08:29:29.740616+00:00"
+}

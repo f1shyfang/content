@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "command": "xvfb-run -a python3 /tmp/dune-dev-smoke.py",
+  "exitCode": 0,
+  "assertions": [
+    "actual Forge dev server and sandboxed Electron window",
+    "visible scratchpad",
+    "real production named list IPC logs OK",
+    "native Close Window and CLI exit0"
+  ],
+  "log": "/tmp/dune-final-dev-nd1ul0cy/artifacts/remediation-dev-e9887203-ab6c-43eb-b5a6-50665d8ebbc3/forge.log",
+  "screenshot": "/tmp/dune-final-dev-nd1ul0cy/artifacts/remediation-dev-e9887203-ab6c-43eb-b5a6-50665d8ebbc3/development.png"
+}

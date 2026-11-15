@@ -1,0 +1,131 @@
+[
+  {
+    "name": "generate-check",
+    "argv": [
+      "npm",
+      "run",
+      "generate:check"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.91,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/generate-check.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/generate-check.stderr"
+  },
+  {
+    "name": "typecheck",
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 12.42,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/typecheck.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/typecheck.stderr"
+  },
+  {
+    "name": "tooling-typecheck",
+    "argv": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "tsconfig.tooling.json"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 3.03,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/tooling-typecheck.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/tooling-typecheck.stderr"
+  },
+  {
+    "name": "lint",
+    "argv": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.63,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/lint.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/lint.stderr"
+  },
+  {
+    "name": "architecture",
+    "argv": [
+      "npm",
+      "run",
+      "arch:check",
+      "--",
+      "--bundles"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 8.85,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/architecture.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/architecture.stderr"
+  },
+  {
+    "name": "unit",
+    "argv": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 6.6,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/unit.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/unit.stderr"
+  },
+  {
+    "name": "build",
+    "argv": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 41.28,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/build.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/build.stderr"
+  },
+  {
+    "name": "e2e",
+    "argv": [
+      "npm",
+      "run",
+      "test:e2e"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 28.13,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/e2e.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/e2e.stderr"
+  },
+  {
+    "name": "packaged-foundation",
+    "argv": [
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "electron",
+      "--json",
+      "--executable=out/dune-desktop-linux-x64/dune-desktop"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.08,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/packaged-foundation.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/packaged-foundation.stderr"
+  },
+  {
+    "name": "doctor",
+    "argv": [
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "doctor",
+      "--json"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 9.17,
+    "stdout": "/home/micha/dev/content/docs/evidence/ac12-approval/doctor.stdout",
+    "stderr": "/home/micha/dev/content/docs/evidence/ac12-approval/doctor.stderr"
+  }
+]

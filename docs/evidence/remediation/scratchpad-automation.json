@@ -1,0 +1,314 @@
+{
+  "name": "scratchpad-crud-restart",
+  "runId": "9556e5c4-5932-4682-9715-ef79d7691e4e",
+  "profile": "/tmp/dune-verification-CcZY0b",
+  "startedAt": "2026-11-15T08:35:43.921Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "automation-package",
+  "assertions": {
+    "assertions": [
+      "UI creates two entries, edits one and deletes the other through actual contextBridge",
+      "persisted complete version1 revision4 contains edited survivor",
+      "malformed named requests fail safely without disk changes",
+      "entire application exits cleanly; new PID restores exact committed survivor"
+    ],
+    "committed": {
+      "schemaVersion": 1,
+      "revision": 4,
+      "entries": [
+        {
+          "id": "f768c99a-7c8d-454f-af0f-5a41b2b6f0f2",
+          "text": "Edited survivor"
+        }
+      ]
+    },
+    "malformed": [
+      {
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request",
+          "requestId": "transport"
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request",
+          "requestId": "transport"
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request",
+          "requestId": "transport"
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request",
+          "requestId": "transport"
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "LIMIT_EXCEEDED",
+          "message": "Limit exceeded",
+          "requestId": "transport"
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Invalid request",
+          "requestId": "transport"
+        }
+      }
+    ]
+  },
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"287bbb2a-17c4-40bb-9341-701a144a5e6a\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"72316334-6aca-4e11-8e19-5d1dcfe2e326\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5de6f371-505b-426c-84b9-5531a5dcc191\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"58ccac68-59e9-43cb-aa95-dd567706bcbe\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f252a672-6e07-4719-b2ab-751ddbd52860\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"79c82740-b9c2-43c3-86d9-043669117d07\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"ee70262d-a566-496c-9afe-22624ce79d7f\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"62b5e778-c938-4138-8467-5419cd5625a4\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"12b1a724-deb9-41ca-be6b-4084eb87b6c6\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:remove\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"78829ade-6042-413c-b6ea-4058d3c0f910\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"78000c0c-af7e-41a9-a254-21d3874a7ef3\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"16b06a54-b523-4aa4-b1ff-c22e8ea368fb\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"522da065-ca3a-458f-bc4a-f8f172d89413\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"e0effc4c-125f-4d2e-9992-2f2fb9e5be01\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a9ba4690-a53d-4426-bb09-4cf178b1e6aa\"}\n"
+  ],
+  "stderr": [
+    "Debugger ending on ws://127.0.0.1:36665/5d75db2b-15af-4230-b9c5-cb289df4131c\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+    "Debugger ending on ws://127.0.0.1:43597/82e74dde-a81f-46b6-bc6d-d4bcb8ebc3c7\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 285653,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": true,
+        "userData": "/tmp/dune-verification-CcZY0b/config/dune-desktop",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-1-window.png",
+      "trace": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "number": 2,
+      "pid": 285772,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": true,
+        "userData": "/tmp/dune-verification-CcZY0b/config/dune-desktop",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-2-window.png",
+      "trace": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-2-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "559f7586061512315732ef6393078283d6477dd1",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "b4f1cff9b6ea32dfdeceb9128feb675c7acacb4c2e702ccd261fbd7ced29ace4",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": true,
+    "userData": "/tmp/dune-verification-CcZY0b/config/dune-desktop",
+    "windows": [
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-2-window.png",
+  "trace": "/home/micha/dev/content/artifacts/scratchpad-crud-restart-9556e5c4-5932-4682-9715-ef79d7691e4e/phase-2-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-15T08:35:45.635Z"
+}

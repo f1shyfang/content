@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "roots": [
+    "electron-main",
+    "electron-preload",
+    "electron-renderer",
+    "shared"
+  ],
+  "external": {
+    "shared": [
+      "zod"
+    ],
+    "electron-renderer": [
+      "react",
+      "react-dom",
+      "zod"
+    ],
+    "electron-preload": [
+      "electron",
+      "zod"
+    ],
+    "electron-main": [
+      "electron",
+      "zod"
+    ]
+  },
+  "publicMain": [
+    "ipc/public.ts",
+    "persistence/public.ts"
+  ],
+  "publicRenderer": [
+    "client/desktop.ts",
+    "client/types.ts"
+  ],
+  "nonExemptible": [
+    "ARCH-PROC-001",
+    "ARCH-SHARED-001"
+  ],
+  "cruise": {
+    "tsPreCompilationDeps": true,
+    "detectJSDocImports": true,
+    "detectImportsInAmbientModules": true
+  }
+}

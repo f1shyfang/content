@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "reports": [
+    {
+      "stage": "before",
+      "status": "PASS",
+      "signal": "SIGKILL",
+      "revision": 0,
+      "completeJSON": true
+    },
+    {
+      "stage": "after",
+      "status": "PASS",
+      "signal": "SIGKILL",
+      "revision": 1,
+      "completeJSON": true
+    }
+  ]
+}

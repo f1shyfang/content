@@ -1,0 +1,64 @@
+[
+  {
+    "name": "generate-check",
+    "argv": [
+      "npm",
+      "run",
+      "generate:check"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.01,
+    "stdout": "docs/evidence/ac15-solo/generate-check.stdout",
+    "stderr": "docs/evidence/ac15-solo/generate-check.stderr"
+  },
+  {
+    "name": "typecheck",
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 22.65,
+    "stdout": "docs/evidence/ac15-solo/typecheck.stdout",
+    "stderr": "docs/evidence/ac15-solo/typecheck.stderr"
+  },
+  {
+    "name": "tooling-typecheck",
+    "argv": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "tsconfig.tooling.json"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 11.06,
+    "stdout": "docs/evidence/ac15-solo/tooling-typecheck.stdout",
+    "stderr": "docs/evidence/ac15-solo/tooling-typecheck.stderr"
+  },
+  {
+    "name": "architecture",
+    "argv": [
+      "npm",
+      "run",
+      "arch:check",
+      "--",
+      "--bundles"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 8.27,
+    "stdout": "docs/evidence/ac15-solo/architecture.stdout",
+    "stderr": "docs/evidence/ac15-solo/architecture.stderr"
+  },
+  {
+    "name": "unit",
+    "argv": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 6.91,
+    "stdout": "docs/evidence/ac15-solo/unit.stdout",
+    "stderr": "docs/evidence/ac15-solo/unit.stderr"
+  }
+]

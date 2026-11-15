@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "foundation",
+      "status": "PASS",
+      "entry": "scripts/verify.ts",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "{\"mode\":\"electron\",\"checks\":[{\"name\":\"foundation\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/dev/content/artifacts/foundation-bb90a0de-717e-4bd2-bdea-6aa9a73c9c24/report.json\"}],\"reportPath\":\"/home/micha/dev/content/artifacts/verify-electron-694b6a14-6689-4f4c-97fa-8898a4445cd6/report.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "canonical resource and principal boundary (approved AC12)",
+      "status": "PASS",
+      "entry": "tests/electron/security/canonical-boundary.ts",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "{\"name\":\"canonical-boundary-regression\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/dev/content/artifacts/canonical-boundary-regression-05c60b22-bc1a-4354-9e10-ed341c68cffe/report.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sender and lifecycle security",
+      "status": "PASS",
+      "entry": "tests/electron/security/run.ts",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"fixtureDifference\": \"Test-only subframe Preload enabled to attempt raw IPC; production disables it\",\n  \"assertions\": [\n    \"registered top frame accepted\",\n    \"unrelated same-document window denied\",\n    \"same-document child frame denied\",\n    \"detached frame denied\",\n    \"prior-document guard invalid after reload\",\n    \"revoked registration denied\",\n    \"unauthorized owner calls zero\",\n    \"validated event delivered only to current authorized top frame\",\n    \"navigation race cannot deliver to unauthorized new document\",\n    \"destroyed sender receives no event\"\n  ],\n  \"versions\": {\n    \"node\": \"24.22.2\",\n    \"acorn\": \"8.18.0\",\n    \"ada\": \"4.0.0\",\n    \"amaro\": \"1.1.11\",\n    \"ares\": \"1.34.9\",\n    \"brotli\": \"1.2.0\",\n    \"cldr\": \"48.0\",\n    \"icu\": \"78.2\",\n    \"llhttp\": \"9.4.3\",\n    \"merve\": \"1.2.2\",\n    \"modules\": \"150\",\n    \"napi\": \"10\",\n    \"nbytes\": \"0.1.4\",\n    \"ncrypto\": \"0.0.1\",\n    \"nghttp2\": \"1.70.0\",\n    \"nghttp3\": \"\",\n    \"ngtcp2\": \"\",\n    \"openssl\": \"0.0.0\",\n    \"simdjson\": \"4.6.11\",\n    \"simdutf\": \"7.7.0\",\n    \"sqlite\": \"3.53.4\",\n    \"tz\": \"2026e\",\n    \"undici\": \"7.30.1\",\n    \"unicode\": \"17.0\",\n    \"uv\": \"1.52.1\",\n    \"uvwasi\": \"0.0.23\",\n    \"v8\": \"15.6.75.57-electron.0\",\n    \"zlib\": \"1.3.2.1-motley\",\n    \"zstd\": \"1.6.0\",\n    \"electron\": \"45.3.2\",\n    \"chrome\": \"156.0.8078.100\"\n  }\n}\n",
+      "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n"
+    },
+    {
+      "name": "process crash atomic replacement",
+      "status": "PASS",
+      "entry": "tests/electron/persistence/crash.check.ts",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "PASS actual process termination before and after rename preserves complete old/new JSON\n",
+      "stderr": ""
+    },
+    {
+      "name": "feature scratchpad",
+      "status": "PASS",
+      "entry": "tests/electron/features/scratchpad.electron.spec.ts",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "[\n  {\n    \"name\": \"scratchpad-crud-restart\",\n    \"status\": \"PASS\",\n    \"detail\": \"Executed real Electron assertions and verified clean process exit for every phase\",\n    \"path\": \"/home/micha/dev/content/artifacts/scratchpad-crud-restart-580764dd-9ad4-4c7c-9fc0-ebf29cd6aca8/report.json\"\n  },\n  {\n    \"name\": \"scratchpad-multiwindow-timeout\",\n    \"status\": \"PASS\",\n    \"detail\": \"Executed real Electron assertions and verified clean process exit for every phase\",\n    \"path\": \"/home/micha/dev/content/artifacts/scratchpad-multiwindow-timeout-76e6eb14-590c-4b39-8ec8-acea2fa43c4e/report.json\"\n  }\n]\n",
+      "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "repository": "f1shyfang/content",
+  "branch": "main",
+  "observedAt": "2026-11-15T08:39:53.572Z",
+  "status": "FAIL",
+  "configurationStatus": "FAIL",
+  "reasons": [
+    "main is unprotected",
+    "No repository rulesets",
+    "No effective branch rules",
+    "No readable legacy protection",
+    "No CODEOWNERS on hosted base branch",
+    "Independent eligible architecture reviewer not established",
+    "Hosted CODEOWNERS validation unavailable",
+    "Actual required Actions check name/app not established on hosted branch",
+    "Hosted base CODEOWNERS does not cover all policy inputs",
+    "main is unprotected",
+    "No active branch ruleset with empty bypass actors",
+    "Effective independent code-owner review requirements incomplete",
+    "Missing effective deletion restriction",
+    "Missing effective non_fast_forward restriction",
+    "No verified strict Actions app-bound required check",
+    "At least two named eligible code owners are required for independent author review",
+    "Hosted CODEOWNERS validation is missing or reports errors",
+    "Independent policy review and negative mergeability trials remain unverified"
+  ],
+  "policyHash": "6284ac45cd35e2e0b40163c971e0df1e39a891f8d2338820ed3cee614c477141",
+  "observations": [
+    {
+      "endpoint": "repos/f1shyfang/content",
+      "exitCode": 0,
+      "response": {
+        "full_name": "f1shyfang/content",
+        "default_branch": "main",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "push": true,
+          "triage": true,
+          "pull": true
+        }
+      }
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/branches/main",
+      "exitCode": 0,
+      "response": {
+        "name": "main",
+        "commit": {
+          "sha": "559f7586061512315732ef6393078283d6477dd1",
+          "node_id": "C_kwDOVu4puNoAKDU1OWY3NTg2MDYxNTEyMzE1NzMyZWY2MzkzMDc4MjgzZDY0NzdkZDE",
+          "commit": {
+            "author": {
+              "name": "Michael F",
+              "email": "148020167+f1shyfang@users.noreply.github.com",
+              "date": "2026-11-15T04:42:55Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-11-15T04:42:55Z"
+            },
+            "message": "Initial commit",
+            "tree": {
+              "sha": "6f952eec2418f2a2cefec43e59e9b241c9486517",
+              "url": "https://api.github.com/repos/f1shyfang/content/git/trees/6f952eec2418f2a2cefec43e59e9b241c9486517"
+            },
+            "url": "https://api.github.com/repos/f1shyfang/content/git/commits/559f7586061512315732ef6393078283d6477dd1",
+            "comment_count": 0,
+            "verification": {
+              "verified": true,
+              "reason": "valid",
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq+ThPCRC1aQ7uu5UhlAAAOzUQAHxkRxuxy3RyWT/k87WzMWVE\nN73dq7igOwARNk2AH77Minuu8pRdmRfvp+z9EisCgdh0i1kV9a2IzRUmDJUZv0DF\nvKX+CNq8c/64i8TOikdxZg6W4F+6ziarjCMNjDs+MPNdE3CgBhEqu72ij5SA9fEn\nXDnhz//2ijeAKmy13UR3FD+/8OWrsHh8834K5jrT7lM6Y78zZ6mUNvz3hShCvBzw\nJlMmdMURDN66nimKt0/Pzg4NcIJm5oDc5YP/KySQtV3URLvCi/Bz0zdNhdXwjbRh\nPos7OIuG4XiURc9yDnnODmoiBr/OhxZw865qxlVXaNwJS+be60kb8v0ICUG7+nQK\ns3Xs9Lf9V0AqLxeOKyXawIDL1uSKpMir3CcaIlFzUr7aaahCce+MumBbLsC+PiOt\nvJZRjq6+FHkCR1gBCuemG/SxItmarzGe5RUo0OVPGQ6zgL+RugkpBoTm1t1ubGGP\nvAULSaQx+Q9K/D31IiqfsJh1JtLHfSlUhkTciPghOPz6/9p5xk0/ubKQqa51x4CV\n+HbKu/8Hycx8OVORnGtu4ZlqXHLqw7MUa94kIQRYdk44UcJyFoFkc3UstMhPMP5X\npQatKyoEVqSOg+pSe6tTTYjXMGbq1BEB4+JgdnGTOs9txks23cm5V1UOM4wsUg1m\nSFTnJjXKuTNK7Q/IBcg3\n=dorx\n-----END PGP SIGNATURE-----\n",
+              "payload": "tree 6f952eec2418f2a2cefec43e59e9b241c9486517\nauthor Michael F <148020167+f1shyfang@users.noreply.github.com> 1794717775 +1100\ncommitter GitHub <noreply@github.com> 1794717775 +1100\n\nInitial commit",
+              "verified_at": "2026-11-15T04:42:56Z"
+            }
+          },
+          "url": "https://api.github.com/repos/f1shyfang/content/commits/559f7586061512315732ef6393078283d6477dd1",
+          "html_url": "https://github.com/f1shyfang/content/commit/559f7586061512315732ef6393078283d6477dd1",
+          "comments_url": "https://api.github.com/repos/f1shyfang/content/commits/559f7586061512315732ef6393078283d6477dd1/comments",
+          "author": {
+            "login": "f1shyfang",
+            "id": 148020167,
+            "node_id": "U_kgDOCNKbxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/148020167?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/f1shyfang",
+            "html_url": "https://github.com/f1shyfang",
+            "followers_url": "https://api.github.com/users/f1shyfang/followers",
+            "following_url": "https://api.github.com/users/f1shyfang/following{/other_user}",
+            "gists_url": "https://api.github.com/users/f1shyfang/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/f1shyfang/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/f1shyfang/subscriptions",
+            "organizations_url": "https://api.github.com/users/f1shyfang/orgs",
+            "repos_url": "https://api.github.com/users/f1shyfang/repos",
+            "events_url": "https://api.github.com/users/f1shyfang/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/f1shyfang/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "committer": {
+            "login": "web-flow",
+            "id": 19864447,
+            "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+            "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/web-flow",
+            "html_url": "https://github.com/web-flow",
+            "followers_url": "https://api.github.com/users/web-flow/followers",
+            "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+            "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+            "organizations_url": "https://api.github.com/users/web-flow/orgs",
+            "repos_url": "https://api.github.com/users/web-flow/repos",
+            "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/web-flow/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "parents": []
+        },
+        "_links": {
+          "self": "https://api.github.com/repos/f1shyfang/content/branches/main",
+          "html": "https://github.com/f1shyfang/content/tree/main"
+        },
+        "protected": false,
+        "protection": {
+          "enabled": false,
+          "required_status_checks": {
+            "enforcement_level": "off",
+            "contexts": [],
+            "checks": []
+          }
+        },
+        "protection_url": "https://api.github.com/repos/f1shyfang/content/branches/main/protection"
+      }
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/branches/main/protection",
+      "exitCode": 1,
+      "response": {
+        "message": "Branch not protected",
+        "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+        "status": "404"
+      }
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/rulesets",
+      "exitCode": 0,
+      "response": []
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/rules/branches/main",
+      "exitCode": 0,
+      "response": []
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/collaborators?affiliation=direct",
+      "exitCode": 0,
+      "response": [
+        {
+          "login": "f1shyfang",
+          "id": 148020167,
+          "node_id": "U_kgDOCNKbxw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/148020167?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/f1shyfang",
+          "html_url": "https://github.com/f1shyfang",
+          "followers_url": "https://api.github.com/users/f1shyfang/followers",
+          "following_url": "https://api.github.com/users/f1shyfang/following{/other_user}",
+          "gists_url": "https://api.github.com/users/f1shyfang/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/f1shyfang/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/f1shyfang/subscriptions",
+          "organizations_url": "https://api.github.com/users/f1shyfang/orgs",
+          "repos_url": "https://api.github.com/users/f1shyfang/repos",
+          "events_url": "https://api.github.com/users/f1shyfang/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/f1shyfang/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false,
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          },
+          "role_name": "admin"
+        }
+      ]
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/contents/.github/CODEOWNERS?ref=main",
+      "exitCode": 1,
+      "response": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+        "status": "404"
+      }
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/codeowners/errors",
+      "exitCode": 1,
+      "response": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/repos#list-codeowners-errors",
+        "status": "404"
+      }
+    },
+    {
+      "endpoint": "repos/f1shyfang/content/commits/main/check-runs",
+      "exitCode": 0,
+      "response": {
+        "total_count": 0,
+        "check_runs": []
+      }
+    }
+  ]
+}

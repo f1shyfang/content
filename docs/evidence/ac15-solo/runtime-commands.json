@@ -1,0 +1,29 @@
+[
+  {
+    "name": "architecture-negative",
+    "argv": [
+      "npm",
+      "run",
+      "arch:test-negative"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 666.89,
+    "stdout": "docs/evidence/ac15-solo/architecture-negative.stdout",
+    "stderr": "docs/evidence/ac15-solo/architecture-negative.stderr"
+  },
+  {
+    "name": "doctor",
+    "argv": [
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "doctor",
+      "--json"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 10.12,
+    "stdout": "docs/evidence/ac15-solo/doctor.stdout",
+    "stderr": "docs/evidence/ac15-solo/doctor.stderr"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "fixture": "/tmp/dune-shared-baseline-pbzkpenv",
+  "records": [
+    {
+      "case": "AUD-03",
+      "command": "npm run arch:check",
+      "exit": 0
+    },
+    {
+      "case": "AUD-03",
+      "command": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "case": "AUD-03",
+      "command": "npm run lint",
+      "exit": 0
+    },
+    {
+      "case": "AUD-04-setup",
+      "command": "node --import tsx scripts/create-feature.ts audit-peer",
+      "exit": 0
+    },
+    {
+      "case": "AUD-04",
+      "command": "npm run generate:check",
+      "exit": 0
+    },
+    {
+      "case": "AUD-04",
+      "command": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "case": "AUD-04",
+      "command": "npm run lint",
+      "exit": 0
+    },
+    {
+      "case": "AUD-04",
+      "command": "npm run arch:check",
+      "exit": 0
+    }
+  ]
+}

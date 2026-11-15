@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "definition": "Named executable source-policy/ASAR fixture cases; direct helper cases and general unit tests are reported separately",
+  "originalSource": 189,
+  "sourceAdmissionProduction": 17,
+  "sourceAdmissionHelpers": 3,
+  "storageProduction": 36,
+  "sharedProduction": 91,
+  "sharedHelpers": 82,
+  "sharedBarrelProduction": 3,
+  "packagedArtifact": 3,
+  "sourcePolicyCount": 336,
+  "executableFixtureCount": 339,
+  "helperCaseCount": 85
+}

@@ -1,0 +1,13 @@
+# Scratchpad
+
+Scratchpad is the reference durable feature. Add an entry, edit its text or delete it. Text is preserved exactly; entries remain in insertion order. The UI keeps a draft separately from committed snapshots and only clears it after an acknowledged save.
+
+Contract: `src/shared/contracts/scratchpad/contract.ts`; strict pure schemas: `src/shared/schemas/scratchpad.ts`. The public namespace is `desktop.scratchpad` with list/create/update/remove/onChanged. Renderer receives this namespace through the generated router's `api` prop. Only `client/desktop.ts` reads the global bridge.
+
+Main owner: `src/electron-main/features/scratchpad/store.ts`, declared in that feature's ownership.json. Generated Main composition creates its one fixed handle for `<userData>/resources/scratchpad/entries.json`. No path or generic storage API crosses the bridge. Resource format version1 persists `{schemaVersion,revision,entries}`.
+
+Renderer: entrypoint.tsx -> Scratchpad.tsx -> useScratchpad.ts -> session.ts. `useFeature.ts` is the conventional discovery hook entry. session.ts subscribes before its first list, coalesces hints, admits one refresh at a time and discards snapshots below the highest observed revision. Focus triggers reconciliation and unmount removes the event callback. A draft retains the revision it started from even when newer invalidations arrive. CONFLICT keeps the draft and refreshes; the user must explicitly save again. A timed-out or uncertain write is never retried automatically. Further writes remain disabled until a fresh serialized list succeeds. Corrupt or future-version stores are preserved and reported read-only.
+
+Verification: `tests/renderer/scratchpad/feature.test.ts` exercises real session ordering, timeouts, conflicts and disposal with controlled asynchronous API responses. `tests/electron/features/scratchpad.electron.spec.ts` exports scenario(executablePath?) for actual UI CRUD, disk evidence and full new-process restoration; its separate excluded Main fixture exercises two authorized windows, a response delayed beyond production Preload's 10-second timeout, concurrent revisions and a real second-instance process. The fixture imports unchanged production adapters and never ships. Test data/profiles are owned by the verification harness.
+
+Run `npm run verify -- feature scratchpad` for the selected real Electron scenario. Direct adversarial execution: `node --import tsx tests/electron/features/scratchpad.electron.spec.ts`. Pass `--executable /absolute/path/to/dune-desktop` for automation-package CRUD/restart. Execution evidence is written under artifacts; a generated declaration or unit test is not runtime proof.

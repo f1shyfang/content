@@ -1,0 +1,283 @@
+[
+  {
+    "name": "all-original-and-new-architecture-fixtures",
+    "argv": [
+      "npm",
+      "run",
+      "arch:test-negative"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:16:52.216919+00:00",
+    "finishedAt": "2026-11-15T08:29:57.591636+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-80358b06-9f07-47fd-b0a4-2074430d237f/all-original-and-new-architecture-fixtures.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-80358b06-9f07-47fd-b0a4-2074430d237f/all-original-and-new-architecture-fixtures.stderr"
+  },
+  {
+    "name": "final-explicit-electron-setup",
+    "argv": [
+      "npm",
+      "run",
+      "setup:electron"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:01.653419+00:00",
+    "finishedAt": "2026-11-15T08:33:01.788849+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-explicit-electron-setup.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-explicit-electron-setup.stderr"
+  },
+  {
+    "name": "final-generated-consistency",
+    "argv": [
+      "npm",
+      "run",
+      "generate:check"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:01.789025+00:00",
+    "finishedAt": "2026-11-15T08:33:02.630372+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-generated-consistency.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-generated-consistency.stderr"
+  },
+  {
+    "name": "final-types",
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:02.630615+00:00",
+    "finishedAt": "2026-11-15T08:33:19.190579+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-types.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-types.stderr"
+  },
+  {
+    "name": "final-tooling",
+    "argv": [
+      "./node_modules/.bin/tsc",
+      "-p",
+      "tsconfig.tooling.json"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:19.190766+00:00",
+    "finishedAt": "2026-11-15T08:33:23.631278+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-tooling.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-tooling.stderr"
+  },
+  {
+    "name": "final-lint",
+    "argv": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:23.631471+00:00",
+    "finishedAt": "2026-11-15T08:33:27.148985+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-lint.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-lint.stderr"
+  },
+  {
+    "name": "final-tests",
+    "argv": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:27.149234+00:00",
+    "finishedAt": "2026-11-15T08:33:34.718889+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-tests.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-tests.stderr"
+  },
+  {
+    "name": "final-build",
+    "argv": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:33:34.719137+00:00",
+    "finishedAt": "2026-11-15T08:34:11.654820+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-build.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-build.stderr"
+  },
+  {
+    "name": "final-bundle-asar",
+    "argv": [
+      "npm",
+      "run",
+      "arch:check",
+      "--",
+      "--bundles"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:34:11.655231+00:00",
+    "finishedAt": "2026-11-15T08:34:18.386577+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-bundle-asar.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-bundle-asar.stderr"
+  },
+  {
+    "name": "final-verifier-runtime",
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:verification-runtime"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:34:18.386797+00:00",
+    "finishedAt": "2026-11-15T08:34:34.344477+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-verifier-runtime.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-verifier-runtime.stderr"
+  },
+  {
+    "name": "final-two-feature",
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:scaffold"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:34:34.344709+00:00",
+    "finishedAt": "2026-11-15T08:35:19.454396+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-two-feature.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-two-feature.stderr"
+  },
+  {
+    "name": "final-e2e",
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:e2e"
+    ],
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "commandResult": "FAIL",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:35:19.454732+00:00",
+    "finishedAt": "2026-11-15T08:35:41.915529+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-e2e.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-e2e.stderr"
+  },
+  {
+    "name": "final-package",
+    "argv": [
+      "env",
+      "DUNE_NATIVE_TOOLS=/tmp/dune-native/root",
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:package"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:35:41.915792+00:00",
+    "finishedAt": "2026-11-15T08:36:02.788502+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-package.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-package.stderr"
+  },
+  {
+    "name": "final-doctor",
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "doctor",
+      "--json"
+    ],
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "commandResult": "FAIL",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:36:02.788737+00:00",
+    "finishedAt": "2026-11-15T08:36:18.122541+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-doctor.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-doctor.stderr"
+  },
+  {
+    "name": "final-features",
+    "argv": [
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "features",
+      "--json"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:36:18.122822+00:00",
+    "finishedAt": "2026-11-15T08:36:20.151822+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-features.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-features.stderr"
+  },
+  {
+    "name": "final-feature",
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "verify",
+      "--",
+      "feature",
+      "scratchpad",
+      "--json"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "commandResult": "PASS",
+    "expectationMatched": true,
+    "startedAt": "2026-11-15T08:36:20.152123+00:00",
+    "finishedAt": "2026-11-15T08:36:36.126046+00:00",
+    "stdout": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-feature.stdout",
+    "stderr": "/home/micha/dev/content/artifacts/remediation-a5d1bbcc-4af3-4dcd-bcac-6c1580a68e79/final-feature.stderr"
+  }
+]

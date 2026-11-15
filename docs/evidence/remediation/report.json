@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-11-15T08:52:20.376234+00:00",
+  "gate": "G2",
+  "accepted": false,
+  "findings": [
+    {
+      "id": "AUD-01",
+      "severity": "P1",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-02",
+      "severity": "P1",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-03",
+      "severity": "P1",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-04",
+      "severity": "P1",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-05",
+      "severity": "P1",
+      "status": "LOCAL_FIXED_HOSTED_FAIL",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-06",
+      "severity": "P2",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    },
+    {
+      "id": "AUD-07",
+      "severity": "P2",
+      "status": "FIXED",
+      "evidenceReport": "docs/remediation-report.md"
+    }
+  ],
+  "acceptanceCounts": {
+    "PASS": 16,
+    "FAIL": 2,
+    "UNAVAILABLE": 0
+  },
+  "architectureFixtures": {
+    "status": "PASS",
+    "definition": "Named executable source-policy/ASAR fixture cases; direct helper cases and general unit tests are reported separately",
+    "originalSource": 189,
+    "sourceAdmissionProduction": 17,
+    "sourceAdmissionHelpers": 3,
+    "storageProduction": 36,
+    "sharedProduction": 91,
+    "sharedHelpers": 82,
+    "sharedBarrelProduction": 3,
+    "packagedArtifact": 3,
+    "sourcePolicyCount": 336,
+    "executableFixtureCount": 339,
+    "helperCaseCount": 85
+  },
+  "remaining": [
+    "Explicit architecture-owner AC12 amendment approval",
+    "Independent eligible reviewer appointment and separately authorized hosted configuration/base publication/check identity/negative merge trials"
+  ],
+  "committed": false,
+  "hostedWrites": false
+}

@@ -1,0 +1,119 @@
+{
+  "gate": "G2",
+  "accepted": false,
+  "counts": {
+    "PASS": 17,
+    "FAIL": 1,
+    "UNAVAILABLE": 0
+  },
+  "criteria": [
+    {
+      "id": "AC01",
+      "status": "PASS",
+      "evidence": "Fresh locked install, explicit pinned native setup, four independent typechecks, tooling check, lint, generation consistency and real Forge build/package pass. Missing/stale/extra outputs still fail before repair. [Fresh bootstrap](evidence/remediation/fresh-bootstrap.json), [commands](evidence/remediation/commands.json)."
+    },
+    {
+      "id": "AC02",
+      "status": "PASS",
+      "evidence": "All original ordered process/type/reference/ambient/alias/config tests retain their names and diagnostic oracles. HTML, indirect modules, worker/public inputs and alternate build/package entries fail closed before emit; cross-feature shared/type/barrel/namespace laundering is rejected. [Counts](evidence/remediation/fixture-counts.json), [preservation](evidence/remediation/original-fixture-preservation.json), [source admission](evidence/remediation/source-admission.json), [shared](evidence/remediation/shared-policy.json)."
+    },
+    {
+      "id": "AC03",
+      "status": "PASS",
+      "evidence": "Resource-specific invariant handles and actual source wiring checks reject structural forwarding, factories, impersonation, delegation, duplicate consumers, raw I/O and browser persistence. Direct generated injection and private owner aliases pass. [36 ownership cases](evidence/remediation/storage-ownership.json), original fixtures and actual restart/second-process evidence below."
+    },
+    {
+      "id": "AC04",
+      "status": "PASS",
+      "evidence": "Two unknown scaffold features pass four compilers, architecture/lint/package gates and real visible status IPC; hand-maintained roots remain byte-identical. Metadata/collision/export/channel/rollback negatives pass. Required scenarios are discovered; an omitted or deliberately failing new scenario blocks the ordinary E2E command. [Scaffold](evidence/remediation/scaffold.json), [coverage regressions](evidence/remediation/verification-regressions.json)."
+    },
+    {
+      "id": "AC05",
+      "status": "PASS",
+      "evidence": "Actual sandbox/isolation/web-security settings and nonpersistent session inspected; named API equals contracts, Renderer Node/raw Electron absent. Fresh independently installed binary also passes. [Foundation independent assertions](evidence/remediation/foundation.json), [fresh runtime](evidence/remediation/fresh-native.json)."
+    },
+    {
+      "id": "AC06",
+      "status": "PASS",
+      "evidence": "Actual registered top frame succeeds; unrelated same-URL/canonical-alias window, child/detached frame, prior document and revoked identities are rejected. Security fixture uses unchanged production adapters and records zero unauthorized owner calls. [Security](evidence/security-runtime.json), [canonical principal](evidence/remediation/canonical-boundary.json)."
+    },
+    {
+      "id": "AC07",
+      "status": "PASS",
+      "evidence": "Visible CRUD crosses the production bridge. Malformed named calls preserve disk; strict input/output/event, collection/depth/UTF8/ID/revision and safe internal-error tests pass. [CRUD](evidence/remediation/scratchpad-production.json), Main/shared/Preload tests, [commands](evidence/remediation/commands.json)."
+    },
+    {
+      "id": "AC08",
+      "status": "PASS",
+      "evidence": "UI create/create/update/delete yields revision 4, entire app exits, new PID restores exactly the edited survivor. Corrupt/truncated/future/UTF8/quota data are preserved; real adapter process termination before/after rename yields complete old/new JSON. [Restart](evidence/remediation/scratchpad-production.json), [crash driver](evidence/remediation/crash-driver.json). No whole-OS power-loss claim."
+    },
+    {
+      "id": "AC09",
+      "status": "PASS",
+      "evidence": "Two registered sandboxed windows converge; same-revision race produces one success/one CONFLICT. Stale edit draft survives hints/conflict and requires explicit resubmission. Delayed-list/high-watermark/unsubscribe/remount tests pass. [Multiwindow](evidence/remediation/scratchpad-adversarial.json), Renderer tests."
+    },
+    {
+      "id": "AC10",
+      "status": "PASS",
+      "evidence": "Real Preload timeout after committed mutation causes no retry/duplicate and a serialized reconciliation read. Destroyed sender loses pending reply while the accepted write commits once; queue/admission BUSY checks pass. [Runtime](evidence/remediation/scratchpad-adversarial.json), transport/Main tests."
+    },
+    {
+      "id": "AC11",
+      "status": "PASS",
+      "evidence": "Second real Main process on the same owned profile exits 0 before owner initialization; no competing writer opens. [Second-process evidence](evidence/remediation/scratchpad-adversarial.json). Linux scope only."
+    },
+    {
+      "id": "AC12",
+      "status": "PASS",
+      "evidence": "User explicitly approved the [narrow amendment](ac12-amendment.md) on 2026-11-15; section 4.3 and AC12 now enforce the first observable URL boundary. Fresh production and packaged-foundation runs prove identical canonical document/JS/CSS bytes, forbidden resources and CSP/network/permission/navigation/download denials. Browser URL construction/navigation, Main fetch and hook probes cover ports, credentials and dot segments; an unrelated production-Preload window remains FORBIDDEN. [Foundation](evidence/ac12-approval/foundation.json), [canonical boundary](evidence/ac12-approval/canonical-boundary.json), [packaged foundation](evidence/ac12-approval/packaged-foundation-runtime.json), [commands](evidence/ac12-approval/commands.json). Original-wording failures remain historical."
+    },
+    {
+      "id": "AC13",
+      "status": "PASS",
+      "evidence": "Real production CSS/JS work; restrictive response CSP blocks inline/eval/remote scripts, subframes and network. Eval probe explicitly disables DevTools' default unsafe-eval bypass. [Independent assertions retained despite AC12 failure](evidence/remediation/foundation.json)."
+    },
+    {
+      "id": "AC14",
+      "status": "PASS",
+      "evidence": "Duplicate initialization/registration fails; accepted writes drain, lifecycle cleanup and navigation/destruction delivery guards pass. Native normal close exits 0. [Security](evidence/security-runtime.json), [runtime](evidence/remediation/scratchpad-adversarial.json), [package](evidence/remediation/package.json)."
+    },
+    {
+      "id": "AC15",
+      "status": "FAIL",
+      "evidence": "Local exact/nonexemptible/wildcard/expiry/unused policies and all-path ownership coverage pass. Authenticated actual repository inspection confirms unprotected main, no rulesets/effective rules or hosted CODEOWNERS; independent reviewer and negative merge trials are absent. Administrative permission is readable but hosted writes were not authorized. [Actual state](evidence/remediation/hosted-protection.json), [exact actions](hosted-protection.md). CODEOWNERS alone is not approval."
+    },
+    {
+      "id": "AC16",
+      "status": "PASS",
+      "evidence": "Real startup throw, abnormal exit, deadline and missing/malformed report are FAIL; missing display/binary/permissions are UNAVAILABLE with JSON/nonzero exit. Assertions override misleading UNAVAILABLE text; malformed review counts fail. Binary diagnosis does not trigger a lazy download. Current local doctor exits 0; hosted inspection is being changed separately and is not certified by this result. [Runtime classification](evidence/remediation/verification-regressions.json), [fresh diagnosis](evidence/remediation/fresh-bootstrap.json), [current local doctor](evidence/ac12-approval/doctor.json)."
+    },
+    {
+      "id": "AC17",
+      "status": "PASS",
+      "evidence": "Actual ASAR admission/bytes and three adversarial archive cases pass. Automation/release payloads have identical SHA256; exact nine-fuse profiles inspected, no shipped source/test roots or bypasses. Automation CRUD/new-process restart and native hardened window/render/normal exit pass separately. [Package](evidence/remediation/package.json), [archive cases](evidence/remediation/packaged-source-regressions.json), [visually inspected screenshot](evidence/remediation/hardened.png)."
+    },
+    {
+      "id": "AC18",
+      "status": "PASS",
+      "evidence": "Shared independently compiles ES-only/types:[]/skipLibCheck:false. Full program/declaration membership and original Node/Electron/React/DOM/global/process-derived DTO negatives pass. Retained array/object/Map/Set/closure/schema-impostor/barrel state is rejected; immutable constants, real schema construction and temporary validation collections pass. [Shared source cases](evidence/remediation/shared-policy.json), [barrels](evidence/remediation/shared-barrel.json), original fixtures."
+    }
+  ],
+  "amendmentStatus": "APPROVED_BY_USER_2026-11-15_VERIFIED_PASS",
+  "hostedProtectionStatus": "FAIL_CONFIRMED_ABSENT",
+  "fixtureCounts": {
+    "status": "PASS",
+    "definition": "Named executable source-policy/ASAR fixture cases; direct helper cases and general unit tests are reported separately",
+    "originalSource": 189,
+    "sourceAdmissionProduction": 17,
+    "sourceAdmissionHelpers": 3,
+    "storageProduction": 36,
+    "sharedProduction": 91,
+    "sharedHelpers": 82,
+    "sharedBarrelProduction": 3,
+    "packagedArtifact": 3,
+    "sourcePolicyCount": 336,
+    "executableFixtureCount": 339,
+    "helperCaseCount": 85
+  },
+  "ac12Evidence": "docs/evidence/ac12-approval/summary.json"
+}

@@ -1,0 +1,11 @@
+{
+  "mode": "feature",
+  "checks": [
+    {
+      "name": "Electron feature scratchpad",
+      "status": "PASS",
+      "detail": "Command exit 0; static result only",
+      "path": "/home/micha/dev/content/artifacts/verify-feature-05bb29a3-8539-4ada-8a9f-962385651f0e/Electron-feature-scratchpad.json"
+    }
+  ]
+}

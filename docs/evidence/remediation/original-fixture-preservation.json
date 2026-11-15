@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "before": 189,
+  "after": 189,
+  "sameOrderedNames": true,
+  "sameExpectedDiagnosticIds": true,
+  "allowedFixtureSetupChanges": [
+    "canonical HTML/Forge/package/entrypoint fixtures",
+    "generic branded ResourceHandle mock and direct declared-resource injection",
+    "owner-local method alias remains allowed",
+    "pure helper constant uses as const"
+  ]
+}

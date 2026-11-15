@@ -1,0 +1,40 @@
+Generated artifacts updated (1 features)
+PASS: 45 source files, 252 edges; complete program membership audited
+❯ Checking your system
+❯ Checking package manager version
+✔ Found npm@12.2.2
+✔ Checking your system
+❯ Preparing to package application
+✔ Preparing to package application
+❯ Running packaging hooks
+❯ Running generateAssets hook
+✔ Running generateAssets hook
+❯ Running prePackage hook
+❯ [plugin-vite] Building production Vite bundles
+❯ Building main and preload targets...
+❯ Building renderer targets...
+❯ Building src/electron-main/startup/bootstrap.ts
+❯ Building src/electron-preload/bridge.ts
+❯ Building desktop
+✔ Built target src/electron-main/startup/bootstrap.ts
+✔ Built target src/electron-preload/bridge.ts
+✔ Building main and preload targets...
+✔ Built target desktop
+✔ Building renderer targets...
+✔ [plugin-vite] Building production Vite bundles
+✔ Running prePackage hook
+✔ Running packaging hooks
+❯ Packaging application
+› Determining targets...
+❯ Packaging for x64 on linux
+❯ Copying files
+✔ Copying files
+❯ Preparing native dependencies
+✔ Preparing native dependencies
+❯ Finalizing package
+✔ Finalizing package
+✔ Packaging for x64 on linux
+✔ Packaging application
+❯ Running postPackage hook
+✔ Running postPackage hook
+PASS: architecture policy, owner declarations and available bundle audited

@@ -1,0 +1,735 @@
+{
+  "status": "PASS",
+  "driver": "bound TypeScript storage module only",
+  "count": 33,
+  "records": [
+    {
+      "name": "unchanged generated injection and designated store",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    },
+    {
+      "name": "exact audited entrypoint",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 10"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "well-typed structural helper widening",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 10"
+        }
+      ]
+    },
+    {
+      "name": "local structural annotation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5"
+        }
+      ]
+    },
+    {
+      "name": "identity helper around whole capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "retained handle alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "retained dependency container alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "destructured capability alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "computed capability wiring",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "duplicate owner consumer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "duplicate owner consumer scratchpad.entries at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1"
+        }
+      ]
+    },
+    {
+      "name": "feature entry directly writes",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        }
+      ]
+    },
+    {
+      "name": "feature entry directly reads",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        }
+      ]
+    },
+    {
+      "name": "entrypoint resource parameter impersonation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource parameter outside its designated entry/owner at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9"
+        }
+      ]
+    },
+    {
+      "name": "owner additional exported resource factory",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "multiple exported owner factories accept scratchpad.entries at 1"
+        }
+      ]
+    },
+    {
+      "name": "owner delegates capability to private helper",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 16"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource parameter outside its designated entry/owner at 58"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 58"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "storage-shaped method outside the declared owner at 58"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 58"
+        }
+      ]
+    },
+    {
+      "name": "owner retains whole capability in returned value",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 38"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 39"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6"
+        }
+      ]
+    },
+    {
+      "name": "structural whole container widening",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5"
+        }
+      ]
+    },
+    {
+      "name": "anonymous structural writer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        }
+      ]
+    },
+    {
+      "name": "resource-specific handle cannot be widened",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        }
+      ]
+    },
+    {
+      "name": "resource-specific handle cannot impersonate another resource",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5"
+        }
+      ]
+    },
+    {
+      "name": "cross-feature capability delegation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/rogue/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 1"
+        }
+      ]
+    },
+    {
+      "name": "generated computed factory alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        }
+      ]
+    },
+    {
+      "name": "generated destructured factory alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        }
+      ]
+    },
+    {
+      "name": "generated exported namespace factory escapes authority",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16"
+        }
+      ]
+    },
+    {
+      "name": "factory function alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 9"
+        }
+      ]
+    },
+    {
+      "name": "factory return retained before injection",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9"
+        }
+      ]
+    },
+    {
+      "name": "duplicate capability creation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "duplicate resource capability creation scratchpad.entries at 9"
+        }
+      ]
+    },
+    {
+      "name": "computed generated injection property",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        }
+      ]
+    },
+    {
+      "name": "spread generated injection container",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        }
+      ]
+    },
+    {
+      "name": "factory explicit generic override",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 8"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 8"
+        }
+      ]
+    },
+    {
+      "name": "declared owner local method alias remains private and callable",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    },
+    {
+      "name": "owner method alias escapes through shorthand value",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "owner-local storage method alias escapes its owner at 18"
+        }
+      ]
+    },
+    {
+      "name": "pure type declarations and invariant resource identities",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    }
+  ]
+}

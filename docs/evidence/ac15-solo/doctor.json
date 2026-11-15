@@ -1,0 +1,29 @@
+{
+  "mode": "doctor",
+  "checks": [
+    {
+      "name": "generated",
+      "status": "PASS",
+      "detail": "Command exit 0; static result only",
+      "path": "/home/micha/dev/content/artifacts/verify-doctor-00b87962-048d-409d-8847-9d5627780c4b/generated.json"
+    },
+    {
+      "name": "architecture",
+      "status": "PASS",
+      "detail": "Command exit 0; static result only",
+      "path": "/home/micha/dev/content/artifacts/verify-doctor-00b87962-048d-409d-8847-9d5627780c4b/architecture.json"
+    },
+    {
+      "name": "installed tooling versions (static)",
+      "status": "PASS",
+      "detail": "{\"hostNode\":\"v26.13.0\",\"npm\":\"12.2.2\",\"react\":{\"pin\":\"19.3.1\",\"installed\":\"19.3.1\",\"engines\":{\"node\":\">=0.10.0\"}},\"react-dom\":{\"pin\":\"19.3.1\",\"installed\":\"19.3.1\",\"peers\":{\"react\":\"^19.3.1\"}},\"zod\":{\"pin\":\"3.25.76\",\"installed\":\"3.25.76\"},\"@electron-forge/cli\":{\"pin\":\"8.0.1\",\"installed\":\"8.0.1\",\"engines\":{\"node\":\">= 22.13.0\"}},\"@electron-forge/plugin-vite\":{\"pin\":\"8.0.1\",\"installed\":\"8.0.1\",\"engines\":{\"node\":\">= 22.13.0\"}},\"@electron/fuses\":{\"pin\":\"2.1.3\",\"installed\":\"2.1.3\",\"engines\":{\"node\":\">=22.12.0\"}},\"@types/node\":{\"pin\":\"24.19.2\",\"installed\":\"24.19.2\",\"peers\":{}},\"@types/react\":{\"pin\":\"19.3.0\",\"installed\":\"19.3.0\",\"peers\":{}},\"@types/react-dom\":{\"pin\":\"19.3.0\",\"installed\":\"19.3.0\",\"peers\":{\"@types/react\":\"^19.3.0\"}},\"dependency-cruiser\":{\"pin\":\"18.7.2\",\"installed\":\"18.7.2\",\"engines\":{\"node\":\"^22||^24||>=26\"}},\"electron\":{\"pin\":\"45.3.2\",\"installed\":\"45.3.2\",\"engines\":{\"node\":\">= 22.12.0\"}},\"eslint\":{\"pin\":\"10.15.0\",\"installed\":\"10.15.0\",\"engines\":{\"node\":\"^20.19.0 || ^22.13.0 || >=24\"},\"peers\":{\"jiti\":\"*\"}},\"playwright\":{\"pin\":\"1.65.1\",\"installed\":\"1.65.1\",\"engines\":{\"node\":\">=20\"}},\"tsx\":{\"pin\":\"4.23.15\",\"installed\":\"4.23.15\",\"engines\":{\"node\":\">=18.0.0\"}},\"typescript\":{\"pin\":\"6.0.3\",\"installed\":\"6.0.3\",\"engines\":{\"node\":\">=14.17\"}},\"typescript-eslint\":{\"pin\":\"8.72.2\",\"installed\":\"8.72.2\",\"engines\":{\"node\":\"^18.18.0 || ^20.9.0 || >=21.1.0\"},\"peers\":{\"eslint\":\"^8.57.0 || ^9.0.0 || ^10.0.0\",\"typescript\":\">=4.8.4 <6.1.0\"}},\"vite\":{\"pin\":\"8.3.8\",\"installed\":\"8.3.8\",\"engines\":{\"node\":\"^20.19.0 || >=22.12.0\"},\"peers\":{\"@types/node\":\"^20.19.0 || >=22.12.0\",\"@vitejs/devtools\":\"^0.7.1 || ^0.8.0\",\"esbuild\":\"^0.27.0 || ^0.28.0\",\"jiti\":\">=1.21.0\",\"less\":\"^4.0.0\",\"sass\":\"^1.70.0\",\"sass-embedded\":\"^1.70.0\",\"stylus\":\">=0.54.8\",\"sugarss\":\"^5.0.0\",\"terser\":\"^5.16.0\",\"tsx\":\"^4.8.1\",\"yaml\":\"^2.4.2\"}},\"vitest\":{\"pin\":\"5.1.0\",\"installed\":\"5.1.0\",\"engines\":{\"node\":\"^22.12.0 || ^24.0.0 || >=26.0.0\"},\"peers\":{\"@edge-runtime/vm\":\"*\",\"@opentelemetry/api\":\"^1.9.0\",\"@types/node\":\"^22.0.0 || >=24.0.0\",\"@vitest/browser-playwright\":\"5.1.0\",\"@vitest/browser-preview\":\"5.1.0\",\"@vitest/browser-webdriverio\":\"^5.0.0-beta.5 || >=5.0.0\",\"@vitest/coverage-istanbul\":\"5.1.0\",\"@vitest/coverage-v8\":\"5.1.0\",\"@vitest/ui\":\"5.1.0\",\"happy-dom\":\"*\",\"jsdom\":\"*\",\"vite\":\"^6.4.0 || ^7.0.0 || ^8.0.0\"}}}"
+    },
+    {
+      "name": "doctor",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/dev/content/artifacts/doctor-c6323fbd-48b1-4287-b07d-ddb147cbd62a/report.json"
+    }
+  ],
+  "reportPath": "/home/micha/dev/content/artifacts/verify-doctor-00b87962-048d-409d-8847-9d5627780c4b/report.json"
+}

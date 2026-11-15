@@ -1,0 +1,6 @@
+[
+ {"resource":"platform.windows","ownerFile":"src/electron-main/startup/window.ts","kind":"lifecycle"},
+ {"resource":"platform.session","ownerFile":"src/electron-main/security/session.ts","kind":"ephemeral"},
+ {"resource":"platform.electron-profile","ownerFile":"electron","kind":"delegated"},
+ {"resource":"platform.verification","ownerFile":"scripts/verify.ts","kind":"tooling"}
+]

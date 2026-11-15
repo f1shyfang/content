@@ -1,0 +1,16 @@
+{
+  "command": "npm ci --cache /tmp/dune-npm-cache",
+  "cwd": "/tmp/dune-remediation-locked-install-7_7923fp",
+  "exitCode": 0,
+  "observedAt": "2026-11-15T08:19:36.037455+00:00",
+  "stdout": "\nadded 294 packages, and audited 295 packages in 7s\n\n97 packages are looking for funding\n  run `npm fund` for details\n\n8 vulnerabilities (7 moderate, 1 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+  "stderr": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n",
+  "versions": {
+    "electron": "45.3.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "@electron-forge/cli": "8.0.1",
+    "playwright": "1.65.1"
+  },
+  "electronBinaryInstalled": false
+}

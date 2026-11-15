@@ -1,0 +1,24 @@
+.scratchpad{max-width:48rem;margin:2rem 0;color:oklch(27% .018 125)}
+.scratchpad-header{display:flex;align-items:start;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.scratchpad h2{font-size:1.8rem;line-height:1.15;font-weight:650;letter-spacing:-.025em;margin:0 0 .6rem;text-wrap:balance}
+.scratchpad-header p{margin:0;color:oklch(42% .025 125);line-height:1.5}
+.scratchpad-count{font-size:.85rem;white-space:nowrap;padding-top:.5rem;color:oklch(42% .025 125)}
+.scratchpad-composer label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.65rem}
+.scratchpad textarea{box-sizing:border-box;resize:vertical;width:100%;min-height:7rem;border:1px solid oklch(62% .03 125);border-radius:6px;background:oklch(99% .004 125);color:inherit;font:inherit;line-height:1.5;padding:1rem}
+.scratchpad textarea::placeholder{color:oklch(45% .018 125)}
+.scratchpad-actions{display:flex;gap:.75rem;margin-top:.85rem;align-items:center;flex-wrap:wrap}
+.scratchpad button{font:inherit;font-size:.9rem;font-weight:550;border:1px solid transparent;border-radius:5px;padding:.6rem .9rem;cursor:pointer;background:oklch(35% .065 140);color:white}
+.scratchpad button:hover:not(:disabled){background:oklch(29% .065 140)}
+.scratchpad button:disabled{opacity:.55;cursor:default}
+.scratchpad button.scratchpad-secondary,.scratchpad button.scratchpad-delete{background:transparent;color:oklch(32% .035 125);border-color:oklch(68% .025 125)}
+.scratchpad button.scratchpad-delete{color:oklch(40% .11 28);border-color:transparent}
+.scratchpad button.scratchpad-secondary:hover:not(:disabled),.scratchpad button.scratchpad-delete:hover:not(:disabled){background:oklch(91% .025 125)}
+.scratchpad :focus-visible{outline:2px solid oklch(42% .1 140);outline-offset:3px}
+.scratchpad-notice{font-size:.85rem;line-height:1.5;color:oklch(40% .025 125);min-height:1.4em;margin:1rem 0}
+.scratchpad-error{color:oklch(38% .1 28)}
+.scratchpad-empty{padding:2rem 0;border-top:1px solid oklch(80% .025 125);line-height:1.5;color:oklch(42% .025 125)}
+.scratchpad-list{list-style:none;padding:0;margin:1.75rem 0 0}
+.scratchpad-list li{border-top:1px solid oklch(78% .025 125);padding:1.15rem 0;display:flex;align-items:start;gap:1rem;justify-content:space-between}
+.scratchpad-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;max-width:65ch;margin:.3rem 0;min-width:0;flex:1}
+.scratchpad-entry-actions{display:flex;gap:.35rem;flex-shrink:0}
+@media(max-width:600px){.scratchpad-list li{display:block}.scratchpad-entry-actions{margin-top:.7rem}.scratchpad-header{gap:.5rem}.scratchpad h2{font-size:1.5rem}}

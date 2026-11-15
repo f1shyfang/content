@@ -1,0 +1,21 @@
+{
+  "scope": "AC12 approval and verification; concurrent AC15 edits are preserved and excluded from attribution",
+  "files": {
+    "README.md": "17a352d2fe5d9c094e32e3ea01cf679267113788acacba484691d87896fdce1b",
+    "docs/ac12-amendment.md": "696f27508fb667f64de08d391a7e6da2843f53c427cf0756d602f4797afeddea",
+    "docs/acceptance.md": "4da11bac0c9f455afac51a275d59b09efa554382ed1ad2b7079c5b09c3ec8acb",
+    "docs/architecture.md": "48aff7965b985445b9e0ce46087252c60c2d545f4f8393027f6404e68b9d4cd7",
+    "docs/compatibility-findings.md": "5bcb801aa65beda8532d2d559c59898133ce5f7e49b43586cb1385cfac671170",
+    "docs/electron-architecture-handoff.md": "7162f889f40919446a7e36924c0fd83d1e93292fb74ad476c9a02457bd486f5f",
+    "docs/implementation-status.md": "150877a75328c1ac20cfd580b93e594d58c0201028d857a1669d2ade1934114d",
+    "docs/remediation-report.md": "17e87208f25334cd0e3f46e03114d26ffe2697b1bddcab9357873714ee7d0502",
+    "docs/evidence/acceptance.json": "81bf3583865fbc3ab7513fa0eb0d7ac4c89b4d4331410ff3bafedef22f765f11",
+    "scripts/e2e.ts": "e364dd28958835be7d09cc10abcc7cb03525cf6c2ebea44478fd9c23e5d47f44",
+    "tests/electron/foundation/scenario.ts": "1cc4508a8aa64d3a647ebe3b9375cf70748df5a507ea1fe2f69be15339bca931",
+    "tests/electron/security/canonical-boundary.ts": "1ab0246fdddef4370731cf6527e76ebf6faa94e17c027958f60bfc0719e2e09c"
+  },
+  "productionSourceHashesMatchPriorManifest": true,
+  "priorManifest": "source-manifest-before.json",
+  "snapshotNote": "Hashes record the AC12 reconciliation snapshot. Shared documentation may subsequently change in the separate AC15 chat; this snapshot is not a lock on concurrent work.",
+  "recordedAt": "2026-11-15T09:14:39.429349+00:00"
+}
