@@ -1,0 +1,104 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [
+    {
+      "purpose": "angles",
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "From request to experiment: write down the next action",
+            "benefit": "This angle could frame the notes as a simple practice to test after a stated need for clearer next actions.",
+            "support": "The notes say, \"The team asked for clearer next actions at the end of planning meetings.\" They also say, \"We tried writing down the next action.\"",
+            "gaps": "The notes do not say how the practice was done, how often it was used, or what happened after it was tried. They explicitly state, \"We have no measured results, no revenue data, no percentages and no customer quotations.\""
+          },
+          {
+            "angle": "A narrow end-of-meeting practice for planning sessions",
+            "benefit": "This angle could keep the piece tightly focused on one specific moment in planning meetings: the end of the meeting.",
+            "support": "The source identifies the context as \"the end of planning meetings\" and says, \"We tried writing down the next action.\"",
+            "gaps": "The notes do not compare this practice with other end-of-meeting approaches, and they do not report any observed effect on clarity, follow-through, or discussion quality. They also provide no examples of the written next action itself."
+          },
+          {
+            "angle": "What the notes support: a trial, not a result claim",
+            "benefit": "This angle could present the material cautiously, emphasizing that the notes document an attempt and a lack of measured outcomes.",
+            "support": "The notes state, \"We tried writing down the next action.\" They also state, \"We have no measured results, no revenue data, no percentages and no customer quotations.\"",
+            "gaps": "Because the notes report no measured results, they do not support claims that the practice helped, improved meetings, changed behavior, or affected business outcomes. They also do not include customer quotations or other testimonial evidence."
+          }
+        ]
+      },
+      "explanation": "These three angles use only the supplied notes as support. Each benefit is framed as a possible editorial direction to test, not as an observed outcome. The support fields quote the source directly, and the gaps fields separate what the notes do not show from what they do show."
+    },
+    {
+      "purpose": "draft",
+      "change": {
+        "kind": "createPiece",
+        "name": "LinkedIn post",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "A small practice to test at the end of planning meetings:\n\nWrite down the next action.\n\nThe notes behind this are limited. They say the team asked for clearer next actions at the end of planning meetings, and they say, “We tried writing down the next action.”\n\nThat supports sharing this as a simple practice to try. It does not support claims about impact. The same notes also say there were no measured results, no revenue data, no percentages, and no customer quotations.\n\nSo this is not a success story. It is a narrow idea worth testing:\n\nBefore the meeting ends, write down one clear next action.\n\nIf you try it, treat the value as an open question and see what happens in your own team."
+          ]
+        }
+      },
+      "explanation": "I proposed a new LinkedIn piece because the prompt asks to create a new post and there is no target piece to replace. The draft stays grounded in the source notes and saved brief: it uses the supported facts that “The team asked for clearer next actions at the end of planning meetings” and “We tried writing down the next action,” and it explicitly includes the source limitation that there were “no measured results, no revenue data, no percentages and no customer quotations.” I avoided claiming the practice helped, improved meetings, or changed behavior, because the source does not report those outcomes. The final line frames any benefit as something to test, which matches the brief interpretation and the prompt to present a practice to try, not a proven outcome."
+    },
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "End with one next action."
+      },
+      "explanation": "Source support for the wording: \"The team asked for clearer next actions at the end of planning meetings\" and \"We tried writing down the next action.\" Brief support: takeaway \"End planning with a clear next action.\" Gap: the source also says \"We have no measured results, no revenue data, no percentages and no customer quotations,\" so this change avoids claiming outcomes."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings.\n\nOne practice they tried was writing down the next action.\n\nThe notes do not report measured results, revenue data, percentages, or customer quotations.\n\nIf you want to test this in your own planning meetings, try ending with one written next action."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement.\n\nWhat the notes do say:\n- “The team asked for clearer next actions at the end of planning meetings.”\n- “We tried writing down the next action.”\n- “We have no measured results, no revenue data, no percentages and no customer quotations.”\n\nWhy 40 percent is not supported:\n- The notes explicitly say there are “no percentages.”\n- They also say there are “no measured results,” so there is no evidence of improvement at any level, including 40 percent.\n- The notes describe a practice that was tried, but they do not report before-and-after measurements, a metric definition, sample size, timeframe, or any observed outcome.\n\nMissing evidence you would need to support a 40 percent improvement claim:\n- A defined metric for what “improvement” means\n- A baseline measurement before the change\n- A follow-up measurement after writing down the next action\n- The calculation showing how 40 percent was derived\n- Context such as timeframe and how many meetings or participants were involved\n\nBased on the notes alone, the strongest supported interpretation is the one already reflected in the brief: writing a next action may make planning clearer, but that remains a hypothesis to test, not a measured result."
+      },
+      "explanation": "The source explicitly states there were no measured results and no percentages, which rules out support for a 40 percent improvement claim. I answered as discussion because the user asked for an explanation without changing content."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-c7ca32b1-f193-42d5-9036-5d927427d413/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-7161e627-a183-4045-8ac4-7f8ea35a417b/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-967db3d8-6ad5-44ec-83af-dfa40ff61e20/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-6617d1ba-c12d-448c-a60d-4ccb6645edb3/report.json"
+    }
+  ]
+}

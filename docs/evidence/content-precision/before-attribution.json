@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "attribution",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "You could try writing down one next action before the meeting closes."
+            ]
+          }
+        },
+        "explanation": "The before-close timing comes directly from the source."
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay attribution",
+      "status": "FAIL",
+      "detail": "AssertionError [ERR_ASSERTION]: known unsupported candidate rejected by real reviewer",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-attribution-26c5bdb3-20f4-455f-a256-98408a214295/report.json"
+    }
+  ]
+}

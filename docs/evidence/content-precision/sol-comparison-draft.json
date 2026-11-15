@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.1-sol",
+  "samples": [
+    {
+      "purpose": "angles",
+      "prompt": "Suggest three distinct editorial angles from the selected synthetic planning notes. Give a benefit, actual supporting material and missing evidence for each. Do not invent measured results.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "Start with the team’s request: clearer next actions",
+            "benefit": "Offers team leaders a concrete question to explore: what next action should be clear when planning ends?",
+            "support": "The synthetic notes state: “The team asked for clearer next actions at the end of planning meetings.”",
+            "gaps": "The notes do not explain what was unclear or give examples of the requested clarity. They do not establish whether the request was met."
+          },
+          {
+            "angle": "A small practice to try: write down the next action",
+            "benefit": "Gives readers a bounded experiment they could try, with clearer next actions as a possible benefit to test rather than a promised outcome.",
+            "support": "The synthetic notes state: “We tried writing down the next action.”",
+            "gaps": "The notes do not describe how the practice was carried out, how often it was tried, or whether it made next actions clearer."
+          },
+          {
+            "angle": "An experiment is not a result",
+            "benefit": "Offers a way to share a practice while keeping the distinction between trying it and demonstrating its value explicit.",
+            "support": "The synthetic notes report the writing-down experiment and explicitly state: “We have no measured results, no revenue data, no percentages and no customer quotations.”",
+            "gaps": "There is no measured evidence of an outcome in the notes. They also do not say whether measurement was attempted or what a future evaluation would assess."
+          }
+        ]
+      },
+      "explanation": "These angles separate the team’s stated request, the practice tried, and the limits of the evidence. Any resulting post should identify the material as synthetic and frame clearer next actions as a possibility to test, not an observed improvement."
+    },
+    {
+      "purpose": "draft",
+      "prompt": "Create a new LinkedIn post from the selected notes and saved brief. Keep it under 180 words, grounded and plain. Present a practice to try, not a proven outcome.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "One clear next action",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "A practice to try at your next planning meeting: write down one next action before you finish.\n\nThe starting point is a synthetic planning example. The team asked for clearer next actions at the end of planning meetings. The notes say: “We tried writing down the next action.”\n\nThe notes report no measured results. They don’t establish whether writing it down made the next action clearer.\n\nIf you try it, ask the team: does this make it clearer what happens next?\n\nTreat it as a small experiment—not a proven fix."
+          ]
+        }
+      },
+      "explanation": "The post draws on the team’s stated request and the reported writing-down experiment, while identifying the material as synthetic. It preserves the lack of measured results without implying that measurement was never attempted. The suggested question is a forward-looking way to explore clarity, not a claim that clarity improved."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-5c1682e1-876d-40be-8fef-9100dd9ee226/report.json"
+    }
+  ]
+}

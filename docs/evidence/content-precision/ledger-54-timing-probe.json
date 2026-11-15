@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "FAIL",
+      "detail": "Live request failed: Assistance timed out. Try again.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-46a6395f-62f2-4489-9a07-3be2abc28589/report.json"
+    }
+  ]
+}

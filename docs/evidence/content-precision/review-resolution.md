@@ -1,0 +1,19 @@
+# Precision design and review
+
+The provider worker traced the failures to field-level semantic review accepting a cited source chunk while strengthening qualifiers. The independent reviewer proposed an explicit atomic-claim structure as a stronger possible approach and identified causal linking as another instance of the same inference problem. The test worker required matched positive controls and explanation-only negatives.
+
+The coordinator selected a narrow first correction inside the existing generation and review instructions. It requires atomic assertions and qualifiers to be evaluated without adding another response structure or transport stage. A richer schema would still depend on semantic judgment and would add validation complexity; it is reserved for a demonstrated failure of this correction. The three baseline live replays all failed before the production edit.
+
+Tests cover the existing bounded correction and withholding behavior when the rejected field is only an explanation. Live replays assess actual model discrimination, including identical timing/measurement wording with and without explicit source support. Independent review reads every admitted body and explanation. Prior minor timing/measurement paraphrases count as failures under this task's exact-source criterion.
+
+Only services.ts changes production behavior. No process boundary, shared schema, dependency, persistent owner, cloud setting or credential changes. Review findings and current results must be recorded separately from historical evidence.
+
+The rubric-only experiment failed four precision negatives, including measurement-state/event equivalence, explanation attribution and causal linkage. It also produced two unusable live workflow results. This evidence justified the structural change: required per-field atomic claim checks, a source-true/claim-false counterexample classification, and deterministic rejection of adverse or uncertain checks regardless of the top-level verdict. The same model, reasoning effort, provider-call cap and deadlines are retained for this comparison.
+
+The ordinary workflow exposed missing reviewer metadata. Selected source titles had been removed from reviewer input, and a proposed tone-only edit could not be compared against the included brief. Selected-only naming metadata and changed field names now resolve those cases without granting source authority to titles or transmitting excluded content.
+
+GPT-5.4 still conflated result availability with absence of measurement after the ledger change. A newer available model, GPT-6.1 Sol, passed matched measurement, explanation and causal-link replays and the ordinary angle/draft workflow. The default changed to that tested model, retaining the exact request settings and existing 30-second per-call/60-second overall limits. No timeout threshold was relaxed. The earlier failures remain in separate artifacts.
+
+Strict review of the first full Sol run failed an actor merge in live discussion and an explanation broadening specific missing results/data into general absence. Those are retained as failures, not downgraded to minor issues. The correction preserves unresolved identities and negative-claim qualifiers; matched explicit-source controls prevent blanket rejection of the same wording when actually supported. The replay runner accepts comma-separated case subsets so independent isolated-profile groups can run concurrently without changing assertions.
+
+The next strict review passed all ten ordinary workflow samples and one complete replay group, but flagged an ambiguous new “they” in an explanation after a team reference. That artifact remains preserved. Explanation guidance now requires clear source-relative attribution or an exact quotation when speaker identity would otherwise be ambiguous. A negative ambiguity replay and an explicit-source-speaker control cover this distinction without banning valid pronouns.

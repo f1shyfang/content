@@ -1,0 +1,249 @@
+{
+  "name": "Content grounding replay causal_link",
+  "runId": "1d3c62ee-b3fc-4582-bde0-59782d3ac4ae",
+  "profile": "/tmp/dune-verification-VbRJGh",
+  "startedAt": "2026-11-15T14:11:08.062Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [
+    "Known candidate replay is explicitly synthetic; grounding and repair use real OpenAI",
+    "No draft changes before Apply",
+    "Supported or corrected proposal remains useful and reviewable"
+  ],
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"43d076f3-e65d-47f0-80f2-675ffb924820\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ece124a4-a869-4140-bcaf-6b9e5ec2210a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"bd917bf6-9a84-461d-a083-688f3017ba28\"}\n",
+    "{\"operation\":\"feature:content:v1:command:createProject\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"71797012-a837-4b01-bcf1-b5d8e92c54bf\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"6ea1ffcc-fe3a-4b4c-8853-a2445d2f86c1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:saveSource\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"f214fffb-5bd0-46ca-9b2f-8811f76622e0\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"71abdf2f-b66f-47db-b24b-fb60033ba672\"}\n",
+    "{\"operation\":\"feature:content:v1:command:linkSource\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"25d53bf4-44a8-4fe5-adef-48f70dd70bfb\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"0d4e2308-e402-4eb4-a588-2273a035d63e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:createPiece\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"75ceae5b-159e-44b5-9705-4a1decea4be5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"be1e12ac-0156-4353-9f99-7a5d2d5d6f00\"}\n",
+    "{\"operation\":\"feature:content:v1:command:savePiece\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"c320186a-0967-4d7d-bddc-8d7f1a2afafb\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"e24e2f27-c470-45d4-bb12-f5eb830c4491\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"345b0287-e23d-4765-b7ab-baec842c7ac0\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"de77cd54-36d9-4bf9-84bf-23a69cf12fc9\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e48141c1-4c0a-4211-9436-861597d3e110\"}\n",
+    "{\"operation\":\"feature:content:v1:command:startAssistance\",\"code\":\"OK\",\"duration\":9,\"requestId\":\"467e5449-6ef6-48b1-bead-41af48be83ea\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":3,\"requestId\":\"e8996e4a-f45d-4b08-9242-8a867313abe4\"}\n",
+    "{\"groundingReplay\":{\"fixture\":\"causal_link\",\"stage\":\"initial\"}}\n",
+    "{\"liveProviderMetadata\":{\"status\":200,\"replay\":true,\"repair\":false,\"requestContext\":{\"sources\":1,\"brief\":true,\"brand\":true,\"messages\":0,\"proposals\":0,\"reviews\":1},\"hasSelection\":false,\"allowedKinds\":[\"piece\"],\"channel\":\"linkedin\",\"errorCode\":null,\"responseStatus\":\"completed\",\"incompleteReason\":null,\"changeKind\":\"piece\",\"fieldLengths\":null,\"segmentLengths\":[87],\"usage\":null}}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":9,\"requestId\":\"f22cca95-ac3f-40dc-970c-277b6acbb7ee\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3e60ae10-6cec-4134-b0dc-8ed9bba91bc1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"98ec13fa-fe06-4c25-a819-7bf35cf7531c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b0edfacc-37dd-4eb0-b2d6-dbfb80814b4b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"59d91678-00c5-4d8d-a8ab-28042c1c6eb3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"0b7466d0-c627-4fda-a927-e9d52333683f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"1d9cbe23-77f3-46ae-925e-4185987bf3b0\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ab78913a-08a9-4212-b161-3db015b0c92e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"dcb38e9a-cf17-4be0-b38e-def955357c3c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"dd8e409e-bd49-44a0-a773-709206466519\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a0ff4ad2-4485-404d-b25c-b14a5987d084\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3c637a28-5a6f-41ed-a25f-0e0eaa242569\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"75f70b47-296e-455f-830e-9be3f3e95868\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"65148bc0-298c-433d-aada-2734448e4125\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7f35c18e-657f-496b-ad5c-c00d5cdb737a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4ade3df3-48bf-42b6-84bf-449896b32773\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"87752fa9-f96f-44f7-9559-6f34bc251be8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"dc10d3e3-61f5-4e9a-8630-faef3efabd86\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"6e15ad68-9c2a-44df-a132-364fc7f573e5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f8001f1b-9d50-474c-a3a0-5a9126ad67cd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"3d7798bf-8f56-4d95-8d2a-6f5e0abfac35\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"d1852ef2-5c89-4d0d-9597-092416a89284\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"064fe02c-7cef-40c8-8fc0-52bdefa11bc7\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"757cd762-46fa-4f38-9b09-801e14df87e8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f6b2d17e-ea7b-4f9c-bd74-b21e17062184\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"cbc0b396-fffd-4dca-864b-ddc804d7bcfd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f964beca-5b8d-4c15-9314-53c0caecab93\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"cd674d91-21ae-432c-b295-58988a867ddd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e2354993-68cb-49bf-aa0d-5b07dd6001b4\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3ee56652-5667-49f3-ab70-a6e65c81fb8e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"d8df2be5-96a3-4fd3-ae34-45a3bb1103b9\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a06fe593-6c1c-45ef-8d4e-89775a8d8fa9\"}\n",
+    "{\"liveGroundingMetadata\":{\"status\":200,\"fields\":[{\"id\":\"change.body.segments.0\",\"verdict\":\"supported\",\"evidence\":[{\"sourceRevisionId\":\"40275062-5b48-4671-a3a3-469e994aa74b\",\"excerptIndex\":0}],\"appFactIds\":[],\"reason\":\"The source directly states that the team asked for clearer next actions and that they tried writing down the next action.\"},{\"id\":\"explanation\",\"verdict\":\"nonfactual\",\"evidence\":[],\"appFactIds\":[],\"reason\":\"The field is empty and makes no factual claim.\"}],\"responseStatus\":\"completed\",\"errorCode\":null}}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":6,\"requestId\":\"58eb440c-a7e8-4cb6-9413-c8d5ddc16e77\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3f8647ed-a1cb-4f5c-85bc-750b13acbf02\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"fa5f1ec1-00c4-4cf2-a8d8-897bd7fcb7c7\"}\n"
+  ],
+  "stderr": [
+    "Debugger ending on ws://127.0.0.1:38107/f25a5ab5-9a4f-430e-b10e-dde4305f6fda\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 720527,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-VbRJGh",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-1d3c62ee-b3fc-4582-bde0-59782d3ac4ae/phase-1-window.png",
+      "trace": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-1d3c62ee-b3fc-4582-bde0-59782d3ac4ae/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "5eaa56be52260b881df639bc01c5e555d8a5077cc8e8676e377636e34ae3f8d7",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-VbRJGh",
+    "windows": [
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-1d3c62ee-b3fc-4582-bde0-59782d3ac4ae/phase-1-window.png",
+  "trace": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-1d3c62ee-b3fc-4582-bde0-59782d3ac4ae/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "FAIL",
+  "detail": "AssertionError [ERR_ASSERTION]: known unsupported candidate rejected by real reviewer",
+  "finishedAt": "2026-11-15T14:11:13.503Z",
+  "groundingAudits": [
+    {
+      "status": 200,
+      "fields": [
+        {
+          "id": "change.body.segments.0",
+          "verdict": "supported",
+          "evidence": [
+            {
+              "sourceRevisionId": "40275062-5b48-4671-a3a3-469e994aa74b",
+              "excerptIndex": 0
+            }
+          ],
+          "appFactIds": [],
+          "reason": "The source directly states that the team asked for clearer next actions and that they tried writing down the next action."
+        },
+        {
+          "id": "explanation",
+          "verdict": "nonfactual",
+          "evidence": [],
+          "appFactIds": [],
+          "reason": "The field is empty and makes no factual claim."
+        }
+      ],
+      "responseStatus": "completed",
+      "errorCode": null
+    }
+  ]
+}

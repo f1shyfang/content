@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import type { Workspace } from '../../../shared/schemas/content';
+import type { ContentApi } from './session';
+import { readyPieces } from './model';
+export function Ready({ workspace, api, onOpen }: { workspace: Workspace; api: ContentApi; onOpen: (projectId: string) => void }) {
+ const [notice, setNotice] = useState(''); const ready = readyPieces(workspace);
+ const deliver = (pieceId: string, method: 'copy' | 'export') => { const selector = { projectId:null, pieceId }; const call = method === 'copy' ? api.copyDelivery(selector) : api.exportDelivery(selector); void call.then(result => setNotice(result.ok ? result.value.cancelled ? 'Export cancelled.' : `${method === 'copy' ? 'Copied' : 'Exported'} ${result.value.count} piece${result.value.count === 1 ? '' : 's'}.` : result.error.message)).catch(() => setNotice('Delivery is unavailable.')); };
+ return <div className="content-page"><p className="content-kicker">Approved work</p><h1>Ready to share</h1><p>Current approved revisions that have not been recorded as published.</p><p role="status">{notice}</p>{ready.map(piece => { const owner = workspace.projects.find(item => item.id === piece.projectId); const revision = workspace.pieceRevisions.find(item => item.id === piece.revisionId); return <div className="ready-row" key={piece.id}><div><strong>{piece.name}</strong><small>{owner?.name} · {revision?.body.channel} · revision {piece.revisionId}</small></div><div className="button-row"><button onClick={() => onOpen(piece.projectId)}>Open project</button><button onClick={() => deliver(piece.id, 'copy')}>Copy</button><button onClick={() => deliver(piece.id, 'export')}>Export</button></div></div>; })}{ready.length === 0 && <div className="content-empty"><h2>Nothing ready yet</h2><p>Review and approve a piece to see it here.</p></div>}</div>;
+}

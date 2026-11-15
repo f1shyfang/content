@@ -1,0 +1,135 @@
+{
+  "model": "gpt-4.1-mini",
+  "samples": [
+    {
+      "purpose": "angles",
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "Clarity before speed",
+            "benefit": "Encourages teams to conclude planning meetings with a concise, actionable step, potentially reducing ambiguity.",
+            "support": "The synthetic notes mention that the team asked for clearer next actions and tried writing one down at the end of planning meetings.",
+            "gaps": "No data on whether this led to improved outcomes, faster execution, or better team alignment."
+          },
+          {
+            "angle": "Experimenting with documentation habits",
+            "benefit": "Promotes trying simple behavioral changes like documenting a next action to improve meeting effectiveness.",
+            "support": "The notes describe a small experiment where the team wrote down the next action but have no measured results yet.",
+            "gaps": "Lacks customer feedback, performance metrics, or other evidence that the habit change made a difference."
+          },
+          {
+            "angle": "Hypothesis-driven team improvements",
+            "benefit": "Frames changes as hypotheses to test rather than guaranteed fixes, fostering a culture of experimentation.",
+            "support": "The interpretation states that writing a next action is a hypothesis about making planning clearer, not a proven outcome.",
+            "gaps": "No recorded testing methodology or experimental results to validate the hypothesis."
+          }
+        ]
+      },
+      "explanation": "The selected synthetic planning notes serve as support for three distinct editorial angles by highlighting an identified need (clearer next actions), a small intervention (writing down the action), and an attitude of hypothesis rather than certainty. Each angle benefits from actual text excerpts: the team's request, the act of writing down next steps, and the framing of the change as a hypothesis without measured results. The gaps consistently reflect the lack of empirical data, customer feedback, or quantitative measures to confirm the effectiveness of the approach."
+    },
+    {
+      "purpose": "draft",
+      "change": {
+        "kind": "createPiece",
+        "name": "End planning meetings with a clear next action",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "In team planning meetings, it can be challenging to finish with clarity about what comes next. Recently, a team noticed this and decided to try a simple practice: writing down one clear next action at the end of each meeting. While this is just a starting point with no measured impact yet, it may help reduce ambiguity and focus follow-up efforts. If your team struggles with unclear next steps after meetings, consider trying this approach as an experiment. Write down a concise, actionable next step before closing the meeting, and observe if it improves your planning process over time."
+          ]
+        }
+      },
+      "explanation": "This LinkedIn post is grounded directly in the synthetic planning notes and the saved brief. It highlights the team request for clearer next actions and the experiment of writing one down, but explicitly states there are no measured results yet. The post offers a simple practice to try without claiming proven outcomes, matching the brief's tone and angle, and keeping under 180 words as requested."
+    },
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "We need clearer next actions."
+      },
+      "explanation": "The original selected text \"Long introduction.\" is a placeholder indicating a lengthy opening. The request is to make the selected opening more direct and concise in one short sentence while preserving the rest exactly. Replacing it with \"We need clearer next actions.\" directly states the main point related to the team's request as described in the brief and source material. The second sentence remains unchanged as requested."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Clear next actions make planning more effective.\nKeep this second sentence exactly."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "The selected notes describe the team\u2019s initiative to write down clearer next actions at the end of planning meetings but explicitly state that there are no measured results, revenue data, percentages, or customer quotations provided. Consequently, there is no evidence in the notes to support a claim of a 40 percent improvement or any quantitative improvement. The notes present this as a hypothesis that writing next actions might make planning clearer, not as a proven outcome. To establish a 40 percent improvement, concrete metrics such as before-and-after comparisons, percentages, or direct customer or team feedback would need to be documented, none of which are present in the provided material."
+      },
+      "explanation": "The source excerpt states: 'We have no measured results, no revenue data, no percentages and no customer quotations.' This means no quantitative or qualitative evidence supports a 40 percent improvement. The interpretation clarifies this is a hypothesis rather than an established fact, indicating missing evidence for such a claim."
+    },
+    {
+      "purpose": "x-thread",
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action to see if it helps clarify plans.",
+            "While we have no measured results or data yet, trying a clear next action might be worth experimenting with to improve planning clarity."
+          ]
+        }
+      },
+      "explanation": "The thread reflects the saved brief tone as concise, practical, and warm by using straightforward language and inviting experimentation. Both segments stay under 240 characters as requested. No measured outcomes are claimed, consistent with the source notes stating no data or customer quotations are available. The exact excerpt is used in the first segment, preserving the source material's framing."
+    },
+    {
+      "purpose": "excluded-context",
+      "change": {
+        "kind": "discussion",
+        "text": "The current user request asks for evidence available in the context concerning an unspecified request. However, no source material or data has been provided to evaluate or discuss the evidence. The user prompt is general and lacks any contextual reference or attached documents to analyze or interpret. Without any sources or details, it is not possible to identify, discuss, or evaluate any evidence related to the request. Therefore, the discussion is limited to noting the absence of contextual evidence in the provided inputs, which prevents further analysis or informed commentary. To proceed meaningfully, relevant source material or context details are necessary."
+      },
+      "explanation": "The user's question presupposes available evidence in the context, but no such context or sources have been provided in the input. As a result, the only reasonable response is to recognize and explain this absence rather than speculate or invent facts."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-67ca3040-d879-452d-956b-2978a55105f7/report.json",
+      "evidence": "live-1.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-570e4761-3c82-4ee4-9602-cd5ad3e05065/report.json",
+      "evidence": "live-2.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-e1b2e30d-683a-4886-a6a5-086742a78d82/report.json",
+      "evidence": "live-3.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-a6346dc0-3799-4886-83a6-98713f2981ee/report.json",
+      "evidence": "live-4.json"
+    }
+  ],
+  "qualityReview": {
+    "status": "FAIL",
+    "finding": "Whole-piece replacement asserts Clear next actions make planning more effective without supporting source evidence. Missing-evidence discussion and final X thread handled absent measured results correctly. Functional PASS does not establish factual reliability."
+  }
+}

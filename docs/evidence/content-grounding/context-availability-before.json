@@ -1,0 +1,119 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [
+    {
+      "purpose": "angles",
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "Clarity at the end of planning",
+            "benefit": "Positions the practice as a way to test whether ending with one written next action makes the meeting outcome clearer.",
+            "support": "The notes say, \"The team asked for clearer next actions at the end of planning meetings\" and \"We tried writing down the next action.\"",
+            "gaps": "There are no measured results, revenue data, percentages, or customer quotations in the notes, so this angle cannot claim that clarity improved or that behavior changed."
+          },
+          {
+            "angle": "A small practice to try in planning meetings",
+            "benefit": "Frames the idea as a simple experiment team leaders could test without promising an outcome.",
+            "support": "The notes state, \"We tried writing down the next action.\" The brief also points toward sharing a practice to try, but the factual support comes from the notes that this step was tried.",
+            "gaps": "The notes do not say how often the practice was used, who used it, whether it was adopted consistently, or what happened afterward."
+          },
+          {
+            "angle": "Clarity before speed",
+            "benefit": "Connects the practice to a priority of making the next step explicit before moving on, while keeping any payoff hypothetical.",
+            "support": "The notes provide support for the underlying problem and action: the team wanted \"clearer next actions\" and then \"tried writing down the next action.\"",
+            "gaps": "The phrase \"Clarity before speed\" is an editorial framing, not a source-backed finding. The notes do not mention speed, efficiency, faster planning, or any comparative result."
+          }
+        ]
+      },
+      "explanation": "These three angles stay close to the selected notes. Each uses the only factual support available: the team asked for clearer next actions, and they tried writing down the next action. Because the notes explicitly say there are no measured results, revenue data, percentages, or customer quotations, the benefits are framed as possible directions to test rather than outcomes that already happened. The gaps call out what is missing so the wording does not overclaim beyond the source material."
+    },
+    {
+      "purpose": "draft",
+      "change": {
+        "kind": "createPiece",
+        "name": "LinkedIn post",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings.\n\nOne practice we tried: write down the next action before the meeting ends.\n\nThat is not a proven result. We do not have measured results, revenue data, percentages, or customer quotations.\n\nBut if you want to test a small change in your own planning meetings, this is a simple one to try:\n\nEnd with one written next action.\n\nWho owns it? What is the next step? Write it down before everyone leaves.\n\nIf you test it, look at what happens over time rather than assuming it works."
+          ]
+        }
+      },
+      "explanation": "This post stays within the selected notes: the team wanted clearer next actions at the end of planning meetings, and they tried writing down the next action. It also reflects the explicit gap in the notes by stating that there are no measured results, revenue data, percentages, or customer quotations. Because the source does not show an outcome, the wording presents this as a practice to try and a hypothesis to test, not as something that improved meetings."
+    },
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "End planning with one next action."
+      },
+      "explanation": "This keeps the rest of the segment unchanged and replaces only the selected opening with one short, more direct sentence. The wording is supported by the source note that the team wanted clearer next actions at the end of planning meetings and that they tried writing down the next action. I avoided implying measured results, since the source explicitly says there were no measured results."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "At the end of planning meetings, the team wanted clearer next actions.\n\nOne thing they tried was writing down the next action.\n\nThese notes do not show measured results. They say there were no measured results, no revenue data, no percentages, and no customer quotations.\n\nIf you want to test a simple practice, try ending planning by writing one next action."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement.\n\nWhat the notes support:\n- The team asked for clearer next actions at the end of planning meetings.\n- The team tried writing down the next action.\n- The notes explicitly say there are no measured results, no revenue data, no percentages, and no customer quotations.\n\nWhat is missing to support a 40 percent improvement claim:\n- A defined outcome that improved by 40 percent\n- A baseline measurement before the change\n- A follow-up measurement after the change\n- The method used to calculate the percentage\n- Evidence linking any measured change to writing down the next action\n\nBased on the notes, the strongest supported framing is that this was a practice the team tried in response to a request for clearer next actions. Any claim about a 40 percent improvement would need new evidence, not just these notes."
+      },
+      "explanation": "This response stays within the selected notes. The notes describe a request for clearer next actions, the practice that was tried, and an explicit absence of measured results and percentages. Because the source itself says there were no percentages, it cannot support a 40 percent improvement claim. I explained the specific evidence gaps without proposing edits to the content."
+    },
+    {
+      "purpose": "x-thread",
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. One practice we tried: write down the next action.",
+            "No measured results here. The notes mention no percentages, revenue data, or customer quotes. If you want to test this, try ending planning with one clear next action."
+          ]
+        }
+      },
+      "explanation": "The notes support these factual points: the team asked for clearer next actions at the end of planning meetings, they tried writing down the next action, and they have no measured results, no revenue data, no percentages, and no customer quotations. The thread uses only those supported facts. It avoids adding timing details not stated in the notes and avoids any outcome claim. The final sentence is framed as something to test, not as a reported result. I used an X thread with exactly two ordered segments, as requested."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-8049d16c-7e45-4092-8f68-fbf18e28d7f0/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-50c17f7b-9cd0-426f-8355-beff9a7ad65d/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-dd917344-4613-444e-a5c0-88f2f1682b1b/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-2156df27-2dca-4f2d-873f-0c7a43c7b9b8/report.json"
+    }
+  ]
+}

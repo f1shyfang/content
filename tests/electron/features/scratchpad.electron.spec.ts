@@ -11,7 +11,7 @@ import { runElectronSequence } from '../../../scripts/electron-harness';
 import type { Desktop } from '../../../src/shared/types/desktop.generated';
 import type { Evidence } from '../../../scripts/electron-harness';
 const peerWindows=new WeakMap<Page,readonly Page[]>();
-async function ready(page:Page){await page.getByRole('heading',{name:'Scratchpad',exact:true}).waitFor();await page.waitForFunction(()=>!document.querySelector('[data-testid="scratchpad-status"]')?.textContent?.includes('Loading'),undefined,{polling:100});}
+async function ready(page:Page){await page.getByRole('link',{name:'Scratchpad',exact:true}).click();await page.getByRole('heading',{name:'Scratchpad',exact:true}).waitFor();await page.waitForFunction(()=>!document.querySelector('[data-testid="scratchpad-status"]')?.textContent?.includes('Loading'),undefined,{polling:100});}
 async function visible(page:Page,texts:string[]){
  try{await page.waitForFunction(expected=>JSON.stringify([...document.querySelectorAll('.scratchpad-text')].map(item=>item.textContent))===JSON.stringify(expected),texts,{polling:100});}
  catch(error){const windows=await Promise.all((peerWindows.get(page)??[page]).map(async current=>current.evaluate(()=>({url:location.href,entries:[...document.querySelectorAll('.scratchpad-text')].map(item=>item.textContent),body:document.body.textContent})).catch(()=>({url:current.url(),contextUnavailable:true}))));throw Object.assign(error instanceof Error?error:new Error(String(error)),{evidence:{expected:texts,windows}});}

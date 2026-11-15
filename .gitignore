@@ -3,3 +3,6 @@ node_modules/
 out/
 artifacts/
 *.log
+
+.env
+.env.local

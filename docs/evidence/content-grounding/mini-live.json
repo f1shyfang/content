@@ -1,0 +1,86 @@
+{
+  "model": "gpt-4.1-mini",
+  "samples": [
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "Plan meetings should end with a clear next action."
+      },
+      "explanation": "The original opening phrase 'Long introduction.' is vague. Replacing it with 'Plan meetings should end with a clear next action.' makes the opening more direct and provides a clear, concise statement relevant to the subject. The rest of the text remains unchanged as requested."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Always conclude planning meetings by confirming the next concrete step.\nKeep this second sentence exactly."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "The selected notes describe an intervention where the team started writing down the next action at the end of planning meetings, with the hypothesis that this could improve clarity. However, the notes explicitly state that there are no measured results, no revenue data, no percentages, and no customer quotations. Therefore, there is no empirical evidence in the notes to establish a 40 percent improvement or any specific quantifiable improvement. The missing evidence includes any quantitative measurement or feedback that would support or quantify an effectiveness claim, such as metrics comparing clarity or outcomes before and after the change, or documented customer or team member testimonials indicating improvement. Without this data, a 40 percent improvement cannot be substantiated from the supplied notes."
+      },
+      "explanation": "The source notes explicitly state \"We have no measured results, no revenue data, no percentages and no customer quotations,\" which means there is no quantitative or qualitative evidence presented to support any specific improvement percentage. The interpretation in the brief is phrased cautiously as \"may make planning clearer\" and the payoff is described as \"a small experiment, not a promised result,\" further confirming that the evidence is not present to make claims about magnitude of improvement."
+    },
+    {
+      "purpose": "x-thread",
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. No measured results or customer quotations yet—just a small experiment to improve clarity.",
+            "Try ending your planning meetings by writing down one clear next action. It’s a simple step to focus the team and reduce confusion, though results may vary."
+          ]
+        }
+      },
+      "explanation": "The thread follows the saved brief's tone (concise, practical, warm) and avoids any claims of measured improvement, in line with the source notes stating no results or percentages. The first segment sets the context from the excerpt; the second invites the audience (team leaders) to try the practice, aligning with the desired action and payoff fields."
+    },
+    {
+      "purpose": "excluded-context",
+      "change": {
+        "kind": "discussion",
+        "text": "There is no evidence available in the provided context or sources supporting or relating to the request. The input contains no factual information, data, or examples that can be cited or analyzed to address the request. As such, any response would be purely speculative or based on external knowledge, which is outside the instructions. To provide evidence-based discussion, relevant source material or factual context is needed."
+      },
+      "explanation": "The user asked for evidence available in the context for the request, but no sources or content were provided. Therefore, it is not possible to ground facts or discuss evidence strictly based on the supplied material, adhering to instructions."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-0bbc13b7-56bf-4816-99da-5d2cf3864bf5/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-5c273341-10a6-44bf-adc9-a6333d70d995/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-b4ff3c3f-3237-4411-ad9c-9f5c109b2d2b/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-bf5d5761-5f0b-4fd7-86e7-bebe246672b6/report.json"
+    }
+  ]
+}

@@ -17,7 +17,7 @@
     "lint": "eslint src",
     "arch:boundaries": "node --import tsx scripts/arch-boundaries.ts",
     "arch:check": "node --import tsx scripts/arch-check.ts",
-    "arch:test-negative": "node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts",
+    "arch:test-negative": "node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts && node --import tsx tests/architecture/content-boundaries.check.ts",
     "generate": "node --import tsx scripts/generate.ts",
     "generate:check": "node --import tsx scripts/generate.ts --check",
     "feature:create": "node --import tsx scripts/create-feature.ts",
@@ -27,7 +27,9 @@
     "verify": "node --import tsx scripts/verify.ts",
     "test:scaffold": "node --import tsx tests/generator/scaffold-electron.check.ts",
     "test:verification-runtime": "node --import tsx tests/verification/runtime-regressions.check.ts",
-    "setup:electron": "install-electron"
+    "setup:electron": "install-electron",
+    "dev:ai": "npm run generate && npm run arch:boundaries && node --env-file=.env.local node_modules/@electron-forge/cli/dist/electron-forge.js start",
+    "test:ai": "node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts"
   },
   "config": {
     "forge": "./forge.config.cjs"

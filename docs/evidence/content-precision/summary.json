@@ -1,0 +1,127 @@
+{
+  "recordedAt": "2026-11-15T14:45:56.228623+00:00",
+  "clientDate": "2026-11-16",
+  "baseCommit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "model": "gpt-6.1-sol",
+  "reasoning": "provider default; no reasoning option sent",
+  "outputTokenBudgets": {
+    "generation": 4096,
+    "review": 8192
+  },
+  "providerCallLimit": 4,
+  "totalDeadlineSeconds": 60,
+  "perCallDeadlineSeconds": 30,
+  "liveFunctionalStatus": "PASS",
+  "controlledReplayStatus": "PASS",
+  "sampledStrictPrecisionStatus": "PASS after independent review and adjudication",
+  "cloudConfiguredInAiEnvironment": false,
+  "cloudChangedDuringCorrection": false,
+  "firstReleaseAccepted": false,
+  "checks": [
+    {
+      "name": "build, process typechecks and architecture/bundle audit",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "196 unit/preload/generator tests (184 + 6 + 6)",
+      "status": "PASS",
+      "evidence": "tests.log"
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "evidence": "lint.log"
+    },
+    {
+      "name": "tooling typecheck",
+      "status": "PASS",
+      "evidence": "tooling.log"
+    },
+    {
+      "name": "generated consistency",
+      "status": "PASS",
+      "evidence": "generate.log"
+    },
+    {
+      "name": "six Electron regression groups",
+      "status": "PASS",
+      "evidence": "e2e.log"
+    },
+    {
+      "name": "hardened Linux package and byte provenance",
+      "status": "PASS",
+      "evidence": "package.log"
+    },
+    {
+      "name": "four live workflows",
+      "status": "PASS",
+      "evidence": "live-workflows.json"
+    },
+    {
+      "name": "22 controlled real-provider replays",
+      "status": "PASS",
+      "evidence": "live-replay.json"
+    },
+    {
+      "name": "strict independent review of ten live proposals and explanations",
+      "status": "PASS",
+      "evidence": "independent-live-review.md"
+    },
+    {
+      "name": "strict independent review of replay group 3",
+      "status": "PASS",
+      "evidence": "independent-replay-group-3-review.md"
+    },
+    {
+      "name": "adjudicated strict precision of replay groups 1 and 2",
+      "status": "PASS",
+      "evidence": "precision-adjudication.md"
+    },
+    {
+      "name": "key safety and cloud-disabled environment",
+      "status": "PASS",
+      "evidence": "key-safety.json"
+    },
+    {
+      "name": "key absent from evidence",
+      "status": "PASS",
+      "evidence": "evidence-safety.json"
+    }
+  ],
+  "replayCounts": {
+    "cases": 22,
+    "admitted": 20,
+    "unchangedControls": 9,
+    "corrected": 11,
+    "withheld": 2
+  },
+  "withheldCases": [
+    "generalization",
+    "persistent"
+  ],
+  "reviewAdjudication": {
+    "initialReview": "independent-replay-groups-1-2-initial-review.md",
+    "resolution": "precision-adjudication.md",
+    "finding": "Five hypothesis-framing passages were initially read as global absence claims. Full-context independent adjudication found them scoped to the proposed benefit and immediately stated source evidence, not assertions that no measurement existed anywhere. Both interpretations are preserved; no materiality exception was applied."
+  },
+  "limits": [
+    "Atomic claim extraction and entailment remain model judgments. Tests and source review establish these samples, not universal future correctness.",
+    "Controlled replay injects known candidates in an excluded test bootstrap. The reviewer and repair use real OpenAI; ordinary workflows use real generation throughout.",
+    "Unsupported or uncertain output may be withheld. Stop, explicit retry, target protection and manual Apply remain enforced.",
+    "The stricter precision result supersedes the prior material-claim threshold; earlier failed wording is not treated as an allowed exception.",
+    "Cloud stayed disabled. Separately authorized cloud storage evidence remains separate; recovery and the creator pilot remain user-deferred/outside this correction.",
+    "No commits, deployment, hosted changes, other-platform acceptance or signing/notarization are claimed."
+  ],
+  "sourceManifest": "source-manifest.json",
+  "priorEvidence": [
+    "before-timing.json",
+    "before-measurement.json",
+    "before-attribution.json",
+    "rubric-only-replay.json",
+    "ledger-54-replay.json",
+    "sol-strict-before-live-review.md",
+    "sol-strict-before-replay-review.md",
+    "pronoun-before-review.md"
+  ]
+}

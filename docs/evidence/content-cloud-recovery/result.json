@@ -1,0 +1,18 @@
+{
+  "status": "UNAVAILABLE",
+  "project": "tnlaeeyenowarngrzops",
+  "templateUpdate": {
+    "status": "FAIL",
+    "httpStatus": 400,
+    "code": "entitlement_required",
+    "feature": "auth.email_templates",
+    "reason": "Email template modification is not available for free tier projects using the default email provider. Upgrade the plan or configure a custom SMTP provider."
+  },
+  "unchangedTemplateVerified": true,
+  "deliveryTest": "NOT_RUN",
+  "recoveryTest": "NOT_RUN",
+  "emailsSent": 0,
+  "testAccountsCreated": 0,
+  "userDecision": "Leave code-based recovery blocked for now",
+  "preparedTemplate": "recovery-email.html"
+}

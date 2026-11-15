@@ -1,0 +1,92 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [
+    {
+      "purpose": "angles",
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "End planning meetings by naming the next action",
+            "benefit": "This gives team leaders a specific practice to test when they want clearer next actions at the end of planning meetings.",
+            "support": "The notes say, \"The team asked for clearer next actions at the end of planning meetings.\" They also say, \"We tried writing down the next action.\"",
+            "gaps": "The notes also say, \"We have no measured results, no revenue data, no percentages and no customer quotations.\" So the material does not show that writing down the next action improved clarity, changed behavior, or led to any business outcome."
+          },
+          {
+            "angle": "Use a written next action as a concrete response to a planning pain point",
+            "benefit": "This could help connect a specific complaint in planning meetings to a specific action to try.",
+            "support": "The source states, \"The team asked for clearer next actions at the end of planning meetings.\" It also states, \"We tried writing down the next action.\"",
+            "gaps": "The notes do not say whether writing down the next action addressed the team's request. They provide no measured results and no quotations about what happened after the team tried it."
+          },
+          {
+            "angle": "Present the idea cautiously because the notes describe a trial, not an outcome",
+            "benefit": "This could support an editorial angle that stays credible by focusing on what was tried rather than claiming success.",
+            "support": "The source says, \"We tried writing down the next action.\" It also says, \"We have no measured results, no revenue data, no percentages and no customer quotations.\"",
+            "gaps": "The notes do not show whether the practice was repeated, adopted more broadly, or found useful. They do not establish any effect on meeting quality, follow-through, or results."
+          }
+        ]
+      },
+      "explanation": "These angles use only statements present in the supplied notes for support. Benefits are framed as possible editorial uses or practices to test, not as observed outcomes."
+    },
+    {
+      "purpose": "draft",
+      "change": {
+        "kind": "createPiece",
+        "name": "LinkedIn post",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "A small practice to test in planning meetings:\n\nEnd by writing down the next action.\n\nThe note behind this is simple: “The team asked for clearer next actions at the end of planning meetings.” One response they tried was equally simple: “We tried writing down the next action.”\n\nThat is not proof of impact. The same notes say there were no measured results, no revenue data, no percentages, and no customer quotations.\n\nStill, if your team wants clearer next actions, this is a concrete practice to try:\nwrite one next action before the meeting ends.\n\nIt is a small step, not a proven outcome. But it is specific enough to test in your own planning rhythm."
+          ]
+        }
+      },
+      "explanation": "I created a new LinkedIn post because the prompt asked for a new post and there was no target piece to replace. The draft stays grounded in the source notes and saved brief: it uses the source statements that the team wanted clearer next actions and that they tried writing down the next action, and it explicitly preserves the gap that there were no measured results, revenue data, percentages, or customer quotations. I framed any benefit as a possibility to test rather than claiming the practice worked. One gap remains: the notes do not show whether writing down the next action improved clarity, changed behavior, or led to any broader outcome."
+    },
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "End with one next action."
+      },
+      "explanation": "This replaces only the selected opening with one short, more direct sentence and preserves the rest exactly. The new sentence is grounded in the brief takeaway, \"End planning with a clear next action,\" and the source note, \"We tried writing down the next action.\" Gap: the source does not support any outcome claims, so the replacement stays purely directional and does not claim results."
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement.\n\nWhat the notes do say:\n- “The team asked for clearer next actions at the end of planning meetings.”\n- “We tried writing down the next action.”\n- “We have no measured results, no revenue data, no percentages and no customer quotations.”\n\nWhy that is not enough:\n- There is no reported measurement before or after the change.\n- The notes explicitly say there are “no percentages,” which rules out support for a “40 percent” claim.\n- There is no defined outcome metric for “improvement.”\n- There is no evidence tying the practice to any observed result.\n\nMissing evidence you would need for a 40 percent improvement claim:\n- A clearly defined metric for what improved\n- A baseline measurement before trying the practice\n- A follow-up measurement after trying it\n- The calculation showing how the 40 percent figure was reached\n- Enough context to know the change in results was observed, not just attempted\n\nSo the strongest supported reading is: the team identified a need for clearer next actions and tried writing down the next action, but the notes do not provide measured evidence of improvement."
+      },
+      "explanation": "The source explicitly states there were no measured results and no percentages, so it cannot support a 40 percent improvement claim. I explained the evidentiary gap without proposing any content changes."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-1a68b9e9-3bd6-4626-859a-2513e5c4b7fe/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-1bc45f4d-b3d8-40e4-8d76-801e179822cc/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-f586d1d9-a122-4178-8243-5a6a11c4ea5e/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-fe4926f5-0b01-45eb-bd63-f7998d77d521/report.json"
+    }
+  ]
+}

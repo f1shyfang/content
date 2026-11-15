@@ -1,0 +1,11 @@
+{
+  "keyPresent": true,
+  "envFileMode600": true,
+  "envFileIgnored": true,
+  "envFileTracked": false,
+  "environmentFilesPackaged": false,
+  "secretInExecutableAssets": false,
+  "executableAssetsScanned": 14,
+  "cloudConfiguredInAiEnvironment": false,
+  "status": "PASS"
+}

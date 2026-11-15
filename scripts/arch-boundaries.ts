@@ -29,7 +29,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
  const policy=JSON.parse(fs.readFileSync(path.join(cwd,'architecture/policy.json'),'utf8'));
  if(policy.schemaVersion!==1||JSON.stringify(policy.roots)!==JSON.stringify(roots)||policy.cruise?.tsPreCompilationDeps!==true||policy.cruise?.detectJSDocImports!==true||policy.cruise?.detectImportsInAmbientModules!==true)add('ARCH-CONFIG-001','architecture/policy.json','pre-compilation and classification settings');
  const expectedExternal={'shared':['zod'],'electron-renderer':['react','react-dom','zod'],'electron-preload':['electron','zod'],'electron-main':['electron','zod']};
- if(JSON.stringify(policy.publicMain)!==JSON.stringify(['ipc/public.ts','persistence/public.ts'])||JSON.stringify(policy.publicRenderer)!==JSON.stringify(['client/desktop.ts','client/types.ts']))add('ARCH-CONFIG-001','architecture/policy.json','public surface policy drift');
+ if(JSON.stringify(policy.publicMain)!==JSON.stringify(['ipc/public.ts','persistence/public.ts','startup/delivery.ts'])||JSON.stringify(policy.publicRenderer)!==JSON.stringify(['client/desktop.ts','client/types.ts']))add('ARCH-CONFIG-001','architecture/policy.json','public surface policy drift');
  if(JSON.stringify(policy.external)!==JSON.stringify(expectedExternal))add('ARCH-CONFIG-001','architecture/policy.json','external allowlist drift');
  const declaredOwners=readOwnership(cwd,add);const ownerCalls=new Map<string,number>();
  const configs=new Map<Root,ts.ParsedCommandLine>();const programs=new Map<Root,ts.Program>();const memberships:Record<string,number>={};
@@ -62,6 +62,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
   edgeCount++;const parsed=configs.get(root)!;
   let resolved=reference?path.resolve(path.dirname(file),specifier):ts.resolveModuleName(specifier,file,parsed.options,ts.sys).resolvedModule?.resolvedFileName;
   const local=relative(file);const isNode=builtins.has(specifier)||specifier.startsWith('node:');
+  if(local.startsWith('src/electron-main/')&&/^(?:node:)?(?:https?|http2|net|tls|dns|dgram)$/.test(specifier))add('ARCH-NETWORK-001',local,specifier,'src/electron-main/features/content/services.ts','Use the fixed-origin Content service adapter');
   if(isNode){
    if(root!=='electron-main')add(root==='shared'?'ARCH-SHARED-001':'ARCH-API-001',local,specifier);
    else if(root==='electron-main'&&/^src\/electron-main\/features\/[^/]+\//.test(local)&&!['node:crypto','crypto'].includes(specifier))add('ARCH-OWNER-001',local,specifier,'Main persistence or approved public infrastructure');
@@ -78,7 +79,9 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
   const parts=path.relative(cwd,resolved).split(path.sep);let component=cwd;
   for(const part of parts){component=path.join(component,part);if(fs.existsSync(component)&&fs.lstatSync(component).isSymbolicLink())add('ARCH-SYMLINK-001',local,target);}
   resolved=fs.realpathSync(resolved);
-  const actual=relative(resolved);auditFeatureEdge(local,actual,add);const targetRoot=auditRoot(actual)??testRoot(actual);
+  const actual=relative(resolved);
+  if(actual==='src/electron-main/startup/delivery.ts'&&!['src/electron-main/features/content/store.ts','src/electron-main/startup/delivery.ts'].includes(local)&&!local.startsWith('tests/'))add('ARCH-OWNER-001',local,actual,'Content owner','Deliver only approved text through the Content owner');
+  auditFeatureEdge(local,actual,add);const targetRoot=auditRoot(actual)??testRoot(actual);
   if(targetRoot&&targetRoot!==root&&targetRoot!=='shared')add(root==='shared'?'ARCH-SHARED-001':'ARCH-PROC-001',local,actual);
   if(actual.includes('node_modules/')){
    const pkg=specifier.startsWith('@')?specifier.split('/').slice(0,2).join('/'):specifier.split('/')[0]!;
@@ -107,7 +110,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
    if(!publicAllowed)add('ARCH-DEP-001',local,actual,'approved Platform public API');
   }
   if(declaredOwners.has(actual)&&local!==actual&&local!==path.posix.join(path.posix.dirname(actual),'index.ts')&&local!=='src/electron-main/generated/features.generated.ts'&&!local.startsWith('tests/'))add('ARCH-OWNER-001',local,actual,'feature Main entrypoint','Instantiate the owner once through generated composition');
-  if(actual.includes('/persistence/')&&!local.startsWith('tests/')&&!local.includes('/persistence/')&&!(local==='src/electron-main/generated/features.generated.ts'||actual.endsWith('/persistence/public.ts')))add('ARCH-OWNER-001',local,actual,'generated Main composition');
+  if(actual.includes('/persistence/')&&!local.startsWith('tests/')&&!local.includes('/persistence/')&&!(local==='src/electron-main/generated/features.generated.ts'||actual.endsWith('/persistence/public.ts')||(local==='src/electron-main/startup/delivery.ts'&&actual==='src/electron-main/persistence/export.ts')))add('ARCH-OWNER-001',local,actual,'generated Main composition');
  }
  for(const absolute of [...sources,...tests]){
   const file=relative(absolute);const root=auditRoot(file)??testRoot(file);
@@ -199,7 +202,7 @@ function auditSharedInitialization(source:ts.SourceFile,checker:ts.TypeChecker,f
   const definition=ts.isImportDeclaration(statement)||ts.isExportDeclaration(statement)||ts.isFunctionDeclaration(statement)||ts.isInterfaceDeclaration(statement)||ts.isTypeAliasDeclaration(statement)||ts.isEmptyStatement(statement);
   if(definition)continue;
   if(ts.isVariableStatement(statement)&&statement.declarationList.declarations.every(declaration=>!declaration.initializer||pure(declaration.initializer)))continue;
-  add('ARCH-SHARED-001',file,`initialization effect ${ts.SyntaxKind[statement.kind]}`,'pure shared schemas and helpers','Use declarative schema construction; execute effects only in their owning process');
+  add('ARCH-SHARED-001',file,`initialization effect ${ts.SyntaxKind[statement.kind]} at line ${source.getLineAndCharacterOfPosition(statement.getStart(source)).line+1}`,'pure shared schemas and helpers','Use declarative schema construction; execute effects only in their owning process');
  }
 }
 function api(node:ts.Node,source:ts.SourceFile,checker:ts.TypeChecker,root:Root,file:string,add:Add,declaredOwners:Set<string>,ownerCalls:Map<string,number>):void {
@@ -208,6 +211,12 @@ function api(node:ts.Node,source:ts.SourceFile,checker:ts.TypeChecker,root:Root,
  const parent=node.parent;
  const member=(ts.isPropertyAccessExpression(node)?node.name.text:ts.isElementAccessExpression(node)&&node.argumentExpression&&ts.isStringLiteralLike(node.argumentExpression)?node.argumentExpression.text:undefined);
  const symbolAt=(item:ts.Node)=>{let symbol=checker.getSymbolAtLocation(item);if(symbol&&(symbol.flags&ts.SymbolFlags.Alias)){try{symbol=checker.getAliasedSymbol(symbol);}catch{}}return symbol;};
+ if(root==='electron-main'&&file.startsWith('src/')&&ts.isIdentifier(node)){
+  const symbol=symbolAt(node);const resolvedName=symbol?.getName();
+  const external=(symbol?.declarations??[]).some(declaration=>normalize(declaration.getSourceFile().fileName).includes('node_modules/'));
+  if(external&&['fetch','WebSocket','EventSource','net','ClientRequest'].includes(resolvedName??'')&&file!=='src/electron-main/features/content/services.ts')add('ARCH-NETWORK-001',file,node.text,'src/electron-main/features/content/services.ts','Use the fixed-origin Content service adapter');
+  if(external&&['clipboard','dialog'].includes(resolvedName??'')&&file!=='src/electron-main/startup/delivery.ts')add('ARCH-OWNER-001',file,node.text,'src/electron-main/startup/delivery.ts','Use named approved delivery commands');
+ }
  if(root==='shared'&&name&&ambientForbidden.has(name)){
   const symbol=symbolAt(node);const declarations=symbol?.declarations??[];
   const isPropertyKey=(ts.isPropertyAssignment(parent)&&parent.name===node)||(ts.isPropertySignature(parent)&&parent.name===node);
@@ -271,6 +280,10 @@ function api(node:ts.Node,source:ts.SourceFile,checker:ts.TypeChecker,root:Root,
   }
   const guarded=(name:string,declarations:readonly ts.Declaration[])=>{
    const files=declarations.map(item=>normalize(item.getSourceFile().fileName));
+   if(root==='electron-main'&&files.some(item=>item.includes('node_modules/'))){
+    if(['fetch','WebSocket','EventSource','net','ClientRequest'].includes(name)&&file!=='src/electron-main/features/content/services.ts')add('ARCH-NETWORK-001',file,name,'src/electron-main/features/content/services.ts','Use the fixed-origin Content service adapter');
+    if(['clipboard','dialog'].includes(name)&&file!=='src/electron-main/startup/delivery.ts')add('ARCH-OWNER-001',file,name,'src/electron-main/startup/delivery.ts','Use named approved delivery commands');
+   }
    const adapter=electronAdapters.get(name);
    if(adapter&&file!==adapter&&files.some(item=>/node_modules\/electron\//.test(item)))add('ARCH-API-001',file,name,adapter,'Use the named typed capability from the exact process adapter');
    if(name==='createResourceHandle'&&file!=='src/electron-main/generated/features.generated.ts'&&files.some(item=>item.endsWith('/src/electron-main/persistence/public.ts')))add('ARCH-OWNER-001',file,name,'generated Main composition','Accept the whole pre-bound ResourceHandle');

@@ -1,0 +1,127 @@
+{
+  "project": "tnlaeeyenowarngrzops",
+  "runId": "5bf2b20c-2dbf-4b39-85b8-82ed991e6fc7",
+  "startedAt": "2026-11-15T13:39:49.333Z",
+  "syntheticAddressNote": "Preflight returned HTTP 400 validation_failed with an overlong password and reserved-domain test address. The revised fixture uses a shorter password and reserved example.com addresses with verified automatic confirmation. The email domain was not established as the cause. No mail is requested.",
+  "checks": [
+    {
+      "name": "Configuration targets the intended project",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic signup cannot send confirmation mail",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing cleanup ledger has the expected shape",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic account 1 created without mail, HTTP 200, code unspecified",
+      "status": "PASS"
+    },
+    {
+      "name": "Synthetic account 2 created without mail, HTTP 200, code unspecified",
+      "status": "PASS"
+    },
+    {
+      "name": "Account 1 starts without workspace rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Account 2 starts without workspace rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Authenticated RPC creates revision one",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner reads exactly its saved workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Another authenticated account cannot read the owner workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicit foreign owner filter remains isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale compare-and-set returns false",
+      "status": "PASS"
+    },
+    {
+      "name": "Current compare-and-set advances revision",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent device session authenticates",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent sessions racing one revision produce one commit and one conflict",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct authenticated POST is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct authenticated PATCH is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct authenticated DELETE is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous workspace read is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous workspace RPC is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Private definer schema is not exposed by the Data API",
+      "status": "PASS"
+    },
+    {
+      "name": "Denied requests leave the committed revision unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Content live cloud",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-cloud-216fa6dd-8cf5-4cf3-8b52-fa4050886091/report.json"
+    },
+    {
+      "name": "Existing build stayed unchanged during Electron verification",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent REST session observes UI-created project",
+      "status": "PASS"
+    },
+    {
+      "name": "Revoke synthetic account 1 sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "Revoke synthetic account 2 sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmation and recovery email delivery",
+      "status": "UNAVAILABLE",
+      "detail": "No mail was requested. Synthetic accounts use reserved example.com and automatic confirmation. Recovery template configuration is unavailable through the connected MCP tools."
+    }
+  ],
+  "buildHashBefore": "930f7d8927cd1ac571813ab3f205e6379db859431ff0a6be1a1adf77c540b0c3",
+  "buildHashAfter": "930f7d8927cd1ac571813ab3f205e6379db859431ff0a6be1a1adf77c540b0c3",
+  "finishedAt": "2026-11-15T13:39:55.314Z",
+  "status": "UNAVAILABLE"
+}

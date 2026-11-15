@@ -1,0 +1,34 @@
+{
+  "model": "gpt-6.1-sol",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "explanation",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nA possible next step: test whether writing down the next action makes it clearer. That’s a potential benefit to investigate, not a demonstrated outcome."
+            ]
+          }
+        },
+        "explanation": "The source supports the team’s request and the action tried. It says there are no measured results—not that measurement was never attempted. The proposed next step is explicitly forward-looking and does not claim the experiment produced a benefit."
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay explanation",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-explanation-d1d41e88-74d7-4062-b14e-c704c8cf4a69/report.json"
+    }
+  ]
+}

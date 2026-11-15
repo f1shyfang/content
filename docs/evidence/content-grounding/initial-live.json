@@ -1,0 +1,63 @@
+{
+  "model": "gpt-4.1-mini",
+  "samples": [
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "The team asked for clearer next actions at the end of planning meetings."
+      },
+      "explanation": "The proposed change replaces the vague opening 'Long introduction.' with the clear and direct sentence from the source material: 'The team asked for clearer next actions at the end of planning meetings.' This aligns exactly with the excerpt from the provided synthetic notes and meets the user's request for a more direct opening sentence, while preserving the rest of the text as is."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Planning meetings often end without clear next actions. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "The selected notes do not establish a 40 percent improvement or any specific measured improvement. The notes explicitly state that there are no measured results, no revenue data, no percentages, and no customer quotations to support any claims of improvement. Therefore, there is missing evidence in terms of quantitative data or qualitative feedback that would be necessary to claim a 40 percent improvement. The current data only indicates that the team asked for clearer next actions and that writing down the next action was tried, but without measurement or customer input, no definitive improvement can be established."
+      },
+      "explanation": "The source material states: \"We have no measured results, no revenue data, no percentages and no customer quotations.\" This directly implies that no quantitative or qualitative evidence exists to substantiate any percentage-based improvement, such as a 40 percent improvement. The interpretation provided is that writing a next action may make planning clearer, but this remains a hypothesis without supporting data. Thus, the missing evidence includes any form of performance metrics, customer feedback, or analysis to quantify improvement."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-5caa3c29-bbfb-4ba9-b93f-967f56bd5a2b/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-fc3fcf3f-b01c-4a35-a999-8c47c9193ed1/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-48506ebd-f7d6-425b-a38e-3d8c517ad544/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-b2fcef3b-941e-409c-bbbc-47f975d8090f/report.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "feature content",
+  "status": "PASS",
+  "entry": "tests/electron/features/content.electron.spec.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"name\":\"Content manual release\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-manual-release-dff5be38-de99-48ec-926e-78c400183b4f/report.json\"}\n{\"name\":\"Content visible manual workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-visible-manual-workflow-07e832aa-bc72-42d4-922d-dead193b0042/report.json\"}\n{\"name\":\"Content signed-out account screen\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-signed-out-account-screen-6adef1c3-2413-4d43-adc3-155540afffa7/report.json\"}\n",
+  "stderr": ""
+}

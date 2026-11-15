@@ -1,0 +1,1166 @@
+import { randomUUID } from "node:crypto";
+import { isWire } from "../../../shared/contracts/wire";
+import * as s from "../../../shared/schemas/content";
+import type {
+  Workspace,
+  BriefValue,
+  Body,
+  Change,
+  Request,
+} from "../../../shared/schemas/content";
+import type { ErrorCode, Result } from "../../../shared/types/ipc";
+import type { ResourceHandle } from "../../persistence/public";
+import { ResourceWriteError } from "../../persistence/public";
+import type { CommandContext } from "../../ipc/public";
+import { currentContext, ready, same, validFormat } from "./editorial";
+import { createServices } from "./services";
+import { deliverApprovedText } from "../../startup/delivery";
+import type { ContentServices } from "./services";
+import type { ContentHandlers } from "./handlers";
+const maxBytes = 4 * 1024 * 1024;
+const claimed = new WeakSet<ResourceHandle<"content.workspace">>();
+const fail = (code: ErrorCode): Result<never> => ({
+  ok: false,
+  error: { code, message: "Operation unavailable", requestId: "owner" },
+});
+const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+const now = () => new Date().toISOString();
+const emptyBrief = (): BriefValue => ({
+  audience: "",
+  purpose: "",
+  takeaway: "",
+  angle: "",
+  tone: "",
+  supportingMaterial: "",
+  desiredAction: "",
+  excerpt: "",
+  interpretation: "",
+  payoff: "",
+});
+const empty = (): Workspace => ({
+  schemaVersion: 1,
+  revision: 0,
+  brand: {
+    name: "",
+    description: "",
+    audience: "",
+    tone: "",
+    examples: "",
+    avoid: "",
+  },
+  projects: [],
+  sources: [],
+  sourceRevisions: [],
+  briefs: [],
+  pieces: [],
+  pieceRevisions: [],
+  reviews: [],
+  approvals: [],
+  publications: [],
+  learnings: [],
+  requests: [],
+  proposals: [],
+  messages: [],
+  deliveries: [],
+});
+function validReferences(w: Workspace): boolean {
+  const collections = [
+    w.projects,
+    w.sources,
+    w.sourceRevisions,
+    w.briefs,
+    w.pieces,
+    w.pieceRevisions,
+    w.reviews,
+    w.approvals,
+    w.publications,
+    w.requests,
+    w.proposals,
+    w.messages,
+    w.deliveries,
+  ];
+  if (
+    collections.some(
+      (items) => new Set(items.map((item) => item.id)).size !== items.length,
+    )
+  )
+    return false;
+  if (
+    new Set(w.learnings.map((item) => item.publicationId)).size !==
+    w.learnings.length
+  )
+    return false;
+  return (
+    w.sources.every((source) =>
+      w.sourceRevisions.some(
+        (revision) =>
+          revision.id === source.revisionId && revision.sourceId === source.id,
+      ),
+    ) &&
+    w.projects.every(
+      (project) =>
+        new Set(project.sourceIds).size === project.sourceIds.length &&
+        project.sourceIds.every((id) =>
+          w.sources.some((source) => source.id === id),
+        ) &&
+        w.briefs.some(
+          (brief) =>
+            brief.id === project.briefRevisionId &&
+            brief.projectId === project.id,
+        ),
+    ) &&
+    w.pieces.every(
+      (piece) =>
+        w.projects.some((project) => project.id === piece.projectId) &&
+        w.pieceRevisions.some(
+          (revision) =>
+            revision.id === piece.revisionId && revision.pieceId === piece.id,
+        ),
+    ) &&
+    w.sourceRevisions.every((revision) =>
+      w.sources.some((source) => source.id === revision.sourceId),
+    ) &&
+    w.briefs.every((brief) =>
+      w.projects.some((project) => project.id === brief.projectId),
+    ) &&
+    w.pieceRevisions.every((revision) =>
+      w.pieces.some((piece) => piece.id === revision.pieceId),
+    ) &&
+    w.learnings.every((learning) =>
+      w.publications.some(
+        (publication) => publication.id === learning.publicationId,
+      ),
+    )
+  );
+}
+function requireValue<T>(value: T | undefined): T {
+  if (value === undefined) throw new Error("NOT_FOUND");
+  return value;
+}
+function conflict(condition: boolean): void {
+  if (condition) throw new Error("CONFLICT");
+}
+export async function createStore(
+  handle: ResourceHandle<"content.workspace">,
+  publish: (event: string, value: unknown) => void,
+  services: ContentServices = createServices(),
+  deliver: typeof deliverApprovedText = deliverApprovedText,
+) {
+  if (claimed.has(handle)) throw new Error("Duplicate content owner");
+  claimed.add(handle);
+  let state = empty(),
+    available = true,
+    accepting = true,
+    pending = 0,
+    tail = Promise.resolve(),
+    epoch = 0;
+  const controllers = new Map<string, AbortController>();
+  const account = () => services.getAccount();
+  const initialAccount = account();
+  let accountEpoch = initialAccount.epoch;
+  let accountMode = initialAccount.mode;
+  let operationAccount: { epoch: number; mode: typeof accountMode } | undefined;
+  function syncAccount() {
+    const current = account();
+    if (current.epoch !== accountEpoch || current.mode !== accountMode) {
+      accountEpoch = current.epoch;
+      accountMode = current.mode;
+      epoch++;
+      for (const controller of controllers.values()) controller.abort();
+      controllers.clear();
+      state = empty();
+      available = true;
+      try {
+        publish("changed", { revision: 0, accountEpoch });
+      } catch {}
+    }
+  }
+  function operationAuthorized(): boolean {
+    const current = account();
+    const scope = operationAccount;
+    if (
+      !scope ||
+      current.epoch !== scope.epoch ||
+      current.mode !== scope.mode ||
+      current.mode === "signedOut"
+    ) {
+      syncAccount();
+      return false;
+    }
+    return true;
+  }
+  async function load(): Promise<void> {
+    try {
+      if (account().mode === "signedOut") {
+        state = empty();
+        return;
+      }
+      if (account().mode === "account") {
+        const result = await services.loadWorkspace();
+        if (!result.ok) throw new Error();
+        state = result.value ?? empty();
+      } else {
+        const raw = await handle.read();
+        if (raw !== null) {
+          if (Buffer.byteLength(raw, "utf8") > maxBytes) throw new Error();
+          const value: unknown = JSON.parse(raw);
+          if (!isWire({ ok: true, value }, maxBytes)) throw new Error();
+          state = s.workspace.parse(value);
+        } else state = empty();
+      }
+      if (
+        !isWire({ ok: true, value: state }, maxBytes) ||
+        !s.workspace.safeParse(state).success ||
+        !validReferences(state)
+      )
+        throw new Error();
+    } catch {
+      available = false;
+    }
+  }
+  await load();
+  function enqueue<T>(
+    ctx: CommandContext,
+    fn: () => Promise<Result<T>> | Result<T>,
+    allowSignedOut = false,
+  ): Promise<Result<T>> {
+    if (!accepting) return Promise.resolve(fail("STORE_UNAVAILABLE"));
+    if (pending >= 256) return Promise.resolve(fail("BUSY"));
+    pending++;
+    const task = tail.then(async () => {
+      syncAccount();
+      if (!ctx.isAuthorized()) return fail("FORBIDDEN");
+      if (!allowSignedOut && account().mode === "signedOut")
+        return fail("FORBIDDEN");
+      if (!available && !allowSignedOut) return fail("STORE_UNAVAILABLE");
+      try {
+        const startingEpoch = accountEpoch;
+        operationAccount = { epoch: accountEpoch, mode: accountMode };
+        const result = await fn();
+        syncAccount();
+        if (!allowSignedOut && startingEpoch !== accountEpoch)
+          return fail("FORBIDDEN");
+        return result;
+      } catch (e) {
+        const code = e instanceof Error ? e.message : "";
+        return fail(
+          code === "NOT_FOUND" ||
+            code === "CONFLICT" ||
+            code === "INVALID_INPUT" ||
+            code === "LIMIT_EXCEEDED"
+            ? code
+            : "INTERNAL",
+        );
+      } finally {
+        operationAccount = undefined;
+      }
+    });
+    tail = task.then(
+      () => {
+        pending--;
+      },
+      () => {
+        pending--;
+      },
+    );
+    return task;
+  }
+  async function commit(next: Workspace): Promise<Result<null>> {
+    const scope = operationAccount ?? {
+      epoch: accountEpoch,
+      mode: accountMode,
+    };
+    const current = account();
+    if (
+      current.epoch !== scope.epoch ||
+      current.mode !== scope.mode ||
+      scope.mode === "signedOut"
+    ) {
+      syncAccount();
+      return fail("FORBIDDEN");
+    }
+    if (state.revision >= Number.MAX_SAFE_INTEGER)
+      return fail("LIMIT_EXCEEDED");
+    next.revision = state.revision + 1;
+    const normalized: unknown = JSON.parse(JSON.stringify(next));
+    const parsed = s.workspace.safeParse(normalized);
+    if (!parsed.success || !isWire({ ok: true, value: normalized }, maxBytes))
+      return fail("LIMIT_EXCEEDED");
+    next = parsed.data;
+    if (scope.mode === "account") {
+      const saved = await services.saveWorkspace(next, state.revision);
+      if (!saved.ok) return saved;
+    } else if (scope.mode === "device") {
+      try {
+        await handle.replace(JSON.stringify(next));
+      } catch (e) {
+        if (!(e instanceof ResourceWriteError) || e.committed)
+          available = false;
+        return fail("STORE_UNAVAILABLE");
+      }
+    }
+    const after = account();
+    if (after.epoch !== scope.epoch || after.mode !== scope.mode) {
+      syncAccount();
+      return fail("FORBIDDEN");
+    }
+    state = next;
+    try {
+      publish("changed", { revision: state.revision, accountEpoch });
+    } catch {}
+    return ok(null);
+  }
+  type MutationInput = {
+    expectedRevision: number;
+  };
+  function mutate<I extends MutationInput>(
+    fn: (w: Workspace, i: I) => string | null,
+    prior?: (
+      w: Workspace,
+      i: I,
+    ) =>
+      | {
+          id: string | null;
+        }
+      | undefined,
+  ) {
+    return (i: I, c: CommandContext) =>
+      enqueue(c, async () => {
+        const existing = prior?.(state, i);
+        if (existing) return ok({ revision: state.revision, id: existing.id });
+        if (i.expectedRevision !== state.revision) return fail("CONFLICT");
+        const next = structuredClone(state);
+        const id = fn(next, i);
+        const result = await commit(next);
+        return result.ok ? ok({ revision: state.revision, id }) : result;
+      });
+  }
+  const brief = (w: Workspace, projectId: string, value: BriefValue) => {
+    const p = requireValue(w.projects.find((x) => x.id === projectId));
+    const id = randomUUID();
+    const sourceRevisionIds = currentContext(w, projectId).sourceRevisionIds;
+    w.briefs.push({
+      id,
+      projectId,
+      value,
+      sourceRevisionIds,
+      createdAt: now(),
+    });
+    p.briefRevisionId = id;
+    p.updatedAt = now();
+    return id;
+  };
+  const pieceRevision = (w: Workspace, pieceId: string, body: Body) => {
+    const p = requireValue(w.pieces.find((x) => x.id === pieceId));
+    const id = randomUUID();
+    w.pieceRevisions.push({
+      id,
+      pieceId,
+      body,
+      context: currentContext(w, p.projectId),
+      createdAt: now(),
+    });
+    p.revisionId = id;
+    requireValue(w.projects.find(project => project.id === p.projectId)).updatedAt = now();
+    return id;
+  };
+  const createPiece = (
+    w: Workspace,
+    projectId: string,
+    name: string,
+    body: Body,
+  ) => {
+    requireValue(w.projects.find((x) => x.id === projectId)).updatedAt = now();
+    const id = randomUUID(),
+      revisionId = randomUUID();
+    w.pieces.push({ id, projectId, name, revisionId });
+    w.pieceRevisions.push({
+      id: revisionId,
+      pieceId: id,
+      body,
+      context: currentContext(w, projectId),
+      createdAt: now(),
+    });
+    return id;
+  };
+  type DeliveryInput = {
+    projectId: string | null;
+    pieceId: string | null;
+  };
+  function selectDelivery(i: DeliveryInput) {
+    if (i.pieceId) requireValue(state.pieces.find((p) => p.id === i.pieceId));
+    if (i.projectId)
+      requireValue(state.projects.find((p) => p.id === i.projectId));
+    const selected = state.pieces.filter((p) =>
+      i.pieceId ? p.id === i.pieceId : p.projectId === i.projectId,
+    );
+    if (selected.length > 100) throw new Error("LIMIT_EXCEEDED");
+    const pieces: {
+      pieceId: string;
+      revisionId: string;
+      name: string;
+      body: Body;
+      text: string;
+    }[] = [];
+    const excluded: {
+      pieceId: string;
+      name: string;
+      reason: string;
+    }[] = [];
+    for (const p of selected) {
+      if (!ready(state, p.id)) {
+        excluded.push({
+          pieceId: p.id,
+          name: p.name,
+          reason: "Not currently approved or already published",
+        });
+        continue;
+      }
+      const r = requireValue(
+        state.pieceRevisions.find(
+          (x) => x.id === p.revisionId && x.pieceId === p.id,
+        ),
+      );
+      pieces.push({
+        pieceId: p.id,
+        revisionId: r.id,
+        name: p.name,
+        body: structuredClone(r.body),
+        text: r.body.segments.join("\n\n"),
+      });
+    }
+    return { pieces, excluded };
+  }
+  function deliverSelection(
+    i: DeliveryInput,
+    c: CommandContext,
+    method: "copy" | "export",
+  ) {
+    return enqueue(c, async () => {
+      const selection = selectDelivery(i);
+      if (selection.pieces.length === 0)
+        return ok({ cancelled: false, count: 0, excluded: selection.excluded });
+      const text =
+        method === "copy"
+          ? selection.pieces.map((piece) => piece.text).join("\n\n")
+          : JSON.stringify(
+              {
+                pieces: selection.pieces.map((piece) => ({
+                  name: piece.name,
+                  channel: piece.body.channel,
+                  segments: piece.body.segments,
+                  revisionId: piece.revisionId,
+                })),
+              },
+              null,
+              2,
+            );
+      if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+      const delivered = await deliver(method, text);
+      if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+      if (!delivered)
+        return ok({ cancelled: true, count: 0, excluded: selection.excluded });
+      const next = structuredClone(state);
+      next.deliveries.push({
+        id: randomUUID(),
+        pieceIds: selection.pieces.map((p) => p.pieceId),
+        revisionIds: selection.pieces.map((p) => p.revisionId),
+        method,
+        createdAt: now(),
+      });
+      const saved = await commit(next);
+      return saved.ok
+        ? ok({
+            cancelled: false,
+            count: selection.pieces.length,
+            excluded: selection.excluded,
+          })
+        : saved;
+    });
+  }
+  const handlers: ContentHandlers = {
+    readWorkspace: (_i, c) =>
+      enqueue(c, async () => {
+        if (account().mode === "account") {
+          const result = await services.loadWorkspace();
+          if (!result.ok) return result;
+          const candidate = result.value ?? empty();
+          if (
+            !s.workspace.safeParse(candidate).success ||
+            !isWire({ ok: true, value: candidate }, maxBytes) ||
+            !validReferences(candidate)
+          )
+            return fail("STORE_UNAVAILABLE");
+          state = candidate;
+        }
+        return ok(structuredClone(state));
+      }),
+    createProject: mutate((w, i) => {
+      const id = randomUUID(),
+        bid = randomUUID(),
+        at = now();
+      w.projects.push({
+        id,
+        name: i.name,
+        archived: false,
+        sourceIds: [],
+        briefRevisionId: bid,
+        createdAt: at,
+        updatedAt: at,
+      });
+      w.briefs.push({
+        id: bid,
+        projectId: id,
+        value: {
+          ...emptyBrief(),
+          audience: w.brand.audience,
+          tone: w.brand.tone,
+        },
+        sourceRevisionIds: [],
+        createdAt: at,
+      });
+      return id;
+    }),
+    renameProject: mutate((w, i) => {
+      const p = requireValue(w.projects.find((x) => x.id === i.projectId));
+      p.name = i.name;
+      p.updatedAt = now();
+      return p.id;
+    }),
+    archiveProject: mutate((w, i) => {
+      const p = requireValue(w.projects.find((x) => x.id === i.projectId));
+      p.archived = true;
+      p.updatedAt = now();
+      return p.id;
+    }),
+    restoreProject: mutate((w, i) => {
+      const p = requireValue(w.projects.find((x) => x.id === i.projectId));
+      p.archived = false;
+      p.updatedAt = now();
+      return p.id;
+    }),
+    saveBrand: mutate((w, i) => {
+      w.brand = i.value;
+      return null;
+    }),
+    adoptBrand: mutate((w, i) => {
+      const p = requireValue(w.projects.find((x) => x.id === i.projectId));
+      const old = requireValue(
+        w.briefs.find((x) => x.id === p.briefRevisionId),
+      );
+      return brief(w, p.id, {
+        ...old.value,
+        audience: w.brand.audience,
+        tone: w.brand.tone,
+      });
+    }),
+    saveSource: mutate((w, i) => {
+      const id = i.sourceId ?? randomUUID(),
+        rid = randomUUID();
+      if (i.sourceId) {
+        const source = requireValue(w.sources.find((x) => x.id === id));
+        source.revisionId = rid;
+      } else w.sources.push({ id, revisionId: rid });
+      w.sourceRevisions.push({
+        id: rid,
+        sourceId: id,
+        title: i.title,
+        kind: i.kind,
+        text: i.text,
+        reference: i.reference,
+        tags: i.tags,
+        createdAt: now(),
+      });
+      return id;
+    }),
+    restoreSource: mutate((w, i) => {
+      const source = requireValue(w.sources.find((x) => x.id === i.sourceId));
+      const previous = requireValue(
+        w.sourceRevisions.find(
+          (x) => x.id === i.revisionId && x.sourceId === source.id,
+        ),
+      );
+      const id = randomUUID();
+      w.sourceRevisions.push({ ...previous, id, createdAt: now() });
+      source.revisionId = id;
+      return id;
+    }),
+    linkSource: mutate((w, i) => {
+      const p = requireValue(w.projects.find((x) => x.id === i.projectId));
+      requireValue(w.sources.find((x) => x.id === i.sourceId));
+      const had = p.sourceIds.includes(i.sourceId);
+      if (had !== i.linked) {
+        p.sourceIds = i.linked
+          ? [...p.sourceIds, i.sourceId]
+          : p.sourceIds.filter((x) => x !== i.sourceId);
+        const previous = requireValue(
+          w.briefs.find((x) => x.id === p.briefRevisionId),
+        );
+        brief(w, p.id, previous.value);
+      }
+      return p.id;
+    }),
+    saveBrief: mutate((w, i) => {
+      if (
+        i.value.excerpt &&
+        !currentContext(w, i.projectId).sourceRevisionIds.some((id) =>
+          w.sourceRevisions.some(
+            (r) => r.id === id && r.text.includes(i.value.excerpt),
+          ),
+        )
+      )
+        throw new Error("INVALID_INPUT");
+      return brief(w, i.projectId, i.value);
+    }),
+    createPiece: mutate((w, i) =>
+      createPiece(w, i.projectId, i.name, {
+        channel: i.channel,
+        segments: [""],
+      }),
+    ),
+    // Piece saves return the acknowledged revision ID for concurrent editor reconciliation.
+    savePiece: mutate((w, i) => pieceRevision(w, i.pieceId, i.body)),
+    restorePiece: mutate((w, i) => {
+      const revision = requireValue(
+        w.pieceRevisions.find(
+          (x) => x.id === i.revisionId && x.pieceId === i.pieceId,
+        ),
+      );
+      return pieceRevision(w, i.pieceId, revision.body);
+    }),
+    saveReview: mutate((w, i) => {
+      const p = requireValue(w.pieces.find((x) => x.id === i.pieceId));
+      const id = randomUUID();
+      w.reviews.push({
+        id,
+        pieceId: p.id,
+        revisionId: p.revisionId,
+        context: currentContext(w, p.projectId),
+        checks: i.checks,
+        questions: i.questions,
+        notes: i.notes,
+      });
+      return id;
+    }),
+    approvePiece: mutate((w, i) => {
+      const p = requireValue(w.pieces.find((x) => x.id === i.pieceId));
+      const context = currentContext(w, p.projectId);
+      const review = [...w.reviews]
+        .reverse()
+        .find(
+          (r) =>
+            r.pieceId === p.id &&
+            r.revisionId === p.revisionId &&
+            same(r.context, context),
+        );
+      if (
+        !review ||
+        !Object.values(review.checks).every(Boolean) ||
+        review.questions.some((q) => q.blocking && !q.resolved)
+      )
+        throw new Error("CONFLICT");
+      const revision = requireValue(
+        w.pieceRevisions.find(
+          (r) => r.id === p.revisionId && r.pieceId === p.id,
+        ),
+      );
+      if (!validFormat(revision.body)) throw new Error("CONFLICT");
+      const id = randomUUID();
+      w.approvals.push({
+        id,
+        pieceId: p.id,
+        revisionId: p.revisionId,
+        context,
+        reviewId: review.id,
+        approvedBy:
+          account().mode === "account" ? account().email : "Local owner",
+        createdAt: now(),
+      });
+      return id;
+    }),
+    getDelivery: (i, c) => enqueue(c, () => ok(selectDelivery(i))),
+    copyDelivery: (i, c) => deliverSelection(i, c, "copy"),
+    exportDelivery: (i, c) => deliverSelection(i, c, "export"),
+    recordDelivery: mutate((w, i) => {
+      if (i.pieceIds.length !== i.revisionIds.length)
+        throw new Error("INVALID_INPUT");
+      i.pieceIds.forEach((id, n) => {
+        const p = requireValue(w.pieces.find((x) => x.id === id));
+        conflict(p.revisionId !== i.revisionIds[n] || !ready(w, id));
+      });
+      const id = randomUUID();
+      w.deliveries.push({
+        id,
+        pieceIds: i.pieceIds,
+        revisionIds: i.revisionIds,
+        method: i.method,
+        createdAt: now(),
+      });
+      return id;
+    }),
+    recordPublication: mutate((w, i) => {
+      requireValue(w.pieces.find((x) => x.id === i.pieceId));
+      const r = requireValue(
+        w.pieceRevisions.find(
+          (x) => x.id === i.revisionId && x.pieceId === i.pieceId,
+        ),
+      );
+      const id = randomUUID();
+      w.publications.push({
+        id,
+        pieceId: i.pieceId,
+        revisionId: r.id,
+        body: structuredClone(r.body),
+        publishedAt: i.publishedAt,
+        reference: i.reference,
+        notes: i.notes,
+        recordedAt: now(),
+      });
+      return id;
+    }),
+    saveLearning: mutate((w, i) => {
+      requireValue(w.publications.find((x) => x.id === i.value.publicationId));
+      w.learnings = w.learnings.filter(
+        (x) => x.publicationId !== i.value.publicationId,
+      );
+      w.learnings.push(i.value);
+      return i.value.publicationId;
+    }),
+    startAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const project = requireValue(
+          w.projects.find((p) => p.id === input.projectId),
+        );
+        const piece = input.pieceId
+          ? requireValue(
+              w.pieces.find(
+                (p) => p.id === input.pieceId && p.projectId === project.id,
+              ),
+            )
+          : null;
+        const sourceRevisionIds = input.sourceIds.map((id) => {
+          if (!project.sourceIds.includes(id)) throw new Error("INVALID_INPUT");
+          return requireValue(w.sources.find((x) => x.id === id)).revisionId;
+        });
+        if (input.selection) {
+          if (!piece) throw new Error("INVALID_INPUT");
+          const r = requireValue(
+            w.pieceRevisions.find((x) => x.id === piece.revisionId),
+          );
+          const segment = r.body.segments[input.selection.segment];
+          if (
+            segment === undefined ||
+            input.selection.start > input.selection.end ||
+            segment.slice(input.selection.start, input.selection.end) !==
+              input.selection.text
+          )
+            throw new Error("CONFLICT");
+        }
+        const id = randomUUID();
+        w.requests.push({
+          id,
+          retryOf: null,
+          target: {
+            projectId: project.id,
+            pieceId: piece?.id ?? null,
+            revisionId: piece?.revisionId ?? null,
+          },
+          context: currentContext(w, project.id),
+          sourceRevisionIds,
+          includeBrief: input.includeBrief,
+          includeBrand: input.includeBrand,
+          includeHistory: input.includeHistory ?? true,
+          includeReview: input.includeReview ?? true,
+          purpose: input.purpose,
+          prompt: input.prompt,
+          channel: input.channel,
+          selection: input.selection,
+          status: "pending",
+          error: "",
+          createdAt: now(),
+        });
+        w.messages.push({
+          id: randomUUID(),
+          projectId: project.id,
+          requestId: id,
+          role: "user",
+          text: input.prompt,
+          createdAt: now(),
+        });
+        return id;
+      })(i, c);
+      if (result.ok && result.value.id) launch(result.value.id, epoch);
+      return result;
+    },
+    stopAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const r = requireValue(
+          w.requests.find((x) => x.id === input.requestId),
+        );
+        conflict(r.status !== "pending" && r.status !== "running");
+        r.status = "stopped";
+        return r.id;
+      })(i, c);
+      if (result.ok) controllers.get(i.requestId)?.abort();
+      return result;
+    },
+    retryAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const old = requireValue(
+          w.requests.find((x) => x.id === input.requestId),
+        );
+        conflict(old.status !== "failed" && old.status !== "stopped");
+        const p = requireValue(
+          w.projects.find((x) => x.id === old.target.projectId),
+        );
+        const piece = old.target.pieceId
+          ? requireValue(
+              w.pieces.find(
+                (x) => x.id === old.target.pieceId && x.projectId === p.id,
+              ),
+            )
+          : null;
+        const id = randomUUID();
+        w.requests.push({
+          ...old,
+          id,
+          retryOf: old.id,
+          target: {
+            projectId: p.id,
+            pieceId: piece?.id ?? null,
+            revisionId: piece?.revisionId ?? null,
+          },
+          context: currentContext(w, p.id),
+          sourceRevisionIds: old.sourceRevisionIds.map((rid) => {
+            const rev = requireValue(
+              w.sourceRevisions.find((x) => x.id === rid),
+            );
+            conflict(!p.sourceIds.includes(rev.sourceId));
+            return requireValue(w.sources.find((x) => x.id === rev.sourceId))
+              .revisionId;
+          }),
+          status: "pending",
+          error: "",
+          createdAt: now(),
+        });
+        return id;
+      })(i, c);
+      if (result.ok && result.value.id) launch(result.value.id, epoch);
+      return result;
+    },
+    applyProposal: mutate(
+      (w, i) => {
+        const proposal = requireValue(
+          w.proposals.find((x) => x.id === i.proposalId),
+        );
+        if (proposal.status === "applied") return proposal.appliedId;
+        conflict(proposal.status !== "open");
+        const target = proposal.target;
+        conflict(!same(proposal.context, currentContext(w, target.projectId)));
+        const p = target.pieceId
+          ? requireValue(
+              w.pieces.find(
+                (x) =>
+                  x.id === target.pieceId && x.projectId === target.projectId,
+              ),
+            )
+          : null;
+        conflict((p?.revisionId ?? null) !== target.revisionId);
+        const change: Change = i.editedChange ?? proposal.change;
+        const selection = requireValue(
+          w.requests.find((request) => request.id === proposal.requestId),
+        ).selection;
+        if (
+          selection &&
+          (change.kind !== "replaceText" ||
+            change.segment !== selection.segment ||
+            change.start !== selection.start ||
+            change.end !== selection.end ||
+            change.before !== selection.text)
+        )
+          throw new Error("INVALID_INPUT");
+        let id: string | null = null;
+        switch (change.kind) {
+          case "brief":
+            if (
+              change.value.excerpt &&
+              !currentContext(w, target.projectId).sourceRevisionIds.some(
+                (rid) =>
+                  w.sourceRevisions.some(
+                    (r) =>
+                      r.id === rid && r.text.includes(change.value.excerpt),
+                  ),
+              )
+            )
+              throw new Error("INVALID_INPUT");
+            id = brief(w, target.projectId, change.value);
+            break;
+          case "createPiece":
+            id = createPiece(w, target.projectId, change.name, change.body);
+            break;
+          case "piece":
+            if (!p) throw new Error("INVALID_INPUT");
+            pieceRevision(w, p.id, change.body);
+            id = p.id;
+            break;
+          case "replaceText": {
+            if (!p) throw new Error("INVALID_INPUT");
+            const r = requireValue(
+              w.pieceRevisions.find((x) => x.id === p.revisionId),
+            );
+            const segments = [...r.body.segments],
+              segment = segments[change.segment];
+            if (
+              segment === undefined ||
+              change.start > change.end ||
+              segment.slice(change.start, change.end) !== change.before
+            )
+              throw new Error("CONFLICT");
+            segments[change.segment] =
+              segment.slice(0, change.start) +
+              change.after +
+              segment.slice(change.end);
+            pieceRevision(w, p.id, { ...r.body, segments });
+            id = p.id;
+            break;
+          }
+          case "discussion":
+          case "angles":
+            throw new Error("INVALID_INPUT");
+        }
+        proposal.status = "applied";
+        proposal.appliedId = id;
+        proposal.appliedChange = change;
+        return id;
+      },
+      (w, i) => {
+        const proposal = w.proposals.find((p) => p.id === i.proposalId);
+        return proposal?.status === "applied"
+          ? { id: proposal.appliedId }
+          : undefined;
+      },
+    ),
+    dismissProposal: mutate((w, i) => {
+      const p = requireValue(w.proposals.find((x) => x.id === i.proposalId));
+      conflict(p.status !== "open");
+      p.status = "dismissed";
+      return p.id;
+    }),
+    getAccount: (_i, c) => enqueue(c, () => ok(services.getAccount()), true),
+    signIn: (i, c) =>
+      enqueue(
+        c,
+        async () => {
+          const result = await services.signIn(i);
+          syncAccount();
+          if (result.ok && result.value.status === "signedIn") {
+            await load();
+            if (!available) return fail("STORE_UNAVAILABLE");
+          }
+          return result;
+        },
+        true,
+      ),
+    signUp: (i, c) =>
+      enqueue(
+        c,
+        async () => {
+          const result = await services.signUp(i);
+          syncAccount();
+          if (result.ok && result.value.status === "signedIn") {
+            await load();
+            if (!available) return fail("STORE_UNAVAILABLE");
+          }
+          return result;
+        },
+        true,
+      ),
+    signOut: (_i, c) =>
+      enqueue(
+        c,
+        async () => {
+          const result = await services.signOut();
+          syncAccount();
+          return result;
+        },
+        true,
+      ),
+    resetPassword: (i, c) =>
+      enqueue(
+        c,
+        async () => {
+          const result = await services.resetPassword(i);
+          syncAccount();
+          if (result.ok && result.value.status === "signedIn") {
+            await load();
+            if (!available) return fail("STORE_UNAVAILABLE");
+          }
+          return result;
+        },
+        true,
+      ),
+    recoverAccount: (i, c) =>
+      enqueue(c, () => services.recoverAccount(i), true),
+  };
+  const internal: CommandContext = { isAuthorized: () => true };
+  async function markRequestFailed(
+    id: string,
+    runEpoch: number,
+    message: string,
+    reconcile: boolean,
+  ): Promise<void> {
+    const result = await enqueue(internal, async () => {
+      if (epoch !== runEpoch) return fail("FORBIDDEN");
+      if (reconcile && account().mode === "account") {
+        const loaded = await services.loadWorkspace();
+        if (!loaded.ok) return loaded;
+        const candidate = loaded.value ?? empty();
+        if (
+          !s.workspace.safeParse(candidate).success ||
+          !isWire({ ok: true, value: candidate }, maxBytes) ||
+          !validReferences(candidate)
+        )
+          return fail("STORE_UNAVAILABLE");
+        state = candidate;
+      }
+      const request = state.requests.find((item) => item.id === id);
+      if (
+        !request ||
+        (request.status !== "pending" && request.status !== "running")
+      )
+        return ok(null);
+      const next = structuredClone(state);
+      const updated = requireValue(
+        next.requests.find((item) => item.id === id),
+      );
+      updated.status = "failed";
+      updated.error = message;
+      return commit(next);
+    });
+    if (!result.ok && epoch === runEpoch && account().mode !== "signedOut")
+      available = false;
+  }
+  async function launch(id: string, runEpoch: number): Promise<void> {
+    const running = await enqueue(internal, async () => {
+      if (epoch !== runEpoch) return fail("CONFLICT");
+      const request = state.requests.find((x) => x.id === id);
+      if (!request || request.status !== "pending") return fail("CONFLICT");
+      const next = structuredClone(state);
+      requireValue(next.requests.find((x) => x.id === id)).status = "running";
+      const result = await commit(next);
+      return result.ok
+        ? ok({
+            request: structuredClone(
+              requireValue(next.requests.find((x) => x.id === id)),
+            ),
+            snapshot: structuredClone(next),
+          })
+        : result;
+    });
+    if (!running.ok) {
+      if (epoch === runEpoch)
+        await markRequestFailed(
+          id,
+          runEpoch,
+          "Assistance could not start. Try again.",
+          running.error.code === "CONFLICT",
+        );
+      return;
+    }
+    if (
+      epoch !== runEpoch ||
+      account().epoch !== accountEpoch ||
+      state.requests.find((r) => r.id === id)?.status !== "running"
+    )
+      return;
+    const controller = new AbortController();
+    controllers.set(id, controller);
+    try {
+      const generated = await services.generate(
+        running.value.request,
+        running.value.snapshot,
+        controller.signal,
+      );
+      const completed = await enqueue(internal, async () => {
+        if (epoch !== runEpoch) return fail("CONFLICT");
+        const request = state.requests.find((x) => x.id === id);
+        if (!request || request.status !== "running") return fail("CONFLICT");
+        const next = structuredClone(state);
+        requireValue(next.requests.find((x) => x.id === id)).status =
+          "completed";
+        next.proposals.push({
+          id: randomUUID(),
+          requestId: id,
+          target: request.target,
+          context: request.context,
+          change: generated.change,
+          explanation: generated.explanation,
+          status: "open",
+          appliedId: null,
+          createdAt: now(),
+        });
+        next.messages.push({
+          id: randomUUID(),
+          projectId: request.target.projectId,
+          requestId: id,
+          role: "assistant",
+          text: generated.change.kind === "discussion" ? generated.change.text : generated.explanation,
+          createdAt: now(),
+        });
+        return commit(next);
+      });
+      if (!completed.ok && epoch === runEpoch)
+        await markRequestFailed(
+          id,
+          runEpoch,
+          "Assistance could not be saved. Try again.",
+          completed.error.code === "CONFLICT",
+        );
+    } catch (error) {
+      const messages: Record<string, string> = {
+        AI_STOPPED: "Assistance was stopped.",
+        AI_TIMEOUT: "Assistance timed out. Try again.",
+        AI_LIMIT_EXCEEDED:
+          "Assistance reached a usage or size limit. Wait and retry, or use less material.",
+        AI_UNAVAILABLE: "Assistance is unavailable. Try again later.",
+        AI_INVALID_SELECTION: "The selected text changed. Select it again.",
+        AI_GROUNDING_UNCERTAIN:
+          "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      };
+      const safeMessage =
+        error instanceof Error ? messages[error.message] : undefined;
+      await markRequestFailed(
+        id,
+        runEpoch,
+        safeMessage ?? "Assistance failed. Try again.",
+        false,
+      );
+    } finally {
+      controllers.delete(id);
+    }
+  }
+  if (
+    available &&
+    account().mode === "device" &&
+    state.requests.some((r) => r.status === "pending" || r.status === "running")
+  ) {
+    const next = structuredClone(state);
+    for (const r of next.requests)
+      if (r.status === "pending" || r.status === "running") {
+        r.status = "failed";
+        r.error = "Assistance was interrupted";
+      }
+    const interrupted = await commit(next);
+    if (!interrupted.ok) available = false;
+  }
+  return {
+    ...handlers,
+    async dispose() {
+      accepting = false;
+      epoch++;
+      for (const controller of controllers.values()) controller.abort();
+      await tail;
+      services.dispose();
+    },
+  };
+}

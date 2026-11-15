@@ -1,0 +1,110 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [
+    {
+      "purpose": "revise",
+      "prompt": "Make only the selected opening more direct, one short sentence. Preserve the rest exactly.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "We tried writing down the next action."
+      },
+      "explanation": "This replaces only the selected opening and leaves the second sentence unchanged. The new sentence is short and more direct, and it is supported by the source note: \"We tried writing down the next action.\" I did not add any result or benefit because the source also says there were no measured results."
+    },
+    {
+      "purpose": "revise",
+      "prompt": "Propose a different short opening for this selected passage only.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 38,
+        "before": "We tried writing down the next action.",
+        "after": "Try writing down the next action."
+      },
+      "explanation": "This changes only the selected opening. The proposed sentence stays close to the source note about writing down the next action, while shifting it into a short practice to try. I did not add any claim about results or benefits because the source explicitly says there were no measured results, revenue data, percentages, or customer quotations. The second sentence is outside the selection, so this proposal does not change it."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Propose a rewrite of this entire existing piece, keeping its purpose. Replace this piece rather than creating a new piece. Do not use a selected-text replacement.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. One thing they tried was writing down the next action. There are no measured results here, but if you want to try a small experiment, write down one clear next action at the end of a planning meeting."
+          ]
+        }
+      },
+      "explanation": "This rewrite uses the source note’s reported facts: the team asked for clearer next actions at the end of planning meetings, and they tried writing down the next action. The source also says there were no measured results, no revenue data, no percentages, and no customer quotations, so the wording does not claim any outcome or benefit. The final sentence is framed as something a reader could try, which matches the practice-oriented brief without presenting the brief’s interpretation as an established result."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Do the selected notes establish a 40 percent improvement? Explain missing evidence without changing content.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement.\n\nWhat the notes say:\n- The team asked for clearer next actions at the end of planning meetings.\n- They tried writing down the next action.\n- The notes explicitly say there were no measured results, no revenue data, no percentages, and no customer quotations.\n\nWhat is missing to support a 40 percent improvement claim:\n- Any measurement of outcomes before and after the change\n- Any percentage data at all\n- A defined metric for what “improvement” means\n- Evidence connecting the practice to a measured result\n\nSo the strongest supported framing is that this was something the team tried in response to a request for clearer next actions, not that it produced a quantified improvement."
+      },
+      "explanation": "This stays at the discussion level because you asked for an explanation without changing content. The wording is grounded in the notes alone: they report the team’s request, the experiment of writing down the next action, and the explicit absence of measured results, percentages, revenue data, and quotations. Because the source says there were no measured results and no percentages, it does not support a claim of a 40 percent improvement. I avoided adding any unstated outcome or implying that the experiment helped."
+    },
+    {
+      "purpose": "draft",
+      "prompt": "Create a thoughtful LinkedIn post from the selected notes. Do not invent measured outcomes.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "LinkedIn post",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "One small thing from our planning notes:\n\nThe team asked for clearer next actions at the end of planning meetings. We tried writing down the next action.\n\nThat is not a reported result story. We have no measured results, no revenue data, no percentages, and no customer quotations.\n\nBut as a practice to try, ending a planning meeting with one written next action may be a useful way to test whether the conversation feels clearer before anyone moves faster."
+          ]
+        }
+      },
+      "explanation": "This wording stays close to the selected notes. It uses the reported facts that the team asked for clearer next actions at the end of planning meetings, that the team tried writing down the next action, and that there are no measured results, revenue data, percentages, or customer quotations. The final sentence is framed as a possibility to test, not as an outcome that happened, because the notes do not report any measured effect."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "FAIL",
+      "detail": "Live request failed: Assistance timed out. Try again.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-36c99d6a-6235-43b9-8563-2b423bd8961d/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-7a3520ee-86dc-485b-bfa6-21f8027dc76e/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-8586641a-423c-4b67-8c52-a31538661c77/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-3a2bcddb-6233-426c-83da-b881c4b20a53/report.json"
+    }
+  ]
+}

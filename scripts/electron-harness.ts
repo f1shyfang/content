@@ -37,7 +37,9 @@ export interface ElectronSequence {
 export async function runElectron(name:string,scenario:(app:ElectronApplication,page:Page,profile:string)=>Promise<unknown>,executablePath?:string):Promise<Evidence>{
  return runElectronSequence(name,sequence=>scenario(sequence.application,sequence.page,sequence.profile),executablePath);
 }
-export async function runElectronSequence(name:string,scenario:(sequence:ElectronSequence)=>Promise<unknown>,executablePath?:string,options?:{entry?:string}):Promise<Evidence>{
+export async function runElectronSequence(name:string,scenario:(sequence:ElectronSequence)=>Promise<unknown>,executablePath?:string,options?:{entry?:string;timeoutMs?:number}):Promise<Evidence>{
+ const timeoutMs=options?.timeoutMs??90000;
+ if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>300000)throw new Error('Invalid scenario deadline');
  const id=randomUUID();const output=path.resolve('artifacts',`${name.replace(/[^a-zA-Z0-9-]/g,'-')}-${id}`);await mkdir(output,{recursive:true});
  const profile=await mkdtemp(path.join(tmpdir(),'dune-verification-'));
  const stdout:string[]=[],stderr:string[]=[],rendererErrors:string[]=[],consoleMessages:string[]=[];
@@ -81,7 +83,7 @@ export async function runElectronSequence(name:string,scenario:(sequence:Electro
    async restart(){await close();await start();}
   };
   let deadline:ReturnType<typeof setTimeout>|undefined;
-  try{report.assertions=await Promise.race([scenario(sequence),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(new Error('Scenario exceeded 90 second deadline')),90000);})]);}finally{clearTimeout(deadline);}
+  try{report.assertions=await Promise.race([scenario(sequence),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(new Error(`Scenario exceeded ${timeoutMs/1000} second deadline`)),timeoutMs);})]);}finally{clearTimeout(deadline);}
   if(rendererErrors.length)throw new Error('Renderer errors observed');
   await close();status='PASS';detail='Executed real Electron assertions and verified clean process exit for every phase';
  }catch(error){

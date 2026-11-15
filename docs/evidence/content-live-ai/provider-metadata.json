@@ -1,0 +1,293 @@
+[
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 0,
+      "proposals": 0,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "angles"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "angles",
+    "fieldLengths": null,
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 743,
+      "outputTokens": 333
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 2,
+      "proposals": 1,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "createPiece"
+    ],
+    "channel": "linkedin",
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "createPiece",
+    "fieldLengths": null,
+    "segmentLengths": [
+      590
+    ],
+    "usage": {
+      "inputTokens": 1461,
+      "outputTokens": 221
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 0,
+      "proposals": 0,
+      "reviews": 1
+    },
+    "hasSelection": true,
+    "allowedKinds": [
+      "replaceText"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "replaceText",
+    "fieldLengths": null,
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 814,
+      "outputTokens": 115
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 2,
+      "proposals": 1,
+      "reviews": 1
+    },
+    "hasSelection": true,
+    "allowedKinds": [
+      "replaceText"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "replaceText",
+    "fieldLengths": null,
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 1079,
+      "outputTokens": 116
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 4,
+      "proposals": 2,
+      "reviews": 1
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "discussion",
+      "brief",
+      "createPiece",
+      "piece"
+    ],
+    "channel": "linkedin",
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "piece",
+    "fieldLengths": null,
+    "segmentLengths": [
+      83
+    ],
+    "usage": {
+      "inputTokens": 1610,
+      "outputTokens": 96
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 0,
+      "proposals": 0,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "discussion",
+      "brief",
+      "createPiece"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "discussion",
+    "fieldLengths": null,
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 906,
+      "outputTokens": 201
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 2,
+      "proposals": 1,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "discussion",
+      "brief",
+      "createPiece"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "brief",
+    "fieldLengths": {
+      "audience": 12,
+      "purpose": 23,
+      "takeaway": 37,
+      "angle": 20,
+      "tone": 21,
+      "supportingMaterial": 24,
+      "desiredAction": 27,
+      "excerpt": 72,
+      "interpretation": 70,
+      "payoff": 41
+    },
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 1258,
+      "outputTokens": 159
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 4,
+      "proposals": 2,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "discussion",
+      "brief",
+      "createPiece"
+    ],
+    "channel": "x",
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "createPiece",
+    "fieldLengths": null,
+    "segmentLengths": [
+      144,
+      136
+    ],
+    "usage": {
+      "inputTokens": 1624,
+      "outputTokens": 153
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 0,
+      "brief": false,
+      "brand": false,
+      "messages": 0,
+      "proposals": 0,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "discussion",
+      "brief",
+      "createPiece"
+    ],
+    "channel": null,
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "discussion",
+    "fieldLengths": null,
+    "segmentLengths": null,
+    "usage": {
+      "inputTokens": 669,
+      "outputTokens": 177
+    }
+  },
+  {
+    "status": 200,
+    "requestContext": {
+      "sources": 1,
+      "brief": true,
+      "brand": true,
+      "messages": 1,
+      "proposals": 0,
+      "reviews": 0
+    },
+    "hasSelection": false,
+    "allowedKinds": [
+      "createPiece"
+    ],
+    "channel": "linkedin",
+    "errorCode": null,
+    "responseStatus": "completed",
+    "incompleteReason": null,
+    "changeKind": "createPiece",
+    "fieldLengths": null,
+    "segmentLengths": [
+      522
+    ],
+    "usage": {
+      "inputTokens": 810,
+      "outputTokens": 199
+    }
+  }
+]

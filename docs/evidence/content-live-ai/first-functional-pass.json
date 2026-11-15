@@ -1,0 +1,131 @@
+{
+  "model": "gpt-4.1-mini",
+  "samples": [
+    {
+      "purpose": "angles",
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "Clarity before speed",
+            "benefit": "Helps team leaders ensure everyone clearly understands the immediate next step after meetings, potentially improving focus and coordination.",
+            "support": "\"The team asked for clearer next actions at the end of planning meetings.\" and \"We tried writing down the next action.\"",
+            "gaps": "No measured results or data to prove that writing down a next action improves outcomes or speeds up progress."
+          },
+          {
+            "angle": "Encouraging small experiments for process improvement",
+            "benefit": "Promotes a culture of testing simple changes to see what might improve team effectiveness without large upfront investment.",
+            "support": "\"We have no measured results, no revenue data, no percentages and no customer quotations.\" implies starting with hypothesis-driven small tests.",
+            "gaps": "No evidence yet on customer feedback, effectiveness, or impact of the experiment on planning results."
+          },
+          {
+            "angle": "Documenting commitments to enhance accountability",
+            "benefit": "By writing down next actions, teams may increase accountability and follow-through on tasks identified during meetings.",
+            "support": "\"We tried writing down the next action.\" shows an attempt to make commitments explicit.",
+            "gaps": "No data on whether documenting next actions leads to better completion rates or accountability."
+          }
+        ]
+      },
+      "explanation": "The three editorial angles emerge from the main insight that the team wants clearer next actions after planning meetings and the tentative step taken to write these actions down. 'Clarity before speed' focuses on improving understanding and alignment. 'Encouraging small experiments' highlights adopting a mindset of iterative process refinement without requiring immediate results. 'Documenting commitments' addresses how explicit next steps might boost accountability. Each angle is supported by the note excerpts but lacks measured outcomes, customer feedback, or quantitative validation, which should be acknowledged."
+    },
+    {
+      "purpose": "draft",
+      "change": {
+        "kind": "createPiece",
+        "name": "LinkedIn Post on Clear Next Actions in Planning",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Team leaders often struggle with uncertainty right after planning meetings. One simple practice to try: end each meeting by writing down one clear next action. Our team recently asked for clearer next steps and tested this approach. While we don't yet have data on outcomes, this small step could help everyone leave meetings more focused and aligned on what to do next. Consider experimenting with a written next action to see if it improves your team's coordination and follow-through."
+          ]
+        }
+      },
+      "explanation": "The post is grounded in the provided notes: \"The team asked for clearer next actions at the end of planning meetings.\" and \"We tried writing down the next action.\" It presents the practice as a hypothesis without claiming proven results, respecting the stated gap that no measured outcomes or data exist yet to confirm effectiveness. The tone is plain and thoughtful, targeting team leaders as requested."
+    },
+    {
+      "purpose": "targeted",
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "Make planning clearer with one next action."
+      },
+      "explanation": "The original opening 'Long introduction.' was a placeholder not conveying a direct message. The brief's audience and purpose suggest opening with a concise and direct sentence that previews the content. The proposed sentence 'Make planning clearer with one next action.' aligns with the takeaway and purpose, providing a direct introduction without changing the rest of the segment."
+    },
+    {
+      "purpose": "whole-piece-comparison",
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Clarify planning by ending with one clear step.\nThe team asked for clearer next actions at the end of planning meetings."
+          ]
+        }
+      }
+    },
+    {
+      "purpose": "missing-evidence",
+      "change": {
+        "kind": "discussion",
+        "text": "The selected synthetic notes do not establish a 40 percent improvement or any quantitative improvement. They indicate that the team requested clearer next actions at the end of planning meetings and attempted to write down the next action, but explicitly state there are no measured results, no revenue data, no percentages, and no customer quotations to support a specific improvement figure. Therefore, the evidence for a 40 percent improvement is missing. To support such a claim, data showing actual performance metrics before and after implementing written next actions, quantified improvements (such as completion rates or efficiency gains), or customer/participant feedback quantifying benefits would be necessary."
+      },
+      "explanation": "The source excerpt from the synthetic planning notes states: \"We have no measured results, no revenue data, no percentages and no customer quotations,\" indicating that no quantitative evidence exists to support a specific improvement percentage such as 40%. The brief interpretation acknowledges this is a hypothesis rather than a proven result. Thus, the current content lacks the evidence needed to establish or claim a 40 percent improvement, and this gap should be noted to avoid overstating the impact."
+    },
+    {
+      "purpose": "x-thread",
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "Planning meetings often end with vague or unclear next steps. Our team experimented with writing down one clear next action to improve clarity and focus.",
+            "We have no measured results yet, but this simple step sparked better discussions on what comes next. Try writing one next action at your meetings to see if it helps your team too."
+          ]
+        }
+      },
+      "explanation": "The thread includes exactly two short segments under 240 characters each, matching the brief's concise, practical, and warm tone. It uses language from the provided notes without claiming any measured improvements or percentages, aligning with the user's requirement to avoid outcome claims and maintain the excerpt's essence. This meets the purpose of sharing a practice to try and encourages readers to experiment with the approach."
+    },
+    {
+      "purpose": "excluded-context",
+      "change": {
+        "kind": "discussion",
+        "text": "The request asks about the evidence available in the context for the current conversation. Reviewing the conversation history, no concrete factual sources, excerpts, or references have been provided by the user so far. The user has not shared any documents, data, or statements that establish evidence. The conversation context is limited to the user's question about evidence and no additional content or claims that require verification or support. Therefore, there is currently no specific evidential context to draw upon or analyze. Any discussion around \"evidence\" is limited to recognizing its absence in the current conversation and the need for the user to provide sources or claims to evaluate."
+      },
+      "explanation": "The user has requested discussion strictly about evidence in the current context, without changes or use of previous messages. Since no sources or factual content were shared in this session, the only supportable statement is that no evidence has been provided yet in the conversation for the requested topic."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-86bf4532-b810-4d99-97a7-721212e04c46/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-6b0bafbc-3c4e-4ba7-b191-14c96aedda04/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-94e812be-73ba-4151-8d75-f56de3c12758/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-4c87a72a-d73a-4c98-ba2f-cf8eeb108e5e/report.json"
+    }
+  ],
+  "qualityReview": {
+    "status": "FAIL",
+    "finding": "The X sample says the experiment sparked better discussions, an outcome absent from the synthetic source. Functional checks passed, but this sample does not pass grounding acceptance. Provider instructions were tightened before the next run."
+  }
+}

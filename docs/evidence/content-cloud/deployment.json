@@ -1,0 +1,29 @@
+{
+  "project": "tnlaeeyenowarngrzops",
+  "security": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":{\"lints\":[]}}"
+      }
+    ]
+  },
+  "migrations": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"migrations\":[{\"version\":\"20261115133527\",\"name\":\"content_account_workspace\"},{\"version\":\"20261115133742\",\"name\":\"content_account_policy_initplan\"}]}"
+      }
+    ]
+  },
+  "performance": {
+    "lints": []
+  },
+  "configuration": {
+    "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/content-cloud.env",
+    "ignored": true,
+    "mode": "600",
+    "keyType": "publishable"
+  },
+  "recovery": "UNAVAILABLE"
+}

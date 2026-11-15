@@ -1,0 +1,128 @@
+{
+  "recordedAt": "2026-11-15T11:50:06.727723+00:00",
+  "baseCommit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "localVerification": "PASS",
+  "firstReleaseAccepted": false,
+  "releaseAcceptance": "UNAVAILABLE",
+  "checks": [
+    {
+      "command": "npm run generate:check",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "evidence": "build-final.log",
+      "includes": [
+        "architecture boundaries",
+        "four independent compiler programs",
+        "packaging",
+        "bundle audit"
+      ]
+    },
+    {
+      "command": "npx tsc -p tsconfig.tooling.json",
+      "status": "PASS"
+    },
+    {
+      "command": "npx tsc -p tsconfig.main.json",
+      "status": "PASS",
+      "note": "Repeated after additional owner tests"
+    },
+    {
+      "command": "npm test",
+      "status": "PASS",
+      "evidence": "tests-final.log",
+      "generalTests": 97,
+      "preloadTests": 6,
+      "generatorTests": 6
+    },
+    {
+      "command": "npm run arch:test-negative",
+      "status": "PASS",
+      "evidence": "architecture-negative.log",
+      "originalArchitectureFixtures": 189,
+      "storageOwnershipFixtures": 36,
+      "sharedPolicyCases": 173,
+      "sharedBarrelFixtures": 3,
+      "contentCapabilityFixtures": 8
+    },
+    {
+      "command": "npm run test:e2e",
+      "status": "PASS",
+      "evidence": "e2e/report.json",
+      "groups": 6
+    },
+    {
+      "command": "node --import tsx tests/electron/features/content-ui.check.ts",
+      "status": "PASS",
+      "evidence": "manual-ui.json",
+      "note": "Additional visible old/new source inspection assertions"
+    },
+    {
+      "command": "npm run test:scaffold",
+      "status": "PASS",
+      "evidence": "scaffold.json"
+    },
+    {
+      "command": "npm run test:verification-runtime",
+      "status": "PASS",
+      "evidence": "verification-runtime.json"
+    },
+    {
+      "command": "DUNE_NATIVE_TOOLS=/tmp/dune-native/root xvfb-run -a npm run test:package",
+      "status": "PASS",
+      "evidence": "package-report.json"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "liveChecks": [
+    {
+      "name": "Private accounts, recovery, two-user isolation and cross-device return",
+      "status": "UNAVAILABLE",
+      "reason": "User chose to leave cloud unconfigured; no schema deployed."
+    },
+    {
+      "name": "Live AI usefulness, grounding, revisions and chat interchangeability",
+      "status": "UNAVAILABLE",
+      "reason": "No API key created after local credential destination was declined."
+    }
+  ],
+  "milestones": {
+    "1": "Local manual journey PASS; full F01 scope UNAVAILABLE",
+    "2": "UNAVAILABLE live AI",
+    "3": "UNAVAILABLE live chat",
+    "4": "Separately arranged pilot outside this implementation scope"
+  },
+  "package": {
+    "path": "out/release-linux-x64/dune-desktop",
+    "platform": "linux-x64",
+    "asarSha256": "f09b0e0af5a3a5b6980d596a6c39c3d6f2c26a0a53cb478239e7c7740c88a696",
+    "nativeHardenedLaunch": "PASS",
+    "sandboxBypass": false
+  },
+  "sourceManifest": "source-manifest.json",
+  "limits": [
+    "4 MiB workspace and bounded commands",
+    "Memory-only account sessions; sign-in after restart or expiry",
+    "Windows/macOS and signing/notarization not verified"
+  ],
+  "earlierFailures": [
+    {
+      "issue": "Test serialization helper and default Scratchpad route assumption",
+      "resolution": "Test drivers corrected; final E2E PASS."
+    },
+    {
+      "issue": "Shared-desktop native window detection timed out",
+      "resolution": "Final package passed on isolated X display used by CI.",
+      "evidence": "package-release.log"
+    }
+  ]
+}

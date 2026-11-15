@@ -1,0 +1,32 @@
+import type { Workspace } from '../../../shared/schemas/content';
+
+type Context = Workspace['approvals'][number]['context'];
+export function sameContext(left: Context, right: Context): boolean {
+  return left.briefRevisionId === right.briefRevisionId && left.sourceRevisionIds.length === right.sourceRevisionIds.length && left.sourceRevisionIds.every((id, index) => id === right.sourceRevisionIds[index]);
+}
+export function readyPieces(workspace: Workspace) {
+  return workspace.pieces.filter(piece => {
+    const project = workspace.projects.find(item => item.id === piece.projectId);
+    if (!project || project.archived || workspace.publications.some(item => item.pieceId === piece.id && item.revisionId === piece.revisionId)) return false;
+    const sourceRevisionIds = project.sourceIds.map(id => workspace.sources.find(source => source.id === id)?.revisionId);
+    if (sourceRevisionIds.some(id => id === undefined)) return false;
+    const current = { briefRevisionId: project.briefRevisionId, sourceRevisionIds: sourceRevisionIds.filter((id): id is string => id !== undefined) };
+    const latestReview = workspace.reviews.slice().reverse().find(item => item.pieceId === piece.id);
+    return workspace.approvals.some(approval => {
+      if (approval.pieceId !== piece.id || approval.revisionId !== piece.revisionId || !sameContext(approval.context, current)) return false;
+      const review = latestReview?.id === approval.reviewId ? latestReview : undefined;
+      return !!review && review.pieceId === piece.id && review.revisionId === piece.revisionId && sameContext(review.context, current) && Object.values(review.checks).every(Boolean) && !review.questions.some(item => item.blocking && !item.resolved);
+    });
+  });
+}
+export type Draft<T> = { value: T; dirty: boolean; saving: boolean };
+export function editDraft<T>(draft: Draft<T>, value: T): Draft<T> { return { ...draft, value, dirty: true }; }
+export function acknowledgeDraft<T>(draft: Draft<T>, submitted: T): Draft<T> {
+  return { ...draft, saving: false, dirty: JSON.stringify(draft.value) !== JSON.stringify(submitted) };
+}
+export function acceptsSnapshot(currentEpoch: number | null, readEpoch: number, minimumRevision: number, snapshotRevision: number): boolean {
+  return currentEpoch === readEpoch && snapshotRevision >= minimumRevision;
+}
+export function nextEpoch(current: number | null, incoming: number): number | null {
+  return current === null || incoming > current ? incoming : current;
+}

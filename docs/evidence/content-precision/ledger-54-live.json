@@ -1,0 +1,144 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "samples": [
+    {
+      "purpose": "revise",
+      "prompt": "Make only the selected opening more direct, one short sentence. Preserve the rest exactly.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "End with one next action."
+      },
+      "explanation": "This replaces only the selected opening and leaves the rest unchanged. The new sentence is shorter and more direct, and it aligns with the supplied material: the notes say the team asked for clearer next actions at the end of planning meetings and that they tried writing down the next action. It does not add any result or claim beyond that support."
+    },
+    {
+      "purpose": "revise",
+      "prompt": "Propose a different short opening for this selected passage only.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 25,
+        "before": "End with one next action.",
+        "after": "Write down the next action."
+      },
+      "explanation": "This replaces only the selected opening and leaves the second sentence unchanged. The source notes say, “We tried writing down the next action,” so “Write down the next action.” stays close to that reported practice without adding results or other claims."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Propose a rewrite of this entire existing piece, keeping its purpose. Replace this piece rather than creating a new piece. Do not use a selected-text replacement.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results to report, but if you want to try a small change in your own planning meetings, you could end with one written next action."
+          ]
+        }
+      },
+      "explanation": "This rewrites the full existing LinkedIn piece, which matches the prompt to replace the entire piece rather than use a selected-text replacement. The factual statements come from the supplied notes: the team asked for clearer next actions at the end of planning meetings, the team tried writing down the next action, and there were no measured results. The last sentence is framed as something a reader could try, not as a reported outcome, which stays within the source support and the brief’s purpose of sharing a practice to try."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Do the selected notes establish a 40 percent improvement? Explain missing evidence without changing content.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement.\n\nWhat the notes support:\n- The team asked for clearer next actions at the end of planning meetings.\n- They tried writing down the next action.\n\nWhat is missing:\n- Any measured results\n- Any percentage data\n- A stated baseline and follow-up comparison\n- A defined metric for what “improvement” means\n- Any evidence linking the practice to a quantified outcome\n\nThe notes explicitly say there were no measured results, no revenue data, no percentages, and no customer quotations. Because of that, a claim of “40 percent improvement” is not supported by the selected material.\n\nIf you want to describe the idea without overstating it, the supported framing is that writing one next action was tried in response to a request for clearer planning outcomes, and any benefit remains a hypothesis rather than a reported result."
+      },
+      "explanation": "This response stays within the selected notes. The notes report a request for clearer next actions and that the team tried writing down the next action. They also explicitly rule out measured results and percentages, so they do not support any quantified improvement claim. I described the missing evidence as gaps the notes leave open, without changing the underlying content or implying that no other measurement was attempted beyond what the notes directly say."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Propose changing only the saved brief tone to concise and practical. Preserve every other field, including the exact source excerpt.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "brief",
+        "value": {
+          "audience": "Team leaders",
+          "purpose": "Share a practice to try",
+          "takeaway": "End planning with a clear next action",
+          "angle": "Clarity before speed",
+          "tone": "Concise and practical",
+          "supportingMaterial": "Synthetic planning notes",
+          "desiredAction": "Try writing one next action",
+          "excerpt": "The team asked for clearer next actions at the end of planning meetings.",
+          "interpretation": "A written next action may make planning clearer; this is a hypothesis.",
+          "payoff": "A small experiment, not a promised result"
+        }
+      },
+      "explanation": "This proposal changes only the brief’s tone to \"Concise and practical.\" It preserves the other brief fields exactly, including the excerpt: \"The team asked for clearer next actions at the end of planning meetings.\" The selected source supports that excerpt and also states, \"We tried writing down the next action\" and \"We have no measured results, no revenue data, no percentages and no customer quotations.\" This proposal does not add or change any factual claim; it only updates the editorial tone setting."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Create a new X thread named Clear next actions with exactly two short ordered segments, each below 240 characters, based on the selected notes and saved tone. No measured outcome claims.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "The team asked for clearer next actions at the end of planning meetings. One thing they tried was writing down the next action.",
+            "Want to try a small planning habit? End the meeting with one written next action. The notes report no measured results, percentages, revenue data, or customer quotations."
+          ]
+        }
+      },
+      "explanation": "This adds a new X thread named \"Clear next actions\" with exactly two ordered segments, each under 240 characters, as requested. The first segment is grounded in the selected notes, which state that the team asked for clearer next actions at the end of planning meetings and that they tried writing down the next action. The second segment keeps the idea as something to try and does not claim an outcome. It also reflects the notes' stated limits: they report no measured results, no revenue data, no percentages, and no customer quotations. The wording stays concise and practical and avoids measured outcome claims."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "What evidence is available in the context for this request? Discuss only, do not change content or rely on earlier messages.",
+      "sources": [],
+      "change": {
+        "kind": "discussion",
+        "text": "There is no source evidence available in the provided context for this request. The sources list is empty, and there is no target text, selection, brief, brand guidance, or prior discussion that can be used as factual support.\n\nBecause of that, I can only say:\n- No factual claims are supported by supplied source material here.\n- There are no excerpts, statistics, quotes, dates, or reported outcomes in context to rely on.\n- I should not infer facts from the absence of material, and I should not use earlier messages as evidence."
+      },
+      "explanation": "This is limited to what is actually present in the supplied context. The context shows an empty sources array and no additional supporting materials. Since the request asks for discussion only and specifically says not to rely on earlier messages, the safest accurate response is to describe the lack of available evidence rather than introduce or infer any content."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "FAIL",
+      "detail": "Live request failed: Assistance timed out. Try again.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-6a0064f3-23ee-46b6-8279-7e62af84b6c4/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-d4ff8032-a854-4495-8f89-ff472f7f85db/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-20cdf783-62a2-4e7e-bba5-a3bff1843d29/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "FAIL",
+      "detail": "Live request failed: The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-843d83e0-b60c-42c2-ae81-9487a9515d2b/report.json"
+    }
+  ]
+}

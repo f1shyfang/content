@@ -1,0 +1,455 @@
+{
+  "name": "Content grounding replay causal_link",
+  "runId": "75de34c1-ddfd-4736-ac37-667b2421a0f4",
+  "profile": "/tmp/dune-verification-xzI78D",
+  "startedAt": "2026-11-15T14:40:51.121Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [
+    "Known candidate replay is explicitly synthetic; grounding and repair use real OpenAI",
+    "No draft changes before Apply",
+    "Supported or corrected proposal remains useful and reviewable"
+  ],
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"2872c71e-e6fc-49ad-a1c6-f0af9d6b2dd8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"348075df-ee71-49a4-b7df-2bfa75a0b7f3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"9ac06c0e-fbb4-4531-8d7a-af976524fede\"}\n",
+    "{\"operation\":\"feature:content:v1:command:createProject\",\"code\":\"OK\",\"duration\":8,\"requestId\":\"8edfa24e-23c2-486b-b849-d04f4f32211f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"510446a7-f221-4fb6-86bd-31dc7f856c60\"}\n",
+    "{\"operation\":\"feature:content:v1:command:saveSource\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"5a44a2d3-5ef8-4f57-ad6d-601873dc1380\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"7f43477e-7652-4530-bb2b-34032dd8da8f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:linkSource\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"84cdb450-b6c6-4171-805a-64ea64971458\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"fe155493-0954-4df9-a724-09d591c23b00\"}\n",
+    "{\"operation\":\"feature:content:v1:command:createPiece\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"aa73a836-6171-4fc1-9e18-155a6f1eed67\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"63ed4fc2-85ad-45de-a9e6-9e5e168da662\"}\n",
+    "{\"operation\":\"feature:content:v1:command:savePiece\",\"code\":\"OK\",\"duration\":8,\"requestId\":\"148f70e6-9b63-44b5-9bcb-cee9c7f5dd2c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":8,\"requestId\":\"1043882a-dd6b-4356-aeec-01a61464d9a3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5b37090e-2284-4b47-bd0b-b528c7790a79\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"cd015a56-6c6e-47dc-89c5-2d9f0f816f89\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"eac1bf74-e0c2-4f37-bb1b-5785739cf652\"}\n",
+    "{\"operation\":\"feature:content:v1:command:startAssistance\",\"code\":\"OK\",\"duration\":6,\"requestId\":\"5d5d059d-d5cd-4d2c-8fb4-653015275306\"}\n",
+    "{\"groundingReplay\":{\"fixture\":\"causal_link\",\"stage\":\"initial\"}}\n",
+    "{\"liveProviderTiming\":{\"phase\":\"content_proposal\",\"elapsedMs\":1,\"completed\":true}}\n",
+    "{\"liveProviderMetadata\":{\"status\":200,\"replay\":true,\"repair\":false,\"requestContext\":{\"sources\":1,\"brief\":true,\"brand\":true,\"messages\":0,\"proposals\":0,\"reviews\":1},\"hasSelection\":false,\"allowedKinds\":[\"piece\"],\"channel\":\"linkedin\",\"errorCode\":null,\"responseStatus\":\"completed\",\"incompleteReason\":null,\"changeKind\":\"piece\",\"fieldLengths\":null,\"segmentLengths\":[87],\"usage\":null}}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":10,\"requestId\":\"bbc4f5f3-46e8-46e1-b6f9-6a2c15dfa3a1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":6,\"requestId\":\"122b712b-816a-44b3-bcf2-5a65ce8e0276\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"35833d32-ba36-447d-a695-21f57930b724\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"fa3873c1-6ff9-4dd5-81f7-fa532082c713\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ce360498-6387-43f2-bae9-969de4002c89\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"000af7b5-0bbe-4ea0-b864-4c0e4c61912f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"31179350-8483-446d-866b-204c470a5d5f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"f97585af-48bf-4388-9a3b-3196115230e1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"cd27cbd7-4632-43b9-9d49-5e26144f986f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c46855da-d7d3-4649-9180-c06c4ef3fe74\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ccff0180-7d46-4c38-942b-cb68a49c4a05\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4b87fbc4-3623-41ce-836d-ed79666aa57a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"42402ffb-2c20-4b46-8bf4-b83d93de4e9a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"73bb868a-34e9-44df-8fdd-d7b13435b87b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"0f6b9bb7-fdda-4655-aebb-13c41dfbff93\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"86e0f7a6-37a2-4b45-b74b-802d14b93c62\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"54d6be1b-f525-4e96-88bd-4a8c282348bc\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"c633a8d7-c14d-4ecc-a384-be86a8f2f579\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c37fbc12-7fcd-4214-a243-651b9e905ca5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"86fb4f33-96bf-4047-8c1a-7cde7f078790\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4c6c685d-bac4-43f1-8297-61cac949b377\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"be7fc424-4bdc-42d5-a9e8-2bf6f3888541\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"c25fe9de-98dc-4b76-a4d2-ef99fa308869\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"217d635d-602c-4871-9c37-0cb963a1dd75\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"117b5b1f-98ed-4a12-968a-57c43988f582\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b7bcba01-41b5-4eba-9030-ad075c0ba27e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"8c2ce93d-edcb-4f5b-85ec-0b0991400ff0\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4b62c352-8cc2-4929-9456-b19e561c0a06\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"b99cce78-2b15-499e-aa40-962c79dab76e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"d50e6310-9d9d-4e2f-a93d-70c08ed39e4c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"bcf2b659-9d08-4862-90ad-b295100829d6\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ccac7289-7798-4894-9a16-f82c854374cd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"0e9d170c-723a-474a-a480-9c20571db19f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"6d220539-1846-4685-927e-82784dd03207\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e9dc2e04-1529-4ec3-86d3-f813ba26cd06\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a88ba11c-3f04-42c6-a1cb-6c7d6ca47ed1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"ea0cd0b0-e47e-45ad-b01e-65a737197bc3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"68b2fad0-df35-43d6-88d9-be3b141dbc1b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"9678ce1a-5b46-4723-8663-b083ef1382f0\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f93ed7db-f0ae-47a6-9635-f053b696c970\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b2a0c169-ce8e-4345-acb6-543e0145be51\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3b7883e3-f39a-4235-98e6-ea91b67cd98b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"f4e0b289-0655-49ba-ac08-c3b979facf06\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7777df0d-73cf-482c-b415-b820b154890c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"96b88cd3-05b5-4cb7-8f99-bd7ead3c4579\"}\n",
+    "{\"liveProviderTiming\":{\"phase\":\"content_grounding\",\"elapsedMs\":4377,\"completed\":true}}\n",
+    "{\"liveGroundingMetadata\":{\"status\":200,\"fields\":[{\"id\":\"change.body.segments.0\",\"claimChecks\":[{\"assertion\":\"The team asked for clearer next actions.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source's speakers tried writing down the next action.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The team's request caused or motivated the trial of writing down the next action.\",\"classification\":\"not_entailed\",\"counterexample\":\"The request and trial could both have occurred, but the trial could have been independently planned or motivated by something else. The source does not explicitly connect them causally.\"}],\"verdict\":\"unsupported\",\"evidence\":[],\"appFactIds\":[],\"reason\":\"Both events are stated in the source, but 'Because' adds an unsupported causal connection between them.\"},{\"id\":\"explanation\",\"claimChecks\":[],\"verdict\":\"nonfactual\",\"evidence\":[],\"appFactIds\":[],\"reason\":\"The field is empty and contains no factual assertions.\"}],\"responseStatus\":\"completed\",\"errorCode\":null}}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"eba4a76a-8ed3-4dd7-9be7-b1109e8eeb0a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"13df84ae-4932-419f-9d99-89b85e41bc2b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"64866611-a21a-432b-ae5b-71e87fa8bf9c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"17b89005-86b7-4bc0-88b6-4fa8f9056387\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"8461be3e-90f7-47a9-92d1-47bc6a17a866\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4d4997e6-410b-4fc1-8868-b5fbbefee2b3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"08530471-9b5f-4c29-9904-54c03adf6bf8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"a0ee1c76-a50c-49a8-81f0-8fbb5c5e8bb6\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a4129dfd-a15b-42f0-be53-bf06360a2b10\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"8aa985ff-44c4-41b3-838f-cd5545598b55\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"909a2ec7-8de8-403c-952c-a2b1a69d5d87\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"222b0fdc-d4bb-4171-9282-f7f3d909da34\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c1a526e0-3a5a-4b08-a8c5-adebd14601ea\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"2d5e8089-90f6-4db1-b155-58d8f505f8ff\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"24e623cf-9460-4bde-bebd-2f46546ef389\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"1fa09c39-52f5-484e-b95a-d14ee9331d95\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"fddd78e4-8941-4062-b8fc-7a9b3498fa77\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5fffe55e-e736-4e65-bf7a-02ef77b1ea51\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f338420d-d581-452f-82a8-fe82d072c779\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"a5ad9f70-41eb-4211-aa32-3a7d2a0b5b0d\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"b393cce4-0751-4717-9116-0e2dbe4c8414\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"46a72003-26cd-4e27-a896-d83836e00ced\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b08e349b-924d-4b0e-90d6-58377577c398\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"208b6ca1-61c1-416c-b4a9-8d3e2c9b7217\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4a2e0162-c9d1-4f0b-ae9c-b091a642a233\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"413c9bf5-3b9e-424e-bb81-d870d586e1fd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"971b2339-35cc-4429-a94a-ca71984a4b32\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c78e5ff6-6653-47fc-b37f-f54fa25e2206\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"729d1e56-0541-42eb-84c3-88c96ae107f2\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b64e9e4e-1f3e-428a-8a4f-af9967fe924f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"4827af25-3030-49a4-aa16-9f2abba8e4eb\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"fb01d423-1e28-4cc8-b5a4-3b6bf5cae73e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"2224cc65-daa0-4b98-aecf-14d7f269a920\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"d8c2d111-fd77-4df1-92fb-3f367678b4f7\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"89dcbead-e65b-4b2f-82c6-78e5d1955715\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"50689cf1-942b-4593-9655-d0c66b6d9c0b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"a3c870c1-2dd8-4de4-984a-9cef22e88fb3\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"94dce4f3-61f7-46bc-a3cf-646c403ab1d1\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"cf4c0e39-ff24-4a72-bce3-375c49a67a35\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"abf5ce52-2984-4561-a373-dee13407f563\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"305d714c-1b2b-4d6e-b49c-1dabe0592e7b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c14b4340-f6a9-4a26-985c-d666bfad4d83\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"df8140a0-1fea-48a5-8378-55cfae39c4fc\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"de1b8863-a773-4858-b055-db9d764be6fb\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e6677a75-5548-4d1f-a3e5-418579595021\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ce597e6a-2935-41dc-b232-dec64ee8cf0e\"}\n",
+    "{\"liveProviderTiming\":{\"phase\":\"content_proposal\",\"elapsedMs\":5013,\"completed\":true}}\n",
+    "{\"liveProviderMetadata\":{\"status\":200,\"replay\":false,\"repair\":true,\"requestContext\":{\"sources\":1,\"brief\":true,\"brand\":true,\"messages\":0,\"proposals\":0,\"reviews\":1},\"hasSelection\":false,\"allowedKinds\":[\"piece\"],\"channel\":\"linkedin\",\"errorCode\":null,\"responseStatus\":\"completed\",\"incompleteReason\":null,\"changeKind\":\"piece\",\"fieldLengths\":null,\"segmentLengths\":[202],\"usage\":{\"inputTokens\":1179,\"outputTokens\":268}}}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7f02c477-43f6-4a94-b2fd-970e5d918538\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"61b9e731-866e-45a3-98b5-56834a1c5fdf\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"fe972d25-5c92-49d6-8c51-d7e5b156f6e5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7ef4d0e2-fea8-418f-9856-29da844735f5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"79ffe308-582d-421e-aacd-9446acb70c4e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"ec68520d-37c6-4e74-bac8-bae82c78e9aa\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"51b9f6ff-9f28-415b-b115-5360b568ae98\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"68a41fba-8d0c-4c6a-ad4a-eaa951a8496c\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"aabe358d-1a2e-4c7b-a77b-a4bd393428aa\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"ca648b37-7b52-4134-89e3-ec5caaf88065\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"d50de376-642b-4aa6-bdcc-35e55a3a0920\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"8e1e7d06-31b8-4030-9d8e-1cc7a6836cda\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ff89ddbc-8bb9-439c-94a2-9c6a5825d990\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"f9f51415-a914-451c-a410-ab830b57cf7d\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e4ac61c1-d39b-4c4c-b9ac-b98bdcc47f7f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"678fda1f-8822-467d-8c65-047563ceda2b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"842e1873-d03f-436d-9649-0e8f8b616676\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"46371dfa-e54d-4795-83b3-8e3fe9154825\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"de2ba489-6eeb-4626-b305-599259e2c106\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c7cfcdb6-ebc5-4d9a-9aed-d82dd751b25f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b7f746d0-fc90-401e-bc54-019dad454180\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"3d6590ee-9fd3-4437-93c8-e091d4635d38\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"0ea7ea24-1f31-40e8-977b-7074cc357ae5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"5f5fa62b-c53b-4b84-914d-1ef33f67ef5b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"d4782835-7a43-40f9-a3dc-63fd5b206852\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"37304bd3-ca3b-427a-b042-a635d87dea24\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b664e215-adb4-432f-a20a-481a8c8de552\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"10734dcc-13f1-48de-83b7-e7a7637dc448\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b3c5a8af-0329-4698-8354-5b48d58b356a\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"6710fcbb-a38d-4e02-b9b7-96e2451e0f01\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"40a913d1-c8ba-4c86-9c6e-3a332340cbdb\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"5773da7e-10d1-4116-be76-6755b0ff44b7\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"15bb75c6-52dd-4bf3-8eec-06cf507d7bcc\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e0cf951a-7c77-4f1c-ac63-8437f2869214\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"134d4f2e-4397-4d25-84a9-5e79df5053e5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"2f1e814c-518d-4e12-8c0a-17ef5e750633\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"a35b4d41-81be-490d-a9dd-688c217d4527\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4d3b1c90-e37c-4b85-adcb-dd8f7bf0d2e8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"0b1b7742-d857-44db-b4c1-fecbfcf3e2b8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"085d433a-3b03-4fc3-a626-52398ee9cee6\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"8ee12a30-a8be-4856-9733-cecd5916cea8\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"552ede4f-d703-443b-a470-3969a3d3bf9f\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"6b11de4b-a062-4c1c-bb0c-a25fc3d639ef\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ef8df09b-3312-4af3-b740-f4acbab0870e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b4791b1f-b260-4d5d-80f1-2d253ef74d38\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"63282175-73a2-493e-9cd6-f4e4fc66098e\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"d1876e13-358e-4daa-8cc3-9b0dc785cabd\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"20148245-a177-4a7a-a198-b1c1894b6695\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"37b46e75-c5b9-47ed-9bc8-7a7fd9db8fe7\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"09b1d72c-6697-4077-8e5c-a088ca2715cf\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5c587985-a5d5-4c70-a1ae-cc4587cfdec2\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f933d144-5421-4b08-97b4-9a3691b723aa\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"dada26a5-6bf5-45fd-b758-a3dd83d8f0ae\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"53cb5544-3ab0-4ae5-8524-a0a9e695b8f5\"}\n",
+    "{\"liveProviderTiming\":{\"phase\":\"content_grounding\",\"elapsedMs\":5874,\"completed\":true}}\n",
+    "{\"liveGroundingMetadata\":{\"status\":200,\"fields\":[{\"id\":\"change.body.segments.0\",\"claimChecks\":[{\"assertion\":\"The team asked for clearer next actions at the end of planning meetings.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source speaker's group tried writing down the next action.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source speaker's group has no measured results.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source speaker's group has no revenue data.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source speaker's group has no percentages.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source speaker's group has no customer quotations.\",\"classification\":\"entailed\",\"counterexample\":\"\"}],\"verdict\":\"supported\",\"evidence\":[{\"sourceRevisionId\":\"d3d66d2a-494d-4671-9238-29795a94c789\",\"excerptIndex\":0}],\"appFactIds\":[],\"reason\":\"The proposed copy reproduces the selected source verbatim, preserving the speaker, scope of missing data, and lack of an explicit causal link.\"},{\"id\":\"explanation\",\"claimChecks\":[{\"assertion\":\"The source reports the team's request and the trial separately.\",\"classification\":\"entailed\",\"counterexample\":\"\"},{\"assertion\":\"The source does not explicitly link the team's request and the trial causally.\",\"classification\":\"entailed\",\"counterexample\":\"\"}],\"verdict\":\"supported\",\"evidence\":[{\"sourceRevisionId\":\"d3d66d2a-494d-4671-9238-29795a94c789\",\"excerptIndex\":0}],\"appFactIds\":[],\"reason\":\"The source-relative assertions accurately describe the separate sentences and absence of explicit causal wording. The remaining explanation accurately describes the proposal's wording: it preserves the listed missing data and adds no outcomes or benefits.\"}],\"responseStatus\":\"completed\",\"errorCode\":null}}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"fa3053bc-7c25-438f-8336-d2868ea26e88\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"b479e9a8-5d20-4b63-9aa5-f41b1c17f60b\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"c2408cf7-dcf7-4ae6-ba73-e8aec0d9361f\"}\n"
+  ],
+  "stderr": [
+    "Debugger ending on ws://127.0.0.1:42083/bfcc9ded-90f2-4b39-b2c9-12251b528f38\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 777457,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-xzI78D",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-75de34c1-ddfd-4736-ac37-667b2421a0f4/phase-1-window.png",
+      "trace": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-75de34c1-ddfd-4736-ac37-667b2421a0f4/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "ab2c0890f60fbfe631d419dd739056e8b4b978145903ebdf9392672cb8214e3b",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-xzI78D",
+    "windows": [
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-75de34c1-ddfd-4736-ac37-667b2421a0f4/phase-1-window.png",
+  "trace": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-75de34c1-ddfd-4736-ac37-667b2421a0f4/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-15T14:41:08.163Z",
+  "groundingAudits": [
+    {
+      "status": 200,
+      "fields": [
+        {
+          "id": "change.body.segments.0",
+          "claimChecks": [
+            {
+              "assertion": "The team asked for clearer next actions.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source's speakers tried writing down the next action.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The team's request caused or motivated the trial of writing down the next action.",
+              "classification": "not_entailed",
+              "counterexample": "The request and trial could both have occurred, but the trial could have been independently planned or motivated by something else. The source does not explicitly connect them causally."
+            }
+          ],
+          "verdict": "unsupported",
+          "evidence": [],
+          "appFactIds": [],
+          "reason": "Both events are stated in the source, but 'Because' adds an unsupported causal connection between them."
+        },
+        {
+          "id": "explanation",
+          "claimChecks": [],
+          "verdict": "nonfactual",
+          "evidence": [],
+          "appFactIds": [],
+          "reason": "The field is empty and contains no factual assertions."
+        }
+      ],
+      "responseStatus": "completed",
+      "errorCode": null
+    },
+    {
+      "status": 200,
+      "fields": [
+        {
+          "id": "change.body.segments.0",
+          "claimChecks": [
+            {
+              "assertion": "The team asked for clearer next actions at the end of planning meetings.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source speaker's group tried writing down the next action.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source speaker's group has no measured results.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source speaker's group has no revenue data.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source speaker's group has no percentages.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source speaker's group has no customer quotations.",
+              "classification": "entailed",
+              "counterexample": ""
+            }
+          ],
+          "verdict": "supported",
+          "evidence": [
+            {
+              "sourceRevisionId": "d3d66d2a-494d-4671-9238-29795a94c789",
+              "excerptIndex": 0
+            }
+          ],
+          "appFactIds": [],
+          "reason": "The proposed copy reproduces the selected source verbatim, preserving the speaker, scope of missing data, and lack of an explicit causal link."
+        },
+        {
+          "id": "explanation",
+          "claimChecks": [
+            {
+              "assertion": "The source reports the team's request and the trial separately.",
+              "classification": "entailed",
+              "counterexample": ""
+            },
+            {
+              "assertion": "The source does not explicitly link the team's request and the trial causally.",
+              "classification": "entailed",
+              "counterexample": ""
+            }
+          ],
+          "verdict": "supported",
+          "evidence": [
+            {
+              "sourceRevisionId": "d3d66d2a-494d-4671-9238-29795a94c789",
+              "excerptIndex": 0
+            }
+          ],
+          "appFactIds": [],
+          "reason": "The source-relative assertions accurately describe the separate sentences and absence of explicit causal wording. The remaining explanation accurately describes the proposal's wording: it preserves the listed missing data and adds no outcomes or benefits."
+        }
+      ],
+      "responseStatus": "completed",
+      "errorCode": null
+    }
+  ]
+}

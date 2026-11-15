@@ -1,0 +1,8 @@
+{
+  "keyPresent": true,
+  "envFileMode": "600",
+  "envFileIgnored": true,
+  "envFileTracked": false,
+  "environmentFilesPackaged": false,
+  "secretInExecutableAssets": false
+}

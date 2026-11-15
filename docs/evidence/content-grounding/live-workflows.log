@@ -1,0 +1,7 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:ai
+npm notice run node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts
+{"name":"Content live angles and draft","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-angles-and-draft-3eaffcd9-8743-4e3c-a9f0-967a6a37824e/report.json"}
+{"name":"Content live targeted revision and stale work","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-targeted-revision-and-stale-work-303f5dc2-487d-41fb-9085-8f14de850f73/report.json"}
+{"name":"Content live conversation brief and X","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-conversation-brief-and-X-417e007e-2f8d-4114-a719-8f42ad9ea607/report.json"}
+{"name":"Content live stop retry and dismiss","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-live-stop-retry-and-dismiss-2c32532f-ca79-43f8-9bf8-7b1db5872e83/report.json"}

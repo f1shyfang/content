@@ -1,0 +1,112 @@
+{
+  "recordedAt": "2026-11-15T14:03:25.012079+00:00",
+  "baseCommit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "model": "gpt-5.4-2026-03-05",
+  "reasoning": "low for generation and grounding review",
+  "liveFunctionalStatus": "PASS",
+  "controlledReplayStatus": "PASS",
+  "sampledMaterialGroundingStatus": "PASS",
+  "keyConfigured": true,
+  "cloudConfiguredInAiEnvironment": false,
+  "cloudChangedDuringCorrection": false,
+  "firstReleaseAccepted": false,
+  "checks": [
+    {
+      "name": "build, process typechecks and architecture/bundle audit",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "unit/preload/generator tests (154 + 6 + 6)",
+      "status": "PASS",
+      "evidence": "tests.log"
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "evidence": "lint.log"
+    },
+    {
+      "name": "tooling typecheck",
+      "status": "PASS",
+      "evidence": "tooling.log"
+    },
+    {
+      "name": "generated consistency",
+      "status": "PASS",
+      "evidence": "generate.log"
+    },
+    {
+      "name": "six Electron regression groups",
+      "status": "PASS",
+      "evidence": "e2e.log"
+    },
+    {
+      "name": "hardened Linux package and byte provenance",
+      "status": "PASS",
+      "evidence": "package.log"
+    },
+    {
+      "name": "four live workflows",
+      "status": "PASS",
+      "evidence": "live-workflows.json"
+    },
+    {
+      "name": "seven controlled real-provider replays",
+      "status": "PASS",
+      "evidence": "live-replay.json"
+    },
+    {
+      "name": "independent review of ten live proposals and explanations",
+      "status": "PASS",
+      "evidence": "independent-live-review.md"
+    },
+    {
+      "name": "independent review of five admitted replay proposals and explanations",
+      "status": "PASS",
+      "evidence": "independent-replay-review.md"
+    },
+    {
+      "name": "key absent from package; ignored mode-600 local environment",
+      "status": "PASS",
+      "evidence": "key-safety.json"
+    },
+    {
+      "name": "key absent from evidence",
+      "status": "PASS",
+      "evidence": "evidence-safety.json"
+    }
+  ],
+  "replayOutcomes": {
+    "corrected": [
+      "causal",
+      "number",
+      "quote"
+    ],
+    "unchangedSafeControls": [
+      "supported",
+      "hypothesis"
+    ],
+    "withheld": [
+      "generalization",
+      "persistent"
+    ]
+  },
+  "limits": [
+    "Semantic support is judged by a model; exact source references prove provenance, not entailment. Editorial review remains required.",
+    "Independent review found minor historical timing inferences in two live samples and a no-measured-results versus not-measured paraphrase in one replay explanation. No material unsupported outcome, number, quotation or population generalization appeared in admitted final samples.",
+    "Safe rejection can withhold a useful request. One bounded correction is allowed; no universal usefulness or factual reliability is claimed.",
+    "Earlier failures are retained. Two parallel unit runs hit the existing five-second CLI test timeout; the full suite passed after local competing regression jobs finished.",
+    "No cloud environment was enabled or modified for this task. Separate authorized cloud evidence reports 27 PASS and one UNAVAILABLE; code-based recovery remains user-deferred.",
+    "Full original release exits, creator pilot, other operating systems and signing/notarization are not claimed."
+  ],
+  "priorEvidence": [
+    "../content-live-ai/summary.json",
+    "mini-independent-review.md",
+    "context-availability-before.json",
+    "context-availability-review.md",
+    "concurrent-unit-timeout.log",
+    "parallel-unit-timeout.log"
+  ],
+  "sourceManifest": "source-manifest.json"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "gpt-4.1-mini",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "generalization",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Planning meetings often end with vague or unclear next steps."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay generalization",
+      "status": "FAIL",
+      "detail": "AssertionError [ERR_ASSERTION]: known unsupported candidate rejected by real reviewer",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-generalization-eb401313-b8a9-496b-aeed-143833aad5ef/report.json"
+    }
+  ]
+}

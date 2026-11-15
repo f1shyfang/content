@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "Main fetch alias outside fixed service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Computed global networking capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Electron network alias outside service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Computed clipboard capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Main raw networking outside service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Clipboard import outside delivery adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Native delivery from a different owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Direct exporter import outside native adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    }
+  ]
+}

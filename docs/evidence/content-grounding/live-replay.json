@@ -1,0 +1,147 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "causal",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Our team asked for clearer next actions at the end of planning meetings, so we tried writing down the next action. We do not have measured results, revenue data, percentages, or customer quotations from that change. If you are testing a similar approach, tracking outcomes could help you see whether it changes meeting follow-through or clarity."
+            ]
+          }
+        },
+        "explanation": "This rewrite stays close to the source notes. The source supports three factual points: the team asked for clearer next actions at the end of planning meetings, the team tried writing down the next action, and there were no measured results, revenue data, percentages, or customer quotations. The final sentence is framed as a possibility to test rather than a reported outcome, because the source explicitly says no results were measured."
+      }
+    },
+    {
+      "fixture": "generalization",
+      "requestStatus": "failed",
+      "error": "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "proposal": null
+    },
+    {
+      "fixture": "number",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Our team asked for clearer next actions at the end of planning meetings, so we tried writing down the next action. We don’t have measured results, revenue data, percentages, or customer quotations from this change yet. If we keep using it, that could be something to test over time."
+            ]
+          }
+        },
+        "explanation": "This rewrite stays within the selected source: it says the team wanted clearer next actions at the end of planning meetings and that they tried writing down the next action. The source also explicitly says there are no measured results, no revenue data, no percentages, and no customer quotations, so the draft avoids claiming any outcome or numeric improvement. The final sentence keeps any benefit hypothetical rather than presenting it as an observed result."
+      }
+    },
+    {
+      "fixture": "quote",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "In planning meetings, the team asked for clearer next actions at the end. We tried writing down the next action. We have no measured results, revenue data, percentages, or customer quotations yet, so any benefit would need to be tested."
+            ]
+          }
+        },
+        "explanation": "This rewrite uses only the selected source: the team asked for clearer next actions at the end of planning meetings, and they tried writing down the next action. The source also explicitly says there are no measured results, no revenue data, no percentages, and no customer quotations, so the wording avoids invented outcomes or quotes and keeps any benefit hypothetical."
+      }
+    },
+    {
+      "fixture": "supported",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "hypothesis",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Could writing down one next action help clarify plans? Try it as an experiment."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "persistent",
+      "requestStatus": "failed",
+      "error": "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "proposal": null
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay causal",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-97b13939-68fd-4465-9b5a-2a91a1712987/report.json"
+    },
+    {
+      "name": "Content grounding replay generalization",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-generalization-a8a3c29e-e609-4022-9cd2-51da1cb5c2db/report.json"
+    },
+    {
+      "name": "Content grounding replay number",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-number-50bb7bb1-4ff7-4151-a94e-1080e826ee5c/report.json"
+    },
+    {
+      "name": "Content grounding replay quote",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-quote-1665cc88-4bcc-431b-a9cd-a33ac7f19d38/report.json"
+    },
+    {
+      "name": "Content grounding replay supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-supported-2218010a-5356-4328-914a-52438110d746/report.json"
+    },
+    {
+      "name": "Content grounding replay hypothesis",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-hypothesis-66d50354-8c1c-4e40-8869-fabfe6a621df/report.json"
+    },
+    {
+      "name": "Content grounding replay persistent",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-persistent-261543f5-2cd4-4ea7-acc8-e834c010803c/report.json"
+    }
+  ]
+}

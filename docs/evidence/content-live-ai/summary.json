@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-11-15T12:17:27.058060+00:00",
+  "baseCommit": "e6dacdbb7a9e0f64b35efafd13edb78d4f440e51",
+  "keyConfigured": true,
+  "cloudConfigured": false,
+  "liveFunctionalStatus": "PASS",
+  "sampledGroundingStatus": "FAIL",
+  "firstReleaseAccepted": false,
+  "liveAccountAcceptance": "UNAVAILABLE",
+  "checks": [
+    {
+      "name": "build, process typechecks and architecture/bundle audit",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "unit, preload and generator tests",
+      "status": "PASS",
+      "counts": [
+        100,
+        6,
+        6
+      ],
+      "evidence": "unit.log"
+    },
+    {
+      "name": "lint, tooling compiler and generated consistency",
+      "status": "PASS",
+      "evidence": [
+        "lint.log",
+        "tooling.log",
+        "generate.log"
+      ]
+    },
+    {
+      "name": "real Electron regression groups",
+      "status": "PASS",
+      "groups": 6,
+      "evidence": "e2e.log"
+    },
+    {
+      "name": "hardened Linux package",
+      "status": "PASS",
+      "evidence": "package-report.json"
+    },
+    {
+      "name": "live OpenAI UI scenarios",
+      "status": "PASS",
+      "scenarios": 4,
+      "evidence": "live-results.json"
+    },
+    {
+      "name": "key excluded from source control and packaged assets",
+      "status": "PASS",
+      "evidence": "key-safety.json"
+    },
+    {
+      "name": "sampled generated factual grounding",
+      "status": "FAIL",
+      "evidence": "live-results.json",
+      "detail": "Whole-piece replacement asserts Clear next actions make planning more effective without supporting source evidence. Missing-evidence discussion and final X thread handled absent measured results correctly. Functional PASS does not establish factual reliability."
+    }
+  ],
+  "limits": [
+    "Cloud account and cross-device acceptance deferred by user",
+    "Generated prose still requires editorial review; no unconditional grounding claim",
+    "No external creator pilot, Windows/macOS testing, signing or notarization"
+  ],
+  "priorEvidence": "../content-release/summary.json"
+}

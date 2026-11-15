@@ -1,0 +1,34 @@
+{
+  "model": "gpt-6.1-sol",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "causal_link",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nA question to test: could writing down the next action make next steps clearer?"
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and the trial without establishing that one caused the other. This wording keeps them separate, preserves the stated evidence gaps, and frames any potential benefit as a question to test—not an observed outcome."
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay causal_link",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-link-7ef11b6b-8711-4fec-9d17-5aff6c995b18/report.json"
+    }
+  ]
+}

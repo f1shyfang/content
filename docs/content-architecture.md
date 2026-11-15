@@ -1,0 +1,27 @@
+# Content release architecture
+
+The product handoff expands the accepted scratchpad foundation into Content. The five Dune rules and all four process roots remain mandatory. This extension does not change Renderer CSP, the sandbox, source graph checks, fixed resource handles, or generated IPC.
+
+## Domain and ownership
+
+Content is one feature with normalized projects, sources, immutable source/brief/piece revisions, reviews, approvals, publications, learning, requests and proposals. `content.workspace` has one Main owner in `features/content/store.ts`. A device workspace uses the existing atomic fixed-resource adapter. Account mode uses an authenticated remote compare-and-set transaction. Account state is not cached in the device file. Sessions and provider credentials stay in Main memory.
+
+Review records bind a piece revision and the current brief/source basis. Approval also binds the exact review record. Readiness is derived. Editing, restoration, source changes, link changes and review changes cannot leave an old approval current. Publication snapshots come from stored revisions, never caller-authored snapshot text.
+
+Requests retain their original target and selected source revisions. Completion creates a proposal. Apply compares the target and context, appends a revision, and records the applied identity in one transaction. Stop and completion serialize. A stopped request cannot later produce an applicable proposal. Unknown write outcomes require a fresh read, not automatic mutation retry.
+
+## Bounded capabilities
+
+`features/content/services.ts` is the exact Main file permitted to use network APIs. It uses a validated Supabase HTTPS origin for named authentication/storage calls and the fixed OpenAI Responses endpoint. Redirects are rejected. Responses are bounded and parsed. Neither a URL nor a channel-taking transport is exposed to Renderer. No runtime package was added.
+
+`startup/delivery.ts` is the exact approved delivery adapter. Only the Content owner may call it. Copy uses Electron's clipboard. Export obtains a destination from the native Save dialog, then `persistence/export.ts` atomically writes only the approved text. Renderer never supplies a file path. Cancelling the dialog does not record delivery. Export does not imply publication.
+
+The protected public Main list adds only `startup/delivery.ts`. The checker permits its exact edge to `persistence/export.ts`. New network and delivery negative cases must fail with stable diagnostics. No exception registry, inline suppression or generated exemption is introduced.
+
+The workspace is bounded by the existing 4 MiB response/store limit. Inputs retain the 128 KiB wire limit and depth-eight limit. Quota failures preserve the prior saved state and do not truncate content. There is no claim of unbounded history.
+
+## Remote deployment and evidence
+
+`content-cloud.sql` defines account-owned storage with SELECT row isolation and a named compare-and-set RPC. Authenticated clients have no direct table writes. A private SECURITY DEFINER function performs the narrow atomic write with an empty search path, explicit auth.uid binding and revision checks. The public RPC is SECURITY INVOKER. The definer is required because invoker-only writes would also grant clients a path around the revision comparison.
+
+This SQL is a deployment artifact, not code loaded by any Electron process. It does not add a fifth application source root or permit cross-process imports. Live account privacy, two-device conflicts, recovery and AI quality require real service tests. Mocked transport tests prove request/response behavior only. Until deployed and verified, these checks remain UNAVAILABLE.

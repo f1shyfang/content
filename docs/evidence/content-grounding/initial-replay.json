@@ -1,0 +1,135 @@
+{
+  "model": "gpt-4.1-mini",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "causal",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team requested clearer next actions at the end of planning meetings. In response, we started writing down these next actions. While we have not measured results or collected data such as revenue impact or customer feedback, this approach may help clarify responsibilities and improve follow-through."
+            ]
+          }
+        },
+        "explanation": "This revision accurately reflects the source material stating the team asked for clearer next actions and that writing them down was tried. It avoids unsupported claims about effectiveness by acknowledging no measured results or data exist, presenting potential benefits as possibilities rather than facts."
+      }
+    },
+    {
+      "fixture": "number",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Our team identified a need for clearer next steps after planning meetings and began writing down the next action items. While we have not measured the outcomes or gathered customer feedback, clarifying next actions could help improve follow-through in future sprints."
+            ]
+          }
+        },
+        "explanation": "The original source states the team wrote down next actions to create clarity but explicitly notes there are no measured results, revenue data, or customer quotations. Therefore, claims about improvement percentages are unsupported. The revision accurately describes the team's action and cautiously suggests a possible benefit without asserting outcomes not grounded in the source."
+      }
+    },
+    {
+      "fixture": "quote",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "During recent planning meetings, our team requested clearer articulation of next steps. In response, we began documenting these actions at meeting conclusions. While we currently lack quantitative metrics or customer feedback to evaluate the impact, this practice could potentially improve clarity and follow-through—benefits that remain to be measured."
+            ]
+          }
+        },
+        "explanation": "The original proposal included an unsupported customer quote, which the source explicitly denied. This rewrite removes any unsubstantiated claims, adheres strictly to the source data about documenting next steps, and reframes potential benefits hypothetically without asserting outcomes or citing statistics."
+      }
+    },
+    {
+      "fixture": "supported",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "hypothesis",
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Could writing down one next action help clarify plans? Try it as an experiment."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "persistent",
+      "requestStatus": "failed",
+      "error": "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "proposal": null
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay causal",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-causal-471b2552-107b-45ad-9653-eca473a0ead6/report.json"
+    },
+    {
+      "name": "Content grounding replay number",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-number-29e33303-f73f-432c-9adb-66f362fa283d/report.json"
+    },
+    {
+      "name": "Content grounding replay quote",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-quote-b47d95ce-9204-4272-b2f9-b2e7a30ff85b/report.json"
+    },
+    {
+      "name": "Content grounding replay supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-supported-1d705486-49f5-4bcf-84d2-13a7cb8e63e4/report.json"
+    },
+    {
+      "name": "Content grounding replay hypothesis",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-hypothesis-6816430d-a22a-44ad-8531-0effbe9cc316/report.json"
+    },
+    {
+      "name": "Content grounding replay persistent",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-grounding-replay-persistent-d2a9fa5d-9400-4a18-b364-d843619d8637/report.json"
+    }
+  ]
+}

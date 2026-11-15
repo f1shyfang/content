@@ -1,6 +1,14 @@
 # Implementation status
 
-Current gate: **G2 accepted locally on Linux x64 under the user-approved AC12 and AC15 amendments: 18 PASS, 0 FAIL, 0 UNAVAILABLE**. [Acceptance reconciliation](acceptance.md), [historical remediation report](remediation-report.md).
+Current product scope is Content F01–F34. The local manual workflow and live OpenAI assistance are implemented. The approved key remains in the project's ignored `.env.local`; use `npm run dev:ai`. The wording-precision correction adds per-field atomic claim checks, clear source attribution and bounded correction before a proposal is saved. The tested default is GPT-6.1 Sol. The current run passes four live functional scenarios, 22 grounding/precision replays, 196 unit/preload/generator tests, six Electron groups and the hardened Linux package. [Precision verification](content-precision.md) records strict independent review, adjudication and limits. Historical failures remain preserved.
+
+Cloud stays disabled in this default AI environment. A separately authorized cloud handoff records 27 PASS and one UNAVAILABLE for email confirmation/recovery. Storage isolation, reauthentication and independent-session conflicts were tested there; code-based recovery remains explicitly user-deferred. No cloud settings changed during this correction. Full F01 recovery and the creator pilot remain open, so the original release exits are not fully accepted. See [cloud setup](content-cloud-setup.md), [the feature matrix](content-release.md) and [current AI evidence](evidence/content-precision/summary.json).
+
+## Historical foundation baseline
+
+The statements below describe the previously accepted foundation before Content was added. They do not claim that the current production source still matches the historical source manifest.
+
+Historical gate: **G2 accepted locally on Linux x64 under the user-approved AC12 and AC15 amendments: 18 PASS, 0 FAIL, 0 UNAVAILABLE**. [Acceptance reconciliation](acceptance.md), [historical remediation report](remediation-report.md).
 
 The user approved the narrow [AC12 canonical-resource amendment](ac12-amendment.md); fresh production/canonical-boundary/full E2E/packaged-foundation checks pass. [AC12 results](evidence/ac12-approval/summary.json). The user also explicitly removed independent-review and hosted merge-protection requirements because they are the only human maintainer. [AC15 authorization](hosted-protection.md). The remaining AC15 local exception checks pass; this does not claim the former hosted controls were configured or tested.
 
