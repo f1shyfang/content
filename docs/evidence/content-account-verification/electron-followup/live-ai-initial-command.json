@@ -1,0 +1,17 @@
+{
+  "name": "live-ai",
+  "status": "FAIL",
+  "command": [
+    "xvfb-run",
+    "-a",
+    "npm",
+    "run",
+    "test:ai"
+  ],
+  "startedAt": "2026-11-16T08:11:05.146Z",
+  "finishedAt": "2026-11-16T08:14:16.809Z",
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:ai\nnpm notice run node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts\n{\"name\":\"Content live angles and draft\",\"status\":\"FAIL\",\"detail\":\"Live request failed: Assistance timed out. Try again.\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-angles-and-draft-febf7636-0eb0-4cb1-9116-7b6690e976d2/report.json\"}\n{\"name\":\"Content live targeted revision and stale work\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-targeted-revision-and-stale-work-8052909f-09b1-4693-ae9c-f37d42e8f9f3/report.json\"}\n{\"name\":\"Content live conversation brief and X\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-conversation-brief-and-X-c9303b5b-8633-4c9d-8ae4-5af8fbb40d8d/report.json\"}\n{\"name\":\"Content live stop retry and dismiss\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-stop-retry-and-dismiss-54c42184-b9b7-4225-af78-303bcb8a119f/report.json\"}\n",
+  "stderr": ""
+}

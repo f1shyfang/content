@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "syntheticAccountsDeleted": 2,
+  "globalSessionRevocation": "PASS",
+  "remainingSyntheticUsers": 0,
+  "remainingSyntheticSessions": 0,
+  "remainingSyntheticWorkspaces": 0,
+  "privateFixtureRemoved": true,
+  "scope": "Only the two synthetic accounts created for this run; no email sent or Auth/schema/SMTP/billing configuration changed."
+}

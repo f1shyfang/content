@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS",
+  "baseCommit": "66cbecbc4436cccb3d2486191b66c9d821953c4d",
+  "workingTreeFix": true,
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "os": "6.6.87.2-microsoft-standard-WSL2",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "sourceSha256": "7d68ac439d80794a64b6622c7ee232768df557a535d28188819b3f307ec1218c",
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "changes": [
+    "Credential/cursor update failures advance generation, clear the timer and session, advance epoch and notify inside updatePayload, before the serialized operation settles.",
+    "Queued updates from the failed generation return false without calling resource.replace.",
+    "Refresh observes the failed update without duplicating fault-state changes.",
+    "Explicit sign-out can still clear the retained credential after a failed update."
+  ],
+  "regressionBeforeFix": {
+    "status": "FAIL",
+    "expectedRed": true,
+    "command": "npx --no-install vitest run tests/main/content/account-session.test.ts -t 'rejects queued cursor writes'",
+    "exitCode": 1,
+    "detail": "Both before/after-replacement cases failed because the queued cursor write incorrectly returned true."
+  },
+  "verification": {
+    "status": "PASS",
+    "command": "npx --no-install vitest run tests/main/content/account-schedules.test.ts",
+    "exitCode": 0,
+    "properties": {
+      "NoRotatedTokenRollback": "PASS",
+      "NoAuthorityAfterSignOut": "PASS",
+      "DurableSignOut": "PASS",
+      "SingleRefresh": "PASS",
+      "NoOldAccountRestoration": "PASS",
+      "RotationPreservesCursorAndEpoch": "PASS"
+    },
+    "scenarioFamilies": 4,
+    "completedSchedules": 1701,
+    "prefixes": 3102,
+    "maxHistoryDepth": 8,
+    "evidence": "fixed-baseline.json",
+    "checkerSha256": "916438a8fede85304edd2b5bf3121b701287aa988cd7f2ce0e8167450d8771e3",
+    "scopeUnchanged": true,
+    "countExplanation": "Rejecting stale queued updates eliminates their later replacement completions. No scenario or property was removed or weakened."
+  },
+  "mutations": {
+    "status": "PASS",
+    "command": "node .agents/skills/verify-content-account/scripts/check-mutations.mjs",
+    "exitCode": 0,
+    "detected": 7,
+    "restoredBaseline": "PASS and identical to the initial fixed-source report",
+    "evidence": "fixed-mutations.json",
+    "regressionGuard": "keep-generation-after-write-failure reproduces NoRotatedTokenRollback after a replacement acknowledgment fault.",
+    "successfulWriteGuard": "capture-payload-before-queue still requires a rollback with successful writes only."
+  },
+  "validation": [
+    {
+      "command": "npx --no-install vitest run tests/main/content/account-session.test.ts tests/main/content/account-schedules.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "detail": "18 targeted tests."
+    },
+    {
+      "command": "npm test",
+      "status": "PASS",
+      "exitCode": 0,
+      "detail": "231 unit/schedule tests, 6 preload tests and 6 generator tests."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "detail": "Architecture boundary audit (84 source files, 569 edges) and all four independent process/shared compiler programs."
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run generate:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "detail": "Two features; generated artifacts consistent."
+    },
+    {
+      "command": "npx --no-install tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --verbatimModuleSyntax --module ESNext --moduleResolution Bundler --target ES2022 --types node tests/main/content/account-schedules.test.ts tests/main/content/account-session.test.ts",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "sourceReview": "Failure handling runs before the queue tail resolves; generation checks reject old queued updates. Failures belonging to an already replaced account do not invalidate the new generation. No resource, IPC, process-root, wire-schema or dependency changes.",
+  "historicalFailure": "summary.json, baseline.json and mutations.json are preserved from the original discovery; they describe the pre-fix source.",
+  "scope": "Bounded exhaustive generated schedules of the real TypeScript owner, plus temporary-resource regression tests. Not an unbounded proof or whole-application verification.",
+  "notRerun": [
+    "Full Electron workflows",
+    "Real provider and protected keyring acceptance",
+    "Production packaging"
+  ],
+  "nextSkill": "$pstack-maintain-formal-verification-skill"
+}
