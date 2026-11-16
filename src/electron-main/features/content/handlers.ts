@@ -22,6 +22,7 @@ export function createHandlers(store: ContentHandlers): ContentHandlers {
     getDelivery: store.getDelivery,
     copyDelivery: store.copyDelivery,
     exportDelivery: store.exportDelivery,
+    getExportStatus: store.getExportStatus,
     recordDelivery: store.recordDelivery,
     recordPublication: store.recordPublication,
     saveLearning: store.saveLearning,

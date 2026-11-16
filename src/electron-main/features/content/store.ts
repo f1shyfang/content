@@ -156,6 +156,8 @@ export async function createStore(
     epoch = 0;
   const controllers = new Map<string, AbortController>();
   const ownedRequests = new Set<string>();
+  const exports = new Map<string, { selector: DeliveryInput; status: s.ExportStatus }>();
+  let exportActive = false;
   const account = () => services.getAccount();
   const initialAccount = account();
   let accountEpoch = initialAccount.epoch;
@@ -170,6 +172,7 @@ export async function createStore(
       for (const controller of controllers.values()) controller.abort();
       controllers.clear();
       ownedRequests.clear();
+      exports.clear();
       state = empty();
       available = true;
       try {
@@ -225,6 +228,7 @@ export async function createStore(
     ctx: CommandContext,
     fn: () => Promise<Result<T>> | Result<T>,
     allowSignedOut = false,
+    allowUnavailable = false,
   ): Promise<Result<T>> {
     if (!accepting) return Promise.resolve(fail("STORE_UNAVAILABLE"));
     if (pending >= 256) return Promise.resolve(fail("BUSY"));
@@ -234,7 +238,7 @@ export async function createStore(
       if (!ctx.isAuthorized()) return fail("FORBIDDEN");
       if (!allowSignedOut && account().mode === "signedOut")
         return fail("FORBIDDEN");
-      if (!available && !allowSignedOut) return fail("STORE_UNAVAILABLE");
+      if (!available && !allowSignedOut && !allowUnavailable) return fail("STORE_UNAVAILABLE");
       try {
         const startingEpoch = accountEpoch;
         operationAccount = { epoch: accountEpoch, mode: accountMode };
@@ -436,51 +440,61 @@ export async function createStore(
     }
     return { pieces, excluded };
   }
-  function deliverSelection(
-    i: DeliveryInput,
-    c: CommandContext,
-    method: "copy" | "export",
-  ) {
+  function deliverSelection(i: DeliveryInput, c: CommandContext) {
     return enqueue(c, async () => {
       const selection = selectDelivery(i);
       if (selection.pieces.length === 0)
         return ok({ cancelled: false, count: 0, excluded: selection.excluded });
-      const text =
-        method === "copy"
-          ? selection.pieces.map((piece) => piece.text).join("\n\n")
-          : JSON.stringify(
-              {
-                pieces: selection.pieces.map((piece) => ({
-                  name: piece.name,
-                  channel: piece.body.channel,
-                  segments: piece.body.segments,
-                  revisionId: piece.revisionId,
-                })),
-              },
-              null,
-              2,
-            );
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      const delivered = await deliver(method, text);
+      const delivered = await deliver("copy", selection.pieces.map((piece) => piece.text).join("\n\n"));
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      if (!delivered)
-        return ok({ cancelled: true, count: 0, excluded: selection.excluded });
+      if (!delivered) return ok({ cancelled: true, count: 0, excluded: selection.excluded });
       const next = structuredClone(state);
-      next.deliveries.push({
-        id: randomUUID(),
-        pieceIds: selection.pieces.map((p) => p.pieceId),
-        revisionIds: selection.pieces.map((p) => p.revisionId),
-        method,
-        createdAt: now(),
-      });
+      next.deliveries.push({ id: randomUUID(), pieceIds: selection.pieces.map(p => p.pieceId), revisionIds: selection.pieces.map(p => p.revisionId), method: "copy", createdAt: now() });
       const saved = await commit(next);
-      return saved.ok
-        ? ok({
-            cancelled: false,
-            count: selection.pieces.length,
-            excluded: selection.excluded,
-          })
-        : saved;
+      return saved.ok ? ok({ cancelled: false, count: selection.pieces.length, excluded: selection.excluded }) : saved;
+    });
+  }
+  function startExport(i: DeliveryInput & { exportId: string }, c: CommandContext) {
+    return enqueue(c, () => {
+      const selector = { projectId: i.projectId, pieceId: i.pieceId };
+      const prior = exports.get(i.exportId);
+      if (prior) return same(prior.selector, selector) ? ok(prior.status) : fail("CONFLICT");
+      if (exportActive) return fail("BUSY");
+      if (exports.size >= 32) {
+        const oldest = exports.keys().next().value;
+        if (oldest !== undefined) exports.delete(oldest);
+      }
+      const selection = selectDelivery(selector);
+      const job: { selector: DeliveryInput; status: s.ExportStatus } = { selector, status: { status: "pending" } };
+      exports.set(i.exportId, job);
+      if (!selection.pieces.length) {
+        job.status = { status: "completed", receipt: { cancelled: false, count: 0, excluded: selection.excluded } };
+        return ok(job.status);
+      }
+      const scope = { epoch: accountEpoch, mode: accountMode };
+      const text = JSON.stringify({ pieces: selection.pieces.map(piece => ({ name: piece.name, channel: piece.body.channel, segments: piece.body.segments, revisionId: piece.revisionId })) }, null, 2);
+      exportActive = true;
+      let fileSaved = false;
+      void deliver("export", text, async write => {
+        const result = await enqueue(c, async () => {
+          if (accountEpoch !== scope.epoch || accountMode !== scope.mode || !operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+          if (!same(selection, selectDelivery(selector))) return fail("CONFLICT");
+          await write();
+          fileSaved = true;
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const next = structuredClone(state);
+          next.deliveries.push({ id: randomUUID(), pieceIds: selection.pieces.map(p => p.pieceId), revisionIds: selection.pieces.map(p => p.revisionId), method: "export", createdAt: now() });
+          return commit(next);
+        });
+        if (!result.ok) throw new Error(result.error.code);
+      }).then(delivered => {
+        job.status = { status: "completed", receipt: { cancelled: !delivered, count: delivered ? selection.pieces.length : 0, excluded: selection.excluded } };
+      }).catch((error: unknown) => {
+        const code = error instanceof Error ? error.message : "";
+        job.status = { status: "failed", code: code === "FORBIDDEN" || code === "CONFLICT" || code === "STORE_UNAVAILABLE" || code === "BUSY" || code === "LIMIT_EXCEEDED" ? code : "INTERNAL", fileSaved };
+      }).finally(() => { exportActive = false; });
+      return ok(job.status);
     });
   }
   const handlers: ContentHandlers = {
@@ -684,8 +698,12 @@ export async function createStore(
       return id;
     }),
     getDelivery: (i, c) => enqueue(c, () => ok(selectDelivery(i))),
-    copyDelivery: (i, c) => deliverSelection(i, c, "copy"),
-    exportDelivery: (i, c) => deliverSelection(i, c, "export"),
+    copyDelivery: (i, c) => deliverSelection(i, c),
+    exportDelivery: startExport,
+    getExportStatus: (i, c) => enqueue(c, () => {
+      const job = exports.get(i.exportId);
+      return job ? ok(job.status) : fail("NOT_FOUND");
+    }, false, true),
     recordDelivery: mutate((w, i) => {
       if (i.pieceIds.length !== i.revisionIds.length)
         throw new Error("INVALID_INPUT");

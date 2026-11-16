@@ -5,6 +5,7 @@ import path from 'node:path';
 import { runElectronSequence } from '../../../scripts/electron-harness';
 import { scenario as manualUiScenario } from './content-ui.check';
 import { scenario as accountScenario } from './content-account.check';
+import { scenario as exportScenario } from './content-export.check';
 
 const evidence = await runElectronSequence('Content manual release', async sequence => {
   const page = sequence.page;
@@ -55,8 +56,18 @@ const evidence = await runElectronSequence('Content manual release', async seque
   try {
     const destination = path.join(exportedDirectory, 'approved.json');
     await sequence.application.evaluate(({ dialog }, filePath) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath }); }, destination);
-    const exported = await page.evaluate(async id => window.desktop.content.exportDelivery({ projectId: id, pieceId: null }), result.projectId);
-    assert(exported.ok && exported.value.count === 2);
+    const exported = await page.evaluate(async id => {
+      const api = window.desktop.content;
+      const exportId = crypto.randomUUID();
+      let result = await api.exportDelivery({ exportId, projectId: id, pieceId: null });
+      const deadline = Date.now() + 8000;
+      while (result.ok && result.value.status === 'pending' && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        result = await api.getExportStatus({ exportId });
+      }
+      return result;
+    }, result.projectId);
+    assert(exported.ok && exported.value.status === 'completed' && exported.value.receipt.count === 2);
     const bytes = await readFile(destination, 'utf8');
     const saved: { pieces: Array<{ segments: string[] }> } = JSON.parse(bytes);
     assert.equal(saved.pieces.length, 2);
@@ -98,6 +109,6 @@ const evidence = await runElectronSequence('Content manual release', async seque
   assert.equal(await sequence.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'small screen must not horizontally overflow');
   return ['UI project creation and draft editing', 'separate LinkedIn/X approval', 'native exact approved copy and JSON export', 'unfinished outputs excluded', 'edits and context changes remove readiness', 'publication snapshots immutable', 'learning retained', 'archive/restore', 'full process restart recovery', '420px layout without horizontal overflow'];
 });
-const checks = [evidence, await manualUiScenario(), await accountScenario()];
+const checks = [evidence, await manualUiScenario(), await accountScenario(), await exportScenario()];
 for (const check of checks) console.log(JSON.stringify(check));
 process.exitCode = checks.some(check => check.status === 'FAIL') ? 1 : checks.some(check => check.status === 'UNAVAILABLE') ? 2 : 0;

@@ -9,6 +9,7 @@ try{
  for(const file of ['tsconfig.base.json','tsconfig.main.json','tsconfig.preload.json','tsconfig.renderer.json','tsconfig.shared.json','vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts','index.html','forge.config.cjs','package.json'])await fs.copyFile(file,path.join(directory,file));
  await fs.mkdir(path.join(directory,'scripts'),{recursive:true});for(const file of ['boundary-build-plugin.ts','bundle-audit-plugin.ts'])await fs.copyFile(path.join('scripts',file),path.join(directory,'scripts',file));
  const neutralConfig=JSON.parse(await fs.readFile(path.join(directory,'tsconfig.shared.json'),'utf8'));delete neutralConfig.compilerOptions.jsx;await fs.writeFile(path.join(directory,'tsconfig.shared.json'),JSON.stringify(neutralConfig));
+ await fs.mkdir(path.join(directory,'web'),{recursive:true});await fs.cp('web/recovery',path.join(directory,'web/recovery'),{recursive:true});
  await fs.mkdir(path.join(directory,'architecture'));
  await fs.copyFile('architecture/policy.json',path.join(directory,'architecture/policy.json'));await fs.writeFile(path.join(directory,'architecture/exceptions.json'),'[]');
  for(const root of names){await fs.mkdir(path.join(directory,'src',root),{recursive:true});await fs.writeFile(path.join(directory,'src',root,'probe.ts'),"export type Probe={ready:true};export const value=1;\n");}

@@ -46,7 +46,7 @@ PASS means the local implementation has the representative automated evidence li
 | F21 Exact approval | PASS | Reviewer identity, timestamp, exact piece revision, review and context. UI and owner tests. |
 | F22 Review after changes | PASS | Draft, source, brief and review changes remove current readiness. Owner and UI tests. |
 | F23 Ready queue | PASS | Derived current unpublished approvals; archived projects excluded in Main and Renderer. UI and regression test. |
-| F24 Delivery | PASS | Native exact copy and JSON export, individual/package selection, ordered segments, no internal notes. Real Electron/native adapter checks. |
+| F24 Delivery | PASS | Native exact copy and JSON export, individual/package selection, ordered segments, no internal notes. [Delayed-dialog and slow-write verification](content-export.md) preserves eventual success without duplicate exports. |
 | F25 Publication | PASS | Manual selected revision snapshot with date/link/notes. Snapshot survives later edits and restart. |
 | F26 Learning | PASS | Questions, observations, results, interpretation, lesson and experiment retained separately. UI scenario. |
 | F27 Optional chat | PASS | Live panel requests and retained buffers; manual journey remains possible with chat closed. |

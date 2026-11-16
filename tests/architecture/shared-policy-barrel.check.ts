@@ -8,7 +8,7 @@ const root=process.cwd();const stage=await fs.mkdtemp(path.join(os.tmpdir(),'dun
 const output=path.resolve('artifacts',`shared-barrel-${randomUUID()}`);await fs.mkdir(output,{recursive:true});
 const records=[];
 try{
- for(const directory of ['src','scripts','architecture','tests/main','tests/renderer','tests/shared','tests/electron/features']){await fs.mkdir(path.dirname(path.join(stage,directory)),{recursive:true});try{await fs.cp(path.join(root,directory),path.join(stage,directory),{recursive:true,filter:file=>!file.includes('/.run-')&&!file.includes('/.shared-policy-')});}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
+ for(const directory of ['src','scripts','architecture','tests/main','tests/renderer','tests/shared','tests/electron/features','web/recovery']){await fs.mkdir(path.dirname(path.join(stage,directory)),{recursive:true});try{await fs.cp(path.join(root,directory),path.join(stage,directory),{recursive:true,filter:file=>!file.includes('/.run-')&&!file.includes('/.shared-policy-')});}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
  for(const file of ['package.json','tsconfig.base.json','tsconfig.main.json','tsconfig.preload.json','tsconfig.renderer.json','tsconfig.shared.json','vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts','forge.config.cjs','index.html'])await fs.copyFile(path.join(root,file),path.join(stage,file));
  await fs.symlink(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir');
  const helpers=path.join(stage,'src/shared/helpers');await fs.mkdir(helpers,{recursive:true});

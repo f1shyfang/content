@@ -1,0 +1,125 @@
+{
+  "recordedAt": "2026-11-16T04:33:17.967023+00:00",
+  "baseCommit": "55f41c37cc2eb05e44d17b84dac0238738a8a548",
+  "exportRegression": "PASS",
+  "platform": "Linux x64",
+  "productionBuildHash": "5b7649146a20068f12b7f7c6d07fd772cfc57316dc17be11961c0c949e14e3a3",
+  "sourceManifest": "source-manifest.json",
+  "checks": [
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "command": "npm test",
+      "status": "PASS",
+      "count": 216,
+      "breakdown": {
+        "unit": 204,
+        "preload": 6,
+        "generator": 6
+      },
+      "evidence": "tests.log"
+    },
+    {
+      "command": "npx vitest run tests/main/content/feature.test.ts",
+      "status": "PASS",
+      "count": 30,
+      "evidence": "owner.log"
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS",
+      "evidence": "lint.log"
+    },
+    {
+      "command": "npx tsc -p tsconfig.tooling.json",
+      "status": "PASS",
+      "evidence": "tooling.log"
+    },
+    {
+      "command": "npm run generate:check",
+      "status": "PASS",
+      "evidence": "generated.log"
+    },
+    {
+      "command": "xvfb-run -a npm run test:e2e",
+      "status": "PASS",
+      "groups": 6,
+      "evidence": "e2e.json"
+    },
+    {
+      "command": "node --import tsx scripts/arch-test-negative.ts",
+      "status": "PASS",
+      "count": 189,
+      "evidence": "architecture-full.log"
+    },
+    {
+      "command": "node --import tsx tests/architecture/executable-sources.check.ts",
+      "status": "PASS",
+      "count": 20,
+      "evidence": "executable-sources.json"
+    },
+    {
+      "command": "node --import tsx tests/architecture/storage-ownership.check.ts",
+      "status": "PASS",
+      "count": 36,
+      "evidence": "storage-ownership-production.json"
+    },
+    {
+      "command": "node --import tsx tests/architecture/shared-policy.check.ts",
+      "status": "PASS",
+      "count": 173,
+      "nestedBarrelCount": 3,
+      "evidence": "shared-policy.json"
+    },
+    {
+      "command": "node --import tsx tests/architecture/content-boundaries.check.ts",
+      "status": "PASS",
+      "count": 8,
+      "evidence": "content-boundaries.log"
+    },
+    {
+      "command": "xvfb-run -a npm run test:scaffold",
+      "status": "PASS",
+      "evidence": "scaffold.json"
+    },
+    {
+      "command": "DUNE_NATIVE_TOOLS=/tmp/content-export-package-tools/root xvfb-run -a npm run test:package",
+      "status": "PASS",
+      "count": 6,
+      "evidence": "package.log"
+    }
+  ],
+  "exportAssertions": [
+    "Project export stays pending beyond the ten-second transport deadline",
+    "Workspace reads remain responsive while a native dialog is open",
+    "Both export surfaces disable duplicate clicks while pending",
+    "Successful delayed export writes exact public JSON and one delivery record",
+    "Ready export cancellation after eleven seconds writes no file or history",
+    "Failed destination write reports a safe failure without false success or history",
+    "An eleven-second filesystem write causes a status timeout that reconciles to success without duplicate export or history"
+  ],
+  "independentReviewCorrections": [
+    "Keep the export ID and retry status reads after transient transport failures; never retry the start mutation.",
+    "Drain an admitted write and history-commit attempt after sender shutdown.",
+    "Reject export status if the account epoch changes during the read."
+  ],
+  "testScope": "Isolated synthetic device workspaces through the production Electron UI, bridge, owner and filesystem writer. The native destination is substituted; the slow-write case delays only its owned file rename. No live cloud or AI service call was required or rerun.",
+  "architectureFixtureNote": "Disposable fixtures now include the existing web/recovery artifact. No audit rule was relaxed. The long fixture run predates the final private account-epoch guard; final production build audits and the owner regression cover that guard.",
+  "priorAttempts": [
+    "The initial automated baseline launch exited before its first window, so that run did not assert the bug. The preceding real native interaction had shown the timeout followed by a successful file save.",
+    "Architecture checks first exposed omitted recovery-page fixture inputs and an unsafe test cast; both were corrected and rerun.",
+    "Native packaged launch initially lacked host tools; all six package checks later passed with tools extracted into a temporary directory."
+  ],
+  "limits": [
+    "View unmount, account change and process restart do not restore the tracking ID.",
+    "At most 32 operation IDs are retained per account epoch.",
+    "Filesystem output and workspace history are separate commits.",
+    "Windows/macOS and Linux ASAR integrity validation are not claimed."
+  ],
+  "cloudConfigurationChanged": false,
+  "liveAiConfigurationChanged": false,
+  "emailDeliverySetup": "DEFERRED"
+}

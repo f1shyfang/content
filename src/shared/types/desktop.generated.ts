@@ -16,6 +16,7 @@ export type Desktop = {
   "exportDelivery":(input:input<typeof contract0.commands.exportDelivery.input>)=>Promise<Result<output<typeof contract0.commands.exportDelivery.output>>>;
   "getAccount":()=>Promise<Result<output<typeof contract0.commands.getAccount.output>>>;
   "getDelivery":(input:input<typeof contract0.commands.getDelivery.input>)=>Promise<Result<output<typeof contract0.commands.getDelivery.output>>>;
+  "getExportStatus":(input:input<typeof contract0.commands.getExportStatus.input>)=>Promise<Result<output<typeof contract0.commands.getExportStatus.output>>>;
   "linkSource":(input:input<typeof contract0.commands.linkSource.input>)=>Promise<Result<output<typeof contract0.commands.linkSource.output>>>;
   "readWorkspace":()=>Promise<Result<output<typeof contract0.commands.readWorkspace.output>>>;
   "recordDelivery":(input:input<typeof contract0.commands.recordDelivery.input>)=>Promise<Result<output<typeof contract0.commands.recordDelivery.output>>>;

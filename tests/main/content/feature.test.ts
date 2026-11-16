@@ -887,8 +887,9 @@ describe("content owner", () => {
       f.handle,
       () => {},
       f.services,
-      async (method, text) => {
-        output.push({ method, text });
+      async (method, text, performExport) => {
+        if (method === "export") await performExport!(async () => { output.push({ method, text }); });
+        else output.push({ method, text });
         return true;
       },
     );
@@ -928,7 +929,13 @@ describe("content owner", () => {
     );
     value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
     value(await store.copyDelivery({ projectId, pieceId: null }, allowed));
-    value(await store.exportDelivery({ projectId, pieceId: null }, allowed));
+    const exportId = randomUUID();
+    value(await store.exportDelivery({ exportId, projectId, pieceId: null }, allowed));
+    for (;;) {
+      const status = value(await store.getExportStatus({ exportId }, allowed));
+      if (status.status !== "pending") { expect(status.status).toBe("completed"); break; }
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
     expect(output[0]?.text).toBe("First\n\nparagraph\n\nSecond");
     expect(JSON.parse(output[1]!.text)).toEqual({
       pieces: [
@@ -941,6 +948,165 @@ describe("content owner", () => {
       ],
     });
     expect(output[1]?.text).not.toContain("Private notes");
+    await store.dispose();
+  });
+  it("keeps the owner responsive while a dialog is open and deduplicates exports", async () => {
+    const f = fixture();
+    let finish!: (saved: boolean) => void;
+    let writes = 0;
+    const dialog = new Promise<boolean>(resolve => { finish = resolve; });
+    const store = await createStore(f.handle, () => {}, f.services, async (_method, _text, performExport) => {
+      if (!await dialog) return false;
+      await performExport!(async () => { writes++; });
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const exportId = randomUUID();
+    const input = { exportId, projectId, pieceId: null };
+    expect(value(await store.exportDelivery(input, allowed))).toEqual({ status: "pending" });
+    expect(value(await store.exportDelivery(input, allowed))).toEqual({ status: "pending" });
+    expect(code(await store.exportDelivery({ exportId, projectId: null, pieceId }, allowed))).toBe("CONFLICT");
+    expect(code(await store.exportDelivery({ ...input, exportId: randomUUID() }, allowed))).toBe("BUSY");
+    expect(value(await store.readWorkspace(null, allowed)).revision).toBe(5);
+    finish(true);
+    let status = value(await store.getExportStatus({ exportId }, allowed));
+    while (status.status === "pending") {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      status = value(await store.getExportStatus({ exportId }, allowed));
+    }
+    expect(status).toMatchObject({ status: "completed", receipt: { cancelled: false, count: 1 } });
+    expect(writes).toBe(1);
+    expect(value(await store.readWorkspace(null, allowed)).deliveries).toHaveLength(1);
+    await store.dispose();
+  });
+  it.each(["cancel", "error", "changed", "revoked", "disposed"] as const)("handles %s while the export dialog is open", async scenario => {
+    const f = fixture();
+    let finish!: () => void;
+    let writes = 0;
+    let authorized = true;
+    const dialog = new Promise<void>(resolve => { finish = resolve; });
+    const store = await createStore(f.handle, () => {}, f.services, async (_method, _text, performExport) => {
+      await dialog;
+      if (scenario === "cancel") return false;
+      if (scenario === "error") throw new Error("/private/path");
+      await performExport!(async () => { writes++; });
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const exportId = randomUUID();
+    const sender = { isAuthorized: () => authorized };
+    value(await store.exportDelivery({ exportId, projectId, pieceId: null }, sender));
+    if (scenario === "changed") value(await store.savePiece({ expectedRevision: 5, pieceId, body: { channel: "linkedin", segments: ["Edited"] } }, allowed));
+    if (scenario === "revoked") authorized = false;
+    if (scenario === "disposed") await store.dispose();
+    finish();
+    if (scenario === "disposed") {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(writes).toBe(0);
+      return;
+    }
+    let status = value(await store.getExportStatus({ exportId }, allowed));
+    while (status.status === "pending") {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      status = value(await store.getExportStatus({ exportId }, allowed));
+    }
+    if (scenario === "cancel") expect(status).toMatchObject({ status: "completed", receipt: { cancelled: true } });
+    else expect(status).toEqual({ status: "failed", code: scenario === "changed" ? "CONFLICT" : scenario === "revoked" ? "FORBIDDEN" : "INTERNAL", fileSaved: false });
+    expect(writes).toBe(0);
+    expect(value(await store.readWorkspace(null, allowed)).deliveries).toHaveLength(0);
+    await store.dispose();
+  });
+  it("reports a saved file when recording the delivery fails", async () => {
+    const f = fixture();
+    let failWrite = false;
+    const replace = f.handle.replace;
+    f.handle.replace = async text => { if (failWrite) throw new Error("failed"); await replace(text); };
+    let finish!: () => void;
+    const dialog = new Promise<void>(resolve => { finish = resolve; });
+    const store = await createStore(f.handle, () => {}, f.services, async (_method, _text, performExport) => {
+      await dialog;
+      await performExport!(async () => {});
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const exportId = randomUUID();
+    value(await store.exportDelivery({ exportId, projectId, pieceId: null }, allowed));
+    failWrite = true;
+    finish();
+    let status = value(await store.getExportStatus({ exportId }, allowed));
+    while (status.status === "pending") {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      status = value(await store.getExportStatus({ exportId }, allowed));
+    }
+    expect(status).toEqual({ status: "failed", code: "STORE_UNAVAILABLE", fileSaved: true });
+    await store.dispose();
+  });
+  it("drains an accepted export write and records it when its sender closes", async () => {
+    const f = fixture();
+    let release!: () => void;
+    let entered!: () => void;
+    let file = "";
+    let authorized = true;
+    const started = new Promise<void>(resolve => { entered = resolve; });
+    const blocked = new Promise<void>(resolve => { release = resolve; });
+    const store = await createStore(f.handle, () => {}, f.services, async (_method, text, performExport) => {
+      await performExport!(async () => { entered(); await blocked; file = text; });
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    const revisionId = value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Approved text"] } }, allowed)).id!;
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const sender = { isAuthorized: () => authorized };
+    value(await store.exportDelivery({ exportId: randomUUID(), projectId, pieceId: null }, sender));
+    await started;
+    authorized = false;
+    let disposed = false;
+    const closing = store.dispose().then(() => { disposed = true; });
+    await Promise.resolve();
+    expect(disposed).toBe(false);
+    release();
+    await closing;
+    expect(JSON.parse(file)).toEqual({ pieces: [{ name: "Post", channel: "linkedin", segments: ["Approved text"], revisionId }] });
+    const saved = JSON.parse(f.bytes()!);
+    expect(saved.deliveries).toHaveLength(1);
+    expect(saved.deliveries[0]).toMatchObject({ method: "export", pieceIds: [pieceId], revisionIds: [revisionId] });
+  });
+  it("does not record a copy when the delivery adapter returns false", async () => {
+    const f = fixture();
+    const store = await createStore(f.handle, () => {}, f.services, async () => false);
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    expect(value(await store.copyDelivery({ projectId, pieceId: null }, allowed))).toMatchObject({ cancelled: true, count: 0 });
+    expect(value(await store.readWorkspace(null, allowed)).deliveries).toHaveLength(0);
+    await store.dispose();
+  });
+  it("does not return an old export status when the account expires during its read", async () => {
+    const f = fixture();
+    let expire = false;
+    f.services.getAccount = () => ({ epoch: expire ? 1 : 0, configured: false, mode: expire ? "signedOut" : "device", email: "", aiAvailable: false });
+    const store = await createStore(f.handle, () => {}, f.services);
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const exportId = randomUUID();
+    expect(value(await store.exportDelivery({ exportId, projectId, pieceId: null }, allowed)).status).toBe("completed");
+    const expiring = { isAuthorized: () => { queueMicrotask(() => { expire = true; }); return true; } };
+    expect(code(await store.getExportStatus({ exportId }, expiring))).toBe("FORBIDDEN");
     await store.dispose();
   });
   it("never writes account content to device storage when the session expires during export", async () => {
@@ -976,9 +1142,11 @@ describe("content owner", () => {
       f.handle,
       (_event, value) => events.push(value),
       f.services,
-      async () => {
+      async (_method, _text, performExport) => {
         entered();
-        return pending;
+        if (!await pending) return false;
+        await performExport!(async () => {});
+        return true;
       },
     );
     const projectId = value(
@@ -1021,15 +1189,16 @@ describe("content owner", () => {
       ),
     );
     value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const exportId = randomUUID();
     const exporting = store.exportDelivery(
-      { projectId, pieceId: null },
+      { exportId, projectId, pieceId: null },
       allowed,
     );
     await started;
+    expect(value(await exporting).status).toBe("pending");
     mode = "signedOut";
     sessionEpoch++;
     finish(true);
-    expect(code(await exporting)).toBe("FORBIDDEN");
     expect(f.bytes()).toBeNull();
     expect(code(await store.readWorkspace(null, allowed))).toBe("FORBIDDEN");
     expect(events.at(-1)).toEqual({ revision: 0, accountEpoch: sessionEpoch });

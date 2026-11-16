@@ -7,6 +7,8 @@ const directory = await fs.mkdtemp(path.join(root, '.content-boundary-'));
 const results: { name: string; status: 'PASS'; diagnostic: string }[] = [];
 try {
   for (const name of ['src', 'scripts', 'architecture', 'tests']) await fs.cp(name, path.join(directory, name), { recursive: true });
+  await fs.mkdir(path.join(directory, 'web'), { recursive: true });
+  await fs.cp('web/recovery', path.join(directory, 'web/recovery'), { recursive: true });
   for (const name of await fs.readdir(root)) if (/^(tsconfig.*\.json|vite.*\.ts|package\.json|eslint\.config\.mjs|forge\.config\.cjs|index\.html)$/.test(name)) await fs.copyFile(name, path.join(directory, name));
   const initial = await audit(directory, { cruiser: false });
   assert.deepEqual(initial.diagnostics, [], 'approved Content adapters must pass');

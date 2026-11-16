@@ -25,4 +25,18 @@ describe('Content public contract', () => {
     expect(isWire({ expectedRevision: Infinity })).toBe(false);
     expect(contract.commands.approvePiece.input.safeParse({ expectedRevision: '0', pieceId: id }).success).toBe(false);
   });
+  it('bounds export operations to named IDs and safe status values', () => {
+    const start = contract.commands.exportDelivery.input;
+    expect(start.safeParse({ exportId: id, projectId: id, pieceId: null }).success).toBe(true);
+    expect(start.safeParse({ projectId: id, pieceId: null }).success).toBe(false);
+    expect(start.safeParse({ exportId: id, projectId: id, pieceId: id }).success).toBe(false);
+    expect(start.safeParse({ exportId: id, projectId: null, pieceId: null }).success).toBe(false);
+    expect(start.safeParse({ exportId: id, projectId: id, pieceId: null, path: '/tmp/export.json' }).success).toBe(false);
+    expect(contract.commands.getExportStatus.input.safeParse({ exportId: 'invalid' }).success).toBe(false);
+    const status = contract.commands.getExportStatus.output;
+    expect(status.safeParse({ status: 'pending' }).success).toBe(true);
+    expect(status.safeParse({ status: 'failed', code: 'INTERNAL', fileSaved: true }).success).toBe(true);
+    expect(status.safeParse({ status: 'failed', code: 'ENOENT', fileSaved: false }).success).toBe(false);
+    expect(status.safeParse({ status: 'pending', path: '/tmp/export.json' }).success).toBe(false);
+  });
 });

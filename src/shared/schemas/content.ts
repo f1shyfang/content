@@ -77,3 +77,11 @@ export const emailInput = z.strictObject({ email: z.string().email().max(320) })
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
 
 export const deliveryReceipt = z.strictObject({ cancelled: z.boolean(), count: revision, excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
+export const exportInput = z.strictObject({ exportId: id, projectId: z.nullable(id), pieceId: z.nullable(id) }).refine(value => (value.projectId === null) !== (value.pieceId === null));
+export const exportStatusInput = z.strictObject({ exportId: id });
+export const exportStatus = z.discriminatedUnion('status', [
+  z.strictObject({ status: z.literal('pending') }),
+  z.strictObject({ status: z.literal('completed'), receipt: deliveryReceipt }),
+  z.strictObject({ status: z.literal('failed'), code: z.enum(['FORBIDDEN', 'CONFLICT', 'INTERNAL', 'STORE_UNAVAILABLE', 'BUSY', 'LIMIT_EXCEEDED']), fileSaved: z.boolean() })
+]);
+export type ExportStatus = z.infer<typeof exportStatus>;

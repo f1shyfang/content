@@ -9,7 +9,7 @@ import {generate} from '../../scripts/generate';
 const root=await fs.mkdtemp(path.join(os.tmpdir(),'dune-scaffold-electron-'));
 const output=path.resolve('artifacts',`generator-electron-${randomUUID()}`);await fs.mkdir(output,{recursive:true});
 try{
- for(const directory of ['src','architecture','references','tests','scripts','.git']){await fs.mkdir(path.dirname(path.join(root,directory)),{recursive:true});try{await fs.cp(directory,path.join(root,directory),{recursive:true});}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
+ for(const directory of ['src','architecture','references','tests','scripts','.git','web/recovery']){await fs.mkdir(path.dirname(path.join(root,directory)),{recursive:true});try{await fs.cp(directory,path.join(root,directory),{recursive:true});}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
  for(const config of ['package.json','package-lock.json','tsconfig.base.json','tsconfig.shared.json','tsconfig.main.json','tsconfig.preload.json','tsconfig.renderer.json','forge.config.cjs','vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts','index.html','eslint.config.mjs'])try{await fs.copyFile(config,path.join(root,config));}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
  await fs.symlink(path.resolve('node_modules'),path.join(root,'node_modules'),'dir');
  const baseline=new Map<string,Buffer>();for(const file of ['src/electron-renderer/App.tsx','src/electron-main/startup/bootstrap.ts','src/electron-preload/bridge.ts','package.json','forge.config.cjs'])baseline.set(file,await fs.readFile(path.join(root,file)));

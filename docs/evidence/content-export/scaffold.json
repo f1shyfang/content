@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "features": [
+    "unknown-reference",
+    "zeta-reference"
+  ],
+  "assertions": [
+    "both feature sets compile in four independent programs",
+    "all hand-maintained composition files unchanged",
+    "both status methods cross actual sandboxed Electron bridge",
+    "both visible status UIs ready"
+  ],
+  "fixture": "/tmp/dune-scaffold-electron-Og3XSE"
+}

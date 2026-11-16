@@ -21,6 +21,7 @@ async function checkCurrent(){
 }
 try{
  for(const name of ['src','scripts','architecture','tests'])await fs.cp(name,path.join(directory,name),{recursive:true,filter:file=>!path.relative(root,file).split(path.sep).some(part=>part.startsWith('.')||part==='node_modules')});
+ await fs.mkdir(path.join(directory,'web'),{recursive:true});await fs.cp('web/recovery',path.join(directory,'web/recovery'),{recursive:true});
  for(const name of await fs.readdir(root))if(/^(tsconfig.*\.json|vite.*\.ts|package\.json|eslint\.config\.mjs|forge\.config\.cjs|index\.html)$/.test(name))await fs.copyFile(name,path.join(directory,name));
  const base=await fs.readFile(path.join(directory,main),'utf8'),baseOwner=await fs.readFile(path.join(directory,owner),'utf8'),generated=await fs.readFile(path.join(directory,composition),'utf8');
  if(process.argv.includes('--baseline')){

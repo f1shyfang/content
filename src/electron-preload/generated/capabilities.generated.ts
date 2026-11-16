@@ -15,6 +15,7 @@ export const desktop = {
   "exportDelivery":(input: import('zod').input<typeof contract0.commands.exportDelivery.input>)=>invoke("feature:content:v1:command:exportDelivery",contract0.commands["exportDelivery"].input,contract0.commands["exportDelivery"].output,input),
   "getAccount":()=>invoke("feature:content:v1:command:getAccount",contract0.commands["getAccount"].input,contract0.commands["getAccount"].output,null),
   "getDelivery":(input: import('zod').input<typeof contract0.commands.getDelivery.input>)=>invoke("feature:content:v1:command:getDelivery",contract0.commands["getDelivery"].input,contract0.commands["getDelivery"].output,input),
+  "getExportStatus":(input: import('zod').input<typeof contract0.commands.getExportStatus.input>)=>invoke("feature:content:v1:command:getExportStatus",contract0.commands["getExportStatus"].input,contract0.commands["getExportStatus"].output,input),
   "linkSource":(input: import('zod').input<typeof contract0.commands.linkSource.input>)=>invoke("feature:content:v1:command:linkSource",contract0.commands["linkSource"].input,contract0.commands["linkSource"].output,input),
   "readWorkspace":()=>invoke("feature:content:v1:command:readWorkspace",contract0.commands["readWorkspace"].input,contract0.commands["readWorkspace"].output,null),
   "recordDelivery":(input: import('zod').input<typeof contract0.commands.recordDelivery.input>)=>invoke("feature:content:v1:command:recordDelivery",contract0.commands["recordDelivery"].input,contract0.commands["recordDelivery"].output,input),
