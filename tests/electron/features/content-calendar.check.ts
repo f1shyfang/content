@@ -180,6 +180,8 @@ export async function scenario() {
     await proposal.getByLabel(/Publication date in America\/New_York/).fill('2026-11-20');
     await proposal.getByRole('button', { name: 'Apply', exact: true }).click();
     await saved(value => latest(value, threadId)?.details.date === '2026-11-20', 'edited proposal');
+    await proposal.getByText('Status: applied', { exact: true }).waitFor();
+    assert.equal(await proposal.getByLabel(/Publication date in America\/New_York/).count(), 0, 'applied proposal displays recorded values without editable local drafts');
     await field('Display time zone').fill('Pacific/Kiritimati');
     await field('Question or request').fill('Move to 2026-11-22');
     await button('Ask calendar').click();
