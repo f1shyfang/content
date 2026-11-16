@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "tests/architecture/content-boundaries.check.ts"
+  ],
+  "cwd": "/home/micha/.codex/worktrees/ccd2/content",
+  "startedAt": "2026-11-16T10:05:19.539731+00:00",
+  "fixturesBefore": [],
+  "pid": 35585,
+  "processStartTicks": "233221",
+  "exitCode": 0,
+  "finishedAt": "2026-11-16T10:11:09.518429+00:00",
+  "fixturesAfter": [],
+  "childExited": true
+}

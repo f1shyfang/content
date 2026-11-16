@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "pass": 435,
+  "fail": 0,
+  "unavailable": 0,
+  "previouslyCompleted": 421,
+  "completedInFollowup": 14,
+  "subsets": [
+    {
+      "name": "Process/root/config/API production-checker cases",
+      "status": "PASS",
+      "count": 189,
+      "evidence": "architecture-negative-report.json",
+      "execution": "retained completed subsystem from original run"
+    },
+    {
+      "name": "Executable admission cases",
+      "status": "PASS",
+      "count": 20,
+      "evidence": "executable-admission-report.json",
+      "execution": "retained completed subsystem from original run"
+    },
+    {
+      "name": "Storage ownership cases",
+      "status": "PASS",
+      "count": 36,
+      "evidence": "storage-ownership-report.json",
+      "execution": "retained completed subsystem from original run"
+    },
+    {
+      "name": "Shared purity and feature policy cases",
+      "status": "PASS",
+      "count": 173,
+      "evidence": "shared-policy-report.json",
+      "execution": "retained completed subsystem from original run"
+    },
+    {
+      "name": "Shared-barrel cases",
+      "status": "PASS",
+      "count": 3,
+      "evidence": "shared-barrel-report.json",
+      "execution": "retained completed subsystem from original run"
+    },
+    {
+      "name": "Content capability cases",
+      "status": "PASS",
+      "count": 14,
+      "evidence": "content-boundaries-report.json",
+      "execution": "resumed follow-up"
+    }
+  ],
+  "method": "Complete subsystem reports reconciled after interruption. The original aggregate command did not finish; its final constituent was rerun separately with unchanged test/checker source.",
+  "originalInterruption": "architecture-interruption.json",
+  "resumedCommand": "content-boundaries-command.json",
+  "cleanup": "cleanup.json"
+}

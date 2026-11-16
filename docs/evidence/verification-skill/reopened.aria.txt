@@ -1,0 +1,59 @@
+- main:
+  - strong: Content
+  - navigation "Installed features":
+    - link "Content":
+      - /url: "#/content"
+    - link "Scratchpad":
+      - /url: "#/scratchpad"
+  - complementary:
+    - text: C
+    - strong: Content
+    - paragraph: Workspace
+    - button "Projects"
+    - button "Sources"
+    - button "Ready to share"
+    - button "Brand & account"
+    - text: Saved
+  - main:
+    - text: Your editorial workspace Saved
+    - button "← All projects"
+    - paragraph: Project studio
+    - heading "Verification renamed project" [level=1]
+    - paragraph: Bring the source, the idea, and the final words together.
+    - button "Open chat"
+    - text: Project name
+    - textbox "Project name": Verification renamed project
+    - button "Rename"
+    - button "Archive project"
+    - navigation "Project sections":
+      - button "Brief"
+      - button "Sources"
+      - button "Write"
+      - button "Review"
+      - button "Delivery"
+    - heading "Creative brief" [level=2]
+    - paragraph: Give the writing a clear direction. The excerpt stays separate from your interpretation.
+    - button "Adopt brand defaults"
+    - text: Audience
+    - textbox "Audience"
+    - text: Purpose
+    - textbox "Purpose"
+    - text: Main takeaway
+    - textbox "Main takeaway"
+    - text: Angle
+    - textbox "Angle"
+    - text: Tone
+    - textbox "Tone"
+    - text: Supporting material
+    - textbox "Supporting material"
+    - text: Desired action
+    - textbox "Desired action"
+    - text: Source excerpt
+    - textbox "Source excerpt"
+    - text: Your interpretation
+    - textbox "Your interpretation"
+    - text: Audience payoff
+    - textbox "Audience payoff"
+    - button "Save brief"
+    - heading "Brief history" [level=3]
+    - button "11/16/2026, 6:56:33 PM · Load as draft"

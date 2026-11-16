@@ -1,0 +1,36 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test
+npm notice run vitest run && vitest run --config tests/electron/security/vitest.config.ts && node --import tsx tests/generator/generator.check.ts
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/ccd2/content
+
+
+ Test Files  29 passed (29)
+      Tests  252 passed (252)
+   Start at  23:30:25
+   Duration  6.52s (tests 72%, import 15%, transform 13%, worker 1%)
+
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/ccd2/content
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:30:32
+   Duration  125ms (import 45%, tests 26%, transform 22%, worker 7%)
+
+✔ zero-feature outputs, complete consistency and stale/missing/extra rejection (126.811079ms)
+✔ two additive scaffolds, sorted deterministic output, null API, syntax and side effects (815.393142ms)
+✔ IDs, case collision, symlink, orphan and interrupted discovery fail closed (376.18552ms)
+✔ missing exports, missing and extra handlers, duplicate channel names and literal contract enforcement (452.889379ms)
+✔ strict ownership namespaces, duplicate resources, owner file validation and concrete generated handles (500.736914ms)
+✔ scaffold exclusive lock and rollback removes only newly created files (212.744722ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2490.219885

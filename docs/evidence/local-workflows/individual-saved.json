@@ -1,0 +1,13 @@
+{
+  "pieces": [
+    {
+      "name": "Local X",
+      "channel": "x",
+      "segments": [
+        "Synthetic first post.",
+        "Synthetic second post."
+      ],
+      "revisionId": "e9305c60-a1fc-4c62-86c2-12a99a9f1987"
+    }
+  ]
+}

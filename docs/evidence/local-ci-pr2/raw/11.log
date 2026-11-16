@@ -1,0 +1,18 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:recovery
+npm notice run node --import tsx tests/recovery/architecture.check.ts && node tests/recovery/browser.check.mjs
+{
+  "status": "PASS",
+  "checks": [
+    "admitted static site",
+    "extra executable rejected",
+    "cross-process import rejected",
+    "browser persistence rejected",
+    "computed storage access rejected",
+    "remote script rejected",
+    "unsafe CSP rejected",
+    "secret config rejected",
+    "hosted source cannot enter any Electron bundle"
+  ]
+}
+{"result":"PASS","report":"/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/recovery-browser.json","checks":[{"name":"missing link","result":"PASS"},{"name":"invalid recovery type","result":"PASS"},{"name":"duplicate token","result":"PASS"},{"name":"expired link","result":"PASS"},{"name":"success scrubs URL, updates once, logs out, and does not persist","result":"PASS"},{"name":"mismatched and rejected passwords","result":"PASS"},{"name":"double submit is prevented while update is pending","result":"PASS"},{"name":"uncertain update cannot be resubmitted","result":"PASS"},{"name":"logout failure is disclosed after successful update","result":"PASS"}]}

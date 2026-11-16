@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "mode": "projects",
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-projects-b56f44c9-05a9-4ec3-9917-c8ec4e0732eb",
+  "checks": [
+    {
+      "name": "verify-content-projects",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-projects-5a9ef6ea-1022-4949-8f89-94885f07fd5e/report.json"
+    },
+    {
+      "name": "Owned profile removed",
+      "status": "PASS"
+    },
+    {
+      "name": "Harness evidence survives cleanup: phase-1-window.png",
+      "status": "PASS"
+    },
+    {
+      "name": "Harness evidence survives cleanup: phase-1-trace.zip",
+      "status": "PASS"
+    },
+    {
+      "name": "Harness evidence survives cleanup: phase-2-window.png",
+      "status": "PASS"
+    },
+    {
+      "name": "Harness evidence survives cleanup: phase-2-trace.zip",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: before.png",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: before.aria.txt",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: doctor.json",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: actions.json",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: workspace.json",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: saved.png",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: saved.aria.txt",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: reopened.png",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: reopened.aria.txt",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: doctor-restarted.json",
+      "status": "PASS"
+    }
+  ],
+  "harnessReport": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-projects-5a9ef6ea-1022-4949-8f89-94885f07fd5e/report.json",
+  "limitations": [
+    "Device workspace only",
+    "Production bundles under Playwright; hardened release, cloud, protected remembering and live AI not exercised"
+  ]
+}

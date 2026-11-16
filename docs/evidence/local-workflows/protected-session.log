@@ -1,0 +1,21 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:sessions:storage
+npm notice run node --import tsx tests/electron/features/content-session-storage.check.ts
+PASS /home/micha/.codex/worktrees/ccd2/content/artifacts/content-session-storage-784f3bfd-00a4-48eb-800c-1425688d7bfc.json
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:sessions
+npm notice run node --import tsx tests/electron/features/content-session.check.ts
+dbus-daemon[236046]: [session uid=1000 pid=236046] Activating service name='org.a11y.Bus' requested by ':1.12' (uid=1000 pid=236457 comm="/home/micha/.codex/worktrees/ccd2/content/node_mod" label="kernel")
+dbus-daemon[236046]: [session uid=1000 pid=236046] Successfully activated service 'org.a11y.Bus'
+PASS Remembered account creation, project creation, exact approval and section persistence use the production bridge
+PASS Application resources contain no plaintext access token, refresh token or password
+PASS A fresh Electron process restores the same account, project, section and exact approved revision
+PASS A cloud read failure after restored authentication recovers on retry without another login
+PASS Reopened approval exports exact public text through the real persistence adapter
+PASS Concurrent working requests share refresh and preserve account epoch
+PASS Sign-out clears private UI, denies reads and stays signed out after restart
+PASS Unchecked remember option requires sign-in in the next full process
+PASS A second principal receives neither the first workspace nor its resume cursor
+PASS Offline restore hides private work and recovers the same principal after connectivity returns
+PASS Revoked refresh credentials are forgotten and cannot restore private work
+{"name":"Content remembered session workflow","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-remembered-session-workflow-f715ebab-7b36-46e3-b1f7-2266e74dd2a7/report.json","summary":"/home/micha/.codex/worktrees/ccd2/content/artifacts/content-session-2596546c-bc6f-4ef0-874a-80abcc800de2.json"}

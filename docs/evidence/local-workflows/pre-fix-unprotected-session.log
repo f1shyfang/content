@@ -1,0 +1,5 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:sessions
+npm notice run node --import tsx tests/electron/features/content-session.check.ts
+PASS Unavailable protected storage disables remembering, rejects direct remember requests and permits transient sign-in
+{"name":"Content remembered session workflow","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-remembered-session-workflow-54ad278c-e7d8-45a2-9485-5bf4105f50d1/report.json","summary":"/home/micha/.codex/worktrees/ccd2/content/artifacts/content-session-64dd14f4-3cee-4cb3-9af3-6381594e0f62.json"}

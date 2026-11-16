@@ -1,0 +1,58 @@
+[
+  {
+    "file": ".vite/audit/main.json",
+    "sha256": "8e1a4cb46cd8670c7553e0fd62390fdb3f2165c392c03d64b40bba999ec86eac"
+  },
+  {
+    "file": ".vite/audit/preload.json",
+    "sha256": "ace08a5666ac64642ac62bf1874efca8b772198a3b21294d316c78ae74be7ff5"
+  },
+  {
+    "file": ".vite/audit/renderer.json",
+    "sha256": "58e7f36b8bc9f211b10ecf9cc0acfa1c7f9c93f95554cf3a2f4e6659c09ea894"
+  },
+  {
+    "file": ".vite/build/bootstrap.cjs",
+    "sha256": "1a1951582cf48e50dbf7d794d4853d9f2c1f2e047f2e7f1dba8ba931bb1f3253"
+  },
+  {
+    "file": ".vite/build/preload.cjs",
+    "sha256": "e531a8977298f1380d2347f1ef806995ac12fb9874db4243d10d4831aeb51993"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint-BlGIPXyz.js",
+    "sha256": "2e8912443c4f4325ac19ab3fa91494241764594d1c373e357e761960318f2e62"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint-DY9owoFP.js",
+    "sha256": "e8dd65eee58e8408302f41b20e8a815d2b518eeab00c7e87f5ebfde9c57d49af"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint.css",
+    "sha256": "0dded329e917cac0a999d16039f04c4b361b0d5dd308a67718568d632ce5749f"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/entrypoint2.css",
+    "sha256": "98de27ba24aaf919a30d5a7dea8a477645d49a75dde910865ebb2f39618fa67c"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/index.css",
+    "sha256": "95689abcd8a44244d2a32f80610c02d69e6bb534e323ceabc1a5a8473fd0e416"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets/index.js",
+    "sha256": "840668a11913a849a8dfbd71a50d664f9755846f6a48d763935aec8b86989ea6"
+  },
+  {
+    "file": ".vite/renderer/desktop/assets.manifest.json",
+    "sha256": "214b6d1276ec67b9274dea7c7d48169a2af50083f6cfa79e51cd54ac02b614e0"
+  },
+  {
+    "file": ".vite/renderer/desktop/index.html",
+    "sha256": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+  },
+  {
+    "file": "package.json",
+    "sha256": "1a1d0f7291a042dc7ab9339629d084362fdd8887e72cabeac6f2d24185cf1932"
+  }
+]

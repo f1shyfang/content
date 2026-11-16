@@ -1,0 +1,183 @@
+{
+  "status": "PASS",
+  "ownedRunnerExited": 172926,
+  "knownArchitectureFixturesRemoved": [
+    ".storage-ownership-fixture-5603cA",
+    ".storage-ownership-fixture-JhzQsV",
+    ".content-boundary-ntrgkX",
+    "/tmp/dune-executable-sources-kLahUx"
+  ],
+  "scaffoldFixtureRemoved": "/tmp/dune-scaffold-electron-dNfZjh",
+  "runtimeReports": [
+    {
+      "report": "artifacts/foundation-a9f82303-89c0-4ffe-9d6a-d84241b2c21a/report.json",
+      "profileRemoved": "/tmp/dune-verification-VQYyBx",
+      "exitedPhasePids": [],
+      "retainedEvidenceFiles": []
+    },
+    {
+      "report": "artifacts/missing-display-c4b28144-d30b-4b35-90c0-6880e94b5d61/report.json",
+      "profileRemoved": "/tmp/dune-verification-ff8ywU",
+      "exitedPhasePids": [],
+      "retainedEvidenceFiles": []
+    },
+    {
+      "report": "artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/report.json",
+      "profileRemoved": "/tmp/dune-verification-KQpFmF",
+      "exitedPhasePids": [
+        207707,
+        207819
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/phase-1-window.png",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/phase-2-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/phase-2-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/Content-signed-out-account-screen-c5600da0-76b4-48e3-b48f-2bd74680ab8e/report.json",
+      "profileRemoved": "/tmp/dune-verification-uUxe9R",
+      "exitedPhasePids": [
+        207375
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-signed-out-account-screen-c5600da0-76b4-48e3-b48f-2bd74680ab8e/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-signed-out-account-screen-c5600da0-76b4-48e3-b48f-2bd74680ab8e/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/foundation-91be6e41-7703-4fd2-a75c-8cc261ca4ab9/report.json",
+      "profileRemoved": "/tmp/dune-verification-ziVAja",
+      "exitedPhasePids": [],
+      "retainedEvidenceFiles": []
+    },
+    {
+      "report": "artifacts/foundation-db9b2617-3f5d-4bd5-921c-b593c7888a68/report.json",
+      "profileRemoved": "/tmp/dune-verification-WW2K52",
+      "exitedPhasePids": [],
+      "retainedEvidenceFiles": []
+    },
+    {
+      "report": "artifacts/Content-manual-release-f850f2df-5c68-4056-9bc6-72e815336103/report.json",
+      "profileRemoved": "/tmp/dune-verification-9YUCDJ",
+      "exitedPhasePids": [
+        206910,
+        207023
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-manual-release-f850f2df-5c68-4056-9bc6-72e815336103/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-manual-release-f850f2df-5c68-4056-9bc6-72e815336103/phase-1-window.png",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-manual-release-f850f2df-5c68-4056-9bc6-72e815336103/phase-2-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-manual-release-f850f2df-5c68-4056-9bc6-72e815336103/phase-2-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/canonical-boundary-regression-5201d98e-7a33-45b9-bc09-afedbe1d93fb/report.json",
+      "profileRemoved": "/tmp/dune-verification-ujfGKG",
+      "exitedPhasePids": [
+        206553
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/canonical-boundary-regression-5201d98e-7a33-45b9-bc09-afedbe1d93fb/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/canonical-boundary-regression-5201d98e-7a33-45b9-bc09-afedbe1d93fb/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/automation-package-f74120a1-d4c8-46d2-9b95-4abefa9e0e63/report.json",
+      "profileRemoved": "/tmp/dune-verification-kpEXlr",
+      "exitedPhasePids": [
+        208208
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/automation-package-f74120a1-d4c8-46d2-9b95-4abefa9e0e63/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/automation-package-f74120a1-d4c8-46d2-9b95-4abefa9e0e63/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/Content-delayed-native-export-b3f436c6-89d9-4bfc-a9af-c27ea4d761b7/report.json",
+      "profileRemoved": "/tmp/dune-verification-ofvJdf",
+      "exitedPhasePids": [
+        207489
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-delayed-native-export-b3f436c6-89d9-4bfc-a9af-c27ea4d761b7/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-delayed-native-export-b3f436c6-89d9-4bfc-a9af-c27ea4d761b7/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/report.json",
+      "profileRemoved": "/tmp/dune-verification-HVkrf3",
+      "exitedPhasePids": [
+        206419
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/report.json",
+      "profileRemoved": "/tmp/dune-verification-uJGvj7",
+      "exitedPhasePids": [
+        207947
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/scratchpad-crud-restart-40c31991-3a73-4838-89ae-d935fd21fbf0/report.json",
+      "profileRemoved": "/tmp/dune-verification-Yymrps",
+      "exitedPhasePids": [
+        208324,
+        208437
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-40c31991-3a73-4838-89ae-d935fd21fbf0/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-40c31991-3a73-4838-89ae-d935fd21fbf0/phase-1-window.png",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-40c31991-3a73-4838-89ae-d935fd21fbf0/phase-2-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-40c31991-3a73-4838-89ae-d935fd21fbf0/phase-2-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/Content-visible-manual-workflow-7e2a703f-0330-4a88-ac7a-32cb03d77395/report.json",
+      "profileRemoved": "/tmp/dune-verification-rlA3pR",
+      "exitedPhasePids": [
+        207136,
+        207259
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-visible-manual-workflow-7e2a703f-0330-4a88-ac7a-32cb03d77395/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-visible-manual-workflow-7e2a703f-0330-4a88-ac7a-32cb03d77395/phase-1-window.png",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-visible-manual-workflow-7e2a703f-0330-4a88-ac7a-32cb03d77395/phase-2-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-visible-manual-workflow-7e2a703f-0330-4a88-ac7a-32cb03d77395/phase-2-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/zeta-reference-status-6f68722d-a020-4303-b315-60e73d675bf1/report.json",
+      "profileRemoved": "/tmp/dune-verification-ipI5LE",
+      "exitedPhasePids": [
+        206250
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/zeta-reference-status-6f68722d-a020-4303-b315-60e73d675bf1/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/zeta-reference-status-6f68722d-a020-4303-b315-60e73d675bf1/phase-1-window.png"
+      ]
+    },
+    {
+      "report": "artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/unknown-reference-status-3941145b-dc20-4b88-ab02-721cda1ad19c/report.json",
+      "profileRemoved": "/tmp/dune-verification-HZRIz3",
+      "exitedPhasePids": [
+        206116
+      ],
+      "retainedEvidenceFiles": [
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/unknown-reference-status-3941145b-dc20-4b88-ab02-721cda1ad19c/phase-1-trace.zip",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/generator-electron-24fe2b76-51a4-4e4a-afa9-d36d7851cfd1/evidence/unknown-reference-status-3941145b-dc20-4b88-ab02-721cda1ad19c/phase-1-window.png"
+      ]
+    }
+  ],
+  "workingTreeClean": true,
+  "copiedScaffoldEvidence": "Original fixture paths in raw reports are resolved to the retained report directory in this index."
+}

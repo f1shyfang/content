@@ -1,0 +1,32 @@
+- main:
+  - strong: Content
+  - navigation "Installed features":
+    - link "Content":
+      - /url: "#/content"
+    - link "Scratchpad":
+      - /url: "#/scratchpad"
+  - complementary:
+    - text: C
+    - strong: Content
+    - paragraph: Workspace
+    - button "Projects"
+    - button "Sources"
+    - button "Ready to share"
+    - button "Brand & account"
+    - text: Saved
+  - main:
+    - text: Your editorial workspace Saved
+    - paragraph: Your work
+    - heading "Projects" [level=1]
+    - paragraph: Turn your original material into something worth sharing.
+    - text: Project name
+    - textbox "Project name":
+      - /placeholder: What are you working on?
+    - button "New project"
+    - text: Search projects
+    - textbox "Search projects":
+      - /placeholder: Search by name
+    - checkbox "Show archived"
+    - text: Show archived
+    - heading "Make space for your next idea" [level=2]
+    - paragraph: Create a project to bring your sources, direction, and writing together.

@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "date": "2026-11-16",
+  "surface": "Content real Electron, Linux x64, production build under Playwright and Xvfb",
+  "baseCommit": "66cbecbc4436cccb3d2486191b66c9d821953c4d",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "df9218c35c15b023f95a253766f7656829f868d287a01f81f0abc9e86c01813c",
+  "setup": [
+    "npm ci",
+    "npm run setup:electron",
+    "npm run generate:check",
+    "npm run build"
+  ],
+  "checks": [
+    {
+      "name": "Pinned install, generation consistency, production build, independent process checks and bundle audit",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing verify doctor (static, runtime bridge, effective security, protocol/CSP probes)",
+      "status": "PASS",
+      "rawReport": "artifacts/verify-doctor-15a5a445-5b4d-4dbc-aae8-623b9e5377c0/report.json"
+    },
+    {
+      "name": "Generated read-only doctor",
+      "status": "PASS",
+      "rawReport": "artifacts/verify-content-doctor-f39df889-592f-4b24-be76-ce9c71c4e1d1/summary.json"
+    },
+    {
+      "name": "Generated projects journey",
+      "status": "PASS",
+      "command": "xvfb-run -a ./.agents/skills/verify-content/scripts/verify.mjs projects",
+      "exitCode": 0,
+      "assertions": [
+        "Button and Enter creation",
+        "Rename",
+        "Archive list and restore",
+        "Search and row reopen",
+        "Exact revision-5 workspace on disk",
+        "New PID restores exact workspace",
+        "Visible project reopened after restart"
+      ]
+    },
+    {
+      "name": "Cleanup and proof retention",
+      "status": "PASS",
+      "removedProfile": "/tmp/dune-verification-01drVf",
+      "cleanExitedPids": [
+        178074,
+        178188
+      ],
+      "observedPidsAbsentAfterCleanup": true
+    },
+    {
+      "name": "Missing-display classification",
+      "status": "PASS",
+      "command": "env -u DISPLAY -u WAYLAND_DISPLAY ./.agents/skills/verify-content/scripts/verify.mjs doctor",
+      "expectedStatus": "UNAVAILABLE",
+      "observedStatus": "UNAVAILABLE",
+      "exitCode": 2,
+      "evidence": "missing-display.json"
+    },
+    {
+      "name": "Skill frontmatter validator, executable help and JavaScript syntax",
+      "status": "PASS"
+    }
+  ],
+  "unverified": [
+    "Remaining feature-map journeys were seeded from source/existing scenarios, not executed in this creation proof",
+    "Cloud, live AI, actual email recovery, protected remembered sessions",
+    "Hardened release and Windows/macOS",
+    "Fresh-machine installation of host display/native-library/sandbox prerequisites"
+  ],
+  "testSetup": [
+    "Dependencies installed from lockfile; explicit pinned Electron install",
+    "Production build, no source/test bridge modification",
+    "Xvfb virtual display instead of physical desktop",
+    "Excluded existing bootstrap sets an isolated temporary userData directory",
+    "Cloud/OpenAI credentials removed from helper environment; no provider or dialog mock"
+  ],
+  "rawJourneyOutput": "artifacts/verify-content-projects-b56f44c9-05a9-4ec3-9917-c8ec4e0732eb",
+  "retainedEvidenceSha256": {
+    "actions.json": "f5ea9f5a66694354861320643b494ec1db1394a3ac4dadb225dfe9b74f765c0f",
+    "before.aria.txt": "3de4061f72d0e7bf61739f63a95b7d86c3dfb006a397af5444dce4363181c707",
+    "doctor-restarted.json": "4f28ad0807fbecef1b58fa695ac7425c3b1b5d21152d90e1dd7663a258acf24a",
+    "doctor.json": "812008e1af584fdcc4022684b57ed92b10e3425b4ba686e4afd20a2da9c4dde9",
+    "electron-report.json": "dd01bcb03f2317e571b11da79e7359cc63c64260dad47a893a963943379d948d",
+    "journey-summary.json": "dd926a4e137663e390faa40b2e2367a776c3ef90875e35c03452e3f13d3957bc",
+    "missing-display.json": "18e2da9ba80f1fb43fcfaaca3b3926da6d636ce769ac45d90f2a62c36739d43f",
+    "phase-1-trace.zip": "99864b5db7e5df1223c9e05ab11cb02e108cb7520d43debe76c4ad25db9dad1b",
+    "phase-1-window.png": "23f6f3c96ae45b1fd6aebb36c937abf4cf23ed8507e009ad601bc4b1a9c86aee",
+    "phase-2-trace.zip": "3c6beb8a39fc06f88d0098a363c4ef0d1fcceb5af587667fd4108b3ab442c820",
+    "phase-2-window.png": "654f9aef02bdf8ca5a304c2fba9109a418b6fd88d3d47e474b491234e9a8e4ca",
+    "reopened.aria.txt": "3a49e6faeee2e7860379396982981e5d82e1e2fea2617ce0d09220a63784ba6b",
+    "reopened.png": "27256aa7f65c977ff7d7d8b919f28d9312210151752ab0414f542ac8d25e273d",
+    "saved.aria.txt": "3a49e6faeee2e7860379396982981e5d82e1e2fea2617ce0d09220a63784ba6b",
+    "workspace.json": "23b28382ee4ea7f8967a34d9c32b13db763ced766c7691885864a55f9e5d462a"
+  },
+  "skillFilesSha256": {
+    ".agents/skills/verify-content/SKILL.md": "cc63c3444d9295396bcc5d6a3494f05443b7ab7d9f0f31650b2b479c9f62c371",
+    ".agents/skills/verify-content/features/README.md": "52d57e262eab95b86074de98bc34cb28548e41204b229ee4912743cbd7a4f3b6",
+    ".agents/skills/verify-content/features/account-assistance.md": "cd17bea7b00097496783a116f35c20e5d3e9f2941e65b9ed6721270e6123d309",
+    ".agents/skills/verify-content/features/delivery-learning.md": "c3d12941d168747018a62b67b243297c45e8bb49002451289edb244e3d0e7dd1",
+    ".agents/skills/verify-content/features/projects-brand.md": "2e6f09509771e232e6176b2be226a8cc6a2af6043cf86eb4d050eff08fc1a0e0",
+    ".agents/skills/verify-content/features/sources-brief.md": "d5bd5b15513b5f50a0ca2f40d72ea0180d7e56ee4d9faa41065570ba0e25dc77",
+    ".agents/skills/verify-content/features/writing-review.md": "7fff99feee0a9f3561eb45306607da09098aba5b7e03d67c5f2638c0b2361c36",
+    ".agents/skills/verify-content/scripts/verify.mjs": "961adf4761b8c5611999269b29b52ff19e3672b0032563649ac73ef60081c50f"
+  }
+}

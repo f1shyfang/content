@@ -1,0 +1,9 @@
+{
+  "name": "feature scratchpad",
+  "status": "PASS",
+  "entry": "tests/electron/features/scratchpad.electron.spec.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "[\n  {\n    \"name\": \"scratchpad-crud-restart\",\n    \"status\": \"PASS\",\n    \"detail\": \"Executed real Electron assertions and verified clean process exit for every phase\",\n    \"path\": \"/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-crud-restart-26dac78a-c4a4-4f13-ad8f-72e03ef1b55a/report.json\"\n  },\n  {\n    \"name\": \"scratchpad-multiwindow-timeout\",\n    \"status\": \"PASS\",\n    \"detail\": \"Executed real Electron assertions and verified clean process exit for every phase\",\n    \"path\": \"/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/report.json\"\n  }\n]\n",
+  "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "runtime": {
+    "pid": 178074,
+    "version": "45.3.2",
+    "userData": "/tmp/dune-verification-01drVf",
+    "windows": [
+      {
+        "url": "app://desktop/index.html#/content",
+        "persistent": false,
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ],
+    "unsafeFlags": []
+  },
+  "account": {
+    "epoch": 0,
+    "configured": false,
+    "mode": "device",
+    "email": "",
+    "aiAvailable": false,
+    "secureStorage": false,
+    "remembered": false,
+    "sessionState": "device"
+  },
+  "workspaceRevision": 0
+}

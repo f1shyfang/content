@@ -1,0 +1,118 @@
+{
+  "status": "UNAVAILABLE",
+  "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+  "workflow": ".github/workflows/verify.yml",
+  "startedAt": "2026-11-16T10:57:33.400387+00:00",
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d",
+  "steps": [
+    {
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/01.log",
+      "startedAt": "2026-11-16T10:57:33.402374+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 7.9,
+      "finishedAt": "2026-11-16T10:57:41.299058+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/02.log",
+      "startedAt": "2026-11-16T10:57:41.299414+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.81,
+      "finishedAt": "2026-11-16T10:57:43.107650+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/03.log",
+      "startedAt": "2026-11-16T10:57:43.108002+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.29,
+      "finishedAt": "2026-11-16T10:57:44.397142+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:boundaries"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/04.log",
+      "startedAt": "2026-11-16T10:57:44.397481+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 22.97,
+      "finishedAt": "2026-11-16T10:58:05.681786+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/05.log",
+      "startedAt": "2026-11-16T10:58:05.682227+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 31.77,
+      "finishedAt": "2026-11-16T10:58:35.821841+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/06.log",
+      "startedAt": "2026-11-16T10:58:35.822149+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 5.41,
+      "finishedAt": "2026-11-16T10:58:41.229849+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:check"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/07.log",
+      "startedAt": "2026-11-16T10:58:41.230202+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 18.33,
+      "finishedAt": "2026-11-16T10:58:57.985579+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:test-negative"
+      ],
+      "status": "UNAVAILABLE",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/08.log",
+      "startedAt": "2026-11-16T10:58:57.985978+00:00",
+      "exitCode": 143,
+      "reason": "Execution session externally terminated during storage ownership group; no assertion failure reported"
+    }
+  ],
+  "hostAdaptations": [
+    "Use installed Node 26.13.0/npm 12.2.2 on Linux x64 WSL instead of GitHub Ubuntu runner",
+    "Chromium native dependencies are preinstalled; install pinned Chromium without system package changes",
+    "Use previously extracted xdotool/ImageMagick through supported DUNE_NATIVE_TOOLS instead of sudo apt",
+    "Retain artifacts locally instead of upload-artifact"
+  ],
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7"
+}

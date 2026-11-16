@@ -1,0 +1,941 @@
+{
+  "result": {
+    "name": "native-dialog-window-probe",
+    "status": "FAIL",
+    "detail": "dialog missing",
+    "path": "/home/micha/.codex/worktrees/ccd2/content/artifacts/native-dialog-window-probe-38e742cf-8042-45da-9617-cba1117cb1c7/report.json"
+  },
+  "observations": [
+    {
+      "i": 0,
+      "mode": "window",
+      "id": "4194310",
+      "resolvedAfterCapture": false,
+      "ownedAfterCapture": true,
+      "answer": {
+        "canceled": true,
+        "filePath": ""
+      }
+    },
+    {
+      "i": 1,
+      "mode": "window",
+      "id": "4195177",
+      "resolvedAfterCapture": true,
+      "ownedAfterCapture": false,
+      "answer": {
+        "canceled": true,
+        "filePath": ""
+      }
+    }
+  ],
+  "commands": [
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowname",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "import-im6.q16",
+      "args": [
+        "-window",
+        "4194310",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/dialog-window-probe-44a81fe0-18e4-4dd2-8fe1-4c8e7b32aef9/0-window.png"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowname",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "windowfocus",
+        "--sync",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowname",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "windowfocus",
+        "--sync",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowname",
+        "4194310"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "key",
+        "--window",
+        "4194310",
+        "--clearmodifiers",
+        "Escape"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4195177"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowname",
+        "4195177"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "import-im6.q16",
+      "args": [
+        "-window",
+        "4195177",
+        "/home/micha/.codex/worktrees/ccd2/content/artifacts/dialog-window-probe-44a81fe0-18e4-4dd2-8fe1-4c8e7b32aef9/1-window.png"
+      ],
+      "status": 0,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "getwindowpid",
+        "4195177"
+      ],
+      "status": 1,
+      "stderr": "X Error of failed request:  BadWindow (invalid Window parameter)\n  Major opcode of failed request:  20 (X_GetProperty)\n  Resource id in failed request:  0x400369\n  Serial number of failed request:  19\n  Current serial number in output stream:  19\n"
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    },
+    {
+      "binary": "xdotool",
+      "args": [
+        "search",
+        "--all",
+        "--onlyvisible",
+        "--pid",
+        "120968",
+        "--name",
+        "^Export approved content$"
+      ],
+      "status": 1,
+      "stderr": ""
+    }
+  ]
+}

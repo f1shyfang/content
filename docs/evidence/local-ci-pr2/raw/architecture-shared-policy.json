@@ -1,0 +1,1493 @@
+{
+  "status": "PASS",
+  "count": 173,
+  "productionCheckerCount": 91,
+  "helperAssertionCount": 82,
+  "records": [
+    {
+      "name": "exact retained array write/read",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on state",
+        "ARCH-SHARED-001: retained return escape state"
+      ]
+    },
+    {
+      "name": "array alias mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on state"
+      ]
+    },
+    {
+      "name": "array mutator extraction",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference push on state",
+        "ARCH-SHARED-001: retained callable alias state"
+      ]
+    },
+    {
+      "name": "destructured mutator",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference push on state",
+        "ARCH-SHARED-001: retained callable alias state"
+      ]
+    },
+    {
+      "name": "bound array mutator",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state",
+        "ARCH-SHARED-001: retained method reference push on state"
+      ]
+    },
+    {
+      "name": "retained array indexed write",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ]
+    },
+    {
+      "name": "retained destructuring write",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ]
+    },
+    {
+      "name": "object assignment",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ]
+    },
+    {
+      "name": "nested structural alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ]
+    },
+    {
+      "name": "object increment",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ]
+    },
+    {
+      "name": "object delete",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained delete state"
+      ]
+    },
+    {
+      "name": "mutable array export",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state"
+      ]
+    },
+    {
+      "name": "mutable object export",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state"
+      ]
+    },
+    {
+      "name": "alias reexport",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained export escape alias"
+      ]
+    },
+    {
+      "name": "module object methods",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export api",
+        "ARCH-SHARED-001: retained mutation push on state",
+        "ARCH-SHARED-001: retained return escape state"
+      ]
+    },
+    {
+      "name": "mutable return escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained closure return state"
+      ]
+    },
+    {
+      "name": "mutable wrapper escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained return escape state"
+      ]
+    },
+    {
+      "name": "unknown callback escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ]
+    },
+    {
+      "name": "object assign mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ]
+    },
+    {
+      "name": "reflect mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ]
+    },
+    {
+      "name": "Map mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation set on state"
+      ]
+    },
+    {
+      "name": "Map nested alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ]
+    },
+    {
+      "name": "Set mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation add on state"
+      ]
+    },
+    {
+      "name": "Set method alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference add on state",
+        "ARCH-SHARED-001: retained callable alias state"
+      ]
+    },
+    {
+      "name": "Map retained escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained return escape state"
+      ]
+    },
+    {
+      "name": "for-of retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ]
+    },
+    {
+      "name": "inline callback retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ]
+    },
+    {
+      "name": "named callback retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained callback escape state"
+      ]
+    },
+    {
+      "name": "retained closure factory singleton",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:state"
+      ]
+    },
+    {
+      "name": "closure factory object methods",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:state",
+        "ARCH-SHARED-001: retained return escape closure:state",
+        "ARCH-SHARED-001: mutable retained export api"
+      ]
+    },
+    {
+      "name": "closure factory alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:alias"
+      ]
+    },
+    {
+      "name": "forwarded closure factory state",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape closure:state"
+      ]
+    },
+    {
+      "name": "schema factory retained cache",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation add on closure:seen"
+      ]
+    },
+    {
+      "name": "schema-shaped object cannot exempt retained state",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state",
+        "ARCH-SHARED-001: retained method effect safeParse on state"
+      ]
+    },
+    {
+      "name": "primitive exported constants",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "readonly tuple constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "deep readonly object constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "private effective array constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "private object constant read",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "fresh primitive array copy",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "temporary validation Set",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "temporary callback Set",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "temporary validation Map",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "pure constant reduction copies",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "immutable closure lookup",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "pure schema construction",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "function-local schema validator collections",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "neutral contract construction",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "direct own namespace",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "named own import alias",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "namespace own qualification",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own import-type expression",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "parenthesized own namespace",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "direct foreign namespace",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ]
+    },
+    {
+      "name": "named foreign import alias",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Surface"
+      ]
+    },
+    {
+      "name": "namespace foreign qualification",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Surface.Desktop"
+      ]
+    },
+    {
+      "name": "foreign import-type expression",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: import('../../../../../../home/micha/.codex/worktrees/ccd2/content/src/shared/types/desktop.generated').Desktop"
+      ]
+    },
+    {
+      "name": "whole Desktop alias",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ]
+    },
+    {
+      "name": "whole mapped Desktop",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ]
+    },
+    {
+      "name": "conditional Desktop reflection",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ]
+    },
+    {
+      "name": "nonliteral Desktop selector",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ]
+    },
+    {
+      "name": "whole Desktop reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: whole Desktop reexport Desktop"
+      ]
+    },
+    {
+      "name": "whole Desktop star reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: whole Desktop export-star"
+      ]
+    },
+    {
+      "name": "own contract schema",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own contract neutral helper",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own schema neutral helper",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own schema neutral types",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "generated Desktop aggregation alpha",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "generated Desktop aggregation beta",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own Renderer Desktop indexed import",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "own Main schema import",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": []
+    },
+    {
+      "name": "cross feature schema",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/beta.ts"
+      ]
+    },
+    {
+      "name": "cross feature contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/beta/contract.ts"
+      ]
+    },
+    {
+      "name": "cross feature process contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/beta/contract.ts"
+      ]
+    },
+    {
+      "name": "cross feature process schema",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/beta.ts"
+      ]
+    },
+    {
+      "name": "reverse schema contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/alpha/contract.ts"
+      ]
+    },
+    {
+      "name": "neutral helper laundering",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/beta.ts"
+      ]
+    },
+    {
+      "name": "neutral type laundering",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/beta/contract.ts"
+      ]
+    },
+    {
+      "name": "generated filename is no exemption",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/beta.ts"
+      ]
+    },
+    {
+      "name": "Desktop direct schema bypass",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/beta.ts"
+      ]
+    },
+    {
+      "name": "contract Desktop reverse dependency",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/types/desktop.generated.ts"
+      ]
+    },
+    {
+      "name": "schema Desktop reverse dependency",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/types/desktop.generated.ts"
+      ]
+    },
+    {
+      "name": "genuine two-feature own schema and generated Desktop positive",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine cross-feature value reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine cross-feature type reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine cross-feature import type",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine exact audit scratchpad schema reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/scratchpad.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine multihop neutral helper laundering",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "actual production checker exact mutable shared state",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on state",
+        "ARCH-SHARED-001: retained return escape state"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "actual production checker retained closure factory",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:state"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: primitive exported constants",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: readonly tuple constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: deep readonly object constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: private effective array constant",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: private object constant read",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: fresh primitive array copy",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: temporary validation Set",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: temporary callback Set",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: temporary validation Map",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: pure constant reduction copies",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: immutable closure lookup",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: pure schema construction",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: function-local schema validator collections",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: neutral contract construction",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: exact retained array write/read",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on state",
+        "ARCH-SHARED-001: retained return escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: array alias mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: array mutator extraction",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference push on state",
+        "ARCH-SHARED-001: retained callable alias state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: destructured mutator",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference push on state",
+        "ARCH-SHARED-001: retained callable alias state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: bound array mutator",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state",
+        "ARCH-SHARED-001: retained method reference push on state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: retained array indexed write",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: retained destructuring write",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: object assignment",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: nested structural alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained assignment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: object increment",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: object delete",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained delete state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: mutable array export",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: mutable object export",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: alias reexport",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained export escape alias"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: module object methods",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export api",
+        "ARCH-SHARED-001: retained mutation push on state",
+        "ARCH-SHARED-001: retained return escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: mutable return escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained closure return state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: mutable wrapper escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained return escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: unknown callback escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: object assign mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: reflect mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: Map mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation set on state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: Map nested alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: Set mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation add on state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: Set method alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained method reference add on state",
+        "ARCH-SHARED-001: retained callable alias state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: Map retained escape",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained return escape state",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: for-of retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: inline callback retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained increment state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: named callback retained element mutation",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained callback escape state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: retained closure factory singleton",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: closure factory object methods",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:state",
+        "ARCH-SHARED-001: retained return escape closure:state",
+        "ARCH-SHARED-001: mutable retained export api"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: closure factory alias",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation push on closure:alias"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: forwarded closure factory state",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained argument escape closure:state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: schema factory retained cache",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: retained mutation add on closure:seen",
+        "ARCH-SHARED-001: initialization effect FirstStatement at line 2"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production purity: schema-shaped object cannot exempt retained state",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "diagnostics": [
+        "ARCH-SHARED-001: mutable retained export state",
+        "ARCH-SHARED-001: retained method effect safeParse on state"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own contract schema",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own contract neutral helper",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own schema neutral helper",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own schema neutral types",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: generated Desktop aggregation alpha",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: generated Desktop aggregation beta",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own Renderer Desktop indexed import",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: own Main schema import",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: cross feature schema",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: cross feature contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/audit-beta/contract.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: cross feature process contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/audit-beta/contract.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: cross feature process schema",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: reverse schema contract",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/audit-alpha/contract.ts",
+        "ARCH-CYCLE-001: dependency cycle"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: neutral helper laundering",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: neutral type laundering",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/contracts/audit-beta/contract.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: generated filename is no exemption",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: Desktop direct schema bypass",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/schemas/audit-beta.ts"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: contract Desktop reverse dependency",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/types/desktop.generated.ts",
+        "ARCH-CYCLE-001: dependency cycle"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production edge: schema Desktop reverse dependency",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: src/shared/types/desktop.generated.ts",
+        "ARCH-CYCLE-001: dependency cycle"
+      ],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: direct own namespace",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: named own import alias",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: namespace own qualification",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: own import-type expression",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: parenthesized own namespace",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: direct foreign namespace",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: named foreign import alias",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Surface"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: namespace foreign qualification",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Surface.Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: foreign import-type expression",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: import('../../../shared/types/desktop.generated').Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: whole Desktop alias",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: whole mapped Desktop",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: conditional Desktop reflection",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: nonliteral Desktop selector",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: whole Desktop reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: whole Desktop reexport Desktop"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "production namespace: whole Desktop star reexport",
+      "status": "PASS",
+      "expected": "ARCH-DEP-001",
+      "diagnostics": [
+        "ARCH-DEP-001: whole Desktop export-star"
+      ],
+      "command": "actual audit(genuine), isolated per-source mutation batch",
+      "mode": "production-checker"
+    },
+    {
+      "name": "genuine counterparts restored",
+      "status": "PASS",
+      "expected": "PASS",
+      "diagnostics": [],
+      "command": "audit(genuine) from scripts/arch-boundaries.ts with real configs/feature tree",
+      "mode": "production-checker"
+    }
+  ]
+}
