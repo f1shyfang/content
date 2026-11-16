@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "date": "2026-11-16",
+  "pr": 2,
+  "integratedMain": "c0be4524438ab779074cfaf4b09aed690ceffc50",
+  "mergeCommit": "7c3e663ac73107eae223ebff0bafb447a7166e6b",
+  "changes": [
+    "Find native export dialogs using owned Electron PID and exact title",
+    "Retain and revalidate the window ID for capture, input and cleanup",
+    "Check actual keyboard focus before XTEST input",
+    "Five permanent foreign-window/ownership/focus regressions included in npm test",
+    "Resolve implementation-status conflict preserving both verification and token-rotation histories"
+  ],
+  "checks": [
+    {
+      "name": "ownership regressions",
+      "status": "PASS",
+      "count": 5,
+      "evidence": [
+        "regression-comparison.json",
+        "tests.log"
+      ]
+    },
+    {
+      "name": "unit/preload/generator",
+      "status": "PASS",
+      "count": 248,
+      "breakdown": {
+        "unitAndSchedule": 236,
+        "preload": 6,
+        "generator": 6
+      },
+      "evidence": "tests.log"
+    },
+    {
+      "name": "merged production build, process boundaries and bundle audit",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "lint and tooling/scenario typechecks",
+      "status": "PASS",
+      "evidence": [
+        "lint.log",
+        "tooling-types.log",
+        "scenario-types.log"
+      ]
+    },
+    {
+      "name": "real GTK/local UI groups and full process restart",
+      "status": "PASS",
+      "count": 11,
+      "evidence": [
+        "native-journey.json",
+        "electron-report.json"
+      ]
+    },
+    {
+      "name": "owned process/profile/export cleanup",
+      "status": "PASS",
+      "evidence": "cleanup.json"
+    }
+  ],
+  "initialAttempts": [
+    {
+      "result": "FAIL",
+      "evidence": "initial-unit-timeout.log",
+      "reason": "Existing CLI availability test exceeded its default five-second test deadline during concurrent build; unchanged test passed on subsequent full-suite runs."
+    },
+    {
+      "result": "FAIL",
+      "evidence": [
+        "initial-native-failure.json",
+        "gtk-input-probe.json"
+      ],
+      "reason": "Direct window-addressed Escape closed subsequent GTK dialogs unexpectedly. Switched to real XTEST press/release with identity and keyboard-focus checks; full native journey subsequently passed."
+    }
+  ],
+  "limits": [
+    "Foreign-window regressions use a controlled native-command adapter; normal GTK journeys use real dialogs",
+    "The earlier 435-case architecture baseline is retained in ../local-workflows/architecture-summary.json; the full rejection suite was not repeated for this tooling fix/main merge",
+    "Live cloud/AI/email, additional platforms and hosted CI are not established by this follow-up"
+  ],
+  "sourceSha256": {
+    "scripts/native-export-dialog.ts": "d8c0a3bce2f63631543cd2b0a02096343cef7e8017bb351c56c0871fcf31fe7c",
+    "tests/verification/native-export-dialog.test.ts": "52c04e717783e4f12db6c3776a819b0833a76acaea586e2c60ae4fdcd3e38f35",
+    "tests/electron/features/content-local.check.ts": "a6020ed30ae9a7350135c68f2ca98f9df683380691b7293c6f0098263dee90bd",
+    "src/electron-main/features/content/account.ts": "7d68ac439d80794a64b6622c7ee232768df557a535d28188819b3f307ec1218c"
+  }
+}

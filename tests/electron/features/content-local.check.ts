@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import type { Workspace } from '../../../src/shared/schemas/content';
 import { runElectronSequence } from '../../../scripts/electron-harness';
+import { cancelOwnedExportDialog, findOwnedExportDialog, focusOwnedExportDialog, isOwnedExportDialog } from '../../../scripts/native-export-dialog';
 
 // Device-mode proof. No credentials, provider interception or native-dialog substitution.
 for (const key of ['OPENAI_API_KEY', 'CONTENT_SUPABASE_URL', 'CONTENT_SUPABASE_ANON_KEY', 'ELECTRON_RUN_AS_NODE']) delete process.env[key];
@@ -186,32 +187,40 @@ try {
       const trigger = entry === 'project' ? button('Export approved') : page.locator('.ready-row:visible').filter({ hasText: 'Local X' }).getByRole('button', { name: 'Export', exact: true });
       const before = await read(); const label = `${entry}-${cancel ? 'cancel' : 'saved'}`;
       const destination = path.join(scratch, `${label}.json`);
+      const ownerPid = sequence.application.process().pid;
+      assert(ownerPid, 'An owned Electron process is required');
+      const xdo = (args: string[], allowFailure = false) => native(xdotool, args, allowFailure);
       let dialogId = '';
+      const key = (value: string) => {
+        assert(focusOwnedExportDialog(xdo, ownerPid, dialogId), 'Export dialog ownership or focus changed');
+        xdo(['key', '--clearmodifiers', value]);
+      };
       try {
         await trigger.click();
         const deadline = Date.now() + 10000;
         while (!dialogId && Date.now() < deadline) {
-          dialogId = native(xdotool, ['search', '--onlyvisible', '--name', '^Export approved content$'], true).split('\n')[0] ?? '';
+          dialogId = findOwnedExportDialog(xdo, ownerPid);
           if (!dialogId) await pause(100);
         }
         assert(dialogId, 'Real native Save dialog did not appear');
-        assert.equal(Number(native(xdotool, ['getwindowpid', dialogId])), sequence.application.process().pid);
-        native(capture, ['-window', 'root', path.join(output, `${label}-dialog.png`)]);
+        assert(isOwnedExportDialog(xdo, ownerPid, dialogId));
+        native(capture, ['-window', dialogId, path.join(output, `${label}-dialog.png`)]);
         if (delay) {
           await pause(11100);
           const during = await read(); assert.deepEqual(during, before, 'open dialog must not commit');
           assert(await trigger.isDisabled());
           assert(!/Outcome unknown|Exported \d/.test(await page.locator('body').innerText()));
-          native(capture, ['-window', 'root', path.join(output, `${label}-delayed.png`)]);
+          assert(isOwnedExportDialog(xdo, ownerPid, dialogId));
+          native(capture, ['-window', dialogId, path.join(output, `${label}-delayed.png`)]);
         }
-        native(xdotool, ['windowfocus', '--sync', dialogId]);
-        if (cancel) native(xdotool, ['key', '--clearmodifiers', 'Escape']);
+        if (cancel) assert(cancelOwnedExportDialog(xdo, ownerPid, dialogId));
         else {
-          native(xdotool, ['key', '--clearmodifiers', 'ctrl+l']);
-          native(xdotool, ['key', '--clearmodifiers', 'ctrl+a']);
-          native(xdotool, ['type', '--clearmodifiers', '--delay', '1', destination]);
+          key('ctrl+l');
+          key('ctrl+a');
+          assert(focusOwnedExportDialog(xdo, ownerPid, dialogId));
+          xdo(['type', '--clearmodifiers', '--delay', '1', destination]);
           await pause(200);
-          native(xdotool, ['key', '--clearmodifiers', 'alt+s']);
+          key('alt+s');
         }
         if (cancel) {
           await page.getByText('Export cancelled.', { exact: true }).filter({ visible: true }).waitFor();
@@ -233,10 +242,9 @@ try {
         }
         await screenshot(label);
       } finally {
-        const pending = native(xdotool, ['search', '--onlyvisible', '--name', '^Export approved content$'], true).split('\n').filter(Boolean);
-        for (const id of pending) {
-          native(capture, ['-window', 'root', path.join(output, `${label}-pending.png`)]);
-          native(xdotool, ['windowfocus', '--sync', id]); native(xdotool, ['key', '--clearmodifiers', 'Escape']);
+        if (isOwnedExportDialog(xdo, ownerPid, dialogId)) {
+          native(capture, ['-window', dialogId, path.join(output, `${label}-pending.png`)]);
+          cancelOwnedExportDialog(xdo, ownerPid, dialogId);
         }
       }
     }

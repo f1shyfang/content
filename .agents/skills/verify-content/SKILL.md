@@ -46,6 +46,8 @@ xvfb-run -a node --import tsx tests/electron/features/content-local.check.ts
 
 That scenario needs `xdotool` and ImageMagick `import` on PATH. Alternatively set `DUNE_NATIVE_TOOLS` to a user-owned distribution extraction with `usr/bin/xdotool`, `usr/bin/import-im6.q16`, and their libraries/configuration, as supported by `scripts/package-test.ts`. It uses actual GTK Save dialogs, not substituted dialog results, waits beyond the IPC deadline, checks cancellation has no file/history effects, compares project and individual export bytes, and verifies durable return. Its `artifacts/content-local-paths-<uuid>/summary.json` points to the harness report and retains actions, ARIA snapshots, native command transcripts, screenshots, exports and the actual saved workspace. The temporary export directory and profile are removed; evidence remains. The test strips cloud/AI credentials itself. Do not run it against the shared development profile.
 
+Native dialog discovery combines the owned Electron PID and exact title. The controller retains the verified window ID, rechecks ownership and keyboard focus before input, and captures only that window. Cleanup revalidates the retained ID. Five ownership regressions run with `npm test`; they cover foreign matches, changed ownership/title, and lost focus.
+
 Human development uses `npm run dev`, `npm run dev:ai`, or `npm run dev:cloud` as documented in `docs/content-service-setup.md`. Development uses the shared `dune-development` profile and a Vite server; do not double-drive it or attach to the user's session. Cloud mode needs ignored configuration not present in a fresh checkout. It is unnecessary for this skill's local proof and must not be silently enabled.
 
 ## Doctor

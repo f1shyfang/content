@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "evidence": {
+    "name": "Content remaining local UI paths",
+    "status": "FAIL",
+    "detail": "The expression evaluated to a falsy value:\n\n  assert(await trigger.isDisabled())\n",
+    "path": "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-remaining-local-UI-paths-f72b4b2a-2ae4-439d-bd95-d57ec3ab9ac7/report.json"
+  },
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-097e4d34-6976-49ea-8488-1c4a9bf5c263",
+  "actions": [
+    {
+      "name": "Offline account information and visible project setup",
+      "startedAt": "2026-11-16T10:32:30.420Z",
+      "completedAt": "2026-11-16T10:32:30.728Z"
+    },
+    {
+      "name": "New source, type filtering, search, row reopening, source restore and both linking entries",
+      "startedAt": "2026-11-16T10:32:30.728Z",
+      "completedAt": "2026-11-16T10:32:32.200Z"
+    },
+    {
+      "name": "Brief save, brand adoption and history loaded and saved as a new brief",
+      "startedAt": "2026-11-16T10:32:32.200Z",
+      "completedAt": "2026-11-16T10:32:32.868Z"
+    },
+    {
+      "name": "Independent pieces, downward and upward segment movement, and explicit draft saves",
+      "startedAt": "2026-11-16T10:32:32.868Z",
+      "completedAt": "2026-11-16T10:32:33.437Z"
+    },
+    {
+      "name": "Blocking question rejects approval, optional question permits it, and pieces approve separately",
+      "startedAt": "2026-11-16T10:32:33.437Z",
+      "completedAt": "2026-11-16T10:32:35.140Z"
+    },
+    {
+      "name": "Individual ready-queue copy and Open project",
+      "startedAt": "2026-11-16T10:32:35.145Z",
+      "completedAt": "2026-11-16T10:32:35.316Z"
+    },
+    {
+      "name": "Real project Save dialog delayed beyond IPC deadline, then cancelled without side effects",
+      "startedAt": "2026-11-16T10:32:35.316Z",
+      "completedAt": "2026-11-16T10:32:45.724Z"
+    },
+    {
+      "name": "Real project package Save delayed beyond IPC deadline and exact exported bytes",
+      "startedAt": "2026-11-16T10:32:45.725Z"
+    }
+  ],
+  "provider": "unconfigured; no provider calls",
+  "nativeSaveDialog": "real GTK dialog driven with xdotool, no dialog substitution"
+}
