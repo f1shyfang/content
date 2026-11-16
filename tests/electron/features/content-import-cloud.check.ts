@@ -43,6 +43,8 @@ const evidence = await runElectronSequence('E01 real cloud account isolation', a
   const sourceId = await page.evaluate(async () => {
     const api = window.desktop.content;
     let w = await api.readWorkspace(); if (!w.ok) throw new Error('read');
+    const calendar = await api.saveCalendarPreferences({ expectedRevision: w.value.revision, displayTimeZone: 'Australia/Sydney' }); if (!calendar.ok) throw new Error(calendar.error.code);
+    w = await api.readWorkspace(); if (!w.ok) throw new Error('read');
     const id = crypto.randomUUID();
     const text = 'The team asked for clearer next actions at the end of planning meetings. We tried writing down one next action. We have no measured results.';
     const bytes = new TextEncoder().encode(text); let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -55,6 +57,7 @@ const evidence = await runElectronSequence('E01 real cloud account isolation', a
   });
   const original = await page.evaluate(sourceId => window.desktop.content.readOriginalChunk({ sourceId, offset: 0 }), sourceId); assert(original.ok);
   const before = await page.evaluate(() => window.desktop.content.readWorkspace()); assert(before.ok);
+  assert.equal(before.value.calendar?.displayTimeZone, 'Australia/Sydney');
   assert((await page.evaluate(() => window.desktop.content.signOut())).ok);
   await account(1, !fixtures[1]!.created);
   const hidden = await page.evaluate(async sourceId => ({ workspace: await window.desktop.content.readWorkspace(), original: await window.desktop.content.readOriginalChunk({ sourceId, offset: 0 }), audio: await window.desktop.content.readImportAudioChunk({ sourceId, offset: 0 }), save: await window.desktop.content.saveOriginal({ sourceId, exportId: crypto.randomUUID() }) }), sourceId);
@@ -68,7 +71,7 @@ const evidence = await runElectronSequence('E01 real cloud account isolation', a
   assert.deepEqual(restored.value, before.value);
   assert.deepEqual(await page.evaluate(sourceId => window.desktop.content.readOriginalChunk({ sourceId, offset: 0 }), sourceId), original);
   assert((await page.evaluate(() => window.desktop.content.signOut())).ok);
-  return ['Real cloud CAS retains the original and extracted revision', 'Second account cannot read workspace source, original, audio or save original by UUID', 'A fresh process restores exactly the original account workspace and bytes'];
+  return ['Real cloud CAS retains the calendar, original and extracted revision', 'Second account cannot read workspace source, original, audio or save original by UUID', 'A fresh process restores exactly the original account workspace, calendar and bytes'];
 });
 await writeFile('artifacts/e01/cloud-result.json', JSON.stringify(evidence, null, 2));
 console.log(JSON.stringify(evidence));

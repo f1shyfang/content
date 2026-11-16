@@ -288,7 +288,7 @@
     "parser-reexport.json": "b6f407443feaa836da5c11a63d2152b9f6fcb95b00ca5f970170df6863b8dd45",
     "parser-report.md": "6f36b13f2538c97eb70ee98aec85d636f0c994cdfaa084906dd18a9f14b39fe9",
     "pdfium-bundle.json": "792149cc4a86fcbf47291d8fd644118d23e3e3674ad9595c6210aa784416717c",
-    "preload.log": "d83626314ed4656ab13d28e1c75e426f096641026ecce6729a5e0057c2391896",
+    "preload.log": "a0e441ea3e4f851ab989d8c64d8cd31ef5724d65d47d9e316e2e65a617fe586e",
     "process-boundaries.log": "3b8615090f1d6924396ec651777a2a93b13e86fabab32c99e15c7b763030a136",
     "security-runtime.json": "bb2492a9be9ae6807bc2561ba975e77688473aaa2ae09f6edd87a4a4c15861a7",
     "shared-barrel.json": "c3e887de9294bae07d80da132f8796a41a67302e53433f92764dc88f105262c7",
@@ -297,6 +297,7 @@
     "storage-ownership.json": "93b34ccc5efb7c93b8706420d49f5a11003c60a0cbff4ac9a2ccdac3f4d05c85",
     "tooling.log": "9ed8c6cacc954e2370e6aefe1f799bb69c76130b4f1f00d1d3d781ebd73f14be",
     "transcript.png": "2c8a7c500615701dc2de96dd9a37ecf85235682b4cf60c62c1b84023b7d95cdc",
-    "units.log": "6ab57e267b2f17e4b553eaab29b55694e642afb18424e09468009642ba6a0586"
-  }
+    "units.log": "6fe1d8c83c55a250f9978c372059c38d65760bf65ca60337b65892badf8de79a"
+  },
+  "logNormalization": "Trailing blank lines removed from captured logs for repository formatting. Test output content is unchanged."
 }
