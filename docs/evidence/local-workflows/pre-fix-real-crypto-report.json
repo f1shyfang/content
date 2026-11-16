@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "status": "PASS",
+      "backend": "basic_text",
+      "available": false,
+      "mode": "refuse",
+      "pid": 188723,
+      "electron": "45.3.2",
+      "sandboxDisabled": false
+    },
+    {
+      "status": "PASS",
+      "backend": "gnome_libsecret",
+      "available": true,
+      "mode": "write",
+      "pid": 188878,
+      "electron": "45.3.2",
+      "sandboxDisabled": false
+    },
+    {
+      "status": "PASS",
+      "backend": "gnome_libsecret",
+      "available": true,
+      "mode": "read",
+      "pid": 188968,
+      "electron": "45.3.2",
+      "sandboxDisabled": false
+    }
+  ],
+  "synthetic": true,
+  "provider": "real Electron safeStorage",
+  "limitation": "The secure case requires a real protected Linux keyring. The basic backend case proves refusal only."
+}

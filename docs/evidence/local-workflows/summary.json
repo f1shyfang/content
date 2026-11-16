@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "date": "2026-11-16",
+  "scope": "Requested local Content verification and completion of the interrupted architecture sweep",
+  "sourceCommit": "66cbecbc4436cccb3d2486191b66c9d821953c4d",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "localRuntimeBuildHash": "6e4cbd66d4487c9cafa935c00aa4df69317ef4c32a5b101c2903e09951ee6a1d",
+  "productCorrection": "Project source checkbox captures the selected value before queueing the mutation; regular UI unlink/relink regression passes.",
+  "checks": [
+    {
+      "name": "Remaining local UI workflow groups",
+      "status": "PASS",
+      "count": 11,
+      "evidence": "local-journey.json"
+    },
+    {
+      "name": "Source-to-publication UI and unlink/relink regression",
+      "status": "PASS",
+      "evidence": "manual-ui-report.json"
+    },
+    {
+      "name": "Build, typechecks and lint",
+      "status": "PASS",
+      "evidence": "commands.json"
+    },
+    {
+      "name": "Unit, preload and generator tests",
+      "status": "PASS",
+      "count": 240,
+      "evidence": "tests.log"
+    },
+    {
+      "name": "Electron groups",
+      "status": "PASS",
+      "count": 6,
+      "evidence": "e2e-summary.json"
+    },
+    {
+      "name": "Package, fuses and native hardened smoke",
+      "status": "PASS",
+      "count": 6,
+      "evidence": "package-summary.json"
+    },
+    {
+      "name": "Controlled account/session/recovery and real protected OS cryptography",
+      "status": "PASS",
+      "evidence": [
+        "account-report.json",
+        "protected-session-summary.json",
+        "unprotected-session-summary.json",
+        "real-crypto-report.json",
+        "recovery-browser-report.json"
+      ]
+    },
+    {
+      "name": "Architecture cases (421 retained plus 14 resumed)",
+      "status": "PASS",
+      "count": 435,
+      "evidence": "architecture-summary.json"
+    },
+    {
+      "name": "Cleanup and retained proof",
+      "status": "PASS",
+      "evidence": "cleanup.json"
+    }
+  ],
+  "executionHistory": {
+    "originalAggregateArchitectureCommand": "UNAVAILABLE due to execution-environment restart; preserved in architecture-interruption.json",
+    "completion": "Final 14 cases subsequently passed with exit 0; all constituent results and cleanup confirmed. No checker or production changes were needed in this follow-up."
+  },
+  "coverage": "coverage.json",
+  "changes": "changes.json",
+  "initialFailures": "initial-failures.json",
+  "hostSetupAndLimits": "setup.json",
+  "outsideLocalScope": [
+    "Live Supabase/cloud account checks",
+    "Live AI generation and proposal journeys",
+    "Actual recovery email delivery",
+    "Windows/macOS verification"
+  ],
+  "sourceSha256": {
+    "src/electron-renderer/features/content/studio.tsx": "79be60d431bf191a03a504b9383e926dc974c64a4c8689f96ffaf2ff5e099cfb",
+    "tests/electron/features/content-ui.check.ts": "2704c42269571270b9d14fa89edc31de6b213f596b4ada0b38a5370f5af1e9d9",
+    "tests/electron/features/content-local.check.ts": "47dc623b8ed1552e91132626a62bf9c3ad51e3dc4a689ab022493dd6987322c6",
+    "tests/architecture/content-boundaries.check.ts": "6b770d43b89a88877010152d4c68174f35fdbdaa56ba7224cf541fffaf60140e"
+  }
+}

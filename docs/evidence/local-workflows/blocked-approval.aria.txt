@@ -1,0 +1,73 @@
+- main:
+  - strong: Content
+  - navigation "Installed features":
+    - link "Content":
+      - /url: "#/content"
+    - link "Scratchpad":
+      - /url: "#/scratchpad"
+  - complementary:
+    - text: C
+    - strong: Content
+    - paragraph: Workspace
+    - button "Projects"
+    - button "Sources"
+    - button "Ready to share"
+    - button "Brand & account"
+    - text: Conflict. Your draft is retained; review and save again.
+  - main:
+    - text: Your editorial workspace Conflict. Your draft is retained; review and save again.
+    - button "← All projects"
+    - paragraph: Project studio
+    - heading "Remaining local paths" [level=1]
+    - paragraph: Bring the source, the idea, and the final words together.
+    - button "Open chat"
+    - text: Project name
+    - textbox "Project name": Remaining local paths
+    - button "Rename"
+    - button "Archive project"
+    - navigation "Project sections":
+      - button "Brief"
+      - button "Sources"
+      - button "Write"
+      - button "Review"
+      - button "Delivery"
+    - text: New piece name
+    - textbox "New piece name":
+      - /placeholder: Optional name
+      - text: Local X
+    - text: Selected piece
+    - combobox "Selected piece":
+      - option "Choose a piece"
+      - option "Local LinkedIn" [selected]
+      - option "Local X"
+    - button "Add LinkedIn post"
+    - button "Add X thread"
+    - heading "Review Local LinkedIn" [level=2]
+    - paragraph: Check the current wording against its sources. Internal notes stay out of delivery.
+    - checkbox "Accuracy" [checked]
+    - text: Accuracy
+    - checkbox "Source support" [checked]
+    - text: Source support
+    - checkbox "Clarity" [checked]
+    - text: Clarity
+    - checkbox "Voice" [checked]
+    - text: Voice
+    - checkbox "Main takeaway" [checked]
+    - text: Main takeaway
+    - checkbox "Desired action" [checked]
+    - text: Desired action
+    - checkbox "Format" [checked]
+    - text: Format
+    - heading "Open questions" [level=3]
+    - checkbox "Resolve this blocker Blocking"
+    - text: Resolve this blocker Blocking Question
+    - textbox "Question"
+    - checkbox "Blocks approval" [checked]
+    - text: Blocks approval
+    - button "Add question"
+    - text: Internal notes
+    - textbox "Internal notes": PRIVATE local verification notes
+    - button "Save review"
+    - text: Review saved
+    - button "Approve revision"
+    - paragraph: Approval applies to the exact saved revision and its reviewed context.

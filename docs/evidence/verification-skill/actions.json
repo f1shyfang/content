@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Create through New project button",
+    "startedAt": "2026-11-16T07:56:33.533Z",
+    "completedAt": "2026-11-16T07:56:33.633Z"
+  },
+  {
+    "name": "Rename through project actions",
+    "startedAt": "2026-11-16T07:56:33.634Z",
+    "completedAt": "2026-11-16T07:56:33.726Z"
+  },
+  {
+    "name": "Archive, find in archived list, and restore",
+    "startedAt": "2026-11-16T07:56:33.726Z",
+    "completedAt": "2026-11-16T07:56:34.063Z"
+  },
+  {
+    "name": "Create through Project name Enter submission",
+    "startedAt": "2026-11-16T07:56:34.063Z",
+    "completedAt": "2026-11-16T07:56:34.180Z"
+  },
+  {
+    "name": "Search and reopen from project row",
+    "startedAt": "2026-11-16T07:56:34.180Z",
+    "completedAt": "2026-11-16T07:56:34.286Z"
+  },
+  {
+    "name": "Close entire application and launch a new process with the same owned profile",
+    "startedAt": "2026-11-16T07:56:34.401Z",
+    "completedAt": "2026-11-16T07:56:34.746Z"
+  },
+  {
+    "name": "Reopen saved project after full restart",
+    "startedAt": "2026-11-16T07:56:34.814Z",
+    "completedAt": "2026-11-16T07:56:34.856Z"
+  }
+]

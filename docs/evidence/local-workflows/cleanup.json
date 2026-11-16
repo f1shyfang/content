@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "instances": [
+    {
+      "report": "artifacts/Content-delayed-native-export-b27b8fc3-fd17-4e0a-ac39-188ae18aa5b1/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        185295
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-remaining-local-UI-paths-3e827f54-00e0-43f8-8067-5efa9f1b8214/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        206498,
+        207112
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-remembered-session-workflow-54ad278c-e7d8-45a2-9485-5bf4105f50d1/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        191042,
+        191159
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-remembered-session-workflow-8ba60d21-f0b2-4eac-b077-af8725de5af5/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        189102,
+        189334,
+        189499,
+        189653,
+        189783,
+        190013,
+        190159,
+        190269
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-signed-out-account-screen-629d4aa3-c16c-4f64-869c-f2e9207690e3/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        186779
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-visible-manual-workflow-cbb55f7a-d355-4bf7-84ce-3efb1e57d0f7/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        205590,
+        205705
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/automation-package-2d91d686-7470-45e9-9877-7d0e106b9f83/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        201726
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/scratchpad-crud-restart-ecb526f0-3d63-44f2-87d9-d688d24a55c7/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        201957,
+        202121
+      ],
+      "traceAndScreenshotsRetained": true
+    },
+    {
+      "report": "artifacts/Content-remembered-session-workflow-f715ebab-7b36-46e3-b1f7-2266e74dd2a7/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        236457,
+        236772,
+        236909,
+        237054,
+        237171,
+        237291,
+        237448,
+        237558
+      ],
+      "traceAndScreenshotsRetained": true,
+      "buildHash": "6e4cbd66d4487c9cafa935c00aa4df69317ef4c32a5b101c2903e09951ee6a1d"
+    },
+    {
+      "report": "artifacts/Content-remembered-session-workflow-bde487d5-662a-44b5-a206-e302d3c3334f/report.json",
+      "profileRemoved": true,
+      "cleanExitedPids": [
+        236404,
+        236651
+      ],
+      "traceAndScreenshotsRetained": true,
+      "buildHash": "6e4cbd66d4487c9cafa935c00aa4df69317ef4c32a5b101c2903e09951ee6a1d"
+    }
+  ],
+  "exportDirectoriesRemoved": [
+    "/tmp/content-local-export-XX4ql5"
+  ],
+  "protectedKeyringRunDirectoriesRemaining": [],
+  "architectureFollowup": {
+    "status": "PASS",
+    "confirmedAt": "2026-11-16T10:12:24.375702+00:00",
+    "abandonedFixtureRemoved": ".content-boundary-yrMTBF",
+    "abandonedFixtureAbsent": true,
+    "resumedRunnerPid": 35585,
+    "resumedRunnerExitCode": 0,
+    "childExited": true,
+    "ownedProcessGroupMembersAfter": [],
+    "activeBoundaryRunnersInThisCheckoutAfter": [],
+    "architectureFixturesRemaining": [],
+    "retainedHarnessReportsRechecked": 10,
+    "retainedScreenshotsAndTracesRechecked": 58,
+    "priorProfilesAndExportScratchStillAbsent": true,
+    "evidencePreserved": true,
+    "commandEvidence": "content-boundaries-command.json"
+  }
+}
