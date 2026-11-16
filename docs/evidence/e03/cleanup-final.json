@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "exactSyntheticUserIds": [
+    "fab9f4ff-1141-4264-a8d6-d20648dfeec9",
+    "8e704ec7-85b4-404b-b837-5da146f36bbd"
+  ],
+  "remainingUsers": 0,
+  "remainingSessions": 0,
+  "remainingWorkspaces": 0,
+  "privateCredentialFileRemoved": true,
+  "readback": "cleanup-readback.json",
+  "deletionReceipt": "cleanup-deletion.json"
+}

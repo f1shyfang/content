@@ -1,0 +1,9 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:package
+npm notice run node --import tsx scripts/package-test.ts
+PASS packaged executable source admission and byte provenance: 14 packaged files match classified current build
+PASS production payload equivalence and excluded test hooks: identical app.asar SHA256 3927356e62263b48164ed8193490933360867b875dd2134027432290b9baafa6; no source/test roots shipped
+PASS automation-package: Executed real Electron assertions and verified clean process exit for every phase
+PASS scratchpad-crud-restart: Executed real Electron assertions and verified clean process exit for every phase
+PASS hardened fuse audit: {"fuses":{"0":48,"1":48,"2":48,"3":48,"4":48,"5":49,"6":48,"7":48,"8":49,"version":"1"},"integrity":"Linux ASAR integrity validation unsupported; not claimed"}
+PASS native hardened launch/render/close: Native visible titled window, host screenshot and clean process exit without inspector

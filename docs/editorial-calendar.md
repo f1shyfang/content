@@ -32,6 +32,8 @@ Each write checks the aggregate revision and the piece's latest planning version
 
 The approved [cloud migration](content-calendar-cloud.sql) was applied to `tnlaeeyenowarngrzops` as `20261116084431`. Hosted transactional checks accepted old and calendar workspaces and rejected stale and malformed writes. Account isolation and privilege restrictions passed. The transaction rolled back. Readback confirmed zero remaining test users or workspaces. The pre-existing disabled leaked-password-protection advisor warning was unchanged.
 
+The later [combined Idea Backlog validator](content-cloud-ideas.sql) preserves calendar validation and accepts idea collections. It is the current deployment target for workspaces with both features. Apply the historical calendar migration before that combined validator. Reapplying the calendar-only validator afterward would reject idea workspaces.
+
 ## Acceptance and evidence
 
 The [evidence summary](evidence/editorial-calendar/summary.json) records final outcomes and artifact paths. Run `npm test`, `npm run build`, `npm run lint`, `npm run arch:test-negative`, `npm run test:e2e`, and `npm run test:package` for the full gates. Run `node --import tsx tests/electron/features/content-calendar.check.ts` for focused calendar acceptance. Run `node tests/cloud/content-calendar.check.mjs` for isolated Postgres checks.

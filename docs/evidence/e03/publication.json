@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "scope": "Publication integration checks after rebase onto main. Historical E03 results remain in summary.json.",
+  "recordedAt": "2026-11-16T11:12:06.239302+00:00",
+  "testedImplementationCommit": "6b564fc0995562776238fc5f8fb11e22c42a28be",
+  "baseCommit": "c0be4524438ab779074cfaf4b09aed690ceffc50",
+  "sourceTree": "53620dac1d3c1539c91607a748d945e76191b2de",
+  "conflicts": {
+    "resolved": [
+      "docs/implementation-status.md"
+    ],
+    "resolution": "Retain E03 status and both upstream token-rotation verification paragraphs. No source conflict.",
+    "upstreamAccountOwnerAndRegressionsPreserved": true
+  },
+  "checks": [
+    {
+      "command": "npm run generate:check",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "detail": "Source boundary audit and all four independent process/shared TypeScript configurations."
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS"
+    },
+    {
+      "command": "npx tsc -p tsconfig.tooling.json",
+      "status": "PASS"
+    },
+    {
+      "command": "npx vitest run --maxWorkers=2 --testTimeout=20000",
+      "status": "PASS",
+      "tests": 272,
+      "files": 29
+    },
+    {
+      "command": "npx vitest run --config tests/electron/security/vitest.config.ts",
+      "status": "PASS",
+      "tests": 6
+    },
+    {
+      "command": "node --import tsx tests/generator/generator.check.ts",
+      "status": "PASS",
+      "tests": 6
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "evidence": "publication-build.log"
+    },
+    {
+      "command": "npm run test:ideas",
+      "status": "PASS",
+      "scenarios": [
+        {
+          "name": "E03 Idea Backlog visible acceptance",
+          "status": "PASS",
+          "evidence": "publication-visible-report.json",
+          "buildHash": "4aa6c0eaf154121e6573015fcfb2d586924d450ebb2909080e99d936cd1baffa"
+        },
+        {
+          "name": "E03 uncertain saves and stale proposals",
+          "status": "PASS",
+          "evidence": "publication-reliability-report.json",
+          "buildHash": "4aa6c0eaf154121e6573015fcfb2d586924d450ebb2909080e99d936cd1baffa"
+        }
+      ]
+    },
+    {
+      "command": "git diff --check origin/main...HEAD",
+      "status": "PASS"
+    }
+  ],
+  "attemptCorrection": {
+    "command": "npx tsc -p tsconfig.test.json",
+    "status": "FAIL",
+    "detail": "TS5058. No such configuration exists. Corrected to the repository tooling configuration, which passes. No source change or test exemption."
+  },
+  "notRepeated": [
+    "Full architecture-negative fixture sweep",
+    "Live OpenAI or Supabase operations",
+    "Hardened native package launch"
+  ],
+  "historicalEvidenceLimit": "The earlier source manifest and package results describe the pre-rebase implementation. This integration run verifies the upstream credential fix plus E03 through fresh tests, build and real Electron workflows.",
+  "forge": "GitHub. Origin CLI unavailable; use gh for reads and the built-in GitHub connector for PR creation."
+}

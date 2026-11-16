@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "migration": "20261116102109_content_idea_backlog",
+  "sqlSha256": "6e29430812a804dc540b429cfbf172530447082003df39f9f22974fe6d4c9690",
+  "functionBodyMatchesSource": true,
+  "audit": {
+    "rls": true,
+    "policies": [
+      {
+        "name": "content_select",
+        "qual": "(owner = ( SELECT auth.uid() AS uid))"
+      }
+    ],
+    "authenticated_direct_insert": false,
+    "authenticated_direct_update": false,
+    "anonymous_rpc": false,
+    "authenticated_rpc": true
+  }
+}

@@ -1,3 +1,5 @@
+-- Historical E04 validator. Apply before content-cloud-ideas.sql.
+-- Reapplying this after E03 rejects idea collections; use the combined E03 validator.
 begin;
 set local lock_timeout = '3s';
 set local statement_timeout = '30s';

@@ -2,6 +2,17 @@ import { defineContract } from '../ipc';
 import * as s from '../../schemas/content';
 export const contract = defineContract({ version: 1, commands: {
   readWorkspace: { input: s.readInput, output: s.workspace },
+  captureIdea: { input: s.captureIdeaInput, output: s.mutationOutput },
+  saveIdea: { input: s.saveIdeaInput, output: s.mutationOutput },
+  setIdeaArchived: { input: s.setIdeaArchivedInput, output: s.mutationOutput },
+  linkIdeaSource: { input: s.linkIdeaSourceInput, output: s.mutationOutput },
+  removeIdeaSource: { input: s.removeIdeaSourceInput, output: s.mutationOutput },
+  convertIdea: { input: s.convertIdeaInput, output: s.mutationOutput },
+  startIdeaAssistance: { input: s.startIdeaAssistanceInput, output: s.mutationOutput },
+  stopIdeaAssistance: { input: s.ideaRequestInput, output: s.mutationOutput },
+  retryIdeaAssistance: { input: s.ideaRequestInput, output: s.mutationOutput },
+  applyIdeaProposal: { input: s.applyIdeaProposalInput, output: s.mutationOutput },
+  dismissIdeaProposal: { input: s.ideaProposalInput, output: s.mutationOutput },
   createProject: { input: s.createProjectInput, output: s.mutationOutput },
   renameProject: { input: s.renameProjectInput, output: s.mutationOutput },
   archiveProject: { input: s.projectInput, output: s.mutationOutput },

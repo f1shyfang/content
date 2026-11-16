@@ -1,0 +1,8 @@
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:39:41
+   Duration  404ms (transform 63%, import 16%, worker 11%, tests 9%)

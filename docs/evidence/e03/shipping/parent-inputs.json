@@ -1,0 +1,11 @@
+{
+  "revision": "417f134b836fcdedb4e4ed34701b18c4693121d8",
+  "sourceTree": "232f8bc62957a6b55068b41d9baffc4878aaeceb",
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "node": "v26.13.0",
+  "gitStatus": "",
+  "scenarios": {
+    "parent-manual": "PASS",
+    "parent-calendar": "PASS"
+  }
+}

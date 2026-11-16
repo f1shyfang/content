@@ -1,3 +1,4 @@
+import { selectImportedMaterial, validImportedSources } from './imported-snapshot';
 import { createHash, randomUUID } from "node:crypto";
 import { isWire } from "../../../shared/contracts/wire";
 import * as s from "../../../shared/schemas/content";
@@ -80,6 +81,7 @@ function validReferences(w: Workspace): boolean {
     w.proposals,
     w.messages,
     w.deliveries,
+    w.ideas ?? [], w.ideaRequests ?? [], w.ideaProposals ?? [], w.ideaMessages ?? [],
   ];
   if (
     collections.some(
@@ -92,8 +94,15 @@ function validReferences(w: Workspace): boolean {
     w.learnings.length
   )
     return false;
+  const ideas = w.ideas ?? [], requests = w.ideaRequests ?? [], proposals = w.ideaProposals ?? [], messages = w.ideaMessages ?? [];
+  if (new Set(ideas.map(x => x.captureId)).size !== ideas.length ||
+      ideas.some(x => new Set(x.sources.map(r => r.id)).size !== x.sources.length || x.sources.some(r => !r.sourceText.includes(r.excerpt)) || (x.projectId !== null && !w.projects.some(p => p.id === x.projectId))) ||
+      new Set(ideas.flatMap(x => x.projectId === null ? [] : [x.projectId])).size !== ideas.filter(x => x.projectId !== null).length ||
+      requests.some(x => !ideas.some(i => i.id === x.ideaId)) ||
+      proposals.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId)) ||
+      messages.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId))) return false;
   return (
-    validCalendar(w) &&
+    validCalendar(w) && validImportedSources(w) &&
     w.sources.every((source) =>
       (source.revisionId === null && !!source.import) || w.sourceRevisions.some(
         (revision) =>
@@ -121,7 +130,7 @@ function validReferences(w: Workspace): boolean {
         ),
     ) &&
     w.sourceRevisions.every((revision) =>
-      w.sources.some((source) => source.id === revision.sourceId && (!!revision.imported === !!source.import)) &&
+      w.sources.some((source) => source.id === revision.sourceId) &&
       (!revision.imported || (new Set(revision.imported.passages.map(p => p.id)).size === revision.imported.passages.length && revision.text === revision.imported.passages.map(p => p.text).join("\n\n"))),
     ) &&
     w.sources.every(source => {
@@ -342,7 +351,7 @@ export async function createStore(
     }
     state = next;
     for (const id of ownedRequests)
-      if (!state.requests.some(request => request.id === id && (request.status === "pending" || request.status === "running")))
+      if (![...state.requests, ...(state.ideaRequests ?? [])].some(request => request.id === id && (request.status === "pending" || request.status === "running")))
         ownedRequests.delete(id);
     try {
       publish("changed", { revision: state.revision, accountEpoch });
@@ -365,6 +374,7 @@ export async function createStore(
   ) {
     return (i: I, c: CommandContext) =>
       enqueue(c, async () => {
+        if ("expectedAccountEpoch" in i && i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
         const existing = prior?.(state, i);
         if (existing) return ok({ revision: state.revision, id: existing.id });
         if (i.expectedRevision !== state.revision) return fail("CONFLICT");
@@ -527,6 +537,63 @@ export async function createStore(
       return ok(job.status);
     });
   }
+  function ideaArrays(w: Workspace) {
+    w.ideas ??= [];
+    w.ideaRequests ??= [];
+    w.ideaProposals ??= [];
+    w.ideaMessages ??= [];
+    return {
+      ideas: w.ideas,
+      requests: w.ideaRequests,
+      proposals: w.ideaProposals,
+      messages: w.ideaMessages,
+    };
+  }
+  function getIdea(w: Workspace, id: string, version?: number) {
+    const idea = requireValue((w.ideas ?? []).find((x) => x.id === id));
+    if (version !== undefined) conflict(idea.version !== version);
+    return idea;
+  }
+  function touchIdea(idea: s.Idea) {
+    idea.version++;
+    idea.updatedAt = now();
+  }
+  function requireIdeaEvidence(w: Workspace, ref: s.IdeaSource) {
+    const source = requireValue(
+      w.sources.find((item) => item.id === ref.sourceId),
+    );
+    const revision = requireValue(
+      w.sourceRevisions.find(
+        (item) =>
+          item.id === ref.sourceRevisionId && item.sourceId === source.id,
+      ),
+    );
+    conflict(
+      revision.title !== ref.title ||
+        revision.kind !== ref.kind ||
+        revision.text !== ref.sourceText ||
+        revision.reference !== ref.reference ||
+        !revision.text.includes(ref.excerpt),
+    );
+    return source;
+  }
+  function heads(w: Workspace, idea: s.Idea, ids: string[]) {
+    if (new Set(ids).size !== ids.length) throw new Error("INVALID_INPUT");
+    return ids.map((id) => {
+      const ref = requireValue(idea.sources.find((x) => x.id === id));
+      return {
+        sourceId: ref.sourceId,
+        revisionId: requireIdeaEvidence(w, ref).revisionId,
+      };
+    });
+  }
+  function guardIdeaRequest(w: Workspace, request: s.IdeaRequest) {
+    const idea = getIdea(w, request.ideaId, request.ideaVersion);
+    conflict(
+      !same(heads(w, idea, request.sourceReferenceIds), request.sourceHeads),
+    );
+    return idea;
+  }
   const handlers: ContentHandlers = {
     readWorkspace: (_i, c) =>
       enqueue(c, async () => {
@@ -554,6 +621,296 @@ export async function createStore(
         }
         return ok(snapshot);
       }, false, true),
+    captureIdea: mutate(
+      (w, i) => {
+        const at = now(),
+          id = randomUUID();
+        ideaArrays(w).ideas.push({
+          id,
+          captureId: i.captureId,
+          captureTitle: i.title,
+          originalThought: i.text,
+          version: 0,
+          value: {
+            title: i.title,
+            notes: "",
+            development: {
+              audience: "",
+              angle: "",
+              benefit: "",
+              takeaway: "",
+              preferredFormat: "",
+            },
+            triage: "captured",
+            starred: false,
+            tags: [],
+          },
+          archived: false,
+          projectId: null,
+          sources: [],
+          createdAt: at,
+          updatedAt: at,
+        });
+        return id;
+      },
+      (w, i) => {
+        const existing = (w.ideas ?? []).find((x) => x.captureId === i.captureId);
+        if (!existing) return undefined;
+        conflict(
+          existing.originalThought !== i.text ||
+            existing.captureTitle !== i.title,
+        );
+        return { id: existing.id };
+      },
+    ),
+    saveIdea: mutate((w, i) => {
+      const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
+      idea.value = i.value;
+      touchIdea(idea);
+      ideaArrays(w);
+      return idea.id;
+    }),
+    setIdeaArchived: mutate((w, i) => {
+      const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
+      idea.archived = i.archived;
+      touchIdea(idea);
+      ideaArrays(w);
+      return idea.id;
+    }),
+    linkIdeaSource: mutate((w, i) => {
+      const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
+      const source = requireValue(w.sources.find((x) => x.id === i.sourceId));
+      const rev = requireValue(
+        w.sourceRevisions.find(
+          (x) => x.id === i.sourceRevisionId && x.sourceId === source.id,
+        ),
+      );
+      if (!rev.text.includes(i.excerpt)) throw new Error("INVALID_INPUT");
+      const imported = rev.imported ? selectImportedMaterial(rev, i.excerpt, i.selection) : undefined;
+      const id = randomUUID();
+      idea.sources.push({
+        id,
+        sourceId: source.id,
+        sourceRevisionId: rev.id,
+        title: rev.title,
+        kind: rev.kind,
+        sourceText: rev.text,
+        reference: rev.reference,
+        excerpt: i.excerpt,
+        ...(imported ? { selection: imported.selection } : {}),
+        createdAt: now(),
+      });
+      touchIdea(idea);
+      ideaArrays(w);
+      return id;
+    }),
+    removeIdeaSource: mutate((w, i) => {
+      const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
+      requireValue(idea.sources.find((x) => x.id === i.referenceId));
+      idea.sources = idea.sources.filter((x) => x.id !== i.referenceId);
+      touchIdea(idea);
+      ideaArrays(w);
+      return idea.id;
+    }),
+    convertIdea: mutate(
+      (w, i) => {
+        const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
+        if (
+          new Set(i.sourceSelections.map((x) => x.referenceId)).size !==
+            i.sourceSelections.length ||
+          new Set(i.fields).size !== i.fields.length
+        )
+          throw new Error("INVALID_INPUT");
+        const selected = i.sourceSelections.map((selection) => {
+          const ref = requireValue(
+            idea.sources.find((x) => x.id === selection.referenceId),
+          );
+          conflict(
+            requireIdeaEvidence(w, ref).revisionId !==
+              selection.observedHeadRevisionId,
+          );
+          return ref;
+        });
+        const id = randomUUID(),
+          bid = randomUUID(),
+          at = now(),
+          value = emptyBrief(),
+          development = idea.value.development;
+        if (i.fields.includes("audience")) value.audience = development.audience;
+        if (i.fields.includes("angle")) value.angle = development.angle;
+        if (i.fields.includes("benefit")) value.payoff = development.benefit;
+        if (i.fields.includes("takeaway")) value.takeaway = development.takeaway;
+        const sourceIds: string[] = [],
+          sourceRevisionIds: string[] = [];
+        for (const ref of selected) {
+          const sid = randomUUID(),
+            rid = randomUUID();
+          const original = requireValue(w.sourceRevisions.find(item => item.id === ref.sourceRevisionId));
+          const imported = original.imported ? selectImportedMaterial(original, ref.excerpt, ref.selection) : undefined;
+          sourceIds.push(sid);
+          sourceRevisionIds.push(rid);
+          w.sources.push({ id: sid, revisionId: rid });
+          w.sourceRevisions.push({
+            id: rid,
+            sourceId: sid,
+            title: ref.title,
+            kind: ref.kind,
+            text: ref.excerpt || ref.sourceText,
+            ...(imported ? { imported: imported.imported } : {}),
+            reference: ref.reference,
+            tags: [],
+            createdAt: at,
+            provenance: {
+              ideaId: idea.id,
+              referenceId: ref.id,
+              sourceId: ref.sourceId,
+              sourceRevisionId: ref.sourceRevisionId,
+              excerpt: ref.excerpt,
+              ...(imported ? { selection: imported.selection } : {}),
+            },
+          });
+        }
+        w.projects.push({
+          id,
+          name: i.name,
+          archived: false,
+          sourceIds,
+          briefRevisionId: bid,
+          createdAt: at,
+          updatedAt: at,
+          ...(i.fields.includes("preferredFormat") && development.preferredFormat
+            ? { preferredFormat: development.preferredFormat }
+            : {}),
+        });
+        w.briefs.push({
+          id: bid,
+          projectId: id,
+          value,
+          sourceRevisionIds,
+          createdAt: at,
+        });
+        idea.projectId = id;
+        touchIdea(idea);
+        ideaArrays(w);
+        return id;
+      },
+      (w, i) => {
+        const idea = getIdea(w, i.ideaId);
+        return idea.projectId ? { id: idea.projectId } : undefined;
+      },
+    ),
+    startIdeaAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const idea = getIdea(w, input.ideaId, input.expectedIdeaVersion),
+          arrays = ideaArrays(w),
+          id = randomUUID();
+        arrays.requests.push({
+          id,
+          retryOf: null,
+          ideaId: idea.id,
+          ideaVersion: idea.version,
+          sourceReferenceIds: input.sourceReferenceIds,
+          sourceHeads: heads(w, idea, input.sourceReferenceIds),
+          includeHistory: input.includeHistory,
+          purpose: input.purpose,
+          prompt: input.prompt,
+          status: "pending",
+          error: "",
+          createdAt: now(),
+        });
+        idea.updatedAt = now();
+        arrays.messages.push({
+          id: randomUUID(),
+          ideaId: idea.id,
+          requestId: id,
+          role: "user",
+          text: input.prompt,
+          createdAt: now(),
+        });
+        ownedRequests.add(id);
+        return id;
+      })(i, c);
+      if (result.ok && result.value.id) void launchIdea(result.value.id, epoch);
+      return result;
+    },
+    stopIdeaAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const r = requireValue(
+          ideaArrays(w).requests.find((x) => x.id === input.requestId),
+        );
+        conflict(r.status !== "pending" && r.status !== "running");
+        r.status = "stopped";
+        getIdea(w, r.ideaId).updatedAt = now();
+        return r.id;
+      })(i, c);
+      if (result.ok) controllers.get(i.requestId)?.abort();
+      return result;
+    },
+    retryIdeaAssistance: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const arrays = ideaArrays(w),
+          old = requireValue(
+            arrays.requests.find((x) => x.id === input.requestId),
+          );
+        conflict(old.status !== "failed" && old.status !== "stopped");
+        const idea = getIdea(w, old.ideaId),
+          id = randomUUID();
+        idea.updatedAt = now();
+        arrays.requests.push({
+          ...old,
+          id,
+          retryOf: old.id,
+          ideaVersion: idea.version,
+          sourceHeads: heads(w, idea, old.sourceReferenceIds),
+          status: "pending",
+          error: "",
+          createdAt: now(),
+        });
+        ownedRequests.add(id);
+        return id;
+      })(i, c);
+      if (result.ok && result.value.id) void launchIdea(result.value.id, epoch);
+      return result;
+    },
+    applyIdeaProposal: mutate(
+      (w, i) => {
+        const proposal = requireValue(
+          ideaArrays(w).proposals.find((x) => x.id === i.proposalId),
+        );
+        if (proposal.status === "applied") return proposal.ideaId;
+        conflict(proposal.status !== "open");
+        const request = requireValue(
+          (w.ideaRequests ?? []).find((x) => x.id === proposal.requestId),
+        );
+        const idea = guardIdeaRequest(w, request);
+        const change = i.editedChange ?? proposal.change;
+        if (change.kind === "note")
+          idea.value.notes = [idea.value.notes, change.text]
+            .filter(Boolean)
+            .join("\n\n");
+        else if (change.kind === "development")
+          idea.value.development = change.value;
+        else throw new Error("INVALID_INPUT");
+        touchIdea(idea);
+        proposal.status = "applied";
+        proposal.appliedChange = change;
+        proposal.appliedVersion = idea.version;
+        return idea.id;
+      },
+      (w, i) => {
+        const p = (w.ideaProposals ?? []).find((x) => x.id === i.proposalId);
+        return p?.status === "applied" ? { id: p.ideaId } : undefined;
+      },
+    ),
+    dismissIdeaProposal: mutate((w, i) => {
+      const p = requireValue(
+        ideaArrays(w).proposals.find((x) => x.id === i.proposalId),
+      );
+      conflict(p.status !== "open");
+      p.status = "dismissed";
+      getIdea(w, p.ideaId).updatedAt = now();
+      return p.id;
+    }),
     createProject: mutate((w, i) => {
       const id = randomUUID(),
         bid = randomUUID(),
@@ -618,11 +975,12 @@ export async function createStore(
         rid = randomUUID();
       const source = i.sourceId ? requireValue(w.sources.find((x) => x.id === id)) : undefined;
       const previous = source?.revisionId ? requireValue(w.sourceRevisions.find(x => x.id === source.revisionId)) : undefined;
-      if (source?.import && (!previous?.imported || previous.text !== i.text)) throw new Error("INVALID_INPUT");
+      if ((source?.import && !previous?.imported) || (previous?.imported && previous.text !== i.text)) throw new Error("INVALID_INPUT");
       if (source) source.revisionId = rid;
       else w.sources.push({ id, revisionId: rid });
       w.sourceRevisions.push({
         ...(previous?.imported ? { imported: previous.imported } : {}),
+        ...(previous?.provenance ? { provenance: previous.provenance } : {}),
         id: rid,
         sourceId: id,
         title: i.title,
@@ -1434,6 +1792,134 @@ export async function createStore(
       controllers.delete(id);
     }
   }
+  async function markIdeaRequestFailed(
+    id: string,
+    runEpoch: number,
+    message: string,
+    reconcile: boolean,
+  ): Promise<void> {
+    const result = await enqueue(internal, async () => {
+      if (epoch !== runEpoch || !ownedRequests.has(id)) return ok(null);
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if ((reconcile || attempt > 0) && account().mode === "account") {
+          const loaded = await services.loadWorkspace();
+          if (!loaded.ok) return loaded;
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const candidate = loaded.value ?? empty();
+          if (
+            !s.workspace.safeParse(candidate).success ||
+            !isWire({ ok: true, value: candidate }, maxBytes) ||
+            !validReferences(candidate)
+          ) return fail("STORE_UNAVAILABLE");
+          state = candidate;
+        }
+        const request = (state.ideaRequests ?? []).find((item) => item.id === id);
+        if (!request || (request.status !== "pending" && request.status !== "running")) return ok(null);
+        const next = structuredClone(state);
+        const updated = requireValue(ideaArrays(next).requests.find((item) => item.id === id));
+        updated.status = "failed";
+        updated.error = message;
+        const saved = await commit(next);
+        if (saved.ok || saved.error.code !== "CONFLICT" || account().mode !== "account") return saved;
+      }
+      return fail("CONFLICT");
+    });
+    if (!result.ok && epoch === runEpoch && account().mode !== "signedOut") available = false;
+  }
+  async function launchIdea(id: string, runEpoch: number): Promise<void> {
+    const running = await enqueue(internal, async () => {
+      if (epoch !== runEpoch) return fail("CONFLICT");
+      const request = requireValue(
+        (state.ideaRequests ?? []).find((x) => x.id === id),
+      );
+      if (request.status !== "pending") return fail("CONFLICT");
+      const next = structuredClone(state);
+      requireValue(ideaArrays(next).requests.find((x) => x.id === id)).status =
+        "running";
+      const result = await commit(next);
+      return result.ok
+        ? ok({
+            request: structuredClone(
+              requireValue((next.ideaRequests ?? []).find((x) => x.id === id)),
+            ),
+            snapshot: structuredClone(next),
+          })
+        : result;
+    });
+    if (!running.ok) {
+      if (epoch === runEpoch) await markIdeaRequestFailed(
+        id, runEpoch, "Assistance could not start. Try again.",
+        running.error.code === "CONFLICT",
+      );
+      return;
+    }
+    if (
+      epoch !== runEpoch ||
+      account().epoch !== accountEpoch ||
+      (state.ideaRequests ?? []).find((r) => r.id === id)?.status !== "running"
+    )
+      return;
+    const controller = new AbortController();
+    controllers.set(id, controller);
+    try {
+      if (!services.generateIdea) throw new Error("AI_UNAVAILABLE");
+      const generated = await services.generateIdea(
+        running.value.request,
+        running.value.snapshot,
+        controller.signal,
+      );
+      const completed = await enqueue(internal, async () => {
+        if (epoch !== runEpoch) return fail("CONFLICT");
+        const current = (state.ideaRequests ?? []).find((x) => x.id === id);
+        if (!current || current.status !== "running") return fail("CONFLICT");
+        const next = structuredClone(state),
+          arrays = ideaArrays(next),
+          request = requireValue(arrays.requests.find((x) => x.id === id));
+        request.status = "completed";
+        getIdea(next, request.ideaId).updatedAt = now();
+        arrays.proposals.push({
+          id: randomUUID(),
+          ideaId: request.ideaId,
+          requestId: id,
+          ideaVersion: request.ideaVersion,
+          change: generated.change,
+          explanation: generated.explanation,
+          status: "open",
+          appliedVersion: null,
+          createdAt: now(),
+        });
+        arrays.messages.push({
+          id: randomUUID(),
+          ideaId: request.ideaId,
+          requestId: id,
+          role: "assistant",
+          text:
+            generated.change.kind === "discussion"
+              ? generated.change.text
+              : generated.explanation,
+          createdAt: now(),
+        });
+        return commit(next);
+      });
+      if (!completed.ok && epoch === runEpoch) await markIdeaRequestFailed(
+        id, runEpoch, "Assistance could not be saved. Try again.",
+        completed.error.code === "CONFLICT",
+      );
+    } catch (error) {
+      const messages: Record<string, string> = {
+        AI_STOPPED: "Assistance was stopped.",
+        AI_TIMEOUT: "Assistance timed out. Try again.",
+        AI_LIMIT_EXCEEDED: "Assistance reached a usage or size limit. Try again with less material.",
+        AI_UNAVAILABLE: "Assistance is unavailable. Try again later.",
+        AI_INVALID_SELECTION: "The selected source changed. Select it again.",
+        AI_GROUNDING_UNCERTAIN: "The suggestion could not be supported by the selected sources.",
+      };
+      const message = error instanceof Error ? messages[error.message] : undefined;
+      await markIdeaRequestFailed(id, runEpoch, message ?? "Assistance failed. Try again.", false);
+    } finally {
+      controllers.delete(id);
+    }
+  }
   if (available && account().mode === "device" && state.sources.some(source => source.import && ["queued", "processing"].includes(source.import.status))) {
     const next = structuredClone(state);
     for (const source of next.sources) if (source.import && ["queued", "processing"].includes(source.import.status)) {
@@ -1446,10 +1932,10 @@ export async function createStore(
   if (
     available &&
     account().mode === "device" &&
-    state.requests.some((r) => r.status === "pending" || r.status === "running")
+    [...state.requests, ...(state.ideaRequests ?? [])].some((r) => r.status === "pending" || r.status === "running")
   ) {
     const next = structuredClone(state);
-    for (const r of next.requests)
+    for (const r of [...next.requests, ...(next.ideaRequests ?? [])])
       if (r.status === "pending" || r.status === "running") {
         r.status = "failed";
         r.error = "Assistance was interrupted";
@@ -1480,7 +1966,7 @@ export async function createStore(
         state = latest;
         const next = structuredClone(latest);
         let interrupted = false;
-        for (const request of next.requests)
+        for (const request of [...next.requests, ...(next.ideaRequests ?? [])])
           if (ownedRequests.has(request.id) && (request.status === "pending" || request.status === "running")) {
             request.status = "failed";
             request.error = "Assistance was interrupted when Content closed. Try again.";

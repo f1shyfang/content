@@ -1,0 +1,11 @@
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+
+ Test Files  28 passed (28)
+      Tests  269 passed (269)
+   Start at  21:42:13
+   Duration  6.69s (tests 85%, import 11%, transform 4%, worker 1%)
+
+    Isolate  28 workers spawned · ~90ms startup each (spawn + environment, per file)
+             at least ~1.17s faster with isolate: false — reuses workers across files instead of one per file

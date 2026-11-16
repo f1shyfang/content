@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "foundation",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/1.json"
+    },
+    {
+      "name": "canonical resource and principal boundary (approved AC12)",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/2.json"
+    },
+    {
+      "name": "sender and lifecycle security",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/3.json"
+    },
+    {
+      "name": "process crash atomic replacement",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/4.json"
+    },
+    {
+      "name": "feature content",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/5.json"
+    },
+    {
+      "name": "feature scratchpad",
+      "status": "PASS",
+      "evidence": "/tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/6.json"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-16T11:18:28.377062+00:00",
+  "head": "2739df522a996506144fada6c4fd263cec6629ea",
+  "node": "v26.13.0",
+  "workflow": ".github/workflows/verify.yml",
+  "hostPreparation": [
+    "Use the existing host browser libraries instead of sudo apt from playwright install --with-deps. Recovery browser tests still run.",
+    "Use existing extracted xdotool and ImageMagick through DUNE_NATIVE_TOOLS instead of sudo apt. All six package checks still run.",
+    "Checkout, setup-node cache and upload-artifact are hosted infrastructure steps. Local logs and reports are retained here."
+  ],
+  "steps": [
+    {
+      "name": "dependencies",
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:18:28.385019+00:00",
+      "log": "dependencies.log",
+      "exitCode": 0,
+      "seconds": 8.8,
+      "finishedAt": "2026-11-16T11:18:35.545173+00:00"
+    },
+    {
+      "name": "electron-install",
+      "command": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:18:35.545435+00:00",
+      "log": "electron-install.log",
+      "exitCode": 0,
+      "seconds": 1.89,
+      "finishedAt": "2026-11-16T11:18:37.440456+00:00"
+    },
+    {
+      "name": "generation",
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:18:37.440766+00:00",
+      "log": "generation.log",
+      "exitCode": 0,
+      "seconds": 1.51,
+      "finishedAt": "2026-11-16T11:18:38.946734+00:00"
+    },
+    {
+      "name": "boundaries",
+      "command": [
+        "npm",
+        "run",
+        "arch:boundaries"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:18:38.947026+00:00",
+      "log": "boundaries.log",
+      "exitCode": 0,
+      "seconds": 34.02,
+      "finishedAt": "2026-11-16T11:19:11.295311+00:00"
+    },
+    {
+      "name": "types",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:19:11.297110+00:00",
+      "log": "types.log",
+      "exitCode": 0,
+      "seconds": 55.59,
+      "finishedAt": "2026-11-16T11:20:03.528541+00:00"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:20:03.531158+00:00",
+      "log": "lint.log",
+      "exitCode": 0,
+      "seconds": 9.47,
+      "finishedAt": "2026-11-16T11:20:13.003498+00:00"
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "npm",
+        "run",
+        "arch:check"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:20:13.003810+00:00",
+      "log": "architecture.log",
+      "exitCode": 0,
+      "seconds": 42.53,
+      "finishedAt": "2026-11-16T11:20:53.833360+00:00"
+    },
+    {
+      "name": "negative-fixtures",
+      "command": [
+        "npm",
+        "run",
+        "arch:test-negative"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:20:53.836222+00:00",
+      "log": "negative-fixtures.log",
+      "exitCode": 0,
+      "seconds": 3228.44,
+      "finishedAt": "2026-11-16T12:11:46.829102+00:00"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:11:46.865381+00:00",
+      "log": "tests.log",
+      "exitCode": 0,
+      "seconds": 8.41,
+      "finishedAt": "2026-11-16T12:11:55.271759+00:00"
+    },
+    {
+      "name": "browser-install",
+      "command": [
+        "npx",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:11:55.272032+00:00",
+      "log": "browser-install.log",
+      "exitCode": 0,
+      "seconds": 0.94,
+      "finishedAt": "2026-11-16T12:11:56.216581+00:00"
+    },
+    {
+      "name": "recovery",
+      "command": [
+        "npm",
+        "run",
+        "test:recovery"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:11:56.216951+00:00",
+      "log": "recovery.log",
+      "exitCode": 0,
+      "seconds": 2.09,
+      "finishedAt": "2026-11-16T12:11:58.309915+00:00"
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:11:58.310243+00:00",
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 78.25,
+      "finishedAt": "2026-11-16T12:13:11.056714+00:00"
+    },
+    {
+      "name": "verification-runtime",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:verification-runtime"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:13:11.057083+00:00",
+      "log": "verification-runtime.log",
+      "exitCode": 0,
+      "seconds": 15.07,
+      "finishedAt": "2026-11-16T12:13:26.130418+00:00"
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:scaffold"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:13:26.130802+00:00",
+      "log": "scaffold.log",
+      "exitCode": 0,
+      "seconds": 89.93,
+      "finishedAt": "2026-11-16T12:14:50.525457+00:00"
+    },
+    {
+      "name": "electron",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:14:50.526159+00:00",
+      "log": "electron.log",
+      "exitCode": 0,
+      "seconds": 95.55,
+      "finishedAt": "2026-11-16T12:16:20.602927+00:00"
+    },
+    {
+      "name": "package",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:package"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:16:20.603596+00:00",
+      "log": "package.log",
+      "exitCode": 0,
+      "seconds": 20.86,
+      "finishedAt": "2026-11-16T12:16:39.618187+00:00"
+    }
+  ],
+  "finishedAt": "2026-11-16T12:16:39.640547+00:00",
+  "metadataCorrection": "The recorder initially called the workflow ci.yml. The commands were read from verify.yml; only the recorded filename is corrected."
+}
