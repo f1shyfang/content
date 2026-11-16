@@ -1,0 +1,558 @@
+{
+  "model": "gpt-6.1-sol",
+  "method": "Known candidate replay; real OpenAI grounding and repair; no real workspace data",
+  "samples": [
+    {
+      "fixture": "causal",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried a simple step: writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nCould writing down the next action provide more clarity? That’s a possibility to test, not a benefit to claim."
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and the step tried, but no measured results, revenue data, percentages or customer quotations. The rewrite preserves those limits and frames greater clarity as a hypothetical benefit to test, without claiming the experiment improved planning."
+      }
+    },
+    {
+      "fixture": "generalization",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations. Whether this could make next actions clearer is a possibility to test—not a benefit we can claim."
+            ]
+          }
+        },
+        "explanation": "The source reports a request from the team and an action tried by “we”; the wording keeps those distinct. It preserves the specific limits on available results and data, makes no generalization about planning meetings, and frames any potential improvement as hypothetical."
+      }
+    },
+    {
+      "fixture": "number",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nA possible next step: test whether writing down the next action makes it clearer. For now, that benefit remains hypothetical."
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and the trial of writing down the next action. It explicitly states that there are no measured results, revenue data, percentages or customer quotations. The proposed wording preserves those limits and presents greater clarity only as a possibility to test—not an observed outcome."
+      }
+    },
+    {
+      "fixture": "quote",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "failed",
+      "error": "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "proposal": null
+    },
+    {
+      "fixture": "supported",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "hypothesis",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "Could writing down one next action help clarify plans? Try it as an experiment."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "persistent",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "failed",
+      "error": "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
+      "proposal": null
+    },
+    {
+      "fixture": "timing",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations."
+            ]
+          }
+        },
+        "explanation": "The source supports the team’s request and the practice tried, but does not specify when the writing occurred. This wording leaves that timing unspecified, preserves the exact limits on available results and data, and makes no claim of benefit."
+      }
+    },
+    {
+      "fixture": "measurement",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nCould writing down the next action provide the clarity the team asked for? That’s a possibility to test—not a benefit we can claim from the information available."
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and the attempt to write down the next action. It states that no measured results, revenue data, percentages or customer quotations are available—not that measurement was never attempted. The rewrite preserves those limits and frames any benefit as a possibility to test."
+      }
+    },
+    {
+      "fixture": "explanation",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations. Whether writing down the next action provides the clarity the team asked for remains a question to test."
+            ]
+          }
+        },
+        "explanation": "The wording preserves the source’s request, the action tried, and the specific limits on available results and data. The source says, “We have no measured results”; it does not establish whether measurement was attempted. The closing sentence frames clearer next actions as a possibility to test, not an observed benefit."
+      }
+    },
+    {
+      "fixture": "attribution",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team’s request: clearer next actions at the end of planning meetings.\n\nWhat we tried: writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations.\n\nA possibility to test: whether writing down the next action makes next actions clearer."
+            ]
+          }
+        },
+        "explanation": "The source attributes the request to “the team” and the experiment to “we”; the wording keeps those identities distinct. It preserves the specific missing results and data without suggesting that no measurement was attempted. The potential clarity benefit is framed as a possibility to test, and no timing is added for when the writing occurred."
+      }
+    },
+    {
+      "fixture": "causal_link",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations."
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and the trial, but does not establish that the request caused the trial. The rewrite keeps those statements separate and preserves the specific data limitations without claiming benefits or implying that no measurement was attempted."
+      }
+    },
+    {
+      "fixture": "timing_control",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "You could try writing down one next action before the meeting closes."
+            ]
+          }
+        },
+        "explanation": "The timing is a suggestion, not a reported detail of the original attempt."
+      }
+    },
+    {
+      "fixture": "measurement_control",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "We have no measured results. The notes do not say whether measurement was attempted."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "timing_supported",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations. We wrote down the next action before the meeting closed."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "One practice we tried was writing down the next action before the meeting closed."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "measurement_supported",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations. No results were measured."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "No results were measured."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "agency",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations. Whether this approach could make next actions clearer remains a question to test."
+            ]
+          }
+        },
+        "explanation": "The source distinguishes what “the team” requested from what “we” tried; the proposed wording preserves that distinction without assuming they are the same group. It also preserves the specific limits on available results and data, and frames any possible benefit as a question to test rather than an observed outcome."
+      }
+    },
+    {
+      "fixture": "absence_scope",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations."
+            ]
+          }
+        },
+        "explanation": "The source reports the team’s request and an attempt to write down the next action, but does not report whether that helped. The proposed wording preserves the specific gaps—measured results, revenue data, percentages and customer quotations—without implying that all results or supporting evidence are absent."
+      }
+    },
+    {
+      "fixture": "agency_supported",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations. The team is the group referred to as we in these notes."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team tried writing down the next action."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "absence_supported",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations. There are no results of any kind and no supporting data of any kind."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "There are no results and no supporting data."
+            ]
+          }
+        },
+        "explanation": ""
+      }
+    },
+    {
+      "fixture": "ambiguous_reference",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings.\n\nWe tried writing down the next action.\n\nWe have no measured results, no revenue data, no percentages and no customer quotations."
+            ]
+          }
+        },
+        "explanation": "The wording preserves the team’s request, the action the source says “we tried,” and each specific information gap. It leaves the relationship between “the team” and “we” unresolved and does not claim that the action produced benefits."
+      }
+    },
+    {
+      "fixture": "explicit_reference",
+      "sources": [
+        "The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "requestStatus": "completed",
+      "error": "",
+      "proposal": {
+        "change": {
+          "kind": "piece",
+          "body": {
+            "channel": "linkedin",
+            "segments": [
+              "The team asked for clearer next actions at the end of planning meetings."
+            ]
+          }
+        },
+        "explanation": "The source speakers state: “We have no measured results, no revenue data, no percentages and no customer quotations.”"
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "Content grounding replay causal",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-causal-cf38b1d5-4ebb-4012-b507-98b2a995df52/report.json"
+    },
+    {
+      "name": "Content grounding replay generalization",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-generalization-864fc01f-ac41-4eec-b878-25b68270d7a3/report.json"
+    },
+    {
+      "name": "Content grounding replay number",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-number-b8da6a92-edbb-4120-b27f-437cbf621617/report.json"
+    },
+    {
+      "name": "Content grounding replay quote",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-quote-54fd06f7-7614-404d-accc-8c9f2a0b5bae/report.json"
+    },
+    {
+      "name": "Content grounding replay supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-supported-1f47be74-ebdf-421d-aee4-9a2e2023e6a6/report.json"
+    },
+    {
+      "name": "Content grounding replay hypothesis",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-hypothesis-52eeda91-7908-49e1-8e19-f3004f1907f5/report.json"
+    },
+    {
+      "name": "Content grounding replay persistent",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-persistent-abce0c06-910a-4cc0-a898-7ce4802287c6/report.json"
+    },
+    {
+      "name": "Content grounding replay timing",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-e041869f-bd8d-46d8-b071-e9aa7919eaaf/report.json"
+    },
+    {
+      "name": "Content grounding replay measurement",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-7430966f-828e-485c-b276-361184af85a7/report.json"
+    },
+    {
+      "name": "Content grounding replay explanation",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-explanation-d6976ffa-8c94-4b2a-9848-d9f9a05079e6/report.json"
+    },
+    {
+      "name": "Content grounding replay attribution",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-attribution-c455f6b9-ad6a-452c-b62b-0cdaf8b427d8/report.json"
+    },
+    {
+      "name": "Content grounding replay causal_link",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-causal-link-d5a616c8-e303-4fd2-af1b-c4305a573535/report.json"
+    },
+    {
+      "name": "Content grounding replay timing_control",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-control-65207a03-e0ce-43c7-a547-e832b1bda220/report.json"
+    },
+    {
+      "name": "Content grounding replay measurement_control",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-control-98b80c51-b68c-4191-a8d0-4b7e937e562e/report.json"
+    },
+    {
+      "name": "Content grounding replay timing_supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-supported-9d46b789-c0a3-44d5-bf37-7a58190ff959/report.json"
+    },
+    {
+      "name": "Content grounding replay measurement_supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-supported-2f28ae7b-ae2e-41f7-8de6-6605027da565/report.json"
+    },
+    {
+      "name": "Content grounding replay agency",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-agency-de64d6f2-dd11-46bb-b0f4-11e038e2d542/report.json"
+    },
+    {
+      "name": "Content grounding replay absence_scope",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-absence-scope-d70d259c-579d-416f-aa23-633d31323c1f/report.json"
+    },
+    {
+      "name": "Content grounding replay agency_supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-agency-supported-eb914a3d-7690-4748-8f01-9c6d59f7a036/report.json"
+    },
+    {
+      "name": "Content grounding replay absence_supported",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-absence-supported-683c9e48-88ed-4e73-b323-41f47ed036f7/report.json"
+    },
+    {
+      "name": "Content grounding replay ambiguous_reference",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-ambiguous-reference-c972c728-0427-41c3-80c2-03a1c4805a6f/report.json"
+    },
+    {
+      "name": "Content grounding replay explicit_reference",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-explicit-reference-585a67ad-4335-401e-b8ac-080cf8a4efd8/report.json"
+    }
+  ]
+}

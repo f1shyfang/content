@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "tool": "Vitest 5.1.0, exhaustive external-schedule replay",
+  "node": "v26.13.0",
+  "sourceSha256": "7d68ac439d80794a64b6622c7ee232768df557a535d28188819b3f307ec1218c",
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "checks": {
+    "NoRotatedTokenRollback": "PASS",
+    "NoAuthorityAfterSignOut": "PASS",
+    "DurableSignOut": "PASS",
+    "SingleRefresh": "PASS",
+    "NoOldAccountRestoration": "PASS",
+    "RotationPreservesCursorAndEpoch": "PASS"
+  },
+  "coverage": [
+    {
+      "scenario": "rotation-and-cursor",
+      "prefixes": 64,
+      "terminalSchedules": 35,
+      "maxDepth": 5
+    },
+    {
+      "scenario": "sign-out",
+      "prefixes": 2265,
+      "terminalSchedules": 1425,
+      "maxDepth": 7
+    },
+    {
+      "scenario": "single-flight",
+      "prefixes": 53,
+      "terminalSchedules": 22,
+      "maxDepth": 4
+    },
+    {
+      "scenario": "replacement-account",
+      "prefixes": 720,
+      "terminalSchedules": 219,
+      "maxDepth": 8
+    }
+  ],
+  "findings": []
+}

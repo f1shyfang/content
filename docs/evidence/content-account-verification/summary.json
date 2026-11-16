@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-16",
+  "commit": "66cbecbc4436cccb3d2486191b66c9d821953c4d",
+  "productSourceUnchanged": true,
+  "status": "FAIL",
+  "scope": "Bounded exhaustive generated schedules of the real Content TypeScript account owner; no unbounded proof or whole-application claim.",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "os": "6.6.87.2-microsoft-standard-WSL2",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "command": "npx --no-install vitest run tests/main/content/account-schedules.test.ts",
+  "exitCode": 1,
+  "bounds": {
+    "identities": 2,
+    "cursors": 1,
+    "scenarioFamilies": 4,
+    "terminalSchedules": 2151,
+    "prefixes": 3812,
+    "deepestHistory": 8,
+    "guardActions": 24,
+    "guardPrefixesPerFamily": 100000,
+    "details": "baseline.json and .agents/skills/verify-content-account/SKILL.md"
+  },
+  "finding": {
+    "id": "NoRotatedTokenRollback",
+    "property": "Once a refreshed token is installed, a queued navigation write must not overwrite it with the old token.",
+    "harm": "A queued cursor save can discard a remotely rotated credential after uncertain local persistence; resuming the account may require reauthentication.",
+    "trace": [
+      "The real scheduled refresh starts and a token caller joins it.",
+      "The provider returns the rotated token; the owner starts replacing the account file.",
+      "Navigation queues a cursor save behind that replacement.",
+      "The replacement installs the rotated token, then rejects its durability acknowledgment.",
+      "Refresh clears the session and enters forgetFailed without advancing generation or replacing the old in-memory payload.",
+      "The queued cursor update passes its generation check and successfully replaces the file with the old token."
+    ],
+    "source": [
+      "src/electron-main/features/content/account.ts:createAccount.updatePayload (lines 41-53)",
+      "src/electron-main/features/content/account.ts:createAccount.refresh (lines 73-76)"
+    ],
+    "reachability": "schedule invokes refresh outside the Main workspace queue; saveResume can therefore queue setCursor while the timer refresh waits for storage.",
+    "disposition": "Reported only; no product fix requested or applied."
+  },
+  "checks": {
+    "NoRotatedTokenRollback": "FAIL",
+    "NoAuthorityAfterSignOut": "PASS",
+    "DurableSignOut": "PASS",
+    "SingleRefresh": "PASS",
+    "NoOldAccountRestoration": "PASS",
+    "RotationPreservesCursorAndEpoch": "PASS"
+  },
+  "mutationValidation": {
+    "status": "PASS",
+    "command": "node .agents/skills/verify-content-account/scripts/check-mutations.mjs",
+    "mutationsCaught": 6,
+    "restoredBaseline": "FAIL with the identical sole finding",
+    "distinctWitness": "Payload-capture mutant requires rollback with successful replacements only; the baseline post-replacement failure cannot satisfy it.",
+    "evidence": "mutations.json"
+  },
+  "validation": [
+    {
+      "command": "npm test",
+      "status": "FAIL",
+      "detail": "228 existing unit tests passed; the new exhaustive-schedule test failed on the recorded finding. The && chain then stopped."
+    },
+    {
+      "command": "npx --no-install vitest run --config tests/electron/security/vitest.config.ts",
+      "status": "PASS",
+      "detail": "6 preload tests, run separately after the aggregate test stopped."
+    },
+    {
+      "command": "node --import tsx tests/generator/generator.check.ts",
+      "status": "PASS",
+      "detail": "6 generator tests, run separately."
+    },
+    {
+      "command": "npm run arch:boundaries",
+      "status": "PASS",
+      "detail": "84 production source files; 568 edges; new classified Main test audited."
+    },
+    {
+      "command": "npm run generate:check",
+      "status": "PASS",
+      "detail": "Generated artifacts consistent for two features."
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS"
+    },
+    {
+      "command": "npx --no-install tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --verbatimModuleSyntax --module ESNext --moduleResolution Bundler --target ES2022 --types node tests/main/content/account-schedules.test.ts",
+      "status": "PASS"
+    },
+    {
+      "command": "skill-creator quick_validate.py .agents/skills/verify-content-account",
+      "status": "PASS"
+    },
+    {
+      "command": "git diff --exit-code HEAD -- src package.json package-lock.json architecture",
+      "status": "PASS",
+      "detail": "Product sources, dependencies, policy and configuration unchanged."
+    }
+  ],
+  "independentForwardTest": {
+    "status": "PASS",
+    "detail": "Another agent followed the skill cold, reproduced the failure, checked scheduler boundaries and real caller reachability. It found the mutation-baseline ambiguity, which was corrected and re-reviewed before the final mutation run."
+  },
+  "exclusions": [
+    "Unbounded histories and arbitrary input values",
+    "Retries over time, initialization/disposal races and protection failures",
+    "Real provider, cryptography, filesystem, power loss or process crash",
+    "Full Electron/IPC/Renderer/workspace behavior and new package evidence"
+  ],
+  "nextSkill": "$pstack-maintain-formal-verification-skill"
+}

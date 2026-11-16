@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "status": "FAIL",
+    "tool": "Vitest 5.1.0, exhaustive external-schedule replay",
+    "node": "v26.13.0",
+    "sourceSha256": "3eff494f0199ed776a05eb6065e8c396f2f65eda5f0083592f082f1bb6ed3ce4",
+    "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "checks": {
+      "NoRotatedTokenRollback": "FAIL",
+      "NoAuthorityAfterSignOut": "PASS",
+      "DurableSignOut": "PASS",
+      "SingleRefresh": "PASS",
+      "NoOldAccountRestoration": "PASS",
+      "RotationPreservesCursorAndEpoch": "PASS"
+    },
+    "coverage": [
+      {
+        "scenario": "rotation-and-cursor",
+        "prefixes": 102,
+        "terminalSchedules": 59,
+        "maxDepth": 5
+      },
+      {
+        "scenario": "sign-out",
+        "prefixes": 2937,
+        "terminalSchedules": 1851,
+        "maxDepth": 7
+      },
+      {
+        "scenario": "single-flight",
+        "prefixes": 53,
+        "terminalSchedules": 22,
+        "maxDepth": 4
+      },
+      {
+        "scenario": "replacement-account",
+        "prefixes": 720,
+        "terminalSchedules": 219,
+        "maxDepth": 8
+      }
+    ],
+    "findings": [
+      {
+        "property": "NoRotatedTokenRollback",
+        "scenario": "rotation-and-cursor",
+        "trace": [
+          "start:timer",
+          "refresh-1:ok",
+          "start:cursor",
+          "replace-1:after",
+          "replace-2:ok"
+        ],
+        "detail": {
+          "version": 1,
+          "origin": "https://schedule-fixture.supabase.co",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "email": "initial@example.com",
+          "refreshToken": "initial-refresh",
+          "cursor": {
+            "projectId": "00000000-0000-4000-8000-000000000003",
+            "section": "Review"
+          }
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "mutation": "remove-shared-flight",
+      "property": "SingleRefresh",
+      "status": "PASS",
+      "counterexample": {
+        "property": "SingleRefresh",
+        "scenario": "rotation-and-cursor",
+        "trace": [
+          "start:timer"
+        ],
+        "detail": {
+          "refreshes": 2
+        }
+      }
+    },
+    {
+      "mutation": "remove-refresh-generation-guards",
+      "property": "NoAuthorityAfterSignOut",
+      "status": "PASS",
+      "counterexample": {
+        "property": "NoAuthorityAfterSignOut",
+        "scenario": "sign-out",
+        "trace": [
+          "start:cursor",
+          "start:signOut",
+          "replace-1:ok"
+        ],
+        "detail": {
+          "epoch": 2,
+          "configured": true,
+          "mode": "signedOut",
+          "email": "",
+          "aiAvailable": false,
+          "secureStorage": true,
+          "remembered": true,
+          "sessionState": "signedOut"
+        }
+      }
+    },
+    {
+      "mutation": "skip-durable-sign-out",
+      "property": "DurableSignOut",
+      "status": "PASS",
+      "counterexample": {
+        "property": "DurableSignOut",
+        "scenario": "sign-out",
+        "trace": [
+          "start:signOut",
+          "start:cursor",
+          "start:token"
+        ],
+        "detail": {
+          "version": 1,
+          "origin": "https://schedule-fixture.supabase.co",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "email": "initial@example.com",
+          "refreshToken": "initial-refresh",
+          "cursor": null
+        }
+      }
+    },
+    {
+      "mutation": "allow-stale-account-refresh",
+      "property": "NoOldAccountRestoration",
+      "status": "PASS",
+      "counterexample": {
+        "property": "NoOldAccountRestoration",
+        "scenario": "replacement-account",
+        "trace": [
+          "start:token",
+          "start:replaceAccount",
+          "replace-1:ok",
+          "replace-2:ok",
+          "refresh-1:mismatch",
+          "replace-3:ok",
+          "start:cursor"
+        ],
+        "detail": {
+          "durable": null,
+          "snapshot": {
+            "epoch": 3,
+            "configured": true,
+            "mode": "signedOut",
+            "email": "",
+            "aiAvailable": false,
+            "secureStorage": true,
+            "remembered": false,
+            "sessionState": "reauthRequired"
+          }
+        }
+      }
+    },
+    {
+      "mutation": "discard-saved-cursor",
+      "property": "RotationPreservesCursorAndEpoch",
+      "status": "PASS",
+      "counterexample": {
+        "property": "RotationPreservesCursorAndEpoch",
+        "scenario": "rotation-and-cursor",
+        "trace": [
+          "start:cursor",
+          "replace-1:ok",
+          "start:timer",
+          "refresh-1:ok",
+          "replace-2:ok"
+        ],
+        "detail": {
+          "durable": {
+            "version": 1,
+            "origin": "https://schedule-fixture.supabase.co",
+            "userId": "00000000-0000-4000-8000-000000000001",
+            "email": "initial@example.com",
+            "refreshToken": "rotated-refresh",
+            "cursor": null
+          },
+          "snapshot": {
+            "epoch": 1,
+            "configured": true,
+            "mode": "account",
+            "email": "initial@example.com",
+            "aiAvailable": false,
+            "secureStorage": true,
+            "remembered": true,
+            "sessionState": "active"
+          },
+          "cursor": null
+        }
+      }
+    },
+    {
+      "mutation": "capture-payload-before-queue",
+      "property": "NoRotatedTokenRollback",
+      "status": "PASS",
+      "counterexample": {
+        "property": "NoRotatedTokenRollback",
+        "scenario": "rotation-and-cursor",
+        "trace": [
+          "start:timer",
+          "refresh-1:ok",
+          "start:cursor",
+          "replace-1:ok",
+          "replace-2:ok"
+        ],
+        "detail": {
+          "version": 1,
+          "origin": "https://schedule-fixture.supabase.co",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "email": "initial@example.com",
+          "refreshToken": "initial-refresh",
+          "cursor": {
+            "projectId": "00000000-0000-4000-8000-000000000003",
+            "section": "Review"
+          }
+        }
+      }
+    }
+  ],
+  "restored": {
+    "status": "FAIL",
+    "tool": "Vitest 5.1.0, exhaustive external-schedule replay",
+    "node": "v26.13.0",
+    "sourceSha256": "3eff494f0199ed776a05eb6065e8c396f2f65eda5f0083592f082f1bb6ed3ce4",
+    "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "checks": {
+      "NoRotatedTokenRollback": "FAIL",
+      "NoAuthorityAfterSignOut": "PASS",
+      "DurableSignOut": "PASS",
+      "SingleRefresh": "PASS",
+      "NoOldAccountRestoration": "PASS",
+      "RotationPreservesCursorAndEpoch": "PASS"
+    },
+    "coverage": [
+      {
+        "scenario": "rotation-and-cursor",
+        "prefixes": 102,
+        "terminalSchedules": 59,
+        "maxDepth": 5
+      },
+      {
+        "scenario": "sign-out",
+        "prefixes": 2937,
+        "terminalSchedules": 1851,
+        "maxDepth": 7
+      },
+      {
+        "scenario": "single-flight",
+        "prefixes": 53,
+        "terminalSchedules": 22,
+        "maxDepth": 4
+      },
+      {
+        "scenario": "replacement-account",
+        "prefixes": 720,
+        "terminalSchedules": 219,
+        "maxDepth": 8
+      }
+    ],
+    "findings": [
+      {
+        "property": "NoRotatedTokenRollback",
+        "scenario": "rotation-and-cursor",
+        "trace": [
+          "start:timer",
+          "refresh-1:ok",
+          "start:cursor",
+          "replace-1:after",
+          "replace-2:ok"
+        ],
+        "detail": {
+          "version": 1,
+          "origin": "https://schedule-fixture.supabase.co",
+          "userId": "00000000-0000-4000-8000-000000000001",
+          "email": "initial@example.com",
+          "refreshToken": "initial-refresh",
+          "cursor": {
+            "projectId": "00000000-0000-4000-8000-000000000003",
+            "section": "Review"
+          }
+        }
+      }
+    ]
+  }
+}
