@@ -4,7 +4,7 @@ import { readFile, realpath, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import { isDocument } from './documents';
-export const PRODUCTION_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+export const PRODUCTION_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
 const assetSchema = z.record(z.strictObject({file:z.string(),mime:z.enum(['text/html','text/javascript','text/css','image/png','image/svg+xml','image/jpeg','font/woff2'])}));
 type Assets = z.infer<typeof assetSchema>;
 export function assetKey(raw: string, method: string, assets: Assets): string | undefined {

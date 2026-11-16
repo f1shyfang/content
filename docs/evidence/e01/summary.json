@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "E01 implementation and representative Linux acceptance within the documented limits",
+  "verifiedAt": "2026-11-16T11:44:06+00:00",
+  "baseCommit": "8df83a5d437e3810f3dde76f6eaea794ea31ff52",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "electron": "45.3.2"
+  },
+  "packageLockSha256": "73aa13c6cd481014d82a0f061af68e330a4eddbdb833d1ec5ca5a474d4934f92",
+  "packagedAsarSha256": "3e6b31f1aa1a134cb59792304ab8a1a00480d0ad98838d836badc40d5703fda5",
+  "coverage": {
+    "requirements": {
+      "passed": 13,
+      "ledger": "../../e01-acceptance.md"
+    },
+    "acceptanceScenarios": {
+      "passed": 17,
+      "ledger": "../../e01-acceptance.md"
+    },
+    "architectureFixtureCounts": {
+      "processBoundaries": 189,
+      "executableSources": 30,
+      "storageOwnership": 36,
+      "sharedPolicy": 173,
+      "sharedBarrels": 3,
+      "contentCapabilities": 25
+    },
+    "architectureFixtureTotal": 456,
+    "unitTests": 293,
+    "preloadTests": 6,
+    "generatorChecks": 6,
+    "livePackagedAssertions": 17,
+    "requiredElectronGroups": 6,
+    "packageChecks": 7
+  },
+  "checks": [
+    {
+      "name": "locked dependency installation",
+      "status": "PASS",
+      "evidence": "locked-install.log",
+      "detail": "Current lockfile installed in an isolated prefix with lifecycle scripts disabled. Electron setup ran separately in the worktree."
+    },
+    {
+      "name": "generated consistency",
+      "status": "PASS",
+      "evidence": "generated.log"
+    },
+    {
+      "name": "four process typechecks and production build",
+      "status": "PASS",
+      "evidence": "build.log",
+      "detail": "Full npm run build exited 0. Target concurrency is limited using Forge\u2019s supported option."
+    },
+    {
+      "name": "tooling typecheck",
+      "status": "PASS",
+      "evidence": "tooling.log"
+    },
+    {
+      "name": "production lint",
+      "status": "PASS",
+      "evidence": "lint.log"
+    },
+    {
+      "name": "293 unit tests",
+      "status": "PASS",
+      "evidence": "units.log",
+      "detail": "npx vitest run --testTimeout=30000; default five-second CLI availability test timed out under concurrent host contention. Product timeouts unchanged."
+    },
+    {
+      "name": "six Preload tests",
+      "status": "PASS",
+      "evidence": "preload.log"
+    },
+    {
+      "name": "six generator checks",
+      "status": "PASS",
+      "evidence": "generator.log"
+    },
+    {
+      "name": "189 process fixtures",
+      "status": "PASS",
+      "evidence": "process-boundaries.log"
+    },
+    {
+      "name": "30 executable-source fixtures",
+      "status": "PASS",
+      "evidence": "executable-sources.json"
+    },
+    {
+      "name": "36 storage ownership fixtures",
+      "status": "PASS",
+      "evidence": "storage-ownership.json",
+      "detail": "Completed before the parser-only dependency replacement. The storage owner and ownership checker did not change afterward. A redundant rerun was stopped."
+    },
+    {
+      "name": "173 shared policy fixtures",
+      "status": "PASS",
+      "evidence": "shared-policy.json",
+      "detail": "91 production-checker records and 82 helper assertions."
+    },
+    {
+      "name": "three shared barrel fixtures",
+      "status": "PASS",
+      "evidence": "shared-barrel.json"
+    },
+    {
+      "name": "25 Content capability fixtures",
+      "status": "PASS",
+      "evidence": "content-boundaries.json"
+    },
+    {
+      "name": "17 live packaged E01 assertions",
+      "status": "PASS",
+      "evidence": "live-packaged.json",
+      "detail": "Actual configured OpenAI service, all eight input formats, playback, source review, chat and full-process restart."
+    },
+    {
+      "name": "real cloud account isolation",
+      "status": "PASS",
+      "evidence": "cloud-isolation.json",
+      "detail": "Isolated automatically confirmed synthetic accounts; no email sent."
+    },
+    {
+      "name": "seven packaged artifact checks",
+      "status": "PASS",
+      "evidence": "package.json",
+      "detail": "Includes packaged E01 and native hardened launch. Current rebuilt ASAR is byte-identical to this verified payload."
+    },
+    {
+      "name": "live silent recording refusal",
+      "status": "PASS",
+      "evidence": "live-silence.json",
+      "detail": "Production transcription service produces noSpeech."
+    },
+    {
+      "name": "independent review",
+      "status": "PASS",
+      "evidence": "final-review.md",
+      "detail": "Actionable regressions were fixed and rerun. Scope includes dependency engines and Forge scheduling."
+    },
+    {
+      "name": "required Electron group 1",
+      "status": "PASS",
+      "evidence": "electron-1.json",
+      "detail": "foundation"
+    },
+    {
+      "name": "required Electron group 2",
+      "status": "PASS",
+      "evidence": "electron-2.json",
+      "detail": "canonical resource and principal boundary (approved AC12)"
+    },
+    {
+      "name": "required Electron group 3",
+      "status": "PASS",
+      "evidence": "electron-3.json",
+      "detail": "sender and lifecycle security"
+    },
+    {
+      "name": "required Electron group 4",
+      "status": "PASS",
+      "evidence": "electron-4.json",
+      "detail": "process crash atomic replacement"
+    },
+    {
+      "name": "required Electron group 5",
+      "status": "PASS",
+      "evidence": "electron-5.json",
+      "detail": "feature content"
+    },
+    {
+      "name": "required Electron group 6",
+      "status": "PASS",
+      "evidence": "electron-6.json",
+      "detail": "feature scratchpad"
+    }
+  ],
+  "limits": {
+    "originalBytes": 1048576,
+    "recordingSeconds": 60,
+    "pdfPages": 100,
+    "passages": 300,
+    "extractedCharacters": 48000,
+    "workspaceBytes": 4194304,
+    "pdfCoverage": "always partial",
+    "audioCodecs": "one MPEG MP3, PCM WAV, or AAC M4A/MP4/MOV track"
+  },
+  "unavailable": [
+    {
+      "name": "Windows runtime and packaging",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "macOS runtime and packaging",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "hosted CI execution",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "human creator pilot",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "Linux native ASAR integrity validation",
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "disclosures": [
+    "Native Save selection is substituted with an owned path in automated scenarios; actual writing and byte contents are checked.",
+    "Unit provider callbacks are simulated. Separate live scenarios exercise actual configured services.",
+    "Diarization provider retirement is scheduled for 2027-02-26 and requires a verified replacement.",
+    "Historical failed and interrupted runs remain in artifacts/e01. The decision trail supersedes two incorrect historical PDF report paths.",
+    "Final build uses the supported Forge concurrency option. Main and Preload share a sequential queue; Renderer can overlap."
+  ],
+  "sourceSha256": {
+    ".github/workflows/verify.yml": "c1a4ba671d03f4b8443e583d1fd49289ff280bf12b8e1961829af08539bdc938",
+    "architecture/policy.json": "ab4f1d172ee43b252dc4280916753e88ac9867c439a6a8f5a191818e652fb30f",
+    "forge.config.cjs": "f40a05c1dba6df37932f1ca0d7c16506acfb6d1f3ed2fb25537d7fb63cdb11b6",
+    "package-lock.json": "73aa13c6cd481014d82a0f061af68e330a4eddbdb833d1ec5ca5a474d4934f92",
+    "package.json": "dbf5d09f6b4b6cc8918a2d32c269030c4d258889d4af51511ec7994eb4a21d4f",
+    "scripts/arch-boundaries.ts": "238801f3cde7e76f0c95c93a1ee7ef58a0fe9cc5b9956cc0d969899a48928b8c",
+    "scripts/arch-check.ts": "c645d780b593241168ef757390185a796d79653c2e75232e009606e1d28061ca",
+    "scripts/architecture/executable-sources.ts": "7c9ea6d9905fcf094cc8d2a30a7f628cac2a9e1157e726548095db9fb09ee977",
+    "scripts/bundle-audit-plugin.ts": "1e25d4947303d2a179b71e67a7d0263ef767b1352c5c7f25ac92c71e04bea6fe",
+    "scripts/package-test.ts": "eb1e055a2cdbf6f22d070eaca138981b22288f65e0d1d92724eb751016624542",
+    "src/electron-main/features/content/editorial.ts": "c68c7befce0e1322cb3efe1bea19dde2191df55dc79d728a266a47dc09997e98",
+    "src/electron-main/features/content/handlers.ts": "418d74eb64991ea9460e2b4a93e2cf357477c72e14188c0589914c6e8320534c",
+    "src/electron-main/features/content/import-processing.ts": "63b0f193f45e3b5f2f3b1258c9248d600eba292d21e8dabe70529908d6e7bdbb",
+    "src/electron-main/features/content/services.ts": "27d1daf099c82be7d03eb6f1db1fb68d6b81f59943b8f02d3e415e21f41ec2ec",
+    "src/electron-main/features/content/store.ts": "50d879969ff7c5c21c696ba21286b5d3a7ea1da667cefd8ff68770e5a5503b9a",
+    "src/electron-main/persistence/export.ts": "f22bbf889a2de2be719e893905bf8350d598f210d006330f9a9e1c892318657c",
+    "src/electron-main/security/session.ts": "453f1b53669778540b4e2f68fe28c0a6493b343a12e749a55a5296348a5d1491",
+    "src/electron-main/startup/delivery.ts": "149967880af67e4d51c15bca3d2cae05e71c286b75593b11b9a64834b7f3a6b3",
+    "src/electron-preload/generated/capabilities.generated.ts": "7f3a7611b9675ae8c53efb08087b16c21c8af952bce83b6dc11ce764ea491281",
+    "src/electron-renderer/features/content/imports.tsx": "a6a8a2de76cc8cbc2541871bd94c9d8f85664c62550c2e311c58672e409e52ef",
+    "src/electron-renderer/features/content/library.tsx": "5d806eb541f6e723710999708a776883c0fd3fd3bd5359ac18e0bc20dd162671",
+    "src/electron-renderer/features/content/model.ts": "d7c52cbe8bed337f2aba6f229500deaa1a47c66ee243244d1e6f2cf2387859d6",
+    "src/electron-renderer/features/content/studio.tsx": "fc3bf7d8da4094e739283908386141231ffd2e8171f0957e55f25844aa1d69e5",
+    "src/electron-renderer/features/content/workflow.tsx": "619b07aededede8cd65688808ea95d7062fe8e6ed0963555a921b3bcba3b819d",
+    "src/shared/contracts/content/contract.ts": "614487d26ef8f2aa2b2c4091e5f36127662c7a210055fd8d7a49624121d926df",
+    "src/shared/schemas/content.ts": "e837238039b989dbc3e54f82c5b1b777ee1f97d85d19e15b35b038062bf8b502",
+    "src/shared/types/desktop.generated.ts": "50991921b7fc97220718e37edf426a609f3aac77f6211d05efbd2ea5a5dea0ca",
+    "tests/architecture/content-boundaries.check.ts": "bc6661e04851de60f0df684446ad8024f20f58e58ad253ffb91897c82360805b",
+    "tests/architecture/executable-sources.check.ts": "d796b4a0fce16944bd6dc35d70964afc84ef758c1e254b86cafd5150816a8265",
+    "tests/electron/features/content-import-cloud.check.ts": "625bd3485d27b1cb41e717b9cba87cf5bd3a99e8fa3aa9a65dd1d0fa4727f647",
+    "tests/electron/features/content-import.check.ts": "e344264bc3c4552dbefc24bdad56b360a74ec4f303dd324675ea1e93d405f408",
+    "tests/electron/features/content.electron.spec.ts": "133e9142c7282896d28443d99b7041d1e02a91bff9a36a8efae65b7e7a365e72",
+    "tests/main/content/fixtures/browser-selectable.pdf": "b2ef5461dfdcf2781723e7063d10b5f3417102825eb146c349408511b1403be2",
+    "tests/main/content/import-owner.test.ts": "2b948d7cd8bd4399a72894da683b0b6eb46076b59bc2e7ed9c9a7705026bc036",
+    "tests/main/content/import-processing.test.ts": "a6723648511a41177ffaa0b1ad3cb3bb485b9ce091a6c5a255c769a4e188b256",
+    "tests/main/security/protocol.test.ts": "9363f68ef17fb78fb66a348cca4be9061d43558f6c130956da67c2084bc196fe",
+    "tests/renderer/content/imports.test.ts": "45b67b08833b8a150b63207a6a641223fec71509b4f6a554f8d4b63be7564565",
+    "tests/shared/content/import-contract.test.ts": "0d782b7df3613cd453fe050ad9b10f365fe63d8ddb6306645ac1965d4aee2afd",
+    "vite.main.config.ts": "6f6868c38ea4c541aa54188e4dd652a0a3d3e8d8b4b1ed4193eb539c6f2f31d9"
+  },
+  "evidenceSha256": {
+    "alias-guard.json": "6c7dee5ca9b3170ed48c51ef028de77e115767f397d00c865fd54e5964c5157c",
+    "browser-media-bundle.json": "7058bd4facaa5b0727c3c3a14e3359e889b66ff676060e0710ee9f7b15dd525e",
+    "build.log": "d5c747f2ae54bba7ad9bb7c5082ca34589dce06480011dcf0bdbc9a281c2050b",
+    "bundles.log": "3e6059e64c7dcc1c0729741068d5dd7ddfe4250449486c2cbd05c1a74ef48589",
+    "cloud-isolation.json": "1f1c60a982d81f7e798ae33b28682ef17261402248b26bc7a0a7600ce14b09bc",
+    "content-boundaries.json": "4a00d976921ed7dae56f7f78dd7dbb853f9500dc74bde7ee0ea70e92d05af46d",
+    "content-boundaries.log": "8e51cefcd957d55d9e198c089c556c59741b99b234ed6410eb95c5f8d668fe93",
+    "electron-1.json": "9f55dcf1fafc08daad31c33272cd500962e6e7c5379c3eaa3f9e5117d1662a34",
+    "electron-2.json": "1dd846af0a23b8536b5db3d5bf07cac6d968a261cb6c86176ca79f350b5b7574",
+    "electron-3.json": "aa2422c69d980d3764951cbc9088593e21789c2bb6f1c7efd54d4ce7be6e19d4",
+    "electron-4.json": "8ae97458ceadc9367eded1590d4c4303710d9594ba52adc069db1fa2bd5f923b",
+    "electron-5.json": "8fda5a970e683dc5f922f9bde99894d1838e064a3309f9b95ee6926c5ffc04c6",
+    "electron-6.json": "c76d35a2a4173b41578682a48b793528abd9e620c0e0cb0498ddbc35e89aedd6",
+    "executable-sources.json": "4c4a63f66bc1555b2faf36222fc0e8a4bbe392f395aa1ab15c5caecdde4fa745",
+    "final-review.md": "dabc3e7df9be45f45aebf1c07f231e05e64b2f14039cc576d3151e8ff0957197",
+    "generated.log": "1eb7fb91ea3f4534eddd872f8d81123b60e205921b435620edfa3e971a8a415e",
+    "generator.log": "6f7c965e80188845e781115e2baf65ea255151bcedecd19096ade473bde5cb1b",
+    "lint.log": "46ea2f7b93f20bf4c6d2b35d48485eac2a39a5328cb593ef96be72122347d381",
+    "live-packaged.json": "aed2f294df61c6786b88b6f5d732c5311ffb95bda6384a6e61c3d8cd0ef097e0",
+    "live-silence.json": "fba6bd2aa86af9f7c2c48b4a4405be14481eba850d8bbaf485ea14030032e5cf",
+    "loader-guards.json": "286176ac577e9300b8a960348d4bb4bd5222568ad33a44be919f4097900de25b",
+    "locked-install.log": "119c5b714294ea34851534c42a8114c252ee893a4f6959cc37f16c41f0e43c39",
+    "native-launch.png": "d2ccb43cc28a4d0b88c8f6c13b966abd38df365d146f15d9690c7e3b3411ceb5",
+    "native-package.log": "0f5790a3dfbbaa8d3bcad36ac1bd9ef1d8f2ac3decf78af9c56b1adfecb5a0f1",
+    "package.json": "2e3c7a88433bb5723a970db1595a0161f0083f5da9d32ed546e12a89cf52fdad",
+    "parser-reexport.json": "b6f407443feaa836da5c11a63d2152b9f6fcb95b00ca5f970170df6863b8dd45",
+    "parser-report.md": "6f36b13f2538c97eb70ee98aec85d636f0c994cdfaa084906dd18a9f14b39fe9",
+    "pdfium-bundle.json": "792149cc4a86fcbf47291d8fd644118d23e3e3674ad9595c6210aa784416717c",
+    "preload.log": "d83626314ed4656ab13d28e1c75e426f096641026ecce6729a5e0057c2391896",
+    "process-boundaries.log": "3b8615090f1d6924396ec651777a2a93b13e86fabab32c99e15c7b763030a136",
+    "security-runtime.json": "bb2492a9be9ae6807bc2561ba975e77688473aaa2ae09f6edd87a4a4c15861a7",
+    "shared-barrel.json": "c3e887de9294bae07d80da132f8796a41a67302e53433f92764dc88f105262c7",
+    "shared-policy.json": "fdf6ee12ef15d39bc22035367c2a213ca164288858a04b2f892be938812bd84f",
+    "shared-policy.log": "9ca6ec822f8ad13a758df59ce1cb81f7b962cd2dd4eb5fc5f4b30608f69c0a8f",
+    "storage-ownership.json": "93b34ccc5efb7c93b8706420d49f5a11003c60a0cbff4ac9a2ccdac3f4d05c85",
+    "tooling.log": "9ed8c6cacc954e2370e6aefe1f799bb69c76130b4f1f00d1d3d781ebd73f14be",
+    "transcript.png": "2c8a7c500615701dc2de96dd9a37ecf85235682b4cf60c62c1b84023b7d95cdc",
+    "units.log": "6ab57e267b2f17e4b553eaab29b55694e642afb18424e09468009642ba6a0586"
+  }
+}

@@ -6,10 +6,14 @@ import type { contract as contract1 } from '../contracts/scratchpad/contract';
 export type Desktop = {
  "content":{
   "adoptBrand":(input:input<typeof contract0.commands.adoptBrand.input>)=>Promise<Result<output<typeof contract0.commands.adoptBrand.output>>>;
+  "adoptImportResult":(input:input<typeof contract0.commands.adoptImportResult.input>)=>Promise<Result<output<typeof contract0.commands.adoptImportResult.output>>>;
   "applyProposal":(input:input<typeof contract0.commands.applyProposal.input>)=>Promise<Result<output<typeof contract0.commands.applyProposal.output>>>;
   "approvePiece":(input:input<typeof contract0.commands.approvePiece.input>)=>Promise<Result<output<typeof contract0.commands.approvePiece.output>>>;
   "archiveProject":(input:input<typeof contract0.commands.archiveProject.input>)=>Promise<Result<output<typeof contract0.commands.archiveProject.output>>>;
+  "beginImport":(input:input<typeof contract0.commands.beginImport.input>)=>Promise<Result<output<typeof contract0.commands.beginImport.output>>>;
+  "cancelImport":(input:input<typeof contract0.commands.cancelImport.input>)=>Promise<Result<output<typeof contract0.commands.cancelImport.output>>>;
   "copyDelivery":(input:input<typeof contract0.commands.copyDelivery.input>)=>Promise<Result<output<typeof contract0.commands.copyDelivery.output>>>;
+  "correctImportPassage":(input:input<typeof contract0.commands.correctImportPassage.input>)=>Promise<Result<output<typeof contract0.commands.correctImportPassage.output>>>;
   "createPiece":(input:input<typeof contract0.commands.createPiece.input>)=>Promise<Result<output<typeof contract0.commands.createPiece.output>>>;
   "createProject":(input:input<typeof contract0.commands.createProject.input>)=>Promise<Result<output<typeof contract0.commands.createProject.output>>>;
   "dismissProposal":(input:input<typeof contract0.commands.dismissProposal.input>)=>Promise<Result<output<typeof contract0.commands.dismissProposal.output>>>;
@@ -19,18 +23,24 @@ export type Desktop = {
   "getExportStatus":(input:input<typeof contract0.commands.getExportStatus.input>)=>Promise<Result<output<typeof contract0.commands.getExportStatus.output>>>;
   "getResume":()=>Promise<Result<output<typeof contract0.commands.getResume.output>>>;
   "linkSource":(input:input<typeof contract0.commands.linkSource.input>)=>Promise<Result<output<typeof contract0.commands.linkSource.output>>>;
+  "processImport":(input:input<typeof contract0.commands.processImport.input>)=>Promise<Result<output<typeof contract0.commands.processImport.output>>>;
+  "readImportAudioChunk":(input:input<typeof contract0.commands.readImportAudioChunk.input>)=>Promise<Result<output<typeof contract0.commands.readImportAudioChunk.output>>>;
+  "readOriginalChunk":(input:input<typeof contract0.commands.readOriginalChunk.input>)=>Promise<Result<output<typeof contract0.commands.readOriginalChunk.output>>>;
   "readWorkspace":()=>Promise<Result<output<typeof contract0.commands.readWorkspace.output>>>;
   "recordDelivery":(input:input<typeof contract0.commands.recordDelivery.input>)=>Promise<Result<output<typeof contract0.commands.recordDelivery.output>>>;
   "recordPublication":(input:input<typeof contract0.commands.recordPublication.input>)=>Promise<Result<output<typeof contract0.commands.recordPublication.output>>>;
   "recoverAccount":(input:input<typeof contract0.commands.recoverAccount.input>)=>Promise<Result<output<typeof contract0.commands.recoverAccount.output>>>;
   "renameProject":(input:input<typeof contract0.commands.renameProject.input>)=>Promise<Result<output<typeof contract0.commands.renameProject.output>>>;
+  "reprocessImport":(input:input<typeof contract0.commands.reprocessImport.input>)=>Promise<Result<output<typeof contract0.commands.reprocessImport.output>>>;
   "restorePiece":(input:input<typeof contract0.commands.restorePiece.input>)=>Promise<Result<output<typeof contract0.commands.restorePiece.output>>>;
   "restoreProject":(input:input<typeof contract0.commands.restoreProject.input>)=>Promise<Result<output<typeof contract0.commands.restoreProject.output>>>;
   "restoreSource":(input:input<typeof contract0.commands.restoreSource.input>)=>Promise<Result<output<typeof contract0.commands.restoreSource.output>>>;
   "retryAssistance":(input:input<typeof contract0.commands.retryAssistance.input>)=>Promise<Result<output<typeof contract0.commands.retryAssistance.output>>>;
+  "retryImport":(input:input<typeof contract0.commands.retryImport.input>)=>Promise<Result<output<typeof contract0.commands.retryImport.output>>>;
   "saveBrand":(input:input<typeof contract0.commands.saveBrand.input>)=>Promise<Result<output<typeof contract0.commands.saveBrand.output>>>;
   "saveBrief":(input:input<typeof contract0.commands.saveBrief.input>)=>Promise<Result<output<typeof contract0.commands.saveBrief.output>>>;
   "saveLearning":(input:input<typeof contract0.commands.saveLearning.input>)=>Promise<Result<output<typeof contract0.commands.saveLearning.output>>>;
+  "saveOriginal":(input:input<typeof contract0.commands.saveOriginal.input>)=>Promise<Result<output<typeof contract0.commands.saveOriginal.output>>>;
   "savePiece":(input:input<typeof contract0.commands.savePiece.input>)=>Promise<Result<output<typeof contract0.commands.savePiece.output>>>;
   "saveResume":(input:input<typeof contract0.commands.saveResume.input>)=>Promise<Result<output<typeof contract0.commands.saveResume.output>>>;
   "saveReview":(input:input<typeof contract0.commands.saveReview.input>)=>Promise<Result<output<typeof contract0.commands.saveReview.output>>>;
@@ -40,6 +50,7 @@ export type Desktop = {
   "signUp":(input:input<typeof contract0.commands.signUp.input>)=>Promise<Result<output<typeof contract0.commands.signUp.output>>>;
   "startAssistance":(input:input<typeof contract0.commands.startAssistance.input>)=>Promise<Result<output<typeof contract0.commands.startAssistance.output>>>;
   "stopAssistance":(input:input<typeof contract0.commands.stopAssistance.input>)=>Promise<Result<output<typeof contract0.commands.stopAssistance.output>>>;
+  "uploadImportChunk":(input:input<typeof contract0.commands.uploadImportChunk.input>)=>Promise<Result<output<typeof contract0.commands.uploadImportChunk.output>>>;
   "onChanged":(listener:(value:output<typeof contract0.events.changed>)=>void)=>()=>void;
  };
  "scratchpad":{

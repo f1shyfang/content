@@ -1,0 +1,7 @@
+{
+  "bundle": "node_modules/mediabunny/dist/bundles/mediabunny.mjs",
+  "sha256": "de9973719785482856af84b7b6f38b9c6cfe1bac8bfd660f8389aa145183f220",
+  "imports": [],
+  "hostLoads": [],
+  "sourceConstructor": "FilePathSource is only available in server-side environments (Node.js, Bun, Deno)."
+}

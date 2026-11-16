@@ -1,4 +1,5 @@
 import { scenario as scratchpadScenario } from '../tests/electron/features/scratchpad.electron.spec';
+import { scenario as importScenario } from '../tests/electron/features/content-import.check';
 import { cp,mkdir,mkdtemp,readFile,writeFile,rm } from 'node:fs/promises';
 import { createHash,randomUUID } from 'node:crypto';
 import { spawn,spawnSync } from 'node:child_process';
@@ -35,6 +36,7 @@ try{
   await page.waitForSelector('#root');const settings=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().map(win=>Reflect.apply(Reflect.get(win.webContents,'getLastWebPreferences'),win.webContents,[]))[0]);assert.equal(Reflect.get(Object(settings),'sandbox'),true);assert.equal(Reflect.get(Object(settings),'contextIsolation'),true);return {settings,body:await page.locator('body').innerText()};
  },path.join(automation,'dune-desktop')));
  checks.push(await scratchpadScenario(path.join(automation,'dune-desktop')));
+ checks.push(await importScenario(false,path.join(automation,'dune-desktop')));
  const expectedRelease=[false,false,false,false,false,true,false,false,true];
  await flipFuses(executable,{version:FuseVersion.V1,strictlyRequireAllFuses:true,
  [FuseV1Options.RunAsNode]:false,[FuseV1Options.EnableCookieEncryption]:false,

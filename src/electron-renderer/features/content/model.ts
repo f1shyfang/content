@@ -30,3 +30,12 @@ export function acceptsSnapshot(currentEpoch: number | null, readEpoch: number, 
 export function nextEpoch(current: number | null, incoming: number): number | null {
   return current === null || incoming > current ? incoming : current;
 }
+
+export function matchesUploadPrefix(bytes: Uint8Array, saved: string): boolean {
+  if (saved.length > bytes.length) return false;
+  for (let index = 0; index < saved.length; index++) if (saved.charCodeAt(index) !== bytes[index]) return false;
+  return true;
+}
+export function importedSupportComplete(revisions: { id: string }[], selected: { sourceRevisionId: string; fidelity: boolean; suitability: boolean }[]): boolean {
+  return revisions.every(revision => selected.some(item => item.sourceRevisionId === revision.id && item.fidelity && item.suitability)) && selected.every(item => item.fidelity && item.suitability);
+}
