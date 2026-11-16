@@ -1,0 +1,22 @@
+{
+  "exitCode": 1,
+  "stdout": "{\n  \"status\": \"FAIL\",\n  \"reason\": \"Real Electron probe exceeded its deadline\"\n}\n",
+  "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n",
+  "evidence": {
+    "result": {
+      "status": "FAIL",
+      "reason": "Real Electron probe exceeded its deadline"
+    },
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+    "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "buildHash": "c152160c3e8d65a3d6e4bc2fcb8e9b38789b1ebe213d0c55b310c29a0af7799c",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "excluded-privileged-security-fixture",
+    "screenshot": null,
+    "trace": null
+  }
+}

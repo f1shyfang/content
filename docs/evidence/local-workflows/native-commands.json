@@ -1,0 +1,313 @@
+[
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "version"
+    ],
+    "exit": 0,
+    "stdout": "xdotool version 3.20160805.1\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-version"
+    ],
+    "exit": 0,
+    "stdout": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org\nCopyright: (C) 1999 ImageMagick Studio LLC\nLicense: https://imagemagick.org/script/license.php\nFeatures: Cipher DPC Modules OpenMP(4.5) \nDelegates (built-in): bzlib djvu fftw fontconfig freetype heic jbig jng jp2 jpeg lcms lqr ltdl lzma openexr pangocairo png raw tiff webp wmf x xml zlib\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 0,
+    "stdout": "4194310\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "getwindowpid",
+      "4194310"
+    ],
+    "exit": 0,
+    "stdout": "206498\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-window",
+      "root",
+      "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2/project-cancel-dialog.png"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-window",
+      "root",
+      "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2/project-cancel-delayed.png"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "windowfocus",
+      "--sync",
+      "4194310"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "Escape"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 0,
+    "stdout": "4195364\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "getwindowpid",
+      "4195364"
+    ],
+    "exit": 0,
+    "stdout": "206498\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-window",
+      "root",
+      "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2/project-saved-dialog.png"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-window",
+      "root",
+      "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2/project-saved-delayed.png"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "windowfocus",
+      "--sync",
+      "4195364"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "ctrl+l"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "ctrl+a"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "type",
+      "--clearmodifiers",
+      "--delay",
+      "1",
+      "/tmp/content-local-export-XX4ql5/project-saved.json"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "alt+s"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 0,
+    "stdout": "4196490\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "getwindowpid",
+      "4196490"
+    ],
+    "exit": 0,
+    "stdout": "206498\n",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/import-im6.q16",
+    "args": [
+      "-window",
+      "root",
+      "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2/individual-saved-dialog.png"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "windowfocus",
+      "--sync",
+      "4196490"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "ctrl+l"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "ctrl+a"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "type",
+      "--clearmodifiers",
+      "--delay",
+      "1",
+      "/tmp/content-local-export-XX4ql5/individual-saved.json"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "key",
+      "--clearmodifiers",
+      "alt+s"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "tool": "/tmp/content-export-package-tools/root/usr/bin/xdotool",
+    "args": [
+      "search",
+      "--onlyvisible",
+      "--name",
+      "^Export approved content$"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+]

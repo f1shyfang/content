@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "date": "2026-11-16",
+  "testedCommit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+  "workflow": ".github/workflows/verify.yml",
+  "workflowSnapshot": "workflow.yml",
+  "workflowSha256": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+  "results": {
+    "architectureCases": 435,
+    "unitPreloadGeneratorTests": 248,
+    "recoverySourceChecks": 9,
+    "recoveryBrowserScenarios": 9,
+    "electronGroups": 6,
+    "packageChecks": 6,
+    "scaffoldedFeatures": 2,
+    "verificationRuntimeChecks": 7
+  },
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/01.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/02.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/03.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:boundaries"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/04.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/05.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/06.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:check"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/07.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:test-negative"
+      ],
+      "status": "PASS",
+      "execution": "completed constituent subsystems after interruption; original aggregate exit was 143",
+      "evidence": "raw/architecture-summary.json",
+      "cases": 435
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/09.log"
+    },
+    {
+      "command": [
+        "npx",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/10.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:recovery"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/11.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/12.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:verification-runtime"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/13.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:scaffold"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/14.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/15.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:package"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "raw/16.log"
+    }
+  ],
+  "architecture": "raw/architecture-summary.json",
+  "executionHistory": "raw/summary.json",
+  "initialInterruptedAttempt": "raw/initial-attempt.json",
+  "cleanup": "raw/cleanup.json",
+  "evidenceIndex": "index.json",
+  "sourceManifest": "source-manifest.json",
+  "hostAdaptations": [
+    "Use installed Node 26.13.0/npm 12.2.2 on Linux x64 WSL instead of GitHub Ubuntu runner",
+    "Chromium native dependencies are preinstalled; install pinned Chromium without system package changes",
+    "Use previously extracted xdotool/ImageMagick through supported DUNE_NATIVE_TOOLS instead of sudo apt",
+    "Retain artifacts locally instead of upload-artifact"
+  ],
+  "limitations": [
+    "Local Linux x64 WSL execution with the host adaptations recorded above; not a GitHub-hosted Ubuntu run",
+    "The original aggregate architecture invocation was interrupted; all full constituent subsystems subsequently reconciled PASS",
+    "No live cloud/AI/email or Windows/macOS checks are included in this CI workflow",
+    "Committed evidence contains reports and synthetic screenshots; full Playwright traces remain on the original local host.",
+    "Runtime regression probes intentionally produce FAIL/UNAVAILABLE to verify classification; their parent checks pass."
+  ]
+}

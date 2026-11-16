@@ -1,0 +1,84 @@
+- main:
+  - strong: Content
+  - navigation "Installed features":
+    - link "Content":
+      - /url: "#/content"
+    - link "Scratchpad":
+      - /url: "#/scratchpad"
+  - complementary:
+    - text: C
+    - strong: Content
+    - paragraph: Workspace
+    - button "Projects"
+    - button "Sources"
+    - button "Ready to share"
+    - button "Brand & account"
+    - text: Saved
+  - main:
+    - text: Your editorial workspace Saved
+    - button "← All projects"
+    - paragraph: Project studio
+    - heading "Remaining local paths" [level=1]
+    - paragraph: Bring the source, the idea, and the final words together.
+    - button "Close chat"
+    - text: Project name
+    - textbox "Project name": Remaining local paths
+    - button "Rename"
+    - button "Archive project"
+    - navigation "Project sections":
+      - button "Brief"
+      - button "Sources"
+      - button "Write"
+      - button "Review"
+      - button "Delivery"
+    - text: New piece name
+    - textbox "New piece name":
+      - /placeholder: Optional name
+    - text: Selected piece
+    - combobox "Selected piece":
+      - option "Choose a piece"
+      - option "Local LinkedIn" [selected]
+      - option "Local X"
+    - button "Add LinkedIn post"
+    - button "Add X thread"
+    - heading "Local LinkedIn" [level=2]
+    - paragraph: "A LinkedIn post is one editable piece. Suggested limit: 3,000 characters."
+    - strong: Post
+    - text: 56 / 3000
+    - textbox "LinkedIn draft": Manual writing still works after unavailable assistance.
+    - button "Save draft"
+    - text: Saved draft
+    - heading "Revision history" [level=3]
+    - group: 11/16/2026, 9:38:12 PM
+    - group: 11/16/2026, 9:37:42 PM
+    - group: 11/16/2026, 9:37:42 PM
+    - complementary:
+      - heading "Writing context" [level=3]
+      - paragraph: Compare the sources used for this revision with the latest material.
+      - group:
+        - text: Local notes
+        - paragraph: "Synthetic source: The team asked for clearer next actions. No measured results are available."
+    - complementary:
+      - heading "Assistant" [level=2]
+      - paragraph: Discuss this project or request a proposal. Nothing changes until you apply it.
+      - group: Context for this request
+      - strong: You
+      - paragraph: Draft only from synthetic source material.
+      - strong: draft
+      - text: · failed
+      - paragraph: Assistance is unavailable. Try again later.
+      - button "Retry"
+      - strong: draft
+      - text: · failed
+      - paragraph: Assistance is unavailable. Try again later.
+      - button "Retry"
+      - text: Request type
+      - combobox "Request type":
+        - option "Discuss" [selected]
+        - option "Find angles"
+        - option "Draft"
+        - option "Revise"
+      - text: Message
+      - textbox "Message"
+      - button "Send request" [disabled]
+      - status

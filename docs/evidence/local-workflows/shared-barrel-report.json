@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "productionCheckerCount": 3,
+  "records": [
+    {
+      "name": "renamed write/read through shared barrel",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "command": "actual production audit(stage), original source/config tree",
+      "diagnostics": [
+        {
+          "id": "ARCH-SHARED-001",
+          "file": "src/shared/helpers/provider.ts",
+          "target": "retained mutation push on state",
+          "owner": "pure shared schemas and helpers",
+          "replacement": "Keep retained constants immutable; allocate temporary validation state inside the function"
+        },
+        {
+          "id": "ARCH-SHARED-001",
+          "file": "src/shared/helpers/provider.ts",
+          "target": "retained return escape state",
+          "owner": "pure shared schemas and helpers",
+          "replacement": "Keep retained constants immutable; allocate temporary validation state inside the function"
+        }
+      ]
+    },
+    {
+      "name": "readonly exported object methods closing state through barrel",
+      "status": "PASS",
+      "expected": "ARCH-SHARED-001",
+      "command": "actual production audit(stage), original source/config tree",
+      "diagnostics": [
+        {
+          "id": "ARCH-SHARED-001",
+          "file": "src/shared/helpers/provider.ts",
+          "target": "retained mutation push on state",
+          "owner": "pure shared schemas and helpers",
+          "replacement": "Keep retained constants immutable; allocate temporary validation state inside the function"
+        },
+        {
+          "id": "ARCH-SHARED-001",
+          "file": "src/shared/helpers/provider.ts",
+          "target": "retained closure return state",
+          "owner": "pure shared schemas and helpers",
+          "replacement": "Keep retained constants immutable; allocate temporary validation state inside the function"
+        }
+      ]
+    },
+    {
+      "name": "immutable constant pure lookup through barrel",
+      "status": "PASS",
+      "expected": "PASS",
+      "command": "actual production audit(stage), original source/config tree",
+      "diagnostics": []
+    }
+  ]
+}

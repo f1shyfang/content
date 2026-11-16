@@ -1,0 +1,44 @@
+- main:
+  - strong: Content
+  - navigation "Installed features":
+    - link "Content":
+      - /url: "#/content"
+    - link "Scratchpad":
+      - /url: "#/scratchpad"
+  - complementary:
+    - text: C
+    - strong: Content
+    - paragraph: Workspace
+    - button "Projects"
+    - button "Sources"
+    - button "Ready to share"
+    - button "Brand & account"
+    - text: Saved
+  - main:
+    - text: Your editorial workspace Saved
+    - button "← All projects"
+    - paragraph: Project studio
+    - heading "Remaining local paths" [level=1]
+    - paragraph: Bring the source, the idea, and the final words together.
+    - button "Open chat"
+    - text: Project name
+    - textbox "Project name": Remaining local paths
+    - button "Rename"
+    - button "Archive project"
+    - navigation "Project sections":
+      - button "Brief"
+      - button "Sources"
+      - button "Write"
+      - button "Review"
+      - button "Delivery"
+    - heading "Project sources" [level=2]
+    - paragraph: Choose material from your library. Links are references and are not fetched.
+    - checkbox "Local notes notes" [checked]
+    - strong: Local notes
+    - text: notes
+    - group: Inspect source
+    - checkbox "Local research research"
+    - strong: Local research
+    - text: research
+    - group: Inspect source
+    - paragraph: Add or edit material in the Source library.

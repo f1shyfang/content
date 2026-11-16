@@ -1,0 +1,8 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 typecheck
+npm notice run npm run arch:boundaries && tsc -p tsconfig.shared.json && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json
+npm warn Unknown env config "globalignorefile". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 arch:boundaries
+npm notice run node --import tsx scripts/arch-boundaries.ts
+PASS: 84 source files, 569 edges; complete program membership audited

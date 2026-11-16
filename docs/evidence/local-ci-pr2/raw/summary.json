@@ -1,0 +1,481 @@
+{
+  "status": "PASS",
+  "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+  "workflow": ".github/workflows/verify.yml",
+  "startedAt": "2026-11-16T10:57:33.400387+00:00",
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d",
+  "steps": [
+    {
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/01.log",
+      "startedAt": "2026-11-16T10:57:33.402374+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 7.9,
+      "finishedAt": "2026-11-16T10:57:41.299058+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/02.log",
+      "startedAt": "2026-11-16T10:57:41.299414+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.81,
+      "finishedAt": "2026-11-16T10:57:43.107650+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/03.log",
+      "startedAt": "2026-11-16T10:57:43.108002+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.29,
+      "finishedAt": "2026-11-16T10:57:44.397142+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:boundaries"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/04.log",
+      "startedAt": "2026-11-16T10:57:44.397481+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 22.97,
+      "finishedAt": "2026-11-16T10:58:05.681786+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/05.log",
+      "startedAt": "2026-11-16T10:58:05.682227+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 31.77,
+      "finishedAt": "2026-11-16T10:58:35.821841+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/06.log",
+      "startedAt": "2026-11-16T10:58:35.822149+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 5.41,
+      "finishedAt": "2026-11-16T10:58:41.229849+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:check"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/07.log",
+      "startedAt": "2026-11-16T10:58:41.230202+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 18.33,
+      "finishedAt": "2026-11-16T10:58:57.985579+00:00"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:test-negative"
+      ],
+      "status": "UNAVAILABLE",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/08.log",
+      "startedAt": "2026-11-16T10:58:57.985978+00:00",
+      "exitCode": 143,
+      "reason": "Execution session externally terminated during storage ownership group; no assertion failure reported"
+    }
+  ],
+  "hostAdaptations": [
+    "Use installed Node 26.13.0/npm 12.2.2 on Linux x64 WSL instead of GitHub Ubuntu runner",
+    "Chromium native dependencies are preinstalled; install pinned Chromium without system package changes",
+    "Use previously extracted xdotool/ImageMagick through supported DUNE_NATIVE_TOOLS instead of sudo apt",
+    "Retain artifacts locally instead of upload-artifact"
+  ],
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "resumedSteps": [
+    {
+      "id": "08a",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/architecture/storage-ownership.check.ts"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/08a.log",
+      "startedAt": "2026-11-16T11:15:48.381145+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1641.93,
+      "finishedAt": "2026-11-16T11:41:43.694461+00:00"
+    },
+    {
+      "id": "08b",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/architecture/shared-policy.check.ts"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/08b.log",
+      "startedAt": "2026-11-16T11:41:43.748298+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 615.05,
+      "finishedAt": "2026-11-16T11:51:25.345546+00:00"
+    },
+    {
+      "id": "08c",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "tests/architecture/content-boundaries.check.ts"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/08c.log",
+      "startedAt": "2026-11-16T11:51:25.346657+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 249.58,
+      "finishedAt": "2026-11-16T11:55:20.582153+00:00"
+    },
+    {
+      "id": "09",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/09.log",
+      "startedAt": "2026-11-16T11:55:20.582631+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 9.35,
+      "finishedAt": "2026-11-16T11:55:29.930640+00:00"
+    },
+    {
+      "id": "10",
+      "command": [
+        "npx",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/10.log",
+      "startedAt": "2026-11-16T11:55:29.932607+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 0.63,
+      "finishedAt": "2026-11-16T11:55:30.565586+00:00"
+    },
+    {
+      "id": "11",
+      "command": [
+        "npm",
+        "run",
+        "test:recovery"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/11.log",
+      "startedAt": "2026-11-16T11:55:30.566441+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 2.48,
+      "finishedAt": "2026-11-16T11:55:33.045142+00:00"
+    },
+    {
+      "id": "12",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/12.log",
+      "startedAt": "2026-11-16T11:55:33.045568+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 74.42,
+      "finishedAt": "2026-11-16T11:56:42.122806+00:00"
+    },
+    {
+      "id": "13",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:verification-runtime"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/13.log",
+      "startedAt": "2026-11-16T11:56:42.135384+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 16.84,
+      "finishedAt": "2026-11-16T11:56:58.979927+00:00"
+    },
+    {
+      "id": "14",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:scaffold"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/14.log",
+      "startedAt": "2026-11-16T11:56:58.981018+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 90.38,
+      "finishedAt": "2026-11-16T11:58:23.974177+00:00"
+    },
+    {
+      "id": "15",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/15.log",
+      "startedAt": "2026-11-16T11:58:23.978156+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 68.52,
+      "finishedAt": "2026-11-16T11:59:28.931061+00:00"
+    },
+    {
+      "id": "16",
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:package"
+      ],
+      "status": "PASS",
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/16.log",
+      "startedAt": "2026-11-16T11:59:28.931507+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 21.17,
+      "finishedAt": "2026-11-16T11:59:48.314036+00:00"
+    }
+  ],
+  "interruption": "Original aggregate process terminated with signal-derived exit 143 during storage ownership; 189 general and 20 executable cases retained. Remaining full subsystems rerun unchanged.",
+  "finishedAt": "2026-11-16T11:59:48.314616+00:00",
+  "finalChecks": [
+    {
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/01.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "setup:electron"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/02.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/03.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:boundaries"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/04.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/05.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/06.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:check"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/07.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "arch:test-negative"
+      ],
+      "status": "PASS",
+      "execution": "completed constituent subsystems after interruption; original aggregate exit was 143",
+      "evidence": "architecture-summary.json",
+      "cases": 435
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/09.log"
+    },
+    {
+      "command": [
+        "npx",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/10.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:recovery"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/11.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/12.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:verification-runtime"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/13.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:scaffold"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/14.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/15.log"
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:package"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "/home/micha/.codex/worktrees/ccd2/content/artifacts/local-ci-c6ae1065-a429-4740-9f36-59c61eba1d6d/16.log"
+    }
+  ],
+  "results": {
+    "architectureCases": 435,
+    "unitPreloadGeneratorTests": 248,
+    "recoverySourceChecks": 9,
+    "recoveryBrowserScenarios": 9,
+    "electronGroups": 6,
+    "packageChecks": 6,
+    "scaffoldedFeatures": 2,
+    "verificationRuntimeChecks": 7
+  },
+  "evidence": {
+    "architecture": "architecture-summary.json",
+    "runtime": "verification-runtime.json",
+    "scaffold": "scaffold.json",
+    "e2e": "e2e.json",
+    "package": "package.json",
+    "recovery": "recovery-browser.json"
+  },
+  "limitations": [
+    "Local Linux x64 WSL execution with the host adaptations recorded above; not a GitHub-hosted Ubuntu run",
+    "The original aggregate architecture invocation was interrupted; all full constituent subsystems subsequently reconciled PASS",
+    "No live cloud/AI/email or Windows/macOS checks are included in this CI workflow"
+  ],
+  "cleanup": "cleanup.json"
+}

@@ -1,0 +1,27 @@
+{
+  "productFix": {
+    "file": "src/electron-renderer/features/content/studio.tsx",
+    "problem": "The project source checkbox read event.target.checked inside the queued mutation, after React had restored the controlled input. Unlink reported OK but retained the source; the opposite direction also used stale state.",
+    "change": "Capture event.currentTarget.checked synchronously and close over that boolean in the queued named API call.",
+    "before": "initial-failure-3.json",
+    "after": [
+      "local-electron-report.json",
+      "manual-ui-report.json"
+    ],
+    "regression": "tests/electron/features/content-ui.check.ts now clicks unlink/relink, waits for authoritative stored state and checks visible checkbox values; the standard content Electron group executes it."
+  },
+  "verificationCorrections": [
+    {
+      "problem": "Exact Type label lookup included wrapped option text",
+      "change": "Use the visible source toolbar/panel combobox role",
+      "before": "initial-failure-1.json"
+    },
+    {
+      "problem": "GTK name entry retained the old extension and Return did not complete the intended Save",
+      "change": "Focus name, select all, enter the exact isolated destination and activate Save with Alt+S",
+      "before": "initial-failure-4.json"
+    }
+  ],
+  "addedScenario": "tests/electron/features/content-local.check.ts",
+  "mapChanges": "The skill documents the executable local scenario, native-tool prerequisites, corrected selectors, acknowledged checkbox state, blocking/optional approval and offline chat evidence."
+}

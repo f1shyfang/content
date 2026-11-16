@@ -1,0 +1,10 @@
+{
+  "status": "UNAVAILABLE",
+  "command": "npm run arch:test-negative",
+  "reason": "Execution environment restarted during the final Content capability sub-suite. The original aggregate command result is unavailable; completed subsystem reports survived.",
+  "oldFixture": "/home/micha/.codex/worktrees/ccd2/content/.content-boundary-yrMTBF",
+  "oldFixtureExisted": true,
+  "oldFixtureRemoved": true,
+  "activeOwnedBoundaryProcessesBeforeCleanup": [],
+  "resumeCommand": "node --import tsx tests/architecture/content-boundaries.check.ts"
+}

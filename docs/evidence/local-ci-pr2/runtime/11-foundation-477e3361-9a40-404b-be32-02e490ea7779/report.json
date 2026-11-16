@@ -1,0 +1,537 @@
+{
+  "name": "foundation",
+  "runId": "477e3361-9a40-404b-be32-02e490ea7779",
+  "profile": "/tmp/dune-verification-HVkrf3",
+  "startedAt": "2026-11-16T11:58:26.891Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": {
+    "amendmentStatus": "APPROVED_BY_USER_2026-11-15",
+    "independentChecks": [
+      {
+        "name": "named bridge and secure effective settings",
+        "status": "PASS"
+      },
+      {
+        "name": "known production assets and CSP",
+        "status": "PASS"
+      },
+      {
+        "name": "network, permission, navigation, popup and download denials",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical aliases preserve exact packaged bytes",
+        "status": "PASS"
+      },
+      {
+        "name": "forbidden protocol resources",
+        "status": "PASS"
+      }
+    ],
+    "assertions": [
+      "effective secure BrowserWindow settings",
+      "nonpersistent session",
+      "static contracts match actual IPC registrations",
+      "named bridge only; no Node/Electron globals",
+      "allowlisted JS/CSS/document load with restrictive production CSP",
+      "canonical port/dot-segment aliases preserve identical document/JS/CSS bytes",
+      "forbidden protocol/network resources remain denied",
+      "inline/eval/remote script/subframe blocked",
+      "permissions denied",
+      "navigation/popup/download denied"
+    ],
+    "settings": {
+      "windows": [
+        {
+          "preferences": {
+            "allowRunningInsecureContent": false,
+            "contextIsolation": true,
+            "disableDialogs": false,
+            "disablePopups": false,
+            "disableWakeLocks": false,
+            "enableBlinkFeatures": "",
+            "experimentalFeatures": false,
+            "javascript": true,
+            "nodeIntegration": false,
+            "nodeIntegrationInSubFrames": false,
+            "nodeIntegrationInWorker": false,
+            "safeDialogs": false,
+            "safeDialogsMessage": "",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          },
+          "persistent": false
+        }
+      ],
+      "unsafeFlags": [],
+      "invokeChannels": [
+        "feature:content:v1:command:adoptBrand",
+        "feature:content:v1:command:applyProposal",
+        "feature:content:v1:command:approvePiece",
+        "feature:content:v1:command:archiveProject",
+        "feature:content:v1:command:copyDelivery",
+        "feature:content:v1:command:createPiece",
+        "feature:content:v1:command:createProject",
+        "feature:content:v1:command:dismissProposal",
+        "feature:content:v1:command:exportDelivery",
+        "feature:content:v1:command:getAccount",
+        "feature:content:v1:command:getDelivery",
+        "feature:content:v1:command:getExportStatus",
+        "feature:content:v1:command:getResume",
+        "feature:content:v1:command:linkSource",
+        "feature:content:v1:command:readWorkspace",
+        "feature:content:v1:command:recordDelivery",
+        "feature:content:v1:command:recordPublication",
+        "feature:content:v1:command:recoverAccount",
+        "feature:content:v1:command:renameProject",
+        "feature:content:v1:command:restorePiece",
+        "feature:content:v1:command:restoreProject",
+        "feature:content:v1:command:restoreSource",
+        "feature:content:v1:command:retryAssistance",
+        "feature:content:v1:command:saveBrand",
+        "feature:content:v1:command:saveBrief",
+        "feature:content:v1:command:saveLearning",
+        "feature:content:v1:command:savePiece",
+        "feature:content:v1:command:saveResume",
+        "feature:content:v1:command:saveReview",
+        "feature:content:v1:command:saveSource",
+        "feature:content:v1:command:signIn",
+        "feature:content:v1:command:signOut",
+        "feature:content:v1:command:signUp",
+        "feature:content:v1:command:startAssistance",
+        "feature:content:v1:command:stopAssistance",
+        "feature:scratchpad:v1:command:create",
+        "feature:scratchpad:v1:command:list",
+        "feature:scratchpad:v1:command:remove",
+        "feature:scratchpad:v1:command:update"
+      ]
+    },
+    "bridge": {
+      "namespaces": [
+        {
+          "id": "content",
+          "methods": [
+            "adoptBrand",
+            "applyProposal",
+            "approvePiece",
+            "archiveProject",
+            "copyDelivery",
+            "createPiece",
+            "createProject",
+            "dismissProposal",
+            "exportDelivery",
+            "getAccount",
+            "getDelivery",
+            "getExportStatus",
+            "getResume",
+            "linkSource",
+            "onChanged",
+            "readWorkspace",
+            "recordDelivery",
+            "recordPublication",
+            "recoverAccount",
+            "renameProject",
+            "restorePiece",
+            "restoreProject",
+            "restoreSource",
+            "retryAssistance",
+            "saveBrand",
+            "saveBrief",
+            "saveLearning",
+            "savePiece",
+            "saveResume",
+            "saveReview",
+            "saveSource",
+            "signIn",
+            "signOut",
+            "signUp",
+            "startAssistance",
+            "stopAssistance"
+          ]
+        },
+        {
+          "id": "scratchpad",
+          "methods": [
+            "create",
+            "list",
+            "onChanged",
+            "remove",
+            "update"
+          ]
+        }
+      ],
+      "statuses": [
+        {
+          "id": "scratchpad",
+          "method": "list",
+          "result": {
+            "ok": true,
+            "value": {
+              "revision": 0,
+              "entries": []
+            }
+          }
+        }
+      ],
+      "node": "undefined",
+      "process": "undefined",
+      "electron": "undefined"
+    },
+    "assets": {
+      "allowed": [
+        {
+          "url": "app://desktop/index.html",
+          "status": 200,
+          "type": "text/html",
+          "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
+        },
+        {
+          "url": "app://desktop/assets/index.js",
+          "status": 200,
+          "type": "text/javascript",
+          "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
+        },
+        {
+          "url": "app://desktop/assets/index.css",
+          "status": 200,
+          "type": "text/css",
+          "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
+        }
+      ],
+      "denied": [
+        {
+          "url": "app://other/index.html",
+          "denied": true
+        },
+        {
+          "url": "app://user@desktop/index.html",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/index.html?bad=1",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/%2e%2e/resources/scratchpad/entries.json",
+          "denied": true
+        },
+        {
+          "url": "app://desktop:123/resources/scratchpad/entries.json",
+          "denied": true
+        },
+        {
+          "url": "app://other:123/index.html",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/assets%2findex.js",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/%zz",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/resources/scratchpad/entries.json",
+          "denied": true
+        },
+        {
+          "url": "app://desktop/unknown.js",
+          "denied": true
+        },
+        {
+          "url": "https://example.invalid/",
+          "denied": true
+        }
+      ],
+      "equivalent": [
+        {
+          "requested": "app://desktop:123/index.html",
+          "canonical": "",
+          "resource": "app://desktop/index.html",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/a/../index.html",
+          "canonical": "",
+          "resource": "app://desktop/index.html",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/%2e%2e/index.html",
+          "canonical": "",
+          "resource": "app://desktop/index.html",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop:123/assets/index.js",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.js",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/a/../assets/index.js",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.js",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/%2e%2e/assets/index.js",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.js",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop:123/assets/index.css",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.css",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/a/../assets/index.css",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.css",
+          "status": 200,
+          "identicalBytes": true
+        },
+        {
+          "requested": "app://desktop/%2e%2e/assets/index.css",
+          "canonical": "",
+          "resource": "app://desktop/assets/index.css",
+          "status": 200,
+          "identicalBytes": true
+        }
+      ]
+    },
+    "csp": {
+      "inlineExecuted": null,
+      "networkBlocked": true,
+      "violations": [
+        "script-src-elem",
+        "script-src-elem",
+        "connect-src",
+        "frame-src"
+      ]
+    },
+    "evalProbe": {
+      "result": {
+        "type": "object",
+        "subtype": "error",
+        "className": "EvalError",
+        "description": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n\n    at Function (<anonymous>)\n    at <anonymous>:1:1",
+        "objectId": "-8338820462143850421.4.1"
+      },
+      "exceptionDetails": {
+        "exceptionId": 8,
+        "text": "Uncaught",
+        "lineNumber": 0,
+        "columnNumber": 0,
+        "scriptId": "43",
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "",
+              "scriptId": "43",
+              "url": "",
+              "lineNumber": 0,
+              "columnNumber": 0
+            }
+          ]
+        },
+        "exception": {
+          "type": "object",
+          "subtype": "error",
+          "className": "EvalError",
+          "description": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n\n    at Function (<anonymous>)\n    at <anonymous>:1:1",
+          "objectId": "-8338820462143850421.4.2"
+        }
+      }
+    },
+    "permissions": {
+      "notifications": "denied",
+      "geolocation": "denied"
+    },
+    "normalization": {
+      "requested": "app://desktop:123/index.html",
+      "observed": [
+        {
+          "stage": "webRequest",
+          "url": "app://desktop/index.html"
+        },
+        {
+          "stage": "protocol",
+          "url": "app://desktop/index.html"
+        }
+      ]
+    }
+  },
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"854b6812-1a89-420a-a1ab-442cd60c0f11\"}\n"
+  ],
+  "stderr": [
+    "(node:206419) electron: Failed to load URL: app://desktop/index.html with error: ERR_BLOCKED_BY_CSP\n(Use `electron --trace-warnings ...` to show where the warning was created)\n",
+    "Debugger ending on ws://127.0.0.1:37577/e7555468-46db-4f3a-94dc-7b8678db8a4e\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [
+    "error: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-8lL+D1vL0ujN8Q0hBDa3hjS+ezjL8rZ5GzW4Et7biE0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "error: Loading the script 'https://example.invalid/forbidden.js' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+    "error: Connecting to 'https://example.invalid/forbidden' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+    "error: Fetch API cannot load https://example.invalid/forbidden. Refused to connect because it violates the document's Content Security Policy.",
+    "error: Framing 'app://desktop/index.html' violates the following Content Security Policy directive: \"frame-src 'none'\". The request has been blocked.\n"
+  ],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 206419,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-HVkrf3",
+        "windows": [
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-window.png",
+      "trace": "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "fd480526a79a0de814bb4608926fd9f5e2f434b810db9d52475c9652a6c31766",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-HVkrf3",
+    "windows": [
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-window.png",
+  "trace": "/home/micha/.codex/worktrees/ccd2/content/artifacts/foundation-477e3361-9a40-404b-be32-02e490ea7779/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-16T11:58:27.617Z"
+}

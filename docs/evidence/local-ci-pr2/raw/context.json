@@ -1,0 +1,19 @@
+{
+  "workflow": ".github/workflows/verify.yml",
+  "workflowSha256": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+  "os": "Linux",
+  "release": "6.18.58.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "node": "v26.13.0",
+  "npm": "12.2.2",
+  "expectedCases": 435,
+  "expectedGroups": {
+    "generalArchitecture": 189,
+    "executableSource": 20,
+    "storageOwnership": 36,
+    "sharedPolicy": 173,
+    "sharedBarrels": 3,
+    "contentCapabilities": 14
+  },
+  "nativeToolRoot": "/home/micha/.codex/worktrees/ccd2/content/artifacts/native-dialog-tools-c3bad5b3-87b7-4baa-af14-4ab5ad7a5b96/root"
+}

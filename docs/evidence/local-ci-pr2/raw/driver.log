@@ -1,0 +1,23 @@
+START 08a node --import tsx tests/architecture/storage-ownership.check.ts
+PASS 08a 1641.93s
+START 08b node --import tsx tests/architecture/shared-policy.check.ts
+PASS 08b 615.05s
+START 08c node --import tsx tests/architecture/content-boundaries.check.ts
+PASS 08c 249.58s
+START 09 npm test
+PASS 09 9.35s
+START 10 npx playwright install chromium
+PASS 10 0.63s
+START 11 npm run test:recovery
+PASS 11 2.48s
+START 12 npm run build
+PASS 12 74.42s
+START 13 xvfb-run -a npm run test:verification-runtime
+PASS 13 16.84s
+START 14 xvfb-run -a npm run test:scaffold
+PASS 14 90.38s
+START 15 xvfb-run -a npm run test:e2e
+PASS 15 68.52s
+START 16 xvfb-run -a npm run test:package
+PASS 16 21.17s
+PASS all remaining CI subsystems

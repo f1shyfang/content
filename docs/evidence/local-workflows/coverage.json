@@ -1,0 +1,129 @@
+[
+  {
+    "feature": "projects-brand",
+    "status": "PASS",
+    "entries": [
+      "Brand & account save and new-project defaults",
+      "Adopt brand defaults",
+      "Brief history loaded as draft then saved"
+    ],
+    "evidence": [
+      "manual-ui-report.json",
+      "local-electron-report.json"
+    ],
+    "previouslyProved": [
+      "Project button/Enter creation, rename, archive/restore, search and row reopen in ../verification-skill/summary.json"
+    ]
+  },
+  {
+    "feature": "sources-brief",
+    "status": "PASS",
+    "entries": [
+      "New source and existing source row",
+      "Search match, empty and clear",
+      "notes/research/all type filters",
+      "Library Add to current project",
+      "Project Sources checkbox unlink and relink",
+      "Project source inspection",
+      "Complete brief save",
+      "Source correction, original history inspection, restore as another revision",
+      "Used/latest source context and unchanged draft"
+    ],
+    "evidence": [
+      "manual-ui-report.json",
+      "local-electron-report.json"
+    ]
+  },
+  {
+    "feature": "writing-review",
+    "status": "PASS",
+    "entries": [
+      "LinkedIn creation and editor save",
+      "X creation, add/remove and move up/down",
+      "Selected piece switching",
+      "Seven review checks and private notes",
+      "Blocking question rejects approval without changing workspace",
+      "Resolved blocker and unresolved optional question permit explicit approval",
+      "Both pieces approved separately",
+      "Ready to share rows and Open project",
+      "Draft edit and history restore invalidate readiness",
+      "Archive/source corrections remove readiness",
+      "Full process restart and exact saved records"
+    ],
+    "evidence": [
+      "manual-ui-report.json",
+      "local-electron-report.json"
+    ]
+  },
+  {
+    "feature": "delivery-learning",
+    "status": "PASS",
+    "entries": [
+      "Project preview includes exact approved pieces and excludes unfinished piece",
+      "Project clipboard exact public text",
+      "Ready-row individual clipboard exact ordered X text",
+      "Real project Save dialog delayed beyond ten seconds then cancel: no file/history/workspace mutation",
+      "Real project Save dialog delayed beyond ten seconds then Save: exact two-piece JSON and one receipt",
+      "Real Ready-row individual Save: exact X JSON and one receipt",
+      "Controlled slow-write/status-timeout/write-failure export regressions",
+      "Manual selected-revision publication and six learning fields",
+      "Publication and learning retained through edit/restore and full restart"
+    ],
+    "evidence": [
+      "manual-ui-report.json",
+      "local-electron-report.json",
+      "delayed-export-report.json"
+    ],
+    "externalBoundaries": "Native dialogs are real in local-electron-report; delayed-export-report substitutes Save destinations and faults explicitly. Publication URL is not externally verified."
+  },
+  {
+    "feature": "account-assistance",
+    "status": "PASS",
+    "scope": "Local device behavior plus controlled external-provider tests; not live services",
+    "entries": [
+      "Device/account unconfigured notice",
+      "Optional chat open/close, context controls and request type",
+      "No-key request fails without a proposal",
+      "Explicit retry preserves excluded context and creates a separate failed request",
+      "Manual writing and failed-request history remain usable after restart",
+      "Configured signed-out privacy and recovery request shape with intercepted provider",
+      "Create account/sign in, sign out, session-only restart and second identity isolation against synthetic Auth",
+      "Remembered session and project-section restore using real GNOME Keyring",
+      "Refresh coalescing, offline restoration, initial workspace-load failure/retry and revocation against synthetic provider",
+      "Real safeStorage encryption across full processes, plaintext absence and insecure-backend refusal",
+      "Host without protected keyring disables remembering",
+      "Recovery browser invalid/expired links, successful update/logout, no persistence, uncertain update and logout failure with controlled HTTP"
+    ],
+    "evidence": [
+      "local-electron-report.json",
+      "account-report.json",
+      "protected-session-summary.json",
+      "unprotected-session-summary.json",
+      "real-crypto-report.json",
+      "recovery-browser-report.json"
+    ]
+  },
+  {
+    "feature": "account-assistance-live",
+    "status": "UNAVAILABLE",
+    "scope": "Outside this local verification; no credentials or provider calls used",
+    "entries": [
+      "Real Supabase sign-in/cloud record restoration/isolation",
+      "Actual recovery email delivery and hosted reset against real provider",
+      "Live AI generation, discussion, proposals, Edit/Apply/Dismiss, stale-target protection, Stop/Retry with live requests"
+    ],
+    "reason": "These paths require the separately configured ignored environment files, approved key and synthetic live-account fixture. This run does not replace those prerequisites with a local PASS."
+  },
+  {
+    "feature": "architecture",
+    "status": "PASS",
+    "cases": 435,
+    "completedInFollowup": 14,
+    "evidence": [
+      "architecture-summary.json",
+      "content-boundaries-report.json",
+      "cleanup.json"
+    ],
+    "scope": "Static production checker and rejection cases; the interrupted aggregate was completed by rerunning its final constituent."
+  }
+]
