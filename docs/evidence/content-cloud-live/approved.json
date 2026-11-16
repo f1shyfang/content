@@ -1,0 +1,21 @@
+{
+  "pieces": [
+    {
+      "name": "Synthetic LinkedIn",
+      "channel": "linkedin",
+      "segments": [
+        "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome.\n\nSynthetic editorial note: treat this as an experiment, not a promise."
+      ],
+      "revisionId": "13801bcb-a039-498a-8540-26bb8597d3f8"
+    },
+    {
+      "name": "Synthetic X",
+      "channel": "x",
+      "segments": [
+        "1/2 The synthetic notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the project authors tried writing down the next action.",
+        "2/2 The notes say the authors have no measured results, revenue data, percentages or customer quotations. Try writing one clear next action at the end of a planning meeting. Test whether it provides useful clarity."
+      ],
+      "revisionId": "424ead37-e0c5-45b5-8109-4dcce831c74e"
+    }
+  ]
+}

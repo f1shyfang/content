@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS for the tested combined workflow",
+  "cloudProject": "tnlaeeyenowarngrzops",
+  "model": "gpt-6.1-sol",
+  "workflowChecks": 12,
+  "processPhases": 3,
+  "completedLiveAiRequests": 3,
+  "interruptedLiveAiRequests": 1,
+  "providerInterception": false,
+  "productionChange": "Graceful shutdown persists interrupted status for only this owner's unfinished cloud AI requests.",
+  "checks": [
+    {
+      "name": "Combined live UI workflow, exact remote save and full process reopen",
+      "status": "PASS",
+      "evidence": "live-summary.json"
+    },
+    {
+      "name": "Three clean Electron exits, sandbox and isolation; no renderer errors",
+      "status": "PASS",
+      "evidence": "electron-report.json"
+    },
+    {
+      "name": "Independent source-support and wording review of all generated samples",
+      "status": "PASS",
+      "evidence": "independent-review.md"
+    },
+    {
+      "name": "203 unit/preload/generator tests, including 7 new shutdown regressions",
+      "status": "PASS",
+      "evidence": "tests.log"
+    },
+    {
+      "name": "Build, process typechecks and architecture/bundle audit",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "Six Electron regression groups",
+      "status": "PASS",
+      "evidence": "e2e.log"
+    },
+    {
+      "name": "Lint, tooling typecheck and generated consistency",
+      "status": "PASS",
+      "evidence": [
+        "lint.log",
+        "tooling.log",
+        "generate.log"
+      ]
+    },
+    {
+      "name": "Temporary account/session/workspace cleanup",
+      "status": "PASS",
+      "evidence": "cleanup.json"
+    },
+    {
+      "name": "Credential scan of evidence, package and all three traces; private fixtures removed",
+      "status": "PASS",
+      "evidence": "credential-safety.json"
+    },
+    {
+      "name": "Password recovery and confirmation delivery",
+      "status": "UNAVAILABLE",
+      "detail": "User-deferred; no recovery requests, mail, SMTP or billing changes."
+    }
+  ],
+  "sourceManifest": "source-manifest.json",
+  "beforeFailure": "shutdown-before.txt",
+  "limits": [
+    "This proves one synthetic combined workflow with real services; it does not establish universal AI factual accuracy.",
+    "Only the native export destination is substituted with an isolated test path; the real export implementation is checked.",
+    "Forced termination or failed shutdown writes can leave a request requiring explicit Stop and Retry.",
+    "No full provider outage, signing or other operating systems tested. Hardened package smoke was not repeated in this integration run.",
+    "Full original release acceptance and creator pilot remain open."
+  ],
+  "review": "Independent source, lifecycle, credential-handling and comment/generated-scope review found no blockers."
+}

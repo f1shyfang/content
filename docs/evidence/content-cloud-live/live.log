@@ -1,0 +1,16 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:cloud:ai
+npm notice run node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-cloud-live.check.ts
+PASS Cloud sign-in opens an empty account with live AI enabled
+PASS Brand, project, original source and complete brief save through visible controls
+PASS Real AI angles remain proposals until an edited angle is explicitly adopted
+PASS Real LinkedIn proposal is explicitly applied and saved without implicit approval
+PASS Real X proposal preserves two ordered segments when applied to cloud storage
+PASS Manual edit, review checks and independent exact approvals persist remotely
+PASS Copy and JSON export contain exact approved LinkedIn and X text, excluding unfinished work and private notes
+PASS Publication snapshot, later draft history and learning save remotely without rewriting published text
+PASS A new process requires sign-in and restores exact source, brief, drafts, AI decisions, approvals, publication and learning
+PASS Closing a live in-flight request persists interruption without a late proposal or lost project records
+PASS Sign-out clears private project UI and denies workspace reads
+PASS A second cloud account cannot see the first account project or AI history
+{"status":"PASS","checks":12,"phase":"sign-out and account isolation","output":"/home/micha/.codex/worktrees/ddb8/content/artifacts/content-combined-900c091a-6dfb-49e7-ad33-8c11cd544805/run-1","evidence":"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-cloud-and-live-AI-workflow-655346dd-ebdf-4394-a551-e6c79c3693f7/report.json"}

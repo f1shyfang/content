@@ -1,0 +1,14 @@
+{
+  "accounts": [
+    {
+      "id": "8dd443e1-dbf7-47df-8219-2756ea5c9d1f",
+      "status": "PASS",
+      "httpStatus": 204
+    },
+    {
+      "id": "f3e0851f-8afd-45f4-b613-166908c719c3",
+      "status": "PASS",
+      "httpStatus": 204
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "baseCommit": "a7df4756f85dd3f2d0bde45bc5dac305210c112d",
+  "files": {
+    "src/electron-main/features/content/store.ts": "f2e77dabe1d07803ce8cf9419ad58bf740fe60e5f0059163b6d8e4c1913d2bc7",
+    "tests/main/content/cloud-restart.test.ts": "68d3a193fbb6dd0eb6fcbc07380c7d717d580c1317b30f9bf69994f34a59ad5b",
+    "tests/electron/features/content-cloud-live.check.ts": "66ae27bdcfc8c21581b647101fdee9238a09696600af2a7989151056376204df",
+    "package.json": "266082b59afad58f8cdecd3318bc9add40890c2c9519e29f80d829a6385c9a04",
+    ".vite/audit/main.json": "87dbb9b3a55dad22d3f6e24ffd8e6f61dc47d298ddc6db56e3cd175d9bba200d",
+    ".vite/audit/preload.json": "ace08a5666ac64642ac62bf1874efca8b772198a3b21294d316c78ae74be7ff5",
+    ".vite/audit/renderer.json": "230261f08a0f487626ad6b2fe4ae118ef14a8febc27b4e86adf2afd459a88b8c",
+    ".vite/build/bootstrap.cjs": "c41946ea6763cc162cadfcf8b06306c0839b81dbfd431da4513de7fe1547642a",
+    ".vite/build/preload.cjs": "e89f8ef528fa729999afdf8ae6d445b24be8a2cb60890b538107dbafb66ffc57",
+    ".vite/renderer/desktop/assets.manifest.json": "6335e12ba49225043fc68727fc9960761981dee4f3b8052fd86d202124e229af",
+    ".vite/renderer/desktop/assets/entrypoint-BlGIPXyz.js": "2e8912443c4f4325ac19ab3fa91494241764594d1c373e357e761960318f2e62",
+    ".vite/renderer/desktop/assets/entrypoint-L2Y7pCX2.js": "54ff149ea03a3cf3b4c18cc5e6272adab7caaf75aed62cc2a2ae27bc315dcf2b",
+    ".vite/renderer/desktop/assets/entrypoint.css": "0dded329e917cac0a999d16039f04c4b361b0d5dd308a67718568d632ce5749f",
+    ".vite/renderer/desktop/assets/entrypoint2.css": "98de27ba24aaf919a30d5a7dea8a477645d49a75dde910865ebb2f39618fa67c",
+    ".vite/renderer/desktop/assets/index.css": "95689abcd8a44244d2a32f80610c02d69e6bb534e323ceabc1a5a8473fd0e416",
+    ".vite/renderer/desktop/assets/index.js": "460edd3f98802319fb7be446740b0aeed540c0a4694704e2f2e244f39b96d20c",
+    ".vite/renderer/desktop/index.html": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d"
+  }
+}

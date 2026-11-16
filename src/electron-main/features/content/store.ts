@@ -155,6 +155,7 @@ export async function createStore(
     tail = Promise.resolve(),
     epoch = 0;
   const controllers = new Map<string, AbortController>();
+  const ownedRequests = new Set<string>();
   const account = () => services.getAccount();
   const initialAccount = account();
   let accountEpoch = initialAccount.epoch;
@@ -168,6 +169,7 @@ export async function createStore(
       epoch++;
       for (const controller of controllers.values()) controller.abort();
       controllers.clear();
+      ownedRequests.clear();
       state = empty();
       available = true;
       try {
@@ -305,6 +307,9 @@ export async function createStore(
       return fail("FORBIDDEN");
     }
     state = next;
+    for (const id of ownedRequests)
+      if (!state.requests.some(request => request.id === id && (request.status === "pending" || request.status === "running")))
+        ownedRequests.delete(id);
     try {
       publish("changed", { revision: state.revision, accountEpoch });
     } catch {}
@@ -787,6 +792,7 @@ export async function createStore(
           text: input.prompt,
           createdAt: now(),
         });
+        ownedRequests.add(id);
         return id;
       })(i, c);
       if (result.ok && result.value.id) launch(result.value.id, epoch);
@@ -843,6 +849,7 @@ export async function createStore(
           error: "",
           createdAt: now(),
         });
+        ownedRequests.add(id);
         return id;
       })(i, c);
       if (result.ok && result.value.id) launch(result.value.id, epoch);
@@ -1156,11 +1163,36 @@ export async function createStore(
   return {
     ...handlers,
     async dispose() {
+      const scope = { epoch: accountEpoch, mode: accountMode };
       accepting = false;
       epoch++;
       for (const controller of controllers.values()) controller.abort();
-      await tail;
-      services.dispose();
+      try {
+        await tail;
+        if (scope.mode !== "account" || ownedRequests.size === 0) return;
+        operationAccount = scope;
+        if (!operationAuthorized()) throw new Error("Account changed during shutdown");
+        const loaded = await services.loadWorkspace();
+        if (!loaded.ok) throw new Error("Account workspace could not be read during shutdown");
+        const latest = loaded.value ?? empty();
+        if (!s.workspace.safeParse(latest).success || !isWire({ ok: true, value: latest }, maxBytes) || !validReferences(latest))
+          throw new Error("Account workspace is invalid during shutdown");
+        if (!operationAuthorized()) throw new Error("Account changed during shutdown");
+        state = latest;
+        const next = structuredClone(latest);
+        let interrupted = false;
+        for (const request of next.requests)
+          if (ownedRequests.has(request.id) && (request.status === "pending" || request.status === "running")) {
+            request.status = "failed";
+            request.error = "Assistance was interrupted when Content closed. Try again.";
+            interrupted = true;
+          }
+        if (interrupted && !(await commit(next)).ok)
+          throw new Error("Interrupted assistance could not be saved during shutdown");
+      } finally {
+        operationAccount = undefined;
+        services.dispose();
+      }
     },
   };
 }

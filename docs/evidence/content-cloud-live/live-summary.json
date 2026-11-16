@@ -1,0 +1,67 @@
+{
+  "result": {
+    "name": "Content cloud and live AI workflow",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-cloud-and-live-AI-workflow-655346dd-ebdf-4394-a551-e6c79c3693f7/report.json"
+  },
+  "lastPhase": "sign-out and account isolation",
+  "checks": [
+    {
+      "name": "Cloud sign-in opens an empty account with live AI enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Brand, project, original source and complete brief save through visible controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Real AI angles remain proposals until an edited angle is explicitly adopted",
+      "status": "PASS"
+    },
+    {
+      "name": "Real LinkedIn proposal is explicitly applied and saved without implicit approval",
+      "status": "PASS"
+    },
+    {
+      "name": "Real X proposal preserves two ordered segments when applied to cloud storage",
+      "status": "PASS"
+    },
+    {
+      "name": "Manual edit, review checks and independent exact approvals persist remotely",
+      "status": "PASS"
+    },
+    {
+      "name": "Copy and JSON export contain exact approved LinkedIn and X text, excluding unfinished work and private notes",
+      "status": "PASS"
+    },
+    {
+      "name": "Publication snapshot, later draft history and learning save remotely without rewriting published text",
+      "status": "PASS"
+    },
+    {
+      "name": "A new process requires sign-in and restores exact source, brief, drafts, AI decisions, approvals, publication and learning",
+      "status": "PASS"
+    },
+    {
+      "name": "Closing a live in-flight request persists interruption without a late proposal or lost project records",
+      "status": "PASS"
+    },
+    {
+      "name": "Sign-out clears private project UI and denies workspace reads",
+      "status": "PASS"
+    },
+    {
+      "name": "A second cloud account cannot see the first account project or AI history",
+      "status": "PASS"
+    }
+  ],
+  "synthetic": true,
+  "cloudConfigured": true,
+  "aiConfigured": true,
+  "providerInterception": false,
+  "secondAccountTested": true,
+  "exportDialog": "Only the save destination is substituted with a test-owned path; actual export and file contents are verified.",
+  "passwordRecovery": "DEFERRED; no recovery request sent",
+  "cleanup": "Synthetic account provisioning and cleanup are owned by the invoking coordinator."
+}

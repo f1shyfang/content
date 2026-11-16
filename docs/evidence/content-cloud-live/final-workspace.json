@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "revision": 31,
+  "brand": {
+    "name": "Synthetic combined brand",
+    "description": "Synthetic verification material only",
+    "audience": "Team leaders",
+    "tone": "Plain and thoughtful",
+    "examples": "Try writing down one next action.",
+    "avoid": "Guaranteed results"
+  },
+  "projects": [
+    {
+      "id": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "name": "Synthetic combined workflow dd85a2e6",
+      "archived": false,
+      "sourceIds": [
+        "e9ff338c-e36b-43df-aa7e-132e90080bd4"
+      ],
+      "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+      "createdAt": "2026-11-16T01:53:11.871Z",
+      "updatedAt": "2026-11-16T01:54:36.812Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "e9ff338c-e36b-43df-aa7e-132e90080bd4",
+      "revisionId": "2d20c7d9-457a-4035-9e51-040561058910"
+    }
+  ],
+  "sourceRevisions": [
+    {
+      "id": "2d20c7d9-457a-4035-9e51-040561058910",
+      "sourceId": "e9ff338c-e36b-43df-aa7e-132e90080bd4",
+      "title": "Synthetic combined planning notes",
+      "kind": "notes",
+      "text": "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. The project authors tried writing down the next action. The authors have no measured results, no revenue data, no percentages and no customer quotations.",
+      "reference": "https://example.com/synthetic-planning",
+      "tags": [
+        "synthetic",
+        "combined"
+      ],
+      "createdAt": "2026-11-16T01:53:12.227Z"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "0d142f4b-a53a-4e12-aab1-77c3d47802a9",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "value": {
+        "audience": "Team leaders",
+        "purpose": "",
+        "takeaway": "",
+        "angle": "",
+        "tone": "Plain and thoughtful",
+        "supportingMaterial": "",
+        "desiredAction": "",
+        "excerpt": "",
+        "interpretation": "",
+        "payoff": ""
+      },
+      "sourceRevisionIds": [],
+      "createdAt": "2026-11-16T01:53:11.871Z"
+    },
+    {
+      "id": "6c11110f-cea5-4bae-aab0-8b1a8c7edba8",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "value": {
+        "audience": "Team leaders",
+        "purpose": "",
+        "takeaway": "",
+        "angle": "",
+        "tone": "Plain and thoughtful",
+        "supportingMaterial": "",
+        "desiredAction": "",
+        "excerpt": "",
+        "interpretation": "",
+        "payoff": ""
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "createdAt": "2026-11-16T01:53:12.461Z"
+    },
+    {
+      "id": "c12b266c-a8fe-4326-8f90-c0c85c4155a4",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "value": {
+        "audience": "Team leaders",
+        "purpose": "Share a practice to try",
+        "takeaway": "Try writing down one clear next action",
+        "angle": "A small planning experiment",
+        "tone": "Plain and thoughtful",
+        "supportingMaterial": "Synthetic combined planning notes",
+        "desiredAction": "Try writing one next action",
+        "excerpt": "The team asked for clearer next actions at the end of planning meetings.",
+        "interpretation": "A written next action might help; this is an unmeasured hypothesis.",
+        "payoff": "An experiment to try, not a promised result"
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "createdAt": "2026-11-16T01:53:12.828Z"
+    },
+    {
+      "id": "2d5de025-9ceb-4137-be3a-e56932244d93",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "value": {
+        "audience": "Team leaders",
+        "purpose": "Share a practice to try",
+        "takeaway": "Try writing down one clear next action",
+        "angle": "One next action as a planning experiment",
+        "tone": "Plain and thoughtful",
+        "supportingMaterial": "Synthetic combined planning notes\n\nSupport: The synthetic notes state: “The project authors tried writing down the next action.” Separately, the notes report that the team asked for clearer next actions at the end of planning meetings.\n\nGaps: The notes do not establish whether writing down the next action provided clarity. The authors have no measured results, revenue data, percentages or customer quotations.",
+        "desiredAction": "Try writing one next action",
+        "excerpt": "The team asked for clearer next actions at the end of planning meetings.",
+        "interpretation": "A written next action might help; this is an unmeasured hypothesis.",
+        "payoff": "Give team leaders a concrete experiment: try writing down one clear next action and test whether it provides useful clarity."
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "createdAt": "2026-11-16T01:53:44.638Z"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "name": "Synthetic LinkedIn",
+      "revisionId": "a270edcd-8a39-4061-a125-ebf11d412169"
+    },
+    {
+      "id": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "name": "Synthetic X",
+      "revisionId": "424ead37-e0c5-45b5-8109-4dcce831c74e"
+    },
+    {
+      "id": "ad4b98a2-f019-4cdb-acc7-92b3c4c44f16",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "name": "Unfinished synthetic output",
+      "revisionId": "3a63b3d4-08ab-49a7-8979-b562e1d3ede2"
+    }
+  ],
+  "pieceRevisions": [
+    {
+      "id": "0c905f89-4c24-4060-9ca5-ba6524efaed4",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome."
+        ]
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "createdAt": "2026-11-16T01:54:08.745Z"
+    },
+    {
+      "id": "424ead37-e0c5-45b5-8109-4dcce831c74e",
+      "pieceId": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+      "body": {
+        "channel": "x",
+        "segments": [
+          "1/2 The synthetic notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the project authors tried writing down the next action.",
+          "2/2 The notes say the authors have no measured results, revenue data, percentages or customer quotations. Try writing one clear next action at the end of a planning meeting. Test whether it provides useful clarity."
+        ]
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "createdAt": "2026-11-16T01:54:33.896Z"
+    },
+    {
+      "id": "13801bcb-a039-498a-8540-26bb8597d3f8",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome.\n\nSynthetic editorial note: treat this as an experiment, not a promise."
+        ]
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "createdAt": "2026-11-16T01:54:34.246Z"
+    },
+    {
+      "id": "3a63b3d4-08ab-49a7-8979-b562e1d3ede2",
+      "pieceId": "ad4b98a2-f019-4cdb-acc7-92b3c4c44f16",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          ""
+        ]
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "createdAt": "2026-11-16T01:54:34.480Z"
+    },
+    {
+      "id": "a270edcd-8a39-4061-a125-ebf11d412169",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome.\n\nSynthetic editorial note: treat this as an experiment, not a promise.\n\nA later private editing pass."
+        ]
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "createdAt": "2026-11-16T01:54:36.812Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "a1dc08dd-a505-4c60-9ccc-4d7df7df4c2a",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "revisionId": "13801bcb-a039-498a-8540-26bb8597d3f8",
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "checks": {
+        "accuracy": true,
+        "support": true,
+        "clarity": true,
+        "voice": true,
+        "takeaway": true,
+        "action": true,
+        "format": true
+      },
+      "questions": [],
+      "notes": "Private synthetic review note excluded from public delivery."
+    },
+    {
+      "id": "be1cb895-52a2-41d0-9567-0c22b40bbfa2",
+      "pieceId": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+      "revisionId": "424ead37-e0c5-45b5-8109-4dcce831c74e",
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "checks": {
+        "accuracy": true,
+        "support": true,
+        "clarity": true,
+        "voice": true,
+        "takeaway": true,
+        "action": true,
+        "format": true
+      },
+      "questions": [],
+      "notes": "Private synthetic review note excluded from public delivery."
+    }
+  ],
+  "approvals": [
+    {
+      "id": "f396d72b-adc1-4a9b-a280-0a4db549a2a4",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "revisionId": "13801bcb-a039-498a-8540-26bb8597d3f8",
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "reviewId": "a1dc08dd-a505-4c60-9ccc-4d7df7df4c2a",
+      "approvedBy": "content-combined-6b50affd-a605-4ada-b334-13a042a0d4e1@example.com",
+      "createdAt": "2026-11-16T01:54:35.228Z"
+    },
+    {
+      "id": "4a72616a-5d1f-4523-a110-a823746f46e0",
+      "pieceId": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+      "revisionId": "424ead37-e0c5-45b5-8109-4dcce831c74e",
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "reviewId": "be1cb895-52a2-41d0-9567-0c22b40bbfa2",
+      "approvedBy": "content-combined-6b50affd-a605-4ada-b334-13a042a0d4e1@example.com",
+      "createdAt": "2026-11-16T01:54:35.844Z"
+    }
+  ],
+  "publications": [
+    {
+      "id": "5819bb09-7ac4-4109-94af-b40b0fd9c4af",
+      "pieceId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "revisionId": "13801bcb-a039-498a-8540-26bb8597d3f8",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome.\n\nSynthetic editorial note: treat this as an experiment, not a promise."
+        ]
+      },
+      "publishedAt": "2026-11-16",
+      "reference": "https://example.com/synthetic-combined-publication",
+      "notes": "Synthetic manually recorded publication; no external posting occurred.",
+      "recordedAt": "2026-11-16T01:54:36.329Z"
+    }
+  ],
+  "learnings": [
+    {
+      "publicationId": "5819bb09-7ac4-4109-94af-b40b0fd9c4af",
+      "audienceQuestions": "What is the next action?",
+      "observations": "Synthetic observation only",
+      "results": "No measured results",
+      "interpretation": "A possibility to test",
+      "lesson": "Keep a next action explicit",
+      "nextExperiment": "Try writing one action in another planning session"
+    }
+  ],
+  "requests": [
+    {
+      "id": "37c06482-f942-4592-a1b7-58e560db9ee2",
+      "retryOf": null,
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "c12b266c-a8fe-4326-8f90-c0c85c4155a4",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "includeBrief": true,
+      "includeBrand": true,
+      "includeHistory": true,
+      "includeReview": true,
+      "purpose": "angles",
+      "prompt": "Suggest two editorial angles from the selected synthetic source. Separate actual support from missing evidence. Do not invent outcomes or add unstated timing, agency or causation.",
+      "channel": "linkedin",
+      "selection": null,
+      "status": "completed",
+      "error": "",
+      "createdAt": "2026-11-16T01:53:13.311Z"
+    },
+    {
+      "id": "6609e9d3-3146-4290-8219-1bf5b7a38bf2",
+      "retryOf": null,
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "includeBrief": true,
+      "includeBrand": true,
+      "includeHistory": true,
+      "includeReview": true,
+      "purpose": "draft",
+      "prompt": "Create a new LinkedIn post named Synthetic LinkedIn from the selected source and saved brief. Use fewer than 130 words. Attribute source facts to the notes and present any benefit as an unmeasured possibility to test. Do not invent results.",
+      "channel": "linkedin",
+      "selection": null,
+      "status": "completed",
+      "error": "",
+      "createdAt": "2026-11-16T01:53:44.906Z"
+    },
+    {
+      "id": "3ca97a82-3bd8-4d9a-a09d-5ce5e011a053",
+      "retryOf": null,
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "includeBrief": true,
+      "includeBrand": true,
+      "includeHistory": true,
+      "includeReview": true,
+      "purpose": "chat",
+      "prompt": "Create a NEW X thread named Synthetic X with exactly two ordered segments, each below 240 characters. Base it on the selected synthetic source and the accepted brief. Offer a practice to try, with no measured outcome claims.",
+      "channel": "linkedin",
+      "selection": null,
+      "status": "completed",
+      "error": "",
+      "createdAt": "2026-11-16T01:54:08.977Z"
+    },
+    {
+      "id": "cc99622d-3043-4c1c-a43c-8d80ef5dcb69",
+      "retryOf": null,
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+        "revisionId": "424ead37-e0c5-45b5-8109-4dcce831c74e"
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "sourceRevisionIds": [
+        "2d20c7d9-457a-4035-9e51-040561058910"
+      ],
+      "includeBrief": true,
+      "includeBrand": true,
+      "includeHistory": true,
+      "includeReview": true,
+      "purpose": "chat",
+      "prompt": "Discuss the missing evidence in this synthetic source without proposing any content change.",
+      "channel": "x",
+      "selection": null,
+      "status": "failed",
+      "error": "Assistance was interrupted when Content closed. Try again.",
+      "createdAt": "2026-11-16T01:54:39.198Z"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "42adc670-b783-4b33-9c5e-47d7e2f2ce03",
+      "requestId": "37c06482-f942-4592-a1b7-58e560db9ee2",
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "c12b266c-a8fe-4326-8f90-c0c85c4155a4",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "One written next action: a small practice to try",
+            "benefit": "Give team leaders a concrete experiment: try writing down one clear next action and test whether it provides useful clarity.",
+            "support": "The synthetic notes state: “The project authors tried writing down the next action.” Separately, the notes report that the team asked for clearer next actions at the end of planning meetings.",
+            "gaps": "The notes do not establish whether writing down the next action provided clarity. The authors have no measured results, revenue data, percentages or customer quotations."
+          },
+          {
+            "angle": "A request, a practice, and an open question",
+            "benefit": "Frame the practice without promising an outcome: distinguish the team's request from the project authors' experiment, then invite readers to test whether a written next action would be useful.",
+            "support": "The synthetic notes report that the team asked for clearer next actions at the end of planning meetings and that the project authors tried writing down the next action. The notes also explicitly state that the authors have no measured results.",
+            "gaps": "The notes do not explicitly establish that the project authors acted in response to the team's request or when the writing occurred. They report no measured results, but do not establish whether measurement was attempted. Revenue data, percentages and customer quotations are also explicitly unavailable to the authors."
+          }
+        ]
+      },
+      "appliedChange": {
+        "kind": "brief",
+        "value": {
+          "audience": "Team leaders",
+          "purpose": "Share a practice to try",
+          "takeaway": "Try writing down one clear next action",
+          "angle": "One next action as a planning experiment",
+          "tone": "Plain and thoughtful",
+          "supportingMaterial": "Synthetic combined planning notes\n\nSupport: The synthetic notes state: “The project authors tried writing down the next action.” Separately, the notes report that the team asked for clearer next actions at the end of planning meetings.\n\nGaps: The notes do not establish whether writing down the next action provided clarity. The authors have no measured results, revenue data, percentages or customer quotations.",
+          "desiredAction": "Try writing one next action",
+          "excerpt": "The team asked for clearer next actions at the end of planning meetings.",
+          "interpretation": "A written next action might help; this is an unmeasured hypothesis.",
+          "payoff": "Give team leaders a concrete experiment: try writing down one clear next action and test whether it provides useful clarity."
+        }
+      },
+      "explanation": "Both angles treat the synthetic notes as support for a reported practice, not evidence of effectiveness. The first emphasizes an action readers could test; the second emphasizes the distinction between the request, the experiment and the unanswered outcome question. Neither identifies the team and project authors as the same group or asserts a causal connection between their actions.",
+      "appliedId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+      "status": "applied",
+      "createdAt": "2026-11-16T01:53:44.331Z"
+    },
+    {
+      "id": "fd7c18b3-edfa-4ed8-bc85-eb86469f6507",
+      "requestId": "6609e9d3-3146-4290-8219-1bf5b7a38bf2",
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "change": {
+        "kind": "createPiece",
+        "name": "Synthetic LinkedIn",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome."
+          ]
+        }
+      },
+      "appliedChange": {
+        "kind": "createPiece",
+        "name": "Synthetic LinkedIn",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "One next action: a small experiment to try.\n\nThe synthetic planning notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the notes say the project authors tried writing down the next action.\n\nThe notes state that the authors have no measured results, no revenue data, no percentages and no customer quotations.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting. Could it provide useful clarity? Treat that benefit as an unmeasured possibility to test—not a demonstrated outcome."
+          ]
+        }
+      },
+      "explanation": "The post attributes the reported request and practice to the synthetic notes without implying shared agency, timing or causation. It preserves the specific missing-data claims and presents clarity only as a possibility to test. The notes do not establish effectiveness or whether measurement was attempted. The post is fewer than 130 words.",
+      "appliedId": "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+      "status": "applied",
+      "createdAt": "2026-11-16T01:54:08.611Z"
+    },
+    {
+      "id": "c0e2c1e6-d8b6-4446-a703-91708f4e6026",
+      "requestId": "3ca97a82-3bd8-4d9a-a09d-5ce5e011a053",
+      "target": {
+        "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+        "pieceId": null,
+        "revisionId": null
+      },
+      "context": {
+        "briefRevisionId": "2d5de025-9ceb-4137-be3a-e56932244d93",
+        "sourceRevisionIds": [
+          "2d20c7d9-457a-4035-9e51-040561058910"
+        ]
+      },
+      "change": {
+        "kind": "createPiece",
+        "name": "Synthetic X",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "1/2 The synthetic notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the project authors tried writing down the next action.",
+            "2/2 The notes say the authors have no measured results, revenue data, percentages or customer quotations. Try writing one clear next action at the end of a planning meeting. Test whether it provides useful clarity."
+          ]
+        }
+      },
+      "appliedChange": {
+        "kind": "createPiece",
+        "name": "Synthetic X",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "1/2 The synthetic notes report that the team asked for clearer next actions at the end of planning meetings. Separately, the project authors tried writing down the next action.",
+            "2/2 The notes say the authors have no measured results, revenue data, percentages or customer quotations. Try writing one clear next action at the end of a planning meeting. Test whether it provides useful clarity."
+          ]
+        }
+      },
+      "explanation": "Both segments are below 240 characters. The wording keeps the team’s request separate from the project authors’ practice, preserves the specific missing-data claims, and presents clarity as something to test—not a demonstrated outcome.",
+      "appliedId": "a5daac60-c6a7-456f-8a1d-096c310b3895",
+      "status": "applied",
+      "createdAt": "2026-11-16T01:54:33.668Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "2b5995ba-e8b2-4eeb-b8a3-4ee8c9f351de",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "37c06482-f942-4592-a1b7-58e560db9ee2",
+      "role": "user",
+      "text": "Suggest two editorial angles from the selected synthetic source. Separate actual support from missing evidence. Do not invent outcomes or add unstated timing, agency or causation.",
+      "createdAt": "2026-11-16T01:53:13.311Z"
+    },
+    {
+      "id": "843b5f96-236f-46eb-aa01-15a702329428",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "37c06482-f942-4592-a1b7-58e560db9ee2",
+      "role": "assistant",
+      "text": "Both angles treat the synthetic notes as support for a reported practice, not evidence of effectiveness. The first emphasizes an action readers could test; the second emphasizes the distinction between the request, the experiment and the unanswered outcome question. Neither identifies the team and project authors as the same group or asserts a causal connection between their actions.",
+      "createdAt": "2026-11-16T01:53:44.331Z"
+    },
+    {
+      "id": "1d61a9c8-3348-4ad7-b296-677b0ecd2e67",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "6609e9d3-3146-4290-8219-1bf5b7a38bf2",
+      "role": "user",
+      "text": "Create a new LinkedIn post named Synthetic LinkedIn from the selected source and saved brief. Use fewer than 130 words. Attribute source facts to the notes and present any benefit as an unmeasured possibility to test. Do not invent results.",
+      "createdAt": "2026-11-16T01:53:44.906Z"
+    },
+    {
+      "id": "2a048e67-8377-46fc-baa7-31d57d0e7926",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "6609e9d3-3146-4290-8219-1bf5b7a38bf2",
+      "role": "assistant",
+      "text": "The post attributes the reported request and practice to the synthetic notes without implying shared agency, timing or causation. It preserves the specific missing-data claims and presents clarity only as a possibility to test. The notes do not establish effectiveness or whether measurement was attempted. The post is fewer than 130 words.",
+      "createdAt": "2026-11-16T01:54:08.612Z"
+    },
+    {
+      "id": "1cb97083-f4cd-4009-b844-a7b37ecd2dd8",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "3ca97a82-3bd8-4d9a-a09d-5ce5e011a053",
+      "role": "user",
+      "text": "Create a NEW X thread named Synthetic X with exactly two ordered segments, each below 240 characters. Base it on the selected synthetic source and the accepted brief. Offer a practice to try, with no measured outcome claims.",
+      "createdAt": "2026-11-16T01:54:08.977Z"
+    },
+    {
+      "id": "cbe11f2b-bffd-4187-985f-eb9a4362d9ed",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "3ca97a82-3bd8-4d9a-a09d-5ce5e011a053",
+      "role": "assistant",
+      "text": "Both segments are below 240 characters. The wording keeps the team’s request separate from the project authors’ practice, preserves the specific missing-data claims, and presents clarity as something to test—not a demonstrated outcome.",
+      "createdAt": "2026-11-16T01:54:33.668Z"
+    },
+    {
+      "id": "27bee31b-77f2-4359-a223-16c631258ab2",
+      "projectId": "2f589944-afbb-4641-a290-c2f017ab4871",
+      "requestId": "cc99622d-3043-4c1c-a43c-8d80ef5dcb69",
+      "role": "user",
+      "text": "Discuss the missing evidence in this synthetic source without proposing any content change.",
+      "createdAt": "2026-11-16T01:54:39.198Z"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "f41d6dd9-e2cf-47c5-bb0f-427872d32e76",
+      "pieceIds": [
+        "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+        "a5daac60-c6a7-456f-8a1d-096c310b3895"
+      ],
+      "revisionIds": [
+        "13801bcb-a039-498a-8540-26bb8597d3f8",
+        "424ead37-e0c5-45b5-8109-4dcce831c74e"
+      ],
+      "method": "copy",
+      "createdAt": "2026-11-16T01:54:36.081Z"
+    },
+    {
+      "id": "c1dcbe3c-b8dc-421d-94c8-259c5ad3c3d0",
+      "pieceIds": [
+        "26d7a99c-603a-4785-8cc2-a5fc989c9f57",
+        "a5daac60-c6a7-456f-8a1d-096c310b3895"
+      ],
+      "revisionIds": [
+        "13801bcb-a039-498a-8540-26bb8597d3f8",
+        "424ead37-e0c5-45b5-8109-4dcce831c74e"
+      ],
+      "method": "export",
+      "createdAt": "2026-11-16T01:54:36.163Z"
+    }
+  ]
+}

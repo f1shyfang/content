@@ -27,6 +27,8 @@ Cloud mode starts signed out. Create an account or sign in through the Account p
 
 Sessions exist only in Main memory. Restart and token expiry require signing in again. Cross-device saves use expected-revision comparison. A stale writer must reload before resubmitting. Account data is not cached in the device workspace file.
 
+On graceful close, Content aborts its own unfinished AI requests and saves them as interrupted so they can be retried after sign-in. It reloads the latest cloud workspace before that revision-checked write and preserves requests owned by other devices. Forced termination, expired sessions or a failed shutdown write can still leave a request marked running. Use Stop and then Retry after reopening in those cases.
+
 The current project's Auth settings allow email signup and automatically confirm email addresses. This is the existing project setting. Email verification has not been enabled or tested by this task.
 
 ## Recovery remains deferred
@@ -40,6 +42,8 @@ The user chose to leave code-based recovery blocked for now. No recovery email w
 Resume by configuring custom SMTP or upgrading the project plan, applying the prepared template through the Management API, and testing inbox delivery and password reset through the app. The connected Gmail mailbox is available for the delivery test. [Supabase email-template documentation](https://supabase.com/docs/guides/auth/auth-email-templates) describes the template variables and API fields.
 
 ## Verification results
+
+The subsequent [combined cloud and live AI test](content-cloud-live.md) passed 12 checks across three full application processes. It exercised real AI proposals, approval and delivery, exact account restoration after reopening, and graceful-close interruption. Both temporary accounts were revoked and removed. Password recovery remains deferred.
 
 The integration on 2026-11-16 rechecked the project URL, both migrations and security advisories. Nine configuration and read-only endpoint checks passed. The first launch exposed an environment-forwarding failure in the handoff command; `dev:cloud` now loads both files directly into Forge. [Integration evidence](evidence/content-cloud-integration/summary.json) records the current launch separately from the earlier account workflow tests. No accounts or workspace records were created during this integration.
 

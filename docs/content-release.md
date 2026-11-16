@@ -2,6 +2,8 @@
 
 Content provides the local editorial workflow and configured live OpenAI assistance. The approved AI key is stored in the ignored `.env.local`. Cloud is enabled through `npm run dev:cloud`, using the separate ignored cloud configuration file. Separately authorized cloud storage and isolation checks passed, while email confirmation and recovery remain **UNAVAILABLE** and user-deferred. The full first release is **not fully accepted**. Four live functional scenarios and 22 controlled grounding and precision replays pass after adding a separate source review and bounded correction. [Precision evidence and independent sample review](content-precision.md) describe the limits. See the [live AI verification report](content-live-ai.md) for evidence and limits.
 
+The [combined cloud and live AI workflow](content-cloud-live.md) now passes 12 checks across three application processes. Exact saved records survive a full restart and sign-in. Graceful-close interruption is fixed and verified. Password recovery remains deferred.
+
 The product source is [the supplied handoff](content-product-handoff.md). The application uses the requested name Content. The five Dune rules remain enforced. [Architecture](content-architecture.md), [interfaces](interfaces.md), and [decisions](content-decisions.tsv) document the extension.
 
 ## Run and review
@@ -73,7 +75,7 @@ The manual scenarios use clearly labelled sample material. The visible workflow 
 | 9 Recover from failure | PASS for tested scope | Local fault injection plus real stop/retry/dismiss. Real provider outage behavior is not claimed. |
 | 10 Missing evidence | PASS for tested scope | Live discussion rejects an unsupported 40% claim. Controlled causal, number, quotation and population replays are corrected and rechecked or safely withheld. Supported and hypothetical controls pass unchanged. General factual reliability still requires editorial review. |
 | 11 Source history | PASS locally | Corrections retain earlier text and draft-used context; dependencies remain visible. |
-| 12 Resume and restore | PASS locally | Real process restart plus archive/restore and historical records. Separate cloud verification covers remote restoration after reauthentication and independent-session conflicts. |
+| 12 Resume and restore | PASS locally | Real process restart plus archive/restore and historical records. Combined cloud and live AI verification restores the exact project, drafts, accepted proposals, approvals, publication and learning after full restart and reauthentication. Separate cloud verification covers independent-session conflicts. |
 | 13 Private work | PASS for tested scope | Separate live REST and Electron checks verify two-account isolation, signed-out privacy, RLS and denied direct writes. Recovery remains outside this passing scope. |
 | 14 Essential interface | PASS for tested scope | Visible keyboard-assisted workflow, labels/statuses and 420px studio without page overflow. No exhaustive assistive-technology audit claimed. |
 

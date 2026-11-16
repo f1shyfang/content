@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "scope": "focused deterministic owner reproduction before the production fix",
+  "command": "npx vitest run tests/main/content/cloud-restart.test.ts",
+  "failed": 1,
+  "passed": 1,
+  "failure": "Graceful dispose aborts the provider, but a new owner and sign-in reload a request still marked running instead of failed and retryable.",
+  "passingControl": "Opening and disposing an observer leaves another device's active request running.",
+  "recoveryScope": "Graceful application close. Forced process crash remains a separate limit."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "deletedSyntheticAccounts": 2,
+  "remainingSyntheticUsers": 0,
+  "remainingSyntheticSessions": 0,
+  "remainingSyntheticWorkspaces": 0,
+  "sessionRevocation": "PASS",
+  "scope": "Only IDs created by this combined workflow run",
+  "passwordRecovery": "DEFERRED; no recovery requests or emails sent"
+}
