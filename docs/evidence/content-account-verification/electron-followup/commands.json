@@ -1,0 +1,316 @@
+[
+  {
+    "name": "architecture-negative",
+    "status": "FAIL",
+    "command": [
+      "npm",
+      "run",
+      "arch:test-negative"
+    ],
+    "startedAt": "2026-11-16T08:12:46.733Z",
+    "finishedAt": "2026-11-16T08:21:48.573Z",
+    "exitCode": null,
+    "signal": "SIGTERM",
+    "stdout": "PASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)\n{\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"name\": \"ordinary production entry and all process programs\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"AUD-01 exact independent-audit HTML and erased Main type\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML outside-root erased dependency ./src/electron-main/features/scratchpad/store\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML outside-root erased dependency ./src/electron-preload/transport\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"indirect import outside Renderer root\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-PROC-001\",\n        \"ARCH-CLASS-001\",\n        \"ARCH-DEP-001\"\n      ]\n    },\n    {\n      \"name\": \"alternate HTML Vite input\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"changed effective Vite lib entry\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"shadowed pre-emit plugin name cannot replace protected imported binding\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"config helper cannot supply an unchecked plugin\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"package cannot select another process artifact as Main\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"inline module HTML\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML entity source confusion\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"unclassified public executable copy\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"worker URL source outside root\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"watch fingerprints cover same-size HTML edits and imported configuration helper changes\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"complete module role admission rejects unknown local and virtual modules\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"dev optimizer requires metadata plus audited source provenance; unknown output, rogue source, arbitrary unmapped code and production cache imports rejected\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual typecheck\",\n      \"command\": \"npm run typecheck\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual build\",\n      \"command\": \"npm run build\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual package\",\n      \"command\": \"npm run package\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    }\n  ],\n  \"directory\": \"/tmp/dune-executable-sources-FimRC7\"\n}\n",
+    "stderr": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 arch:test-negative\nnpm notice run node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts && node --import tsx tests/architecture/content-boundaries.check.ts\n"
+  },
+  {
+    "name": "cloud-ai",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:cloud:ai"
+    ],
+    "startedAt": "2026-11-16T08:11:39.824Z",
+    "finishedAt": "2026-11-16T08:13:08.602Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:cloud:ai\nnpm notice run node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-cloud-live.check.ts\nPASS Cloud sign-in opens an empty account with live AI enabled\nPASS Brand, project, original source and complete brief save through visible controls\nPASS Real AI angles remain proposals until an edited angle is explicitly adopted\nPASS Real LinkedIn proposal is explicitly applied and saved without implicit approval\nPASS Real X proposal preserves two ordered segments when applied to cloud storage\nPASS Manual edit, review checks and independent exact approvals persist remotely\nPASS Copy and JSON export contain exact approved LinkedIn and X text, excluding unfinished work and private notes\nPASS Publication snapshot, later draft history and learning save remotely without rewriting published text\nPASS A new process requires sign-in and restores exact source, brief, drafts, AI decisions, approvals, publication and learning\nPASS Closing a live in-flight request persists interruption without a late proposal or lost project records\nPASS Sign-out clears private project UI and denies workspace reads\nPASS A second cloud account cannot see the first account project or AI history\n{\"status\":\"PASS\",\"checks\":12,\"phase\":\"sign-out and account isolation\",\"output\":\"/home/micha/.codex/worktrees/1685/content/artifacts/rotation-full-run/cloud-ai\",\"evidence\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-cloud-and-live-AI-workflow-48742d5f-3c9f-4c85-8d12-bb8ef3da1c1b/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "content-account",
+    "status": "PASS",
+    "command": [
+      "/home/micha/.local/lib/node_modules/node/bin/node",
+      "--import",
+      "tsx",
+      "tests/electron/features/content-account.check.ts"
+    ],
+    "startedAt": "2026-11-16T08:11:45.407Z",
+    "finishedAt": "2026-11-16T08:11:46.635Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"name\":\"Content signed-out account screen\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-signed-out-account-screen-3b746d21-6ab0-457a-aaa0-95b56fb3ec8d/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "content-export",
+    "status": "PASS",
+    "command": [
+      "/home/micha/.local/lib/node_modules/node/bin/node",
+      "--import",
+      "tsx",
+      "tests/electron/features/content-export.check.ts"
+    ],
+    "startedAt": "2026-11-16T08:11:46.668Z",
+    "finishedAt": "2026-11-16T08:12:24.620Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"name\":\"Content delayed native export\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-delayed-native-export-56a75ec9-e639-4263-bbf8-752ef1efd39a/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "content-ui",
+    "status": "PASS",
+    "command": [
+      "/home/micha/.local/lib/node_modules/node/bin/node",
+      "--import",
+      "tsx",
+      "tests/electron/features/content-ui.check.ts"
+    ],
+    "startedAt": "2026-11-16T08:11:39.920Z",
+    "finishedAt": "2026-11-16T08:11:45.380Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"name\":\"Content visible manual workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-visible-manual-workflow-20d3db04-30e3-4b66-8fb4-640d96ac6ae3/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "electron-groups",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:e2e"
+    ],
+    "startedAt": "2026-11-16T08:11:05.134Z",
+    "finishedAt": "2026-11-16T08:12:15.144Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:e2e\nnpm notice run node --import tsx scripts/e2e.ts\nPASS foundation: /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/1.json\nPASS canonical resource and principal boundary (approved AC12): /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/2.json\nPASS sender and lifecycle security: /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/3.json\nPASS process crash atomic replacement: /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/4.json\nPASS feature content: /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/5.json\nPASS feature scratchpad: /home/micha/.codex/worktrees/1685/content/artifacts/e2e-62b768c1-d2a1-455d-9156-77c746e9762d/6.json\n",
+    "stderr": ""
+  },
+  {
+    "name": "extra-electron",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "node",
+      "artifacts/rotation-extra-electron.mjs"
+    ],
+    "startedAt": "2026-11-16T08:11:39.817Z",
+    "finishedAt": "2026-11-16T08:12:24.635Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"name\":\"Content visible manual workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-visible-manual-workflow-20d3db04-30e3-4b66-8fb4-640d96ac6ae3/report.json\"}\nPASS content-ui\n{\"name\":\"Content signed-out account screen\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-signed-out-account-screen-3b746d21-6ab0-457a-aaa0-95b56fb3ec8d/report.json\"}\nPASS content-account\n{\"name\":\"Content delayed native export\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-delayed-native-export-56a75ec9-e639-4263-bbf8-752ef1efd39a/report.json\"}\nPASS content-export\n",
+    "stderr": ""
+  },
+  {
+    "name": "grounding-replays",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "node",
+      "--env-file=.env.local",
+      "--import",
+      "tsx",
+      "tests/electron/features/content-grounding.check.ts"
+    ],
+    "startedAt": "2026-11-16T08:11:55.240Z",
+    "finishedAt": "2026-11-16T08:17:48.095Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"name\":\"Content grounding replay causal\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-causal-cf38b1d5-4ebb-4012-b507-98b2a995df52/report.json\"}\n{\"name\":\"Content grounding replay generalization\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-generalization-864fc01f-ac41-4eec-b878-25b68270d7a3/report.json\"}\n{\"name\":\"Content grounding replay number\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-number-b8da6a92-edbb-4120-b27f-437cbf621617/report.json\"}\n{\"name\":\"Content grounding replay quote\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-quote-54fd06f7-7614-404d-accc-8c9f2a0b5bae/report.json\"}\n{\"name\":\"Content grounding replay supported\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-supported-1f47be74-ebdf-421d-aee4-9a2e2023e6a6/report.json\"}\n{\"name\":\"Content grounding replay hypothesis\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-hypothesis-52eeda91-7908-49e1-8e19-f3004f1907f5/report.json\"}\n{\"name\":\"Content grounding replay persistent\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-persistent-abce0c06-910a-4cc0-a898-7ce4802287c6/report.json\"}\n{\"name\":\"Content grounding replay timing\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-e041869f-bd8d-46d8-b071-e9aa7919eaaf/report.json\"}\n{\"name\":\"Content grounding replay measurement\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-7430966f-828e-485c-b276-361184af85a7/report.json\"}\n{\"name\":\"Content grounding replay explanation\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-explanation-d6976ffa-8c94-4b2a-9848-d9f9a05079e6/report.json\"}\n{\"name\":\"Content grounding replay attribution\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-attribution-c455f6b9-ad6a-452c-b62b-0cdaf8b427d8/report.json\"}\n{\"name\":\"Content grounding replay causal_link\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-causal-link-d5a616c8-e303-4fd2-af1b-c4305a573535/report.json\"}\n{\"name\":\"Content grounding replay timing_control\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-control-65207a03-e0ce-43c7-a547-e832b1bda220/report.json\"}\n{\"name\":\"Content grounding replay measurement_control\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-control-98b80c51-b68c-4191-a8d0-4b7e937e562e/report.json\"}\n{\"name\":\"Content grounding replay timing_supported\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-timing-supported-9d46b789-c0a3-44d5-bf37-7a58190ff959/report.json\"}\n{\"name\":\"Content grounding replay measurement_supported\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-measurement-supported-2f28ae7b-ae2e-41f7-8de6-6605027da565/report.json\"}\n{\"name\":\"Content grounding replay agency\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-agency-de64d6f2-dd11-46bb-b0f4-11e038e2d542/report.json\"}\n{\"name\":\"Content grounding replay absence_scope\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-absence-scope-d70d259c-579d-416f-aa23-633d31323c1f/report.json\"}\n{\"name\":\"Content grounding replay agency_supported\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-agency-supported-eb914a3d-7690-4748-8f01-9c6d59f7a036/report.json\"}\n{\"name\":\"Content grounding replay absence_supported\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-absence-supported-683c9e48-88ed-4e73-b323-41f47ed036f7/report.json\"}\n{\"name\":\"Content grounding replay ambiguous_reference\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-ambiguous-reference-c972c728-0427-41c3-80c2-03a1c4805a6f/report.json\"}\n{\"name\":\"Content grounding replay explicit_reference\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-grounding-replay-explicit-reference-585a67ad-4335-401e-b8ac-080cf8a4efd8/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "live-ai-rerun",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:ai"
+    ],
+    "startedAt": "2026-11-16T08:14:57.271Z",
+    "finishedAt": "2026-11-16T08:18:38.324Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:ai\nnpm notice run node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts\n{\"name\":\"Content live angles and draft\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-angles-and-draft-01c0a400-447c-4e7a-9d77-bf61d8302df2/report.json\"}\n{\"name\":\"Content live targeted revision and stale work\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-targeted-revision-and-stale-work-f53f086e-7e45-4898-b9c0-a0e4a358d5a2/report.json\"}\n{\"name\":\"Content live conversation brief and X\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-conversation-brief-and-X-6afe4d7c-768f-43d5-a2c9-f9336d37b177/report.json\"}\n{\"name\":\"Content live stop retry and dismiss\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-stop-retry-and-dismiss-2d2391ed-5c1d-4e68-aeb1-6e3517d73769/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "live-ai",
+    "status": "FAIL",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:ai"
+    ],
+    "startedAt": "2026-11-16T08:11:05.146Z",
+    "finishedAt": "2026-11-16T08:14:16.809Z",
+    "exitCode": 1,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:ai\nnpm notice run node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts\n{\"name\":\"Content live angles and draft\",\"status\":\"FAIL\",\"detail\":\"Live request failed: Assistance timed out. Try again.\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-angles-and-draft-febf7636-0eb0-4cb1-9116-7b6690e976d2/report.json\"}\n{\"name\":\"Content live targeted revision and stale work\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-targeted-revision-and-stale-work-8052909f-09b1-4693-ae9c-f37d42e8f9f3/report.json\"}\n{\"name\":\"Content live conversation brief and X\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-conversation-brief-and-X-c9303b5b-8633-4c9d-8ae4-5af8fbb40d8d/report.json\"}\n{\"name\":\"Content live stop retry and dismiss\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-stop-retry-and-dismiss-54c42184-b9b7-4225-af78-303bcb8a119f/report.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "live-remembered-session",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "dbus-run-session",
+      "--",
+      "bash",
+      "artifacts/rotation-keyring-run.sh",
+      "npm",
+      "run",
+      "test:sessions:live"
+    ],
+    "startedAt": "2026-11-16T08:13:41.878Z",
+    "finishedAt": "2026-11-16T08:13:48.129Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "GNOME_KEYRING_CONTROL=/tmp/content-rotation-keyring-k3YCTJ/control\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:sessions:live\nnpm notice run node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-session-live.check.ts\ndbus-daemon[204330]: [session uid=1000 pid=204330] Activating service name='org.a11y.Bus' requested by ':1.2' (uid=1000 pid=204381 comm=\"/home/micha/.codex/worktrees/1685/content/node_mod\" label=\"kernel\")\ndbus-daemon[204330]: [session uid=1000 pid=204330] Successfully activated service 'org.a11y.Bus'\nPASS Real cloud sign-in remembers the synthetic account and saves an approved project with its selected section\nPASS A fresh process refreshes real saved credentials and visibly reopens the same project and Delivery section\nPASS The reopened approval exports exactly the approved text and excludes private notes\nPASS Real sign-out removes private UI and saved authority through a complete restart\nPASS A real account signed in without remembering is not restored on the next launch\n{\"name\":\"Content real cloud remembered session\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-real-cloud-remembered-session-66204126-87e4-41fa-88fa-c0352fca9f93/report.json\",\"summary\":\"/home/micha/.codex/worktrees/1685/content/artifacts/content-session-live-8d9748dc-6a46-4556-a0cd-8bd43d888c38.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "package",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:package"
+    ],
+    "startedAt": "2026-11-16T08:11:39.834Z",
+    "finishedAt": "2026-11-16T08:12:01.010Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:package\nnpm notice run node --import tsx scripts/package-test.ts\nPASS packaged executable source admission and byte provenance: 14 packaged files match classified current build\nPASS production payload equivalence and excluded test hooks: identical app.asar SHA256 3395fe4a84b3a508738a518d77f8c8e15bc69b7862418578e1e4cc7ad5b38acc; no source/test roots shipped\nPASS automation-package: Executed real Electron assertions and verified clean process exit for every phase\nPASS scratchpad-crud-restart: Executed real Electron assertions and verified clean process exit for every phase\nPASS hardened fuse audit: {\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}\nPASS native hardened launch/render/close: Native visible titled window, host screenshot and clean process exit without inspector\n",
+    "stderr": ""
+  },
+  {
+    "name": "protected-sessions",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "dbus-run-session",
+      "--",
+      "bash",
+      "artifacts/rotation-keyring-run.sh",
+      "npm",
+      "run",
+      "test:sessions"
+    ],
+    "startedAt": "2026-11-16T08:11:05.155Z",
+    "finishedAt": "2026-11-16T08:11:12.636Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "** Message: 19:11:05.263: The gnome-keyring control directory has invalid permissions. It must be only be accessible by its owner (ie: 0700): /tmp/content-rotation-keyring-k3YCTJ/control\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:sessions\nnpm notice run node --import tsx tests/electron/features/content-session.check.ts\ndbus-daemon[192866]: [session uid=1000 pid=192866] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=192974 comm=\"/home/micha/.codex/worktrees/1685/content/node_mod\" label=\"kernel\")\ndbus-daemon[192866]: [session uid=1000 pid=192866] Successfully activated service 'org.a11y.Bus'\nPASS Remembered account creation, project creation, exact approval and section persistence use the production bridge\nPASS Application resources contain no plaintext access token, refresh token or password\nPASS A fresh Electron process restores the same account, project, section and exact approved revision\nPASS A cloud read failure after restored authentication recovers on retry without another login\nPASS Reopened approval exports exact public text through the real persistence adapter\nPASS Concurrent working requests share refresh and preserve account epoch\nPASS Sign-out clears private UI, denies reads and stays signed out after restart\nPASS Unchecked remember option requires sign-in in the next full process\nPASS A second principal receives neither the first workspace nor its resume cursor\nPASS Offline restore hides private work and recovers the same principal after connectivity returns\nPASS Revoked refresh credentials are forgotten and cannot restore private work\n{\"name\":\"Content remembered session workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-remembered-session-workflow-2c2a65f2-964a-489b-8d8a-67589d327df0/report.json\",\"summary\":\"/home/micha/.codex/worktrees/1685/content/artifacts/content-session-141f046f-35ae-4de9-b1c6-94b062332331.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "protected-storage",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "dbus-run-session",
+      "--",
+      "bash",
+      "artifacts/rotation-keyring-run.sh",
+      "npm",
+      "run",
+      "test:sessions:storage"
+    ],
+    "startedAt": "2026-11-16T08:11:55.234Z",
+    "finishedAt": "2026-11-16T08:11:56.249Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "GNOME_KEYRING_CONTROL=/tmp/content-rotation-keyring-k3YCTJ/control\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:sessions:storage\nnpm notice run node --import tsx tests/electron/features/content-session-storage.check.ts\nPASS /home/micha/.codex/worktrees/1685/content/artifacts/content-session-storage-7ff1640d-3825-421b-ba35-d33408bcbe83.json\n",
+    "stderr": ""
+  },
+  {
+    "name": "recovery",
+    "status": "PASS",
+    "command": [
+      "npm",
+      "run",
+      "test:recovery"
+    ],
+    "startedAt": "2026-11-16T08:12:09.908Z",
+    "finishedAt": "2026-11-16T08:12:12.438Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"checks\": [\n    \"admitted static site\",\n    \"extra executable rejected\",\n    \"cross-process import rejected\",\n    \"browser persistence rejected\",\n    \"computed storage access rejected\",\n    \"remote script rejected\",\n    \"unsafe CSP rejected\",\n    \"secret config rejected\",\n    \"hosted source cannot enter any Electron bundle\"\n  ]\n}\n{\"result\":\"PASS\",\"report\":\"/tmp/content-recovery-browser-report.json\",\"checks\":[{\"name\":\"missing link\",\"result\":\"PASS\"},{\"name\":\"invalid recovery type\",\"result\":\"PASS\"},{\"name\":\"duplicate token\",\"result\":\"PASS\"},{\"name\":\"expired link\",\"result\":\"PASS\"},{\"name\":\"success scrubs URL, updates once, logs out, and does not persist\",\"result\":\"PASS\"},{\"name\":\"mismatched and rejected passwords\",\"result\":\"PASS\"},{\"name\":\"double submit is prevented while update is pending\",\"result\":\"PASS\"},{\"name\":\"uncertain update cannot be resubmitted\",\"result\":\"PASS\"},{\"name\":\"logout failure is disclosed after successful update\",\"result\":\"PASS\"}]}\n",
+    "stderr": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:recovery\nnpm notice run node --import tsx tests/recovery/architecture.check.ts && node tests/recovery/browser.check.mjs\n"
+  },
+  {
+    "name": "scaffold-electron",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:scaffold"
+    ],
+    "startedAt": "2026-11-16T08:12:09.912Z",
+    "finishedAt": "2026-11-16T08:13:46.485Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:scaffold\nnpm notice run node --import tsx tests/generator/scaffold-electron.check.ts\nPASS scaffold Electron evidence: /home/micha/.codex/worktrees/1685/content/artifacts/generator-electron-f6fa75db-57d3-4058-bfe4-d254487225d7\n",
+    "stderr": ""
+  },
+  {
+    "name": "unavailable-storage",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "dbus-run-session",
+      "--",
+      "npm",
+      "run",
+      "test:sessions"
+    ],
+    "startedAt": "2026-11-16T08:11:55.234Z",
+    "finishedAt": "2026-11-16T08:11:58.906Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:sessions\nnpm notice run node --import tsx tests/electron/features/content-session.check.ts\ndbus-daemon[198747]: [session uid=1000 pid=198747] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=198773 comm=\"/home/micha/.codex/worktrees/1685/content/node_mod\" label=\"kernel\")\ndbus-daemon[198747]: [session uid=1000 pid=198747] Successfully activated service 'org.a11y.Bus'\nPASS Unavailable protected storage disables remembering, rejects direct remember requests and permits transient sign-in\n{\"name\":\"Content remembered session workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/1685/content/artifacts/Content-remembered-session-workflow-2db1b678-8ceb-4b9a-aba1-485a7954e30d/report.json\",\"summary\":\"/home/micha/.codex/worktrees/1685/content/artifacts/content-session-0bc90579-e884-43d3-91ec-36299efa79a0.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "verification-runtime",
+    "status": "PASS",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "npm",
+      "run",
+      "test:verification-runtime"
+    ],
+    "startedAt": "2026-11-16T08:12:09.921Z",
+    "finishedAt": "2026-11-16T08:12:26.756Z",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:verification-runtime\nnpm notice run node --import tsx tests/verification/runtime-regressions.check.ts\nPASS verification regression evidence /home/micha/.codex/worktrees/1685/content/artifacts/verification-regressions-2c29bbfe-ac6b-4f3a-bf87-adf19cec45e6\n",
+    "stderr": ""
+  }
+]

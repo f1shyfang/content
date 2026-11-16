@@ -224,4 +224,46 @@ describe('remembered account owner', () => {
     await account.dispose();
   });
 
+  it.each(['before', 'after'] as const)('rejects queued cursor writes after a %s rotation replacement fault', async fault => {
+    const { handle } = await setup();
+    let failNext = false;
+    let release!: () => void;
+    let started!: () => void;
+    const wait = new Promise<void>(resolve => { release = resolve; });
+    const entered = new Promise<void>(resolve => { started = resolve; });
+    const replace = vi.fn(async (value: string) => {
+      if (failNext) {
+        failNext = false; started(); await wait;
+        if (fault === 'after') await handle.replace(value);
+        throw new Error(`Synthetic ${fault}-replacement fault`);
+      }
+      await handle.replace(value);
+    });
+    const refresh = vi.fn(async () => ({ kind: 'ok' as const, session: session('rotated') }));
+    const account = createAccount({ ...handle, replace }, protection);
+    try {
+      await account.initialize(origin, provider(refresh));
+      const ticket = await account.beginAuth();
+      await account.accept({ ...session(), expiresAt: Date.now() + 1000 }, true, ticket!);
+      const epoch = account.snapshot(true, false).epoch;
+      failNext = true;
+      const rotating = account.token();
+      await entered;
+      const saving = account.setCursor({ projectId: '00000000-0000-4000-8000-000000000002', section: 'Review' });
+      const writesAtFault = replace.mock.calls.length;
+      release();
+      expect(await rotating).toBeNull();
+      expect(await saving).toBe(false);
+      expect(replace).toHaveBeenCalledTimes(writesAtFault);
+      expect(account.snapshot(true, false)).toMatchObject({ epoch: epoch + 1, mode: 'signedOut', sessionState: 'forgetFailed' });
+      const file = JSON.parse((await handle.read())!) as { ciphertext: string };
+      expect(JSON.parse(protection.decrypt(file.ciphertext))).toMatchObject({ refreshToken: fault === 'after' ? 'rotated' : 'refresh-one', cursor: null });
+      expect(await account.token()).toBeNull();
+      await account.retry();
+      expect(refresh).toHaveBeenCalledTimes(1);
+      expect((await account.signOut()).ok).toBe(true);
+      expect(JSON.parse((await handle.read())!)).toEqual({ version: 1, ciphertext: null });
+    } finally { release(); await account.dispose(); }
+  });
+
 });

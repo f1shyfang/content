@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS",
+  "scope": "Requested full Electron and live-provider suites on the fixed token-rotation source; the extra unfinished architecture-negative sweep is excluded and explicitly recorded.",
+  "baseCommit": "66cbecbc4436cccb3d2486191b66c9d821953c4d",
+  "workingTreeFix": true,
+  "additionalProductChanges": false,
+  "sourceSha256": "7d68ac439d80794a64b6622c7ee232768df557a535d28188819b3f307ec1218c",
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "environment": {
+    "os": "6.6.87.2-microsoft-standard-WSL2",
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v26.13.0",
+    "electron": "45.3.2",
+    "chromium": "156.0.8078.100",
+    "display": "isolated Xvfb",
+    "credentialBackend": "real GNOME Keyring over an isolated D-Bus session, extracted distribution packages; no plaintext fallback or sandbox bypass"
+  },
+  "build": {
+    "status": "PASS",
+    "command": "npm run build",
+    "exitCode": 0,
+    "detail": "Fresh production build and package, independent process/shared typechecks, source-boundary and bundle/ownership audit passed.",
+    "asarSha256": "3395fe4a84b3a508738a518d77f8c8e15bc69b7862418578e1e4cc7ad5b38acc"
+  },
+  "suites": [
+    {
+      "name": "General Electron",
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "electron-groups.json"
+    },
+    {
+      "name": "Content manual, account and delayed native export",
+      "status": "PASS",
+      "scenarios": 3,
+      "evidence": "commands.json"
+    },
+    {
+      "name": "Controlled provider remembered sessions with real OS protection",
+      "status": "PASS",
+      "checks": 11,
+      "processes": 8,
+      "evidence": "controlled-sessions.json"
+    },
+    {
+      "name": "Real safeStorage persistence/restart and basic-backend refusal",
+      "status": "PASS",
+      "checks": 3,
+      "evidence": "protected-storage.json"
+    },
+    {
+      "name": "Actual app with unavailable protected storage",
+      "status": "PASS",
+      "processes": 2,
+      "evidence": "unavailable-storage.json"
+    },
+    {
+      "name": "Real Supabase remembered/session-only restart",
+      "status": "PASS",
+      "checks": 5,
+      "processes": 4,
+      "evidence": "live-session.json"
+    },
+    {
+      "name": "Standalone live OpenAI",
+      "status": "PASS",
+      "scenarios": 4,
+      "method": "Fully generated candidates through production adapters; complete rerun after initial timeout.",
+      "evidence": "live-ai-rerun-results.json"
+    },
+    {
+      "name": "Grounding/precision regressions",
+      "status": "PASS",
+      "scenarios": 22,
+      "method": "Known candidate replay; real OpenAI grounding review and repair.",
+      "evidence": "grounding-results.json"
+    },
+    {
+      "name": "Combined real Supabase and OpenAI",
+      "status": "PASS",
+      "checks": 12,
+      "processes": 3,
+      "evidence": "cloud-ai-summary.json"
+    },
+    {
+      "name": "Package/byte provenance/fuses/hardened native launch",
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "package.json"
+    },
+    {
+      "name": "Generated feature Electron scenarios",
+      "status": "PASS",
+      "features": 2,
+      "evidence": "scaffold.json"
+    },
+    {
+      "name": "Verification-runtime negative scenarios",
+      "status": "PASS",
+      "evidence": "commands.json"
+    },
+    {
+      "name": "Recovery source/browser scenarios",
+      "status": "PASS",
+      "sourceChecks": 9,
+      "browserChecks": 9,
+      "evidence": "recovery-browser.json"
+    }
+  ],
+  "initialFailure": {
+    "status": "FAIL",
+    "command": "npm run test:ai",
+    "failedScenario": "Content live angles and draft",
+    "detail": "One angles request returned the safe Assistance timed out result. The service has a 30-second individual provider-call timeout inside the unchanged 60-second total generation budget; evidence does not identify which timeout fired.",
+    "evidence": "live-ai-initial-timeout.json",
+    "rerun": "The complete four-scenario suite passed without any source, timeout, model or test-expectation changes. This is non-reproduction in a fresh run, not a claim that provider timeouts cannot recur."
+  },
+  "findings": "No additional deterministic product regression found. Original token-rotation fix retained unchanged.",
+  "cleanup": {
+    "status": "PASS",
+    "evidence": "cleanup.json",
+    "syntheticAccountsDeleted": 2,
+    "remainingUsers": 0,
+    "remainingSessions": 0,
+    "remainingWorkspaces": 0,
+    "noEmailsSent": true,
+    "isolatedKeyringRemoved": true,
+    "privateAccountFixtureRemoved": true
+  },
+  "optionalArchitectureSweep": {
+    "status": "UNAVAILABLE",
+    "completedGeneralFixtures": 189,
+    "completedExecutableFixtures": 20,
+    "detail": "Stopped by coordinator after requested runtime suites completed; full storage/shared/content negative sweep not completed and not claimed passing.",
+    "evidence": "optional-architecture-disposition.json"
+  },
+  "artifacts": {
+    "commands": "commands.json",
+    "runtime": "completed-runtime-reports.json",
+    "nativeScreenshot": "hardened.png",
+    "initialTimeoutScreenshot": "live-ai-initial-timeout.png"
+  },
+  "limits": [
+    "Linux x64 only; Windows/macOS not exercised",
+    "Provider outcomes and grounding are sample evidence, not a semantic correctness proof",
+    "No signing, notarization, general email delivery or universal power-loss durability claim"
+  ],
+  "referenceDocumentation": [
+    "https://supabase.com/changelog.md",
+    "https://supabase.com/docs/reference/javascript/auth-admin-deleteuser",
+    "https://supabase.com/docs/guides/observability.md"
+  ]
+}

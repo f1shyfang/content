@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "browser": "Chromium",
+  "chromiumSandbox": true,
+  "provider": "mocked",
+  "checks": [
+    {
+      "name": "missing link",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid recovery type",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate token",
+      "result": "PASS"
+    },
+    {
+      "name": "expired link",
+      "result": "PASS"
+    },
+    {
+      "name": "success scrubs URL, updates once, logs out, and does not persist",
+      "result": "PASS"
+    },
+    {
+      "name": "mismatched and rejected passwords",
+      "result": "PASS"
+    },
+    {
+      "name": "double submit is prevented while update is pending",
+      "result": "PASS"
+    },
+    {
+      "name": "uncertain update cannot be resubmitted",
+      "result": "PASS"
+    },
+    {
+      "name": "logout failure is disclosed after successful update",
+      "result": "PASS"
+    }
+  ]
+}
