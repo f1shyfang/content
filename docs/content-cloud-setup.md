@@ -1,6 +1,6 @@
 # Content cloud setup
 
-The deferred account workspace is deployed to Supabase project `tnlaeeyenowarngrzops`. Migration `20261115133527_content_account_workspace` applies the existing Content schema without changing the Electron process boundaries.
+The account workspace is deployed to Supabase project `tnlaeeyenowarngrzops`. Migration `20261115133527_content_account_workspace` applies the existing Content schema without changing the Electron process boundaries.
 
 The application implementation is in `/home/micha/.codex/worktrees/ddb8/content`. This checkout contains Content, the account adapter and the cloud deployment evidence. On 2026-11-16, the implementation chat integrated the handoff from `Configure deferred cloud check` and enabled cloud startup at the user's request.
 
@@ -20,6 +20,8 @@ The ignored `artifacts/content-cloud.env` contains the project origin and publis
 Plain `npm run dev:ai` loads only the AI file. To explicitly return to device-only mode in this configured checkout, run `env -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY npm run dev:ai`. Cloud configuration remains in its separate file, so the opt-in AI verification command continues to run without cloud.
 
 For a fresh clone, create the two ignored files locally. Put `OPENAI_API_KEY` in `.env.local`. Put `CONTENT_SUPABASE_URL` and `CONTENT_SUPABASE_ANON_KEY` in `artifacts/content-cloud.env`, using the project HTTPS origin and publishable key. Restrict both files to mode `600`. Never use a secret or service-role key in the application. See [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys).
+
+The configured WSL host also has a `~/.local/bin/content` launcher for the hardened packaged app and protected keyring. It uses a persistent packaged profile. See [WSL launch and keyring maintenance](content-wsl-host.md). The launcher is local host configuration and is not installed by cloning this repository.
 
 ## Account behavior
 
@@ -45,7 +47,7 @@ The subsequent [combined cloud and live AI test](content-cloud-live.md) passed 1
 
 The integration on 2026-11-16 rechecked the project URL, both migrations and security advisories. Nine configuration and read-only endpoint checks passed. The first launch exposed an environment-forwarding failure in the handoff command; `dev:cloud` now loads both files directly into Forge. [Integration evidence](evidence/content-cloud-integration/summary.json) records the current launch separately from the earlier account workflow tests. No accounts or workspace records were created during this integration.
 
-The [live results](evidence/content-cloud/live-results.json) record 27 PASS, 0 FAIL and 1 UNAVAILABLE. The unavailable result is email confirmation and recovery. REST checks prove owner-only reads, denied direct writes, anonymous denial and one winner from two independent sessions racing the same revision.
+The original [live results](evidence/content-cloud/live-results.json) record 27 PASS, 0 FAIL and 1 UNAVAILABLE. Email confirmation and recovery were unavailable in that run. The later default-recovery test passed for a team mailbox, as documented above. REST checks prove owner-only reads, denied direct writes, anonymous denial and one winner from two independent sessions racing the same revision.
 
 The [Electron report](evidence/content-cloud/electron-report.json) proves visible sign-in, project creation, sign-out privacy, signed-out restart, remote project restoration and second-account isolation. Both process phases exited cleanly with sandbox and isolation enabled. The tested build remained unchanged during verification. The tests used two temporary accounts with synthetic content. Both accounts were globally signed out and deleted. [Cleanup evidence](evidence/content-cloud/cleanup.json) records zero remaining test users, sessions and workspaces.
 
