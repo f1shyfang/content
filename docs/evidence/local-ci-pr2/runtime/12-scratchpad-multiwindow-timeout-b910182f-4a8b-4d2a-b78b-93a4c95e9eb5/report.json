@@ -1,0 +1,318 @@
+{
+  "name": "scratchpad-multiwindow-timeout",
+  "runId": "b910182f-4a8b-4d2a-b78b-93a4c95e9eb5",
+  "profile": "/tmp/dune-verification-uJGvj7",
+  "startedAt": "2026-11-16T11:59:15.457Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": {
+    "assertions": [
+      "both registered documents survive legitimate feature-hash reload before mutations",
+      "production Preload timeout after commit reconciles one create without retry; draft retained",
+      "two registered sandboxed windows converge on committed revision",
+      "same-revision concurrent writes yield one success and one CONFLICT",
+      "editing draft retains its base revision despite hints; UI conflict preserves draft and requires explicit resubmission",
+      "second real Main process exits0 without initializing owner",
+      "reload reconciles current snapshot without duplicate writes",
+      "idempotent event unsubscribe removes only its callback; remaining callback fires once",
+      "destroyed sending window cannot undo an accepted committed write"
+    ],
+    "concurrent": [
+      {
+        "ok": true,
+        "value": {
+          "revision": 2,
+          "entry": {
+            "id": "5009d3ff-9a64-499d-aa4d-654d7da92040",
+            "text": "Race A"
+          }
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "message": "The document changed",
+          "requestId": "6e3817eb-4289-479e-bc4d-498faccf3231"
+        }
+      }
+    ],
+    "snapshot": {
+      "ok": true,
+      "value": {
+        "revision": 5,
+        "entries": [
+          {
+            "id": "9bba00c4-f1cb-4452-9e16-07bd6aedf494",
+            "text": "Retained local draft"
+          },
+          {
+            "id": "5009d3ff-9a64-499d-aa4d-654d7da92040",
+            "text": "Race A"
+          },
+          {
+            "id": "1ed7a31a-3036-4f43-b195-691f481d06ed",
+            "text": "Committed after sender closes"
+          }
+        ]
+      }
+    },
+    "persisted": {
+      "schemaVersion": 1,
+      "revision": 5,
+      "entries": [
+        {
+          "id": "9bba00c4-f1cb-4452-9e16-07bd6aedf494",
+          "text": "Retained local draft"
+        },
+        {
+          "id": "5009d3ff-9a64-499d-aa4d-654d7da92040",
+          "text": "Race A"
+        },
+        {
+          "id": "1ed7a31a-3036-4f43-b195-691f481d06ed",
+          "text": "Committed after sender closes"
+        }
+      ]
+    },
+    "listenerCounts": {
+      "removed": 0,
+      "active": 1
+    },
+    "secondProcess": {
+      "exit": 0,
+      "output": ""
+    }
+  },
+  "rendererErrors": [],
+  "stdout": [
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e5ba3441-95d0-499e-8e60-297dc8e69cc2\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getAccount\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"8345788c-092b-4ee4-8a13-b3fdfd038b90\"}\n",
+    "{\"operation\":\"feature:content:v1:command:readWorkspace\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"471b14dd-536e-486f-9456-08e848392fd5\"}\n",
+    "{\"operation\":\"feature:content:v1:command:getResume\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"668c89af-a149-438e-88a8-8667d62a0173\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"9cfb6606-6ef6-4172-8185-502f59ab4084\"}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":2,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":true,\"isMainFrame\":true}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"37c34798-1312-400a-85a0-17fec165c368\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"f16a2aae-bdbd-488e-b5ae-48adc3005753\"}\n",
+    "{\"probe\":\"navigation\",\"windowId\":2,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":true,\"isMainFrame\":true}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":27,\"requestId\":\"8f310394-2b81-4141-a891-8d701aa71b88\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7cc1b02e-c58a-4363-ae42-bb6c899db4df\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"0c64173e-312c-477b-873c-98125916ceaa\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3bab2a52-b554-409a-9e65-6db44fb7dfa6\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"7d18f3d2-3e2c-4342-977d-0a26f6388782\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":26,\"requestId\":\"962cd5a0-e2da-4972-9021-2ac0ee09e05a\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"CONFLICT\",\"duration\":26,\"requestId\":\"6e3817eb-4289-479e-bc4d-498faccf3231\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"22425a70-927f-4375-b550-15ed754a975d\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e23d00ae-3499-434f-a30a-7de4d40f4458\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"4ae55e95-e049-4adc-b4f6-9e850190156d\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"87c209c7-aea5-4465-8d23-f1ee556ddb6b\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"36d8cd08-24c2-44bd-9d75-9ed5e6c60389\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"9063244f-55fb-4241-b529-f8b4a205f8f7\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"CONFLICT\",\"duration\":0,\"requestId\":\"1622f52e-34fd-4438-8cb7-bf80a165a42a\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"ba33bdce-3ff7-4680-a731-208187427584\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:update\",\"code\":\"OK\",\"duration\":5,\"requestId\":\"9763a53f-0a3e-4b24-b0bf-b84c37cb0337\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"5cab9c54-58bb-4850-96a6-62c64f774ab1\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"61c8ddd1-f8c9-4973-8026-2defb80aac61\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"e3de5d22-381f-483a-bf87-2134ab4d5ed8\"}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":false,\"isMainFrame\":true}\n",
+    "{\"probe\":\"navigation\",\"windowId\":1,\"url\":\"app://desktop/index.html#/scratchpad\",\"inPlace\":true,\"isMainFrame\":true}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":1,\"requestId\":\"4f55430a-35b1-4790-9d96-fe3609c10773\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:create\",\"code\":\"OK\",\"duration\":4,\"requestId\":\"7288108f-f7dc-4092-abf5-3eeeec8f103d\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"dd79552c-f3d5-45e0-b565-b3df54200d57\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"11b90ddc-a249-4cbb-aef3-510bfb6c6bc7\"}\n",
+    "{\"operation\":\"feature:scratchpad:v1:command:list\",\"code\":\"OK\",\"duration\":0,\"requestId\":\"3be205ce-616e-4537-a600-bbeef15a0217\"}\n"
+  ],
+  "stderr": [
+    "Debugger ending on ws://127.0.0.1:34801/d5230102-3ac5-41ab-88a7-83fa63b24ac8\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n"
+  ],
+  "consoleMessages": [],
+  "phases": [
+    {
+      "number": 1,
+      "pid": 207947,
+      "runtime": {
+        "versions": {
+          "node": "24.22.2",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.57-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.3.2",
+          "chrome": "156.0.8078.100"
+        },
+        "isPackaged": false,
+        "userData": "/tmp/dune-verification-uJGvj7",
+        "windows": [
+          {
+            "url": "",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          },
+          {
+            "url": "app://desktop/index.html",
+            "preferences": {
+              "allowRunningInsecureContent": false,
+              "contextIsolation": true,
+              "disableDialogs": false,
+              "disablePopups": false,
+              "disableWakeLocks": false,
+              "enableBlinkFeatures": "",
+              "experimentalFeatures": false,
+              "javascript": true,
+              "nodeIntegration": false,
+              "nodeIntegrationInSubFrames": false,
+              "nodeIntegrationInWorker": false,
+              "safeDialogs": false,
+              "safeDialogsMessage": "",
+              "sandbox": true,
+              "webSecurity": true,
+              "webviewTag": false
+            }
+          }
+        ]
+      },
+      "screenshot": "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-window.png",
+      "trace": "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-trace.zip",
+      "processExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+  "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "buildHash": "fd480526a79a0de814bb4608926fd9f5e2f434b810db9d52475c9652a6c31766",
+  "runtime": {
+    "versions": {
+      "node": "24.22.2",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.4.3",
+      "merve": "1.2.2",
+      "modules": "150",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "0.0.0",
+      "simdjson": "4.6.11",
+      "simdutf": "7.7.0",
+      "sqlite": "3.53.4",
+      "tz": "2026e",
+      "undici": "7.30.1",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "15.6.75.57-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "45.3.2",
+      "chrome": "156.0.8078.100"
+    },
+    "isPackaged": false,
+    "userData": "/tmp/dune-verification-uJGvj7",
+    "windows": [
+      {
+        "url": "",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      },
+      {
+        "url": "app://desktop/index.html",
+        "preferences": {
+          "allowRunningInsecureContent": false,
+          "contextIsolation": true,
+          "disableDialogs": false,
+          "disablePopups": false,
+          "disableWakeLocks": false,
+          "enableBlinkFeatures": "",
+          "experimentalFeatures": false,
+          "javascript": true,
+          "nodeIntegration": false,
+          "nodeIntegrationInSubFrames": false,
+          "nodeIntegrationInWorker": false,
+          "safeDialogs": false,
+          "safeDialogsMessage": "",
+          "sandbox": true,
+          "webSecurity": true,
+          "webviewTag": false
+        }
+      }
+    ]
+  },
+  "screenshot": "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-window.png",
+  "trace": "/home/micha/.codex/worktrees/ccd2/content/artifacts/scratchpad-multiwindow-timeout-b910182f-4a8b-4d2a-b78b-93a4c95e9eb5/phase-1-trace.zip",
+  "processExit": {
+    "code": 0,
+    "signal": null
+  },
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "finishedAt": "2026-11-16T11:59:28.845Z"
+}

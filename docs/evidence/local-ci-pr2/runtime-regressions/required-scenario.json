@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "stdout": "UNAVAILABLE foundation: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/1.json\nUNAVAILABLE canonical resource and principal boundary (approved AC12): /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/2.json\nUNAVAILABLE sender and lifecycle security: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/3.json\nPASS process crash atomic replacement: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/4.json\nFAIL feature audit-required-scenario: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/5.json\nUNAVAILABLE feature content: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/6.json\nUNAVAILABLE feature scratchpad: /tmp/dune-verification-regressions-ezn6Zw/feature-copy/artifacts/e2e-b53d97b5-0376-4e08-bf4c-616f11a3762d/7.json\n",
+  "stderr": ""
+}

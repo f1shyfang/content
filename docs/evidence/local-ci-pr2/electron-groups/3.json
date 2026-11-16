@@ -1,0 +1,9 @@
+{
+  "name": "sender and lifecycle security",
+  "status": "PASS",
+  "entry": "tests/electron/security/run.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"fixtureDifference\": \"Test-only subframe Preload enabled to attempt raw IPC; production disables it\",\n  \"assertions\": [\n    \"registered top frame accepted\",\n    \"unrelated same-document window denied\",\n    \"same-document child frame denied\",\n    \"detached frame denied\",\n    \"prior-document guard invalid after reload\",\n    \"revoked registration denied\",\n    \"unauthorized owner calls zero\",\n    \"validated event delivered only to current authorized top frame\",\n    \"navigation race cannot deliver to unauthorized new document\",\n    \"destroyed sender receives no event\"\n  ],\n  \"versions\": {\n    \"node\": \"24.22.2\",\n    \"acorn\": \"8.18.0\",\n    \"ada\": \"4.0.0\",\n    \"amaro\": \"1.1.11\",\n    \"ares\": \"1.34.9\",\n    \"brotli\": \"1.2.0\",\n    \"cldr\": \"48.0\",\n    \"icu\": \"78.2\",\n    \"llhttp\": \"9.4.3\",\n    \"merve\": \"1.2.2\",\n    \"modules\": \"150\",\n    \"napi\": \"10\",\n    \"nbytes\": \"0.1.4\",\n    \"ncrypto\": \"0.0.1\",\n    \"nghttp2\": \"1.70.0\",\n    \"nghttp3\": \"\",\n    \"ngtcp2\": \"\",\n    \"openssl\": \"0.0.0\",\n    \"simdjson\": \"4.6.11\",\n    \"simdutf\": \"7.7.0\",\n    \"sqlite\": \"3.53.4\",\n    \"tz\": \"2026e\",\n    \"undici\": \"7.30.1\",\n    \"unicode\": \"17.0\",\n    \"uv\": \"1.52.1\",\n    \"uvwasi\": \"0.0.23\",\n    \"v8\": \"15.6.75.57-electron.0\",\n    \"zlib\": \"1.3.2.1-motley\",\n    \"zstd\": \"1.6.0\",\n    \"electron\": \"45.3.2\",\n    \"chrome\": \"156.0.8078.100\"\n  }\n}\n",
+  "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n"
+}

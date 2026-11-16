@@ -1,0 +1,19 @@
+{
+  "name": "missing-display",
+  "runId": "c4b28144-d30b-4b35-90c0-6880e94b5d61",
+  "profile": "/tmp/dune-verification-ff8ywU",
+  "startedAt": "2026-11-16T11:55:22.115Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [],
+  "rendererErrors": [],
+  "stdout": [],
+  "stderr": [],
+  "consoleMessages": [],
+  "phases": [],
+  "errorStack": "Error: UNAVAILABLE: display missing\n    at prerequisites (/home/micha/.codex/worktrees/ccd2/content/scripts/electron-harness.ts:16:90)\n    at runElectronSequence (/home/micha/.codex/worktrees/ccd2/content/scripts/electron-harness.ts:74:9)\n    at /home/micha/.codex/worktrees/ccd2/content/tests/verification/availability.test.ts:29:17\n    at async file:///home/micha/.codex/worktrees/ccd2/content/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20",
+  "status": "UNAVAILABLE",
+  "detail": "UNAVAILABLE: display missing",
+  "finishedAt": "2026-11-16T11:55:22.117Z"
+}

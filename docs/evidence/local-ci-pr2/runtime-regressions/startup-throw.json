@@ -1,0 +1,22 @@
+{
+  "exitCode": 1,
+  "stdout": "{\n  \"status\": \"FAIL\",\n  \"reason\": \"Electron application startup exception\"\n}\n",
+  "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n",
+  "evidence": {
+    "result": {
+      "status": "FAIL",
+      "reason": "Electron application startup exception"
+    },
+    "code": 0,
+    "stdout": "",
+    "stderr": "App threw an error during load\nError: audit intentional startup crash\n    at Object.<anonymous> (/tmp/dune-security-EsekCS/main.cjs:1:7)\n    at Module._compile (node:internal/modules/cjs/loader:1937:14)\n    at Object..js (node:internal/modules/cjs/loader:2070:10)\n    at Module.load (node:internal/modules/cjs/loader:1658:32)\n    at Module._load (node:internal/modules/cjs/loader:1450:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:378:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:246:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n\u001b[1m\u001b[47m\u001b[31mA JavaScript error occurred in the main process\n\u001b[30mUncaught Exception:\nError: audit intentional startup crash\n    at Object.<anonymous> (/tmp/dune-security-EsekCS/main.cjs:1:7)\n    at Module._compile (node:internal/modules/cjs/loader:1937:14)\n    at Object..js (node:internal/modules/cjs/loader:2070:10)\n    at Module.load (node:internal/modules/cjs/loader:1658:32)\n    at Module._load (node:internal/modules/cjs/loader:1450:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:378:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:246:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n\u001b[0m",
+    "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+    "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "buildHash": "9195fe41b4ed444bbd5cb98b5b942d84243f2eed4d4cc673b5baea99b89acb59",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "excluded-privileged-security-fixture",
+    "screenshot": null,
+    "trace": null
+  }
+}
