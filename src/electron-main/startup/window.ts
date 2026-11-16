@@ -6,7 +6,7 @@ import type { WindowRegistry } from '../security/registry';
 
 export function createWindow(ses: Session, registry: WindowRegistry, document: string, preload: string, grants: ReadonlySet<string>): BrowserWindow {
   if (!path.isAbsolute(preload)) throw new Error('Preload must be an absolute artifact path');
-  const window=new BrowserWindow({title:'Dune Desktop',webPreferences:{
+  const window=new BrowserWindow({title:'Content',webPreferences:{
     session:ses,preload,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,
     contextIsolation:true,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false
   }});

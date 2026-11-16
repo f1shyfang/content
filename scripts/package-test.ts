@@ -13,11 +13,11 @@ import { auditPackagedSources } from './package-source-audit';
 import { packageSourceRegressions } from '../tests/architecture/package-source.check';
 import type { Evidence } from './electron-harness';
 const output=path.resolve('artifacts',`package-${randomUUID()}`);await mkdir(output,{recursive:true});
-const checks:Evidence[]=[];const automation=path.resolve('out/dune-desktop-linux-x64');const release=path.resolve('out/release-linux-x64');
+const checks:Evidence[]=[];const automation=path.resolve('out/content-linux-x64');const release=path.resolve('out/release-linux-x64');
 try{
  await cp(automation,release,{recursive:true,force:true});
- const executable=path.join(release,'dune-desktop');
- const automationFuses=await getCurrentFuseWire(path.join(automation,'dune-desktop'));
+ const executable=path.join(release,'content');
+ const automationFuses=await getCurrentFuseWire(path.join(automation,'content'));
  const expectedAutomation=[true,false,true,true,false,false,false,true,true];
  assert.deepEqual(Object.keys(automationFuses).filter(key=>key!=='version').sort(),expectedAutomation.map((_,i)=>String(i)));
  expectedAutomation.forEach((enabled,index)=>assert.equal(Reflect.get(automationFuses,String(index)),enabled?FuseState.ENABLE:FuseState.DISABLE));
@@ -34,9 +34,9 @@ try{
  checks.push({name:'production payload equivalence and excluded test hooks',status:'PASS',detail:`identical app.asar SHA256 ${createHash('sha256').update(payload).digest('hex')}; no source/test roots shipped`});
  checks.push(await runElectron('automation-package',async(app,page)=>{
   await page.waitForSelector('#root');const settings=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().map(win=>Reflect.apply(Reflect.get(win.webContents,'getLastWebPreferences'),win.webContents,[]))[0]);assert.equal(Reflect.get(Object(settings),'sandbox'),true);assert.equal(Reflect.get(Object(settings),'contextIsolation'),true);return {settings,body:await page.locator('body').innerText()};
- },path.join(automation,'dune-desktop')));
- checks.push(await scratchpadScenario(path.join(automation,'dune-desktop')));
- checks.push(await importScenario(false,path.join(automation,'dune-desktop')));
+ },path.join(automation,'content')));
+ checks.push(await scratchpadScenario(path.join(automation,'content')));
+ checks.push(await importScenario(false,path.join(automation,'content')));
  const expectedRelease=[false,false,false,false,false,true,false,false,true];
  await flipFuses(executable,{version:FuseVersion.V1,strictlyRequireAllFuses:true,
  [FuseV1Options.RunAsNode]:false,[FuseV1Options.EnableCookieEncryption]:false,
@@ -54,7 +54,7 @@ try{
   const exited=new Promise<number|null>(resolve=>child.on('exit',resolve));
   try{
    let windowId='';const deadline=Date.now()+20000;
-   while(Date.now()<deadline){const found=spawnSync(xdotool,['search','--onlyvisible','--pid',String(child.pid),'--name','Dune Desktop'],{encoding:'utf8',env:toolEnv});if(found.status===0){windowId=found.stdout.trim().split('\n')[0]!;break;}await new Promise(resolve=>setTimeout(resolve,200));}
+   while(Date.now()<deadline){const found=spawnSync(xdotool,['search','--onlyvisible','--pid',String(child.pid),'--name','Content'],{encoding:'utf8',env:toolEnv});if(found.status===0){windowId=found.stdout.trim().split('\n')[0]!;break;}await new Promise(resolve=>setTimeout(resolve,200));}
    assert(windowId,'Hardened window did not appear');await new Promise(resolve=>setTimeout(resolve,1500));
    const screenshot=spawnSync(capture,['-window',windowId,path.join(output,'hardened.png')],{encoding:'utf8',env:toolEnv});assert.equal(screenshot.status,0,screenshot.stderr);
    const focus=spawnSync(xdotool,['windowfocus','--sync',windowId],{env:toolEnv});assert.equal(focus.status,0);

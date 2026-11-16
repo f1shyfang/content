@@ -8,7 +8,9 @@ import { registerFeatures } from '../generated/features.generated';
 import { createWindow } from './window';
 
 const devDocument=developmentDocument(typeof DESKTOP_VITE_DEV_SERVER_URL==='string'?DESKTOP_VITE_DEV_SERVER_URL:undefined);
-if (devDocument) app.setPath('userData',path.join(app.getPath('temp'),'dune-development'));
+if (devDocument) app.setPath('userData',path.join(app.getPath('temp'),'content-development'));
+// Preserve the existing profile so device-only data survives the package rename.
+else app.setPath('userData',path.join(app.getPath('appData'),'dune-desktop'));
 app.enableSandbox();
 protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
 const primary=app.requestSingleInstanceLock();

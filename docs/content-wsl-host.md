@@ -11,7 +11,7 @@ This guide applies to the user-local setup completed on 16 November 2026. A fres
 
 The launcher starts `content-keyring.service` and the hardened packaged app with cloud and live AI enabled. The opening Account panel reports **Assistance is available.** Email delivery setup remains deferred. Default password recovery has been verified for a team mailbox; general-user delivery has not been configured. See [recovery scope](content-recovery.md).
 
-The launcher uses the existing ignored `.env.local` and `artifacts/content-cloud.env` in `/home/micha/.codex/worktrees/ddb8/content`. Keep that checkout available, or update the launcher paths when moving it. The packaged app uses the persistent profile at `~/.config/dune-desktop`. Development uses a separate profile. Device-only projects are not automatically migrated between profiles or into cloud accounts.
+The launcher uses the existing ignored `.env.local` and `artifacts/content-cloud.env` in `/home/micha/.codex/worktrees/ddb8/content`. Keep that checkout available, or update the launcher paths when moving it. For continuity, the renamed Content app keeps its existing persistent profile at `~/.config/dune-desktop`; development uses a separate profile. Device-only projects are not automatically migrated between profiles or into cloud accounts.
 
 ## Maintain the keyring
 

@@ -13,7 +13,7 @@ async function write(file:string,text:string):Promise<void>{await fs.mkdir(path.
 try{
  await reset();const positive=await audit(directory,{cruiser:false});assert.equal(positive.status,'PASS',JSON.stringify(positive.diagnostics));results.push({name:'ordinary production entry and all process programs',status:'PASS'});
  const originalHtml=await fs.readFile(path.join(root,'index.html'),'utf8');
- const exactHtml='<!doctype html><html><head><meta charset="UTF-8"><title>Dune Desktop</title><script type="module" src="/rogue.ts"></script></head><body><div id="root"></div><script type="module" src="/src/electron-renderer/App.tsx"></script></body></html>';
+ const exactHtml='<!doctype html><html><head><meta charset="UTF-8"><title>Content</title><script type="module" src="/rogue.ts"></script></head><body><div id="root"></div><script type="module" src="/src/electron-renderer/App.tsx"></script></body></html>';
  const exactRogue="import type { ScratchpadStore } from './src/electron-main/features/scratchpad/store';\nexport type LeakedMainType = ScratchpadStore;\nlocalStorage.setItem('audit-unclassified', 'writer outside source roots');\n";
  await mutation('AUD-01 exact independent-audit HTML and erased Main type',async()=>{await write('index.html',exactHtml);await write('rogue.ts',exactRogue);},'ARCH-CLASS-001');
  for(const specifier of ['./src/electron-main/features/scratchpad/store','./src/electron-preload/transport'])await mutation(`HTML outside-root erased dependency ${specifier}`,async()=>{await write('index.html',exactHtml);await write('rogue.ts',`export type Leaked=typeof import('${specifier}');`);},'ARCH-CLASS-001');

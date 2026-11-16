@@ -26,7 +26,7 @@ async function checkedFile(root: string, file: string): Promise<string> {
   return actual;
 }
 export async function createSecureSession(rendererDirectory: string, devDocument?: string): Promise<Session> {
-  const ses=session.fromPartition('dune-ephemeral');
+  const ses=session.fromPartition('content-ephemeral');
   ses.setPermissionCheckHandler(()=>false);
   ses.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
   ses.on('will-download',event=>event.preventDefault());

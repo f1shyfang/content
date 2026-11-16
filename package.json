@@ -1,8 +1,9 @@
 {
-  "name": "dune-desktop",
+  "name": "content",
+  "productName": "Content",
   "version": "0.1.0",
   "private": true,
-  "description": "Secure Electron foundation and scratchpad",
+  "description": "Editorial workspace for sources, briefs, and social content",
   "author": "Dune contributors",
   "license": "UNLICENSED",
   "main": ".vite/build/bootstrap.cjs",

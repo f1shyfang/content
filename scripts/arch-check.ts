@@ -51,7 +51,7 @@ if(process.argv.includes('--bundles')||graphFiles.some(file=>fs.existsSync(file)
  }
  const walk=(directory:string):void=>{if(!fs.existsSync(directory))return;for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const file=path.posix.join(directory,entry.name);if(entry.isSymbolicLink())add('ARCH-CLASS-001',file,'symlink output','admitted build outputs','Emit only graph-backed regular files');else if(entry.isDirectory())walk(file);else if(!admitted.has(file))add('ARCH-CLASS-001',file,'output absent from admitted graph','admitted build outputs','Remove unchecked output or provide classified module provenance');}};
  walk('.vite/build');walk('.vite/renderer/desktop');
- const archive='out/dune-desktop-linux-x64/resources/app.asar';
+ const archive='out/content-linux-x64/resources/app.asar';
  if(process.argv.includes('--bundles')&&fs.existsSync(archive)){
   try{await auditPackagedSources(archive);}catch(error){const detail=error instanceof Error?error.message:String(error);const id=detail.match(/ARCH-(?:CLASS|BUNDLE)-001/)?.[0]??'ARCH-BUNDLE-001';add(id,archive,detail,'current classified packaged outputs','Package exactly the verified module/output graph without additional executable files');}
  }
