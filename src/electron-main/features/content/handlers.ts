@@ -4,6 +4,18 @@ export type ContentHandlers = Handlers<typeof contract>;
 export function createHandlers(store: ContentHandlers): ContentHandlers {
   return {
     readWorkspace: store.readWorkspace,
+    captureIdea: store.captureIdea,
+    saveIdea: store.saveIdea,
+    setIdeaArchived: store.setIdeaArchived,
+    linkIdeaSource: store.linkIdeaSource,
+    removeIdeaSource: store.removeIdeaSource,
+    convertIdea: store.convertIdea,
+    startIdeaAssistance: store.startIdeaAssistance,
+    stopIdeaAssistance: store.stopIdeaAssistance,
+    retryIdeaAssistance: store.retryIdeaAssistance,
+    applyIdeaProposal: store.applyIdeaProposal,
+    dismissIdeaProposal: store.dismissIdeaProposal,
+
     createProject: store.createProject,
     renameProject: store.renameProject,
     archiveProject: store.archiveProject,

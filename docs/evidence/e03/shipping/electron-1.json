@@ -1,0 +1,9 @@
+{
+  "name": "foundation",
+  "status": "PASS",
+  "entry": "scripts/verify.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"mode\":\"electron\",\"checks\":[{\"name\":\"foundation\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/tmp/e03-independent-head-6ef73e0/artifacts/foundation-a69236e7-4636-4cdb-ad7a-73ebf908fa6f/report.json\"}],\"reportPath\":\"/tmp/e03-independent-head-6ef73e0/artifacts/verify-electron-cc28a03a-50fa-4859-9b22-3294767a26e8/report.json\"}\n",
+  "stderr": ""
+}

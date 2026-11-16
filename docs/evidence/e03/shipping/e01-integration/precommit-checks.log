@@ -1,0 +1,57 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 generate
+npm notice run node --import tsx scripts/generate.ts
+Generated artifacts updated (2 features)
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 typecheck
+npm notice run npm run arch:boundaries && tsc -p tsconfig.shared.json && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json
+npm warn Unknown env config "globalignorefile". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 arch:boundaries
+npm notice run node --import tsx scripts/arch-boundaries.ts
+PASS: 111 source files, 806 edges; complete program membership audited
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 lint
+npm notice run eslint src
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 npx
+npm notice run 'tsc' -p tsconfig.tooling.json
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test
+npm notice run vitest run && vitest run --config tests/electron/security/vitest.config.ts && node --import tsx tests/generator/generator.check.ts
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+
+ Test Files  41 passed (41)
+      Tests  367 passed (367)
+   Start at  02:20:53
+   Duration  5.73s (tests 71%, import 23%, transform 5%, worker 1%)
+
+    Isolate  41 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~345ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:20:59
+   Duration  118ms (import 44%, tests 28%, transform 20%, worker 9%)
+
+✔ zero-feature outputs, complete consistency and stale/missing/extra rejection (122.580611ms)
+✔ two additive scaffolds, sorted deterministic output, null API, syntax and side effects (687.577441ms)
+✔ IDs, case collision, symlink, orphan and interrupted discovery fail closed (314.794378ms)
+✔ missing exports, missing and extra handlers, duplicate channel names and literal contract enforcement (345.164609ms)
+✔ strict ownership namespaces, duplicate resources, owner file validation and concrete generated handles (388.887163ms)
+✔ scaffold exclusive lock and rollback removes only newly created files (199.356302ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2062.835808

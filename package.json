@@ -36,6 +36,10 @@
     "test:sessions:storage": "node --import tsx tests/electron/features/content-session-storage.check.ts",
     "test:sessions": "node --import tsx tests/electron/features/content-session.check.ts",
     "test:sessions:live": "node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-session-live.check.ts",
+    "test:ideas": "node --import tsx tests/electron/features/content-ideas.check.ts",
+    "test:ideas:cloud-schema": "node --import tsx tests/ideas/cloud-migration.check.ts",
+    "test:ideas:cloud": "node --import tsx tests/electron/features/content-ideas-cloud.check.ts",
+    "test:ideas:live": "node --import tsx tests/electron/features/content-ideas-live.check.ts",
     "test:imports": "node --import tsx tests/electron/features/content-import.check.ts",
     "test:imports:live": "node --env-file=.env.local --import tsx tests/electron/features/content-import.check.ts --live",
     "test:imports:cloud": "node --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-import-cloud.check.ts"

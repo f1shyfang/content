@@ -37,7 +37,7 @@ export const brand = z.strictObject({ name: shortText, description: text, audien
 export const briefValue = z.strictObject({ audience: shortText, purpose: shortText, takeaway: shortText, angle: text, tone: shortText, supportingMaterial: text, desiredAction: shortText, excerpt: text, interpretation: text, payoff: shortText });
 export const body = z.strictObject({ channel, segments: z.array(z.string().max(16000)).min(1).max(100) }).refine(value => value.channel === 'x' || value.segments.length === 1);
 export const context = z.strictObject({ briefRevisionId: id, sourceRevisionIds: z.array(id).max(100) });
-export const project = z.strictObject({ id, name: shortText, archived: z.boolean(), sourceIds: z.array(id).max(100), briefRevisionId: id, createdAt: timestamp, updatedAt: timestamp });
+export const project = z.strictObject({ id, name: shortText, archived: z.boolean(), sourceIds: z.array(id).max(100), briefRevisionId: id, createdAt: timestamp, updatedAt: timestamp, preferredFormat: z.optional(channel) });
 export const importFormat = z.enum(['txt', 'docx', 'pdf', 'mp3', 'm4a', 'wav', 'mp4', 'mov']);
 export const importStatus = z.enum(['uploading', 'queued', 'processing', 'completed', 'partial', 'failed', 'cancelled', 'interrupted', 'candidate']);
 export const importStage = z.enum(['upload', 'extraction', 'transcription']);
@@ -47,7 +47,8 @@ export const importedRevision = z.strictObject({ runId: id, origin: z.enum(['aut
 export const importAttempt = z.strictObject({ id, status: importStatus, error: importError, createdAt: timestamp, baseRevisionId: z.nullable(id), resultRevisionId: z.nullable(id) });
 export const sourceImport = z.strictObject({ filename: z.string().min(1).max(255), format: importFormat, byteLength: z.number().int().positive().max(1048576), base64: z.string().max(1398104), sha256: z.string().max(64), retained: z.boolean(), destinationProjectId: z.nullable(id), title: z.string().min(1).max(500), status: importStatus, stage: importStage, error: importError, runId: id, candidateRevisionId: z.nullable(id), durationSeconds: z.number().finite().positive().max(60).nullable(), attempts: z.array(importAttempt).min(1).max(20) });
 export const source = z.strictObject({ id, revisionId: z.nullable(id), import: z.optional(sourceImport) });
-export const sourceRevision = z.strictObject({ id, sourceId: id, title: shortText, kind: sourceKind, text, reference, tags: z.array(shortText).max(20), createdAt: timestamp, imported: z.optional(importedRevision) });
+export const ideaSelection = z.strictObject({ start: revision, end: revision }).refine(value => value.end > value.start);
+export const sourceRevision = z.strictObject({ id, sourceId: id, title: shortText, kind: sourceKind, text, reference, tags: z.array(shortText).max(20), createdAt: timestamp, imported: z.optional(importedRevision), provenance: z.strictObject({ ideaId: id, referenceId: id, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) }).optional() });
 export const briefRevision = z.strictObject({ id, projectId: id, value: briefValue, sourceRevisionIds: z.array(id).max(100), createdAt: timestamp });
 export const piece = z.strictObject({ id, projectId: id, name: shortText, revisionId: id });
 export const pieceRevision = z.strictObject({ id, pieceId: id, body, context, createdAt: timestamp });
@@ -71,7 +72,28 @@ export const change = z.discriminatedUnion('kind', [
 ]);
 export const proposal = z.strictObject({ id, requestId: id, target, context, change, appliedChange: z.optional(change), explanation: text, appliedId: z.nullable(id), status: z.enum(['open', 'applied', 'dismissed']), createdAt: timestamp });
 export const deliveryRecord = z.strictObject({ id, pieceIds: z.array(id).max(100), revisionIds: z.array(id).max(100), method: z.enum(['copy', 'export']), createdAt: timestamp });
-export const workspace = z.strictObject({ schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000) });
+export const ideaDevelopment = z.strictObject({ audience: shortText, angle: text, benefit: shortText, takeaway: shortText, preferredFormat: z.enum(['', 'linkedin', 'x']) });
+export const ideaValue = z.strictObject({ title: shortText, notes: text, development: ideaDevelopment, triage: z.enum(['captured', 'exploring', 'ready']), starred: z.boolean(), tags: z.array(z.string().min(1).max(100)).max(20) });
+export const ideaSource = z.strictObject({ id, sourceId: id, sourceRevisionId: id, title: shortText, kind: sourceKind, sourceText: text, reference, excerpt: text, selection: z.optional(ideaSelection), createdAt: timestamp });
+export const idea = z.strictObject({ id, captureId: id, captureTitle: shortText, originalThought: z.string().min(1).max(48000).refine(value => value.trim().length > 0), version: revision, value: ideaValue, archived: z.boolean(), projectId: z.nullable(id), sources: z.array(ideaSource).max(100), createdAt: timestamp, updatedAt: timestamp });
+export const ideaSourceHead = z.strictObject({ sourceId: id, revisionId: z.nullable(id) });
+export const ideaRequest = z.strictObject({ id, retryOf: z.nullable(id), ideaId: id, ideaVersion: revision, sourceReferenceIds: z.array(id).max(100), sourceHeads: z.array(ideaSourceHead).max(100), includeHistory: z.boolean(), purpose: z.enum(['angles', 'chat']), prompt: z.string().min(1).max(48000), status: z.enum(['pending', 'running', 'completed', 'stopped', 'failed']), error: shortText, createdAt: timestamp });
+export const ideaChange = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('discussion'), text }),
+  z.strictObject({ kind: z.literal('angles'), angles: z.array(z.strictObject({ angle: text, benefit: shortText, support: text, gaps: text })).min(1).max(5) }),
+  z.strictObject({ kind: z.literal('note'), text }),
+  z.strictObject({ kind: z.literal('development'), value: ideaDevelopment })
+]);
+export const ideaProposal = z.strictObject({ id, ideaId: id, requestId: id, ideaVersion: revision, change: ideaChange, appliedChange: z.optional(ideaChange), explanation: text, status: z.enum(['open', 'applied', 'dismissed']), appliedVersion: z.nullable(revision), createdAt: timestamp });
+export const ideaMessage = z.strictObject({ id, ideaId: id, requestId: id, role: z.enum(['user', 'assistant']), text, createdAt: timestamp });
+export const workspace = z.strictObject({ schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
+export type Idea = z.infer<typeof idea>;
+export type IdeaValue = z.infer<typeof ideaValue>;
+export type IdeaDevelopment = z.infer<typeof ideaDevelopment>;
+export type IdeaSource = z.infer<typeof ideaSource>;
+export type IdeaRequest = z.infer<typeof ideaRequest>;
+export type IdeaChange = z.infer<typeof ideaChange>;
+export type IdeaProposal = z.infer<typeof ideaProposal>;
 export type Workspace = z.infer<typeof workspace>;
 export type Body = z.infer<typeof body>;
 export type BriefValue = z.infer<typeof briefValue>;
@@ -124,6 +146,17 @@ export const resumeCursor = z.strictObject({ projectId: id, section: z.enum(['Br
 export const getResumeOutput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });
 export const saveResumeInput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });
 
+export const captureIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, captureId: id, text: z.string().min(1).max(48000).refine(value => value.trim().length > 0), title: shortText });
+export const saveIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, value: ideaValue });
+export const setIdeaArchivedInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, archived: z.boolean() });
+export const linkIdeaSourceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) });
+export const removeIdeaSourceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, referenceId: id });
+export const ideaConversionField = z.enum(['audience', 'angle', 'benefit', 'takeaway', 'preferredFormat']);
+export const convertIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, name: z.string().min(1).max(500).refine(value => value.trim().length > 0), sourceSelections: z.array(z.strictObject({ referenceId: id, observedHeadRevisionId: z.nullable(id) })).max(100), fields: z.array(ideaConversionField).max(5) });
+export const startIdeaAssistanceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, sourceReferenceIds: z.array(id).max(100), includeHistory: z.boolean(), purpose: z.enum(['angles', 'chat']), prompt: z.string().min(1).max(48000).refine(value => value.trim().length > 0) });
+export const ideaRequestInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, requestId: id });
+export const applyIdeaProposalInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, proposalId: id, editedChange: z.nullable(ideaChange) });
+export const ideaProposalInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, proposalId: id });
 export const beginImportInput = z.strictObject({ expectedRevision: revision, importId: id, projectId: z.nullable(id), title: z.string().min(1).max(500), filename: z.string().min(1).max(255), format: importFormat, byteLength: z.number().int().positive().max(1048576) });
 export const uploadImportChunkInput = z.strictObject({ expectedRevision: revision, importId: id, offset: revision, base64: z.string().min(4).max(65536).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) });
 export const importInput = z.strictObject({ expectedRevision: revision, importId: id });

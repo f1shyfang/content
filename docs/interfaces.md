@@ -65,6 +65,22 @@ Generated composition injects `ResourceHandle<'content.account'>` directly into 
 
 Normal refresh preserves account epoch and open work. Authority changes clear private UI. Sign-out clears credentials and cursor in one atomic resource replacement. See [session lifecycle and evidence](content-sessions.md). The ten-second IPC deadline and workspace compare-and-set behavior remain unchanged.
 
+## Idea Backlog extension
+
+The Content owner also owns `ideas`, `ideaRequests`, `ideaMessages`, and `ideaProposals` within `content.workspace`. Schema version 1 accepts all four collections absent or all four present. Legacy records remain readable. No new storage handle, process root, network adapter, or feature namespace is added.
+
+The literal commands are `captureIdea`, `saveIdea`, `setIdeaArchived`, `linkIdeaSource`, `removeIdeaSource`, `convertIdea`, `startIdeaAssistance`, `stopIdeaAssistance`, `retryIdeaAssistance`, `applyIdeaProposal`, and `dismissIdeaProposal`. Each mutation includes `expectedRevision` and `expectedAccountEpoch`. Idea content/reference edits also compare `expectedIdeaVersion`. Capture replay compares its durable capture ID and immutable original text/title. Conversion replay opens the existing project before rejecting an old revision, after account validation.
+
+An idea keeps immutable original thought, editable notes/development, independent triage/star/archive state, versioned source selections, and one project link. Conversion validates the preview's idea version and observed source heads. The owner atomically creates the project, selected snapshot sources, blank initial brief populated only by selected saved fields, and idea link. Source revision provenance identifies the original idea/reference/source/revision and selected excerpt. Preferred format is optional advisory project data. Subsequent idea or original-source edits cannot change the converted project.
+
+Idea requests use dedicated records and the existing bounded, grounded provider capability. Only explicit source references become evidence. Proposal application validates idea/source context and records the accepted edit. Notes append; development proposals replace the explicitly reviewed development fields. AI cannot change triage, stars, archive, conversion, or approval. Request activity updates recency without changing the proposal's idea version.
+
+User mutations and uncertain outcomes are never automatically retried. Internal request failure cleanup can reconcile once after a known cloud compare-and-set noncommit. It reloads and validates the latest workspace and account before changing only its own still-active request. See [Idea Backlog behavior and acceptance](content-ideas.md).
+
+Imported idea references optionally retain an exact UTF-16 `selection` range in the saved source text. A unique legacy imported excerpt can infer its range; repeated text requires an explicit location. Conversion stores clipped `imported` passage metadata beside the snapshot's existing `provenance` and selection. It retains enclosing page/time locators, uncertainty, origin, coverage and limitations, and stores no second `source.import` or original bytes. The snapshot keeps the existing passage review and correction requirements. Materialized evidence remains usable if the historical original is unavailable; original controls alone become unavailable. Metadata edits and restore preserve both metadata sets. Reprocessing remains canonical-only.
+
+Idea references keep their existing text snapshot and optional range within the fixed wire-depth bound. Assistance and conversion read imported metadata from the exact immutable source revision. The same Main selection helper clips generation, grounding, repair and conversion data. Unselected passage text and retained original bytes never enter provider input. Original controls resolve the canonical source within the current workspace and use the existing account-checked named commands.
+
 ## E01 imports
 
 Content retains originals once on optional `source.import` records inside its existing workspace. Pending sources have `revisionId:null` and cannot enter project context or assistance. Usable immutable revisions include optional `imported` provenance, coverage, and passages. Earlier workspace records remain valid without these optional fields. E01 adds no top-level workspace fields and keeps schema version one. The existing optional calendar remains intact.

@@ -1,0 +1,20 @@
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/micha/.codex/worktrees/1e7e/content/artifacts/e03/shipping/e01-integration/repeated-excerpt.mts' imported from /tmp/e03-independent-head-e01/
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///tmp/e03-independent-head-e01/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+    at resolveDirectorySync (file:///tmp/e03-independent-head-e01/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+    at resolveTsPathsSync (file:///tmp/e03-independent-head-e01/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+    at resolve (file:///tmp/e03-independent-head-e01/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/micha/.codex/worktrees/1e7e/content/artifacts/e03/shipping/e01-integration/repeated-excerpt.mts'
+}
+
+Node.js v26.13.0

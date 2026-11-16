@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "scope": "All 16 executable Linux CI gates from verify.yml, on the local host. Hosted infrastructure is reported separately.",
+  "testedCommit": "2739df522a996506144fada6c4fd263cec6629ea",
+  "sourceTree": "53620dac1d3c1539c91607a748d945e76191b2de",
+  "recordedAt": "2026-11-16T12:18:58.900661+00:00",
+  "run": "run.json",
+  "workflow": {
+    "path": "../../../../.github/workflows/verify.yml",
+    "sha256": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a"
+  },
+  "runtime": {
+    "node": "v26.13.0",
+    "platform": "Linux x64"
+  },
+  "gates": {
+    "PASS": 16,
+    "FAIL": 0,
+    "UNAVAILABLE": 0
+  },
+  "tests": {
+    "status": "PASS",
+    "command": "npm test",
+    "unit": 272,
+    "preload": 6,
+    "generator": 6,
+    "total": 284,
+    "settings": "Default repository settings. No worker or timeout override.",
+    "evidence": "tests.log"
+  },
+  "architecture": {
+    "status": "PASS",
+    "count": 435,
+    "counts": {
+      "sourceBoundaries": 189,
+      "executableAdmission": 20,
+      "storageOwnership": 36,
+      "sharedPolicy": 173,
+      "sharedBarrel": 3,
+      "contentCapabilities": 14
+    },
+    "evidence": "negative-fixtures.log",
+    "sharedPolicyDetail": {
+      "productionCheckerCount": 91,
+      "helperAssertionCount": 82
+    }
+  },
+  "electron": {
+    "status": "PASS",
+    "groups": 6,
+    "evidence": "electron.json"
+  },
+  "package": {
+    "status": "PASS",
+    "checks": 6,
+    "evidence": "package.json",
+    "nativeScreenshot": "hardened.png",
+    "asarSha256": "3927356e62263b48164ed8193490933360867b875dd2134027432290b9baafa6",
+    "linuxIntegrity": "Unsupported. No Linux ASAR integrity claim."
+  },
+  "recovery": {
+    "status": "PASS",
+    "architectureChecks": 9,
+    "browserScenarios": 9,
+    "evidence": "recovery.log"
+  },
+  "verificationRuntime": {
+    "status": "PASS",
+    "evidence": "verification-runtime.json"
+  },
+  "scaffold": {
+    "status": "PASS",
+    "evidence": "scaffold.json"
+  },
+  "independentIntegrationReview": {
+    "status": "PASS",
+    "evidence": "integration-review.md",
+    "scope": "Source integration, evidence scope, process boundaries, comments and suppressions. The coordinator executed CI."
+  },
+  "hostPreparationSubstitutions": [
+    "Use the existing host browser libraries instead of sudo apt from playwright install --with-deps. Recovery browser tests still run.",
+    "Use existing extracted xdotool and ImageMagick through DUNE_NATIVE_TOOLS instead of sudo apt. All six package checks still run.",
+    "Checkout, setup-node cache and upload-artifact are hosted infrastructure steps. Local logs and reports are retained here."
+  ],
+  "hostedCI": {
+    "status": "UNAVAILABLE",
+    "githubReports": "FAILURE before job startup",
+    "reason": "GitHub account payment or spending-limit restriction. No hosted test result exists.",
+    "evidence": "https://github.com/f1shyfang/content/actions/runs/43855680157"
+  },
+  "limits": [
+    "This is a local Linux workflow result, not a completed GitHub Actions run.",
+    "Live OpenAI and Supabase operations were not repeated by this workflow. Historical E03 live acceptance remains separate.",
+    "Windows and macOS were not verified."
+  ],
+  "inputs": {
+    "package.json": "f6bcccaaa5937593aaf4c62b6975f3b39e1c07568a8343f26daa19cb1fb660f6",
+    "package-lock.json": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "vitest.config.ts": "60b508b0e936e51b7a9043ecc18f6573075d94f7e88f98ba831be10443ff427a",
+    "architecture/policy.json": "ebdd2bbb26dd4196a769fa2b9eab542da17a97dc0bf627f9da2e4f0036db0e2e",
+    "architecture/exceptions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "productionSourceOrTestChangesRequired": false,
+  "historicalReports": "Root security-runtime.json and storage-ownership-production.json were captured here before restoring their committed historical versions.",
+  "independentEvidenceReview": {
+    "status": "PASS",
+    "evidence": "evidence-review.md",
+    "scope": "Counts, completed outcomes, linked files, source/configuration hashes, actual automation/release ASAR hashes and local/hosted qualifications."
+  }
+}

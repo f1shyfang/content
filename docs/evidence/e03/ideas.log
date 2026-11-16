@@ -1,0 +1,5 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:ideas
+npm notice run node --import tsx tests/electron/features/content-ideas.check.ts
+{"name":"E03 Idea Backlog visible acceptance","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/1e7e/content/artifacts/E03-Idea-Backlog-visible-acceptance-6465c58a-38b5-437a-b164-d443e29e3490/report.json"}
+{"name":"E03 uncertain saves and stale proposals","status":"PASS","detail":"Executed real Electron assertions and verified clean process exit for every phase","path":"/home/micha/.codex/worktrees/1e7e/content/artifacts/E03-uncertain-saves-and-stale-proposals-2b8af057-7df6-43a2-b45b-21f502da281d/report.json"}

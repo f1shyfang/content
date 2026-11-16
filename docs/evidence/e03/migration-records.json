@@ -1,0 +1,11 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"migrations\":[{\"version\":\"20261115133527\",\"name\":\"content_account_workspace\"},{\"version\":\"20261115133742\",\"name\":\"content_account_policy_initplan\"},{\"version\":\"20261116084431\",\"name\":\"content_editorial_calendar\"},{\"version\":\"20261116102109\",\"name\":\"content_idea_backlog\"}]}"
+      }
+    ]
+  }
+}

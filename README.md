@@ -4,6 +4,8 @@ An Electron editorial workspace with sources, briefs, LinkedIn posts, X threads,
 
 All F01–F34 features are implemented. General-user email delivery remains deferred, the creator pilot has not run, and Windows and macOS verification remains outside the tested Linux scope. See the [release acceptance limits](docs/content-release.md#milestone-exits).
 
+E03 Idea Backlog adds thought capture, manual organization, versioned source references, optional idea chat, and selected-context conversion into one linked project. See the [walkthrough and acceptance results](docs/content-ideas.md). `npm run test:ideas` runs its focused Electron scenarios.
+
 For the configured checkout, run `npm run dev:cloud` to enable cloud accounts and live AI together. Sign in or create an account in the opening Account panel. Select **Remember this device** to restore your account and last project section after restart when protected OS storage is available. See [session behavior and verification](docs/content-sessions.md). Both environment files stay outside Git. [Cloud setup](docs/content-cloud-setup.md) explains configuration, device-only startup and the verified default Supabase password-recovery flow. A fresh clone needs its own environment files before this command can run. The [combined cloud and live AI verification](docs/content-cloud-live.md) covers saving, approval, delivery and reopening the complete project.
 
 On the configured WSL host, `~/.local/bin/content` launches the hardened packaged app with cloud, live AI and a protected keyring. This launcher is local to that host. See [WSL launch and keyring maintenance](docs/content-wsl-host.md).

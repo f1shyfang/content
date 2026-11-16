@@ -1,0 +1,43 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 npx
+npm notice run 'vitest' run tests/main/content/idea-imports.test.ts tests/main/content/idea-import-services.test.ts
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+ ❯ tests/main/content/idea-imports.test.ts (2 tests | 2 failed) 30ms
+   × keeps an imported excerpt reviewable through conversion, correction, restoration and restart 23ms
+   × requires an explicit range for repeated imported text and retains the chosen locator 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/main/content/idea-imports.test.ts > keeps an imported excerpt reviewable through conversion, correction, restoration and restart
+Error: LIMIT_EXCEEDED
+ ❯ value tests/main/content/idea-imports.test.ts:13:68
+     11|
+     12| const allowed = { isAuthorized: () => true };
+     13| const value = <T>(result: Result<T>): T => { if (!result.ok) throw new…
+       |                                                                    ^
+     14| function fixture(passages: Passage[]) {
+     15|   let raw: string | null = null;
+ ❯ tests/main/content/idea-imports.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/main/content/idea-imports.test.ts > requires an explicit range for repeated imported text and retains the chosen locator
+Error: LIMIT_EXCEEDED
+ ❯ value tests/main/content/idea-imports.test.ts:13:68
+     11|
+     12| const allowed = { isAuthorized: () => true };
+     13| const value = <T>(result: Result<T>): T => { if (!result.ok) throw new…
+       |                                                                    ^
+     14| function fixture(passages: Passage[]) {
+     15|   let raw: string | null = null;
+ ❯ tests/main/content/idea-imports.test.ts:89:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  02:09:27
+   Duration  591ms (transform 46%, import 43%, tests 9%, worker 2%)

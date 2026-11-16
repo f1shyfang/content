@@ -1,0 +1,12 @@
+{
+  "commit": "e229cebe057eea3bea78e8ce7f3583ce28b1e7c9",
+  "tree": "ee58989776831438f05dfd185c4c8aba265c331c",
+  "node": "v26.13.0",
+  "lockSHA256": "73aa13c6cd481014d82a0f061af68e330a4eddbdb833d1ec5ca5a474d4934f92",
+  "trackedDiffBeforeRuntime": "",
+  "trackedDiffAfterRuntime": "docs/evidence/security-runtime.json",
+  "asars": {
+    "out/release-linux-x64/resources/app.asar": "aefc95bb373756880947151d6df6feaed4523a10daf6e538d7d8d58bd3830c3b",
+    "out/dune-desktop-linux-x64/resources/app.asar": "aefc95bb373756880947151d6df6feaed4523a10daf6e538d7d8d58bd3830c3b"
+  }
+}

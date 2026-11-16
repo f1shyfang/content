@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "Document parser outside import adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Media parser outside import adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Original file save from another feature",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Original byte writer outside chosen-file adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Main fetch alias outside fixed service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Computed global networking capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Electron network alias outside service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Computed clipboard capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Main raw networking outside service adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-NETWORK-001"
+    },
+    {
+      "name": "Clipboard import outside delivery adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Native delivery from a different owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Direct exporter import outside native adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "OS cryptography alias outside adapter",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Computed OS cryptography capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Credential protection from wrong feature owner",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Credential owner type import from service",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001"
+    },
+    {
+      "name": "Plaintext credential fallback",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Computed plaintext credential fallback",
+      "status": "PASS",
+      "diagnostic": "ARCH-API-001"
+    },
+    {
+      "name": "Media filesystem wrapper inside parser",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Media namespace hides privileged wrappers",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "PDF root dynamic loaders",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Dynamic parser namespace",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "CommonJS parser namespace",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Re-exported media filesystem wrapper",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    },
+    {
+      "name": "Re-exported media namespace",
+      "status": "PASS",
+      "diagnostic": "ARCH-EXTERNAL-001"
+    }
+  ]
+}

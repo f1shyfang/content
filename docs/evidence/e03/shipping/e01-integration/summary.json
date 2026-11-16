@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "independentVerdict": "PASS+NOTES",
+  "testedCommit": "e229cebe057eea3bea78e8ce7f3583ce28b1e7c9",
+  "testedMain": "2f61be906383c45c9f2eb1a11daf2831ead70833",
+  "testedRepositoryTree": "ee58989776831438f05dfd185c4c8aba265c331c",
+  "sourceTree": "0149e0ba753b804224b9cabf7ce9ba70de0e0d87",
+  "recordedAt": "2026-11-16T15:42:38.735597+00:00",
+  "reason": "Integrated E01 uploads/transcription after calendar and source-checkbox changes, preserving all three features and imported evidence semantics.",
+  "tests": {
+    "command": "npm test",
+    "unit": 367,
+    "preload": 6,
+    "generator": 6,
+    "total": 379,
+    "settings": "Default settings.",
+    "evidence": "precommit-checks.log"
+  },
+  "static": {
+    "generation": "PASS",
+    "sourceBoundaries": "PASS",
+    "processTypechecks": "PASS",
+    "toolingTypecheck": "PASS",
+    "lint": "PASS",
+    "sourceFiles": 111,
+    "edges": 806,
+    "evidence": "precommit-checks.log"
+  },
+  "focusedArchitecture": {
+    "status": "PASS",
+    "cases": 25,
+    "evidence": "content-boundaries.json"
+  },
+  "localPostgres": {
+    "status": "PASS",
+    "cases": 10,
+    "evidence": "cloud-schema.json"
+  },
+  "independentParent": {
+    "status": "PASS",
+    "report": "parent-verdict.md",
+    "imports": "parent-imports.json",
+    "manual": "parent-manual.json",
+    "calendar": "parent-calendar.json"
+  },
+  "independentHead": {
+    "status": "PASS+NOTES",
+    "report": "independent-verdict.md",
+    "comment": "https://github.com/f1shyfang/content/pull/4#issuecomment-6920936331",
+    "electronGroups": 6,
+    "packageChecks": 7,
+    "electron": "electron.json",
+    "package": "package.json",
+    "asarSha256": "aefc95bb373756880947151d6df6feaed4523a10daf6e538d7d8d58bd3830c3b",
+    "journey": "cross-journey.json",
+    "repeatedExcerpt": "repeated-excerpt.json"
+  },
+  "design": {
+    "base": "A with exact UTF16 selection and ambiguous-legacy rejection from B.",
+    "candidates": [
+      "design-a.md",
+      "design-b.md"
+    ],
+    "crossJudge": "design-verdict.md",
+    "staticReview": "implementation-review.md",
+    "wireDepthDecision": "Keep only exact selection under idea.sources. Read imported metadata from the immutable source revision, and materialize clipped evidence on converted source revisions. No wire-depth limit, policy exemption or deadline changed.",
+    "snapshotAvailability": "Materialized evidence remains usable if the historical original is unavailable; original controls alone become unavailable."
+  },
+  "historicalFailures": [
+    {
+      "evidence": "import-idea-progress.log",
+      "cause": "Redundant metadata under idea.sources exceeded the fixed wire depth; removed it without changing the limit."
+    },
+    {
+      "evidence": "head-repeated-excerpt-launch-failure.log",
+      "cause": "Ephemeral driver initially used a nonexistent directory. Corrected the driver path before app launch and the successful run."
+    }
+  ],
+  "historicalArchitecture": "Earlier full E03/E01 sweeps remain historical. This integration runs full source/bundle audits and25 current capability fixtures, not a new full negative sweep.",
+  "hostedCI": {
+    "status": "UNAVAILABLE",
+    "reason": "GitHub billing/spending limits block startup."
+  },
+  "freshLiveDatabaseRead": {
+    "status": "UNAVAILABLE",
+    "reason": "App connector denied readonly SQL; scoped MCP OAuth refresh failed. No remote mutation attempted."
+  },
+  "limits": [
+    "Linux only.",
+    "Provider regression uses replay; no fresh live OpenAI/transcription/cloud claim.",
+    "Verifier discloses native Save destination substitution; package hardened launch/render/close is real.",
+    "Linux ASAR integrity is unsupported and not claimed."
+  ],
+  "buildInputs": {
+    "package.json": "4f5c41cd84edf506c23068b68e5ff56c6c7137c8bf60accd5a7067e07774f294",
+    "package-lock.json": "73aa13c6cd481014d82a0f061af68e330a4eddbdb833d1ec5ca5a474d4934f92",
+    ".github/workflows/verify.yml": "c1a4ba671d03f4b8443e583d1fd49289ff280bf12b8e1961829af08539bdc938",
+    "architecture/policy.json": "ab4f1d172ee43b252dc4280916753e88ac9867c439a6a8f5a191818e652fb30f",
+    "vitest.config.ts": "60b508b0e936e51b7a9043ecc18f6573075d94f7e88f98ba831be10443ff427a"
+  },
+  "shippingSkill": "/mnt/c/Users/micha/.codex/skills/pstack-poteto-mode/playbooks/shipping.md"
+}

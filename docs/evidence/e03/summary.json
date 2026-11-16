@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "scope": "E03 Idea Backlog, all three milestones, Linux x64.",
+  "featureRequirements": {
+    "E03-01": "PASS",
+    "E03-02": "PASS",
+    "E03-03": "PASS",
+    "E03-04": "PASS",
+    "E03-05": "PASS",
+    "E03-06": "PASS",
+    "E03-07": "PASS",
+    "E03-08": "PASS",
+    "E03-09": "PASS",
+    "E03-10": "PASS",
+    "E03-11": "PASS",
+    "E03-12": "PASS"
+  },
+  "productAcceptanceScenarios": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PASS",
+    "9": "PASS",
+    "10": "PASS",
+    "11": "PASS",
+    "12": "PASS",
+    "13": "PASS",
+    "14": "PASS",
+    "15": "PASS",
+    "16": "PASS"
+  },
+  "tests": {
+    "status": "PASS",
+    "unit": 269,
+    "preload": 6,
+    "generator": 6,
+    "total": 281,
+    "unitCommand": "npx vitest run --maxWorkers=2 --testTimeout=20000",
+    "evidence": [
+      "units.log",
+      "preload.log",
+      "generator.log"
+    ]
+  },
+  "architecture": {
+    "status": "PASS",
+    "fixtureCount": 435,
+    "counts": {
+      "sourceBoundaryFixtures": 189,
+      "executableAdmissionFixtures": 20,
+      "storageOwnershipFixtures": 36,
+      "sharedPurityAndFeaturePolicyFixtures": 173,
+      "sharedBarrelFixtures": 3,
+      "contentCapabilityFixtures": 14
+    },
+    "evidence": [
+      "negative.log",
+      "architecture-negative.json",
+      "executable-admission.json",
+      "storage-ownership-production.json",
+      "shared-policy.json",
+      "shared-barrel.json",
+      "content-boundaries.json"
+    ]
+  },
+  "static": {
+    "generation": "PASS",
+    "independentProcessTypechecks": "PASS",
+    "lint": "PASS",
+    "productionBuild": "PASS",
+    "evidence": [
+      "build.log",
+      "source-manifest.json"
+    ]
+  },
+  "electron": {
+    "status": "PASS",
+    "requiredGroups": 6,
+    "evidence": [
+      "e2e-report.json",
+      "visible-report.json",
+      "reliability-report.json",
+      "existing-ui-report.json"
+    ],
+    "finalPayloadRefinements": "Navigation, labels and mobile filters verified by focused E03 scenarios, existing manual workflow, and current-package byte audit."
+  },
+  "services": {
+    "liveOpenAI": "PASS",
+    "realSupabaseAccounts": "PASS",
+    "accountIsolation": "PASS",
+    "fullProcessRestart": "PASS",
+    "evidence": [
+      "live-report.json",
+      "cloud-report.json"
+    ],
+    "casPrecision": "Two concurrent authenticated RPC requests use one token. This run does not claim separate authentication sessions for those requests."
+  },
+  "package": {
+    "status": "PASS",
+    "checks": 6,
+    "evidence": "package-report.json",
+    "platform": "Linux x64",
+    "asarIntegrity": "Linux ASAR integrity is unsupported and not claimed."
+  },
+  "deployment": {
+    "status": "PASS",
+    "migration": "20261116102109_content_idea_backlog",
+    "source": "../../content-cloud-ideas.sql",
+    "verification": "deployment-verification.json",
+    "approval": "Explicit user approval in this chat.",
+    "existingCalendarValidationPreserved": true
+  },
+  "cleanup": {
+    "status": "PASS",
+    "evidence": "cleanup-final.json",
+    "scope": "Only the two fresh, exact synthetic accounts and their cascaded records."
+  },
+  "review": {
+    "comments": "PASS",
+    "code": "PASS",
+    "reviewerModel": "gpt-6-astra",
+    "evidence": "final-review.md",
+    "transcriptAudit": "UNAVAILABLE to the independent reviewer; coordinator matched this run's decision rows to its own context and archived evidence."
+  },
+  "historicalFailures": [
+    {
+      "evidence": [
+        "initial-unit-failure.log",
+        "default-timeout-failure.log"
+      ],
+      "cause": "Existing CLI availability tests exceeded the default five-second Vitest limit. Identical assertions pass with the recorded twenty-second allowance."
+    },
+    {
+      "evidence": "decisions.tsv",
+      "cause": "Early live checks returned before completion because the installed waitForFunction treats returned promises as truthy. Awaited host polling replaced the observation method before successful live runs."
+    }
+  ],
+  "unavailable": [
+    "Windows runtime and packaging",
+    "macOS runtime and packaging",
+    "Combined E01 imported-source journey",
+    "Combined E04 piece-calendar journey"
+  ],
+  "noPendingE03ProductDecision": true,
+  "walkthrough": "../../content-ideas.md",
+  "decisionTrail": "decisions.tsv"
+}

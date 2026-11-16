@@ -1,0 +1,45 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test
+npm notice run vitest run && vitest run --config tests/electron/security/vitest.config.ts && node --import tsx tests/generator/generator.check.ts
+
+ RUN  v5.1.0 /home/micha/.codex/worktrees/1e7e/content
+
+ ❯ tests/verification/availability.test.ts (6 tests | 2 failed) 15228ms
+   ❯ verification availability and evidence (6)
+     × actual CLI emits JSON and exit 2 when display is missing 6081ms
+     × actual CLI reports unavailable for missing and nonexecutable selected binaries 9087ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/verification/availability.test.ts > verification availability and evidence > actual CLI emits JSON and exit 2 when display is missing
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/verification/availability.test.ts:34:2
+     32|   }finally{if(display===undefined)delete process.env.DISPLAY;else proc…
+     33|  });
+     34|  it('actual CLI emits JSON and exit 2 when display is missing',()=>{
+       |  ^
+     35|   if(process.platform!=='linux')return;
+     36|   const child=spawnSync(process.execPath,['--import','tsx','scripts/ve…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/verification/availability.test.ts > verification availability and evidence > actual CLI reports unavailable for missing and nonexecutable selected binaries
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/verification/availability.test.ts:40:2
+     38|   const report=JSON.parse(child.stdout);expect(report.checks).toContai…
+     39|  });
+     40|  it('actual CLI reports unavailable for missing and nonexecutable sele…
+       |  ^
+     41|   const directory=await mkdtemp(path.join(tmpdir(),'dune-cli-binary-')…
+     42|   try{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 27 passed (28)
+      Tests  2 failed | 266 passed (268)
+   Start at  21:18:41
+   Duration  17.60s (tests 74%, import 14%, transform 10%, worker 2%)
