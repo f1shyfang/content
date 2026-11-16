@@ -67,7 +67,7 @@ Normal refresh preserves account epoch and open work. Authority changes clear pr
 
 ## E01 imports
 
-Content retains originals once on optional `source.import` records inside its existing workspace. Pending sources have `revisionId:null` and cannot enter project context or assistance. Usable immutable revisions include optional `imported` provenance, coverage, and passages. Earlier workspace records remain valid without these optional fields. The 17 top-level workspace fields and schema version remain unchanged.
+Content retains originals once on optional `source.import` records inside its existing workspace. Pending sources have `revisionId:null` and cannot enter project context or assistance. Usable immutable revisions include optional `imported` provenance, coverage, and passages. Earlier workspace records remain valid without these optional fields. E01 adds no top-level workspace fields and keeps schema version one. The existing optional calendar remains intact.
 
 `beginImport` fixes the caller-generated attempt identity, destination, filename, format, byte count, and title. `uploadImportChunk` accepts canonical base64 for at most 49,152 decoded bytes at an exact offset. Replaying identical retained bytes is idempotent. `processImport`, `retryImport`, and `cancelImport` operate on that identity. Status and attempt history are read through the ordinary workspace snapshot. Main owns SHA-256, retained-original state, processing, queue admission, and terminal transitions.
 
@@ -78,3 +78,13 @@ Content retains originals once on optional `source.import` records inside its ex
 Piece reviews may include `supportingPassages` with source revision and passage IDs plus separate fidelity and suitability checks. Approval and delivery require current reviewed support for each linked imported source. Source changes invalidate that support through revision identity. The Renderer retains unrelated unsaved passage and review drafts while reconciling changed references. Publication bodies and historical source revisions remain immutable.
 
 The exact parser dependency imports are admitted only in `features/content/import-processing.ts`. Dependency namespaces, filesystem adapters, dynamic imports, and re-exports fail `ARCH-EXTERNAL-001`. Only ephemeral `media-src blob:` is added to CSP. The asset protocol, network restrictions, sandbox, process roots, and generated transport stay intact. See [limits and recovery](e01-uploads.md).
+
+## Editorial calendar extension
+
+Content adds named `savePlan`, `removePlan`, `saveCalendarPreferences`, `askCalendar`, `applyCalendarProposal`, and `dismissCalendarProposal` commands. All mutations retain `expectedRevision`. Planning writes also capture the latest piece planning-version UUID, including terminal versions. A null version means the piece has never been planned. Save and remove return the new version UUID in the ordinary mutation result.
+
+The optional workspace `calendar` contains display timezone, plans with append-only versions, and scoped conversations. Plan details distinguish date-only values from timed values with local components, IANA timezone, and explicit instant. Preparation remains a separate nullable date. Main validates local-time correspondence. The flattened details remain within the existing wire depth limit.
+
+`recordPublication` accepts an optional explicit `plan` association containing `planId` and `expectedPlanVersionId`. Main validates the current active plan and selected piece, then appends the publication snapshot and fulfilled version atomically. Other records and export never fulfill a plan.
+
+Calendar proposals capture every targeted piece and previous planning version. Apply checks all versions and saves every accepted date in one owner commit. Edited values cannot change the target set. Conversations and plans retain the existing workspace account boundary. Calendar conversation uses deterministic saved-data queries and reviewable date proposals. The existing writing assistant is unchanged. See [calendar behavior and acceptance](editorial-calendar.md).

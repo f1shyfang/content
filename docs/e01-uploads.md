@@ -44,7 +44,7 @@ Device restarts mark unfinished processing interrupted. Cloud observers do not i
 
 ## Ownership and architecture
 
-The existing Content workspace owner stores each original once on its stable source record. Immutable source revisions contain passage metadata and no original bytes. Pending sources have no current revision and cannot enter project context or chat. The existing 17 top-level workspace fields and deployed cloud schema remain unchanged. Original bytes travel with workspace reads and writes, which is a deliberate bandwidth and capacity tradeoff.
+The existing Content workspace owner stores each original once on its stable source record. Immutable source revisions contain passage metadata and no original bytes. Pending sources have no current revision and cannot enter project context or chat. E01 adds no top-level workspace fields. The existing optional calendar remains intact, and its already deployed cloud schema accepts these workspaces. Original bytes travel with workspace reads and writes, which is a deliberate bandwidth and capacity tradeoff.
 
 Two independent designs were compared. Private object storage offered better capacity and fewer aggregate transfers. The coordinator selected bounded inline originals to reuse the deployed account ownership and compare-and-set path without adding a second storage service. This choice is appropriate only for the displayed small-file limits. The earlier temporary candidate documents were lost during execution-host replacement. The decision and surviving evidence are recorded in [the decision trail](e01-decisions.tsv).
 

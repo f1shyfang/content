@@ -1,0 +1,14 @@
+✔ zero-feature outputs, complete consistency and stale/missing/extra rejection (137.416229ms)
+✔ two additive scaffolds, sorted deterministic output, null API, syntax and side effects (854.083856ms)
+✔ IDs, case collision, symlink, orphan and interrupted discovery fail closed (392.56406ms)
+✔ missing exports, missing and extra handlers, duplicate channel names and literal contract enforcement (423.613972ms)
+✔ strict ownership namespaces, duplicate resources, owner file validation and concrete generated handles (816.710028ms)
+✔ scaffold exclusive lock and rollback removes only newly created files (380.919821ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3010.545171

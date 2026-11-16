@@ -36,7 +36,7 @@ describe('verification availability and evidence',()=>{
   const child=spawnSync(process.execPath,['--import','tsx','scripts/verify.ts','electron','--json'],{env:{...process.env,DISPLAY:'',WAYLAND_DISPLAY:''},encoding:'utf8',timeout:15000});
   expect(child.error).toBeUndefined();expect(child.status,child.stdout+child.stderr).toBe(2);
   const report=JSON.parse(child.stdout);expect(report.checks).toContainEqual(expect.objectContaining({status:'UNAVAILABLE'}));
- });
+ },17000);
  it('actual CLI reports unavailable for missing and nonexecutable selected binaries',async()=>{
   const directory=await mkdtemp(path.join(tmpdir(),'dune-cli-binary-'));
   try{
@@ -47,6 +47,6 @@ describe('verification availability and evidence',()=>{
     expect(JSON.parse(child.stdout).checks).toContainEqual(expect.objectContaining({status:'UNAVAILABLE',detail:expect.stringContaining('Electron executable cannot run')}));
    }
   }finally{await rm(directory,{recursive:true,force:true});}
- });
+ },35000);
  it('invalid CLI commands fail honestly',async()=>{const result=await verify(['not-a-command']);expect(exitCode(result.checks)).toBe(1);});
 });

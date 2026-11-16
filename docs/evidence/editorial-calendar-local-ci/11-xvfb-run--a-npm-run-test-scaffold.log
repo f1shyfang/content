@@ -1,0 +1,4 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:scaffold
+npm notice run node --import tsx tests/generator/scaffold-electron.check.ts
+PASS scaffold Electron evidence: /home/micha/.codex/worktrees/1d2d/content/artifacts/generator-electron-d654fedc-ef8f-4219-93e7-a0df9fd4f0f9

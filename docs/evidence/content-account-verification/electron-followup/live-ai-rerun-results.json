@@ -1,0 +1,211 @@
+{
+  "model": "gpt-6.1-sol",
+  "samples": [
+    {
+      "purpose": "angles",
+      "prompt": "Suggest three distinct editorial angles from the selected synthetic planning notes. Give a benefit, actual supporting material and missing evidence for each. Do not invent measured results.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "angles",
+        "angles": [
+          {
+            "angle": "Start with the team's request, not a claim of success",
+            "benefit": "Gives team leaders a request-led way to frame a practice to try: ask whether writing down the next action could address a request for clearer next actions.",
+            "support": "The synthetic notes state: “The team asked for clearer next actions at the end of planning meetings.” The notes also report: “We tried writing down the next action.”",
+            "gaps": "The notes do not report whether the team found the written next action clearer. They explicitly state there are no measured results, revenue data, percentages or customer quotations."
+          },
+          {
+            "angle": "Make writing down the next action the experiment—not the promised solution",
+            "benefit": "Offers a concrete practice to test at the end of a planning meeting, with improved clarity framed as a possibility rather than an established outcome.",
+            "support": "The reported experiment is limited and specific: “We tried writing down the next action.” The request for clearer next actions supplies the context, not proof that the experiment worked.",
+            "gaps": "The notes do not describe how the next action was written, how often the practice was tried, or what happened afterward. There are no measured results to support an effectiveness claim."
+          },
+          {
+            "angle": "Use the evidence gap to frame the next question",
+            "benefit": "Could help team leaders pair a small trial with a follow-up question: did writing down the next action make it clearer? This would be a proposed next step, not a reported finding.",
+            "support": "The synthetic notes report both a trial—“We tried writing down the next action”—and an explicit limitation: “We have no measured results, no revenue data, no percentages and no customer quotations.”",
+            "gaps": "The notes do not say whether measurement was attempted or specify a way to assess clarity. Any evaluation method would need to be presented as a recommendation, not as something already used."
+          }
+        ]
+      },
+      "explanation": "These angles emphasize three different elements of the synthetic notes: the team's request, the specific practice tried, and the limits of the reported evidence. Each keeps clearer next actions as an outcome to test, not a demonstrated benefit, and none treats the absence of measured results as proof that no measurement was attempted."
+    },
+    {
+      "purpose": "draft",
+      "prompt": "Create a new LinkedIn post from the selected notes and saved brief. Keep it under 180 words, grounded and plain. Present a practice to try, not a proven outcome.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "A next action to try",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "One practice to try at the end of a planning meeting: write down the next action.\n\nThe synthetic planning notes begin with a request: “The team asked for clearer next actions at the end of planning meetings.” The notes also report: “We tried writing down the next action.”\n\nThat’s a practice to test, not a proven solution. The notes report no measured results, no revenue data, no percentages and no customer quotations.\n\nAt your next planning meeting, try writing down one next action. Then ask: does writing it down make the next action clearer?\n\nTreat clarity as a question to explore—not a result to assume."
+          ]
+        }
+      },
+      "explanation": "The post uses the synthetic notes’ stated request and reported trial without claiming that the trial improved clarity. It preserves the specific evidence limitations and presents the follow-up question as a suggested next step, not something already done."
+    },
+    {
+      "purpose": "revise",
+      "prompt": "Make only the selected opening more direct, one short sentence. Preserve the rest exactly.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 18,
+        "before": "Long introduction.",
+        "after": "Try writing down one next action at the end of planning."
+      },
+      "explanation": "The notes report a request for clearer next actions at the end of planning meetings and an experiment with writing down the next action. This opening recommends a practice to try without claiming measured benefits; the second sentence remains unchanged."
+    },
+    {
+      "purpose": "revise",
+      "prompt": "Propose a different short opening for this selected passage only.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "replaceText",
+        "segment": 0,
+        "start": 0,
+        "end": 56,
+        "before": "Try writing down one next action at the end of planning.",
+        "after": "Try closing your next planning meeting with one written next action."
+      },
+      "explanation": "The notes report a request for clearer next actions and an experiment with writing down the next action. This opening suggests a practice to try without promising results. The second sentence remains unchanged."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Propose a rewrite of this entire existing piece, keeping its purpose. Replace this piece rather than creating a new piece. Do not use a selected-text replacement.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "piece",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "Try ending your next planning meeting by writing down one next action.\n\nThe synthetic planning notes describe a team asking for clearer next actions at the end of planning meetings. The notes then report: “We tried writing down the next action.”\n\nThe source reports no measured results, revenue data, percentages or customer quotations. Whether writing down the next action makes planning clearer remains a hypothesis to test—not a demonstrated benefit.\n\nTry it at your next planning meeting, then check whether the next action is clearer."
+          ]
+        }
+      },
+      "explanation": "This rewrite keeps the focus on a small practice to try. It attributes the experiment to the synthetic notes, preserves the specific limits on reported evidence, and presents clearer planning as a possibility to test rather than an observed result."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Do the selected notes establish a 40 percent improvement? Explain missing evidence without changing content.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "discussion",
+        "text": "No. The selected notes do not establish a 40 percent improvement. They report that the team asked for clearer next actions at the end of planning meetings and that “We tried writing down the next action.” That establishes a reported experiment, not an improvement.\n\nThe notes explicitly state: “We have no measured results, no revenue data, no percentages and no customer quotations.” They also do not specify an improvement metric, a baseline or a comparison result from which 40 percent could be calculated.\n\nThis does not establish that no measurement was attempted or that no benefit occurred; it means the selected notes do not substantiate the claimed improvement. No content change is proposed."
+      },
+      "explanation": "This assessment relies only on the selected notes, which are labeled “Synthetic sample.” It preserves the distinction between a reported experiment and an evidenced outcome, without treating the specified missing data as an absence of all evidence."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Propose changing only the saved brief tone to concise and practical. Preserve every other field, including the exact source excerpt.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "brief",
+        "value": {
+          "audience": "Team leaders",
+          "purpose": "Share a practice to try",
+          "takeaway": "End planning with a clear next action",
+          "angle": "Clarity before speed",
+          "tone": "Concise and practical",
+          "supportingMaterial": "Synthetic planning notes",
+          "desiredAction": "Try writing one next action",
+          "excerpt": "The team asked for clearer next actions at the end of planning meetings.",
+          "interpretation": "A written next action may make planning clearer; this is a hypothesis.",
+          "payoff": "A small experiment, not a promised result"
+        }
+      },
+      "explanation": "Proposes changing only the tone to “Concise and practical.” Every other field, including the exact source excerpt, remains unchanged."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "Create a new X thread named Clear next actions with exactly two short ordered segments, each below 240 characters, based on the selected notes and saved tone. No measured outcome claims.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "Clear next actions",
+        "body": {
+          "channel": "x",
+          "segments": [
+            "1/2 In the synthetic planning notes, the team asked for clearer next actions at the end of planning meetings. The notes report: “We tried writing down the next action.”",
+            "2/2 Try ending your next planning meeting by writing down one next action. Does it make the next step clearer? Treat it as a small experiment, not a promised result."
+          ]
+        }
+      },
+      "explanation": "The first segment preserves the team’s request and quotes the reported experiment without assuming who “we” refers to. The second offers a warm, practical suggestion, framing clearer next steps as a possibility to test. Both segments are below 240 characters; neither claims a measured outcome."
+    },
+    {
+      "purpose": "chat",
+      "prompt": "What evidence is available in the context for this request? Discuss only, do not change content or rely on earlier messages.",
+      "sources": [],
+      "change": {
+        "kind": "discussion",
+        "text": "No source material is supplied in the current context, so there is no evidence available here to support factual claims for a piece. This does not establish that evidence is unavailable elsewhere. To assess support, please provide the relevant excerpts, documents, or data."
+      },
+      "explanation": "This assessment is limited to the material supplied with this request and does not rely on earlier messages. No content change is proposed."
+    },
+    {
+      "purpose": "draft",
+      "prompt": "Create a thoughtful LinkedIn post from the selected notes. Do not invent measured outcomes.",
+      "sources": [
+        "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. We tried writing down the next action. We have no measured results, no revenue data, no percentages and no customer quotations."
+      ],
+      "change": {
+        "kind": "createPiece",
+        "name": "One clear next action",
+        "body": {
+          "channel": "linkedin",
+          "segments": [
+            "What happens next?\n\nThat’s the question behind a small experiment described in these synthetic planning notes.\n\nThe team asked for clearer next actions at the end of planning meetings. The notes record: “We tried writing down the next action.”\n\nThe notes report no measured results, no revenue data, no percentages and no customer quotations. Clearer planning remains a possibility to test—not an outcome to claim.\n\nIf you want to try the practice, end your next planning meeting by writing down one next action. Then ask: is it clear what happens next?\n\nKeep the experiment small. Keep the claim small, too."
+          ]
+        }
+      },
+      "explanation": "The post identifies the notes as synthetic, preserves the team’s request, and quotes the reported experiment without assuming who “we” refers to. It retains the specific limits on reported evidence without implying that no measurement was attempted. Clearer planning is framed as a possibility to test, and the closing action is a forward-looking suggestion."
+    }
+  ],
+  "results": [
+    {
+      "name": "Content live angles and draft",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-angles-and-draft-01c0a400-447c-4e7a-9d77-bf61d8302df2/report.json"
+    },
+    {
+      "name": "Content live targeted revision and stale work",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-targeted-revision-and-stale-work-f53f086e-7e45-4898-b9c0-a0e4a358d5a2/report.json"
+    },
+    {
+      "name": "Content live conversation brief and X",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-conversation-brief-and-X-6afe4d7c-768f-43d5-a2c9-f9336d37b177/report.json"
+    },
+    {
+      "name": "Content live stop retry and dismiss",
+      "status": "PASS",
+      "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+      "path": "/home/micha/.codex/worktrees/1685/content/artifacts/Content-live-stop-retry-and-dismiss-2d2391ed-5c1d-4e68-aeb1-6e3517d73769/report.json"
+    }
+  ]
+}

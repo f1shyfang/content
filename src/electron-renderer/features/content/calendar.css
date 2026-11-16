@@ -1,0 +1,12 @@
+.calendar-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(260px, 340px); gap:24px; align-items:start; }
+.calendar-controls, .calendar-filters, .calendar-editor, .calendar-chat { padding:18px; border:1px solid #dedbd3; border-radius:10px; background:#fff; margin-bottom:16px; }
+.calendar-controls label, .calendar-filters label, .calendar-editor label, .calendar-chat label { display:block; margin:8px 0; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+.calendar-day { min-width:0; min-height:100px; border:1px solid #dedbd3; border-radius:6px; padding:8px; background:#fff; }
+.calendar-day.selected { border-color:#315c50; box-shadow:0 0 0 1px #315c50; }
+.calendar-day > button { max-width:100%; overflow-wrap:anywhere; text-align:left; }
+.calendar-entry { display:block; width:100%; margin-top:6px; font-size:12px; }
+.calendar-agenda-row, .calendar-conversation { padding:12px 0; border-bottom:1px solid #dedbd3; }
+.calendar-conversation p { white-space:pre-wrap; }
+.calendar-chat fieldset { border:0; padding:0; max-height:160px; overflow:auto; }
+@media(max-width:900px) { .calendar-layout { grid-template-columns:1fr; } .calendar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -49,3 +49,13 @@ Goal. Import recordings and documents into the existing source workflow, retaini
 The critical path is original retention and processing under existing private cloud accounts. Exploration and design candidates may run in parallel. Shared contracts, policy, dependencies, generated aggregates, and integration remain coordinator-owned. Writers receive separate files or worktrees. No deployment, destructive cleanup, or messages to other people are part of this run. Verification creates isolated synthetic cloud accounts only when automatic confirmation prevents email delivery.
 
 Done requires usable imports for every promised format and limit, inspectable originals, no duplicate completed source after retry, protected corrections, passage review before approval, unchanged historical publications, and executable account-isolation evidence. A missing live service or runtime remains UNAVAILABLE.
+
+## PR preparation
+
+- [x] Declare drive mode and resolve the forge. GitHub is the forge; Origin is unavailable.
+- [x] Preserve E01 on its own branch and integrate current main.
+- [x] Resolve conflicts and regenerate shared transport aggregates.
+- [x] Review imported-source and calendar semantics and add a regression.
+- [ ] Open a ready pull request.
+- [ ] Verify the merged application and inspect hosted checks and review threads.
+- [ ] Report the forge verdict and any external blocker without merging.

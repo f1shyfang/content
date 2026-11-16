@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "project": "tnlaeeyenowarngrzops",
+  "migration": "20261116084431",
+  "operatorApproved": true,
+  "evidenceKind": "Summary of observed tool results from the implementation turn",
+  "checks": [
+    "Migration application reported success",
+    "Function readback includes optional calendar shape and retains owner/revision checks",
+    "RLS enabled; owner-only SELECT; only authenticated has application EXECUTE grant",
+    "Rollback-only hosted test accepted old and calendar workspaces",
+    "Rollback-only hosted test rejected stale revision and unknown fields",
+    "Second synthetic account could not read the workspace",
+    "Anonymous execution and direct authenticated updates denied",
+    "Cleanup readback found zero test users and zero test workspaces"
+  ],
+  "limits": [
+    "No end-to-end calendar account sign-in was repeated against hosted Auth",
+    "Pre-existing disabled leaked-password protection warning was unchanged"
+  ],
+  "verificationSQL": "tests/cloud/content-calendar-live.sql",
+  "retainedRawEvidence": [
+    "cloud-readback.json",
+    "cloud-live.json",
+    "cloud-cleanup.json"
+  ]
+}
