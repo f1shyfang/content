@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { audit } from './arch-boundaries';
-import { checkRuntimeModule } from './architecture/executable-sources';
+import { checkRuntimeModule,checkRuntimeImport } from './architecture/executable-sources';
 import { auditPackagedSources } from './package-source-audit';
 const result=await audit();
 const add=(id:string,file:string,target:string,owner='architecture policy',replacement='Use classified runtime modules')=>result.diagnostics.push({id,file,target,owner,replacement});
@@ -36,7 +36,7 @@ if(process.argv.includes('--bundles')||graphFiles.some(file=>fs.existsSync(file)
     if(identities.has(module.id))throw new Error('duplicate module graph identity');identities.add(module.id);
     checkRuntimeModule(process.cwd(),module.id,target,module.external,add);
    }
-   for(const module of graph.modules)for(const imported of module.imports)if(!identities.has(imported))add('ARCH-BUNDLE-001',file,imported,'complete resolved module graph','Include every static/dynamic dependency and its classified role');
+   for(const module of graph.modules)for(const imported of module.imports){checkRuntimeImport(module.id,imported,add);if(!identities.has(imported))add('ARCH-BUNDLE-001',file,imported,'complete resolved module graph','Include every static/dynamic dependency and its classified role');}
    for(const output of graph.outputs){
     if(typeof output.file!=='string'||path.isAbsolute(output.file)||output.file.split(/[\\/]/).some((part:string)=>!part||part==='.'||part==='..')||!['asset','chunk'].includes(output.type))throw new Error('invalid output graph record');
     const relative=target==='renderer'?`.vite/renderer/desktop/${output.file}`:`.vite/build/${output.file}`;
@@ -63,7 +63,7 @@ if(fs.existsSync(preload)){
  for(const match of payload.matchAll(/require\(\s*["']([^"']+)["']\s*\)/g))if(match[1]!=='electron')add('ARCH-BUNDLE-001',preload,match[1]!,'sandboxed bundled Preload','Bundle all dependencies except Electron');
 }
 for(const file of ['vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts']){
- const text=fs.readFileSync(file,'utf8');if(/\balias\s*:|skipLibCheck|no-sandbox|disable-web-security/.test(text))add('ARCH-CONFIG-001',file,'unreviewed build override','protected build configuration','Preserve independent entrypoint mapping');
+ const text=fs.readFileSync(file,'utf8');if(/skipLibCheck|no-sandbox|disable-web-security/.test(text))add('ARCH-CONFIG-001',file,'unreviewed build override','protected build configuration','Preserve independent entrypoint mapping');
 }
 const adapters=['src/electron-main/startup/window.ts','src/electron-main/startup/bootstrap.ts'];
 for(const file of adapters){if(!fs.existsSync(file))continue;const text=fs.readFileSync(file,'utf8');

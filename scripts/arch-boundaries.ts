@@ -28,7 +28,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
  const tests=walk(path.join(cwd,'tests')).filter(sourceFile).filter(file=>testRoot(relative(file)));
  const policy=JSON.parse(fs.readFileSync(path.join(cwd,'architecture/policy.json'),'utf8'));
  if(policy.schemaVersion!==1||JSON.stringify(policy.roots)!==JSON.stringify(roots)||policy.cruise?.tsPreCompilationDeps!==true||policy.cruise?.detectJSDocImports!==true||policy.cruise?.detectImportsInAmbientModules!==true)add('ARCH-CONFIG-001','architecture/policy.json','pre-compilation and classification settings');
- const expectedExternal={'shared':['zod'],'electron-renderer':['react','react-dom','zod'],'electron-preload':['electron','zod'],'electron-main':['electron','zod']};
+ const expectedExternal={'shared':['zod'],'electron-renderer':['react','react-dom','zod'],'electron-preload':['electron','zod'],'electron-main':['electron','zod','@hyzyla/pdfium','mediabunny','fflate','@xmldom/xmldom','tinyld']};
  if(JSON.stringify(policy.publicMain)!==JSON.stringify(['ipc/public.ts','persistence/public.ts','startup/delivery.ts','security/credentials.ts'])||JSON.stringify(policy.publicRenderer)!==JSON.stringify(['client/desktop.ts','client/types.ts']))add('ARCH-CONFIG-001','architecture/policy.json','public surface policy drift');
  if(JSON.stringify(policy.external)!==JSON.stringify(expectedExternal))add('ARCH-CONFIG-001','architecture/policy.json','external allowlist drift');
  const declaredOwners=readOwnership(cwd,add);const ownerCalls=new Map<string,number>();
@@ -86,6 +86,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
   if(targetRoot&&targetRoot!==root&&targetRoot!=='shared')add(root==='shared'?'ARCH-SHARED-001':'ARCH-PROC-001',local,actual);
   if(actual.includes('node_modules/')){
    const pkg=specifier.startsWith('@')?specifier.split('/').slice(0,2).join('/'):specifier.split('/')[0]!;
+   if(['@hyzyla/pdfium','mediabunny','fflate','@xmldom/xmldom','tinyld'].includes(pkg)&&local.startsWith('src/')&&local!=='src/electron-main/features/content/import-processing.ts')add('ARCH-EXTERNAL-001',local,specifier,'Content import parser','Use the named import commands');
    if(!policy.external[root].includes(pkg)&&!(local.startsWith('tests/')&&pkg==='vitest'))add(root==='shared'?'ARCH-SHARED-001':'ARCH-EXTERNAL-001',local,specifier);
    if(local.startsWith('src/')&&pkg==='electron'&&((root==='electron-preload'&&!['src/electron-preload/bridge.ts','src/electron-preload/transport.ts'].includes(local))||(root==='electron-main'&&!/^src\/electron-main\/(startup|ipc|security)\//.test(local))))add('ARCH-API-001',local,specifier,'exact Electron adapters');
    return;
@@ -150,7 +151,7 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
   }catch(error){add('ARCH-CONFIG-001',`tsconfig.${names[root]}.json`,`dependency-cruiser failed: ${error instanceof Error?error.message:'unknown'}`);}
  }}
  const visiting=new Set<string>(),done=new Set<string>();function cycle(file:string):void{if(visiting.has(file)){add('ARCH-CYCLE-001',file,'dependency cycle');return;}if(done.has(file))return;visiting.add(file);for(const target of graph.get(file)??[])cycle(target);visiting.delete(file);done.add(file);}for(const file of graph.keys())cycle(file);
- for(const name of ['vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts']){const filename=path.join(cwd,name);if(fs.existsSync(filename)&&/\balias\s*:|no-sandbox|disable-web-security/.test(fs.readFileSync(filename,'utf8')))add('ARCH-CONFIG-001',name,'unreviewed bundler alias/security override');}
+ for(const name of ['vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts']){const filename=path.join(cwd,name);if(fs.existsSync(filename)&&/no-sandbox|disable-web-security/.test(fs.readFileSync(filename,'utf8')))add('ARCH-CONFIG-001',name,'unreviewed bundler security override');}
  exceptions(cwd,diagnostics,add);
  return {status:diagnostics.length?'FAIL':'PASS',diagnostics,files:sources.length+tests.length,edges:edgeCount,programs:memberships};
 }
@@ -207,6 +208,19 @@ function auditSharedInitialization(source:ts.SourceFile,checker:ts.TypeChecker,f
  }
 }
 function api(node:ts.Node,source:ts.SourceFile,checker:ts.TypeChecker,root:Root,file:string,add:Add,declaredOwners:Set<string>,ownerCalls:Map<string,number>):void {
+ if(file==='src/electron-main/features/content/import-processing.ts'){
+  const packages=['@hyzyla/pdfium','mediabunny','fflate','@xmldom/xmldom','tinyld'];
+  const imports:Record<string,readonly string[]>={'@hyzyla/pdfium/inline':['PDFiumLibrary'],mediabunny:['MP3','MP4','QTFF','WAVE','BufferSource','BufferTarget','EncodedAudioPacketSource','EncodedPacketSink','Input','Mp4OutputFormat','Output'],'fflate/browser':['Inflate'],'@xmldom/xmldom':['DOMParser'],tinyld:['detectAll']};
+  const packageName=(name:string)=>name.startsWith('@')?name.split('/').slice(0,2).join('/'):name.split('/')[0]!;
+  if(ts.isExportDeclaration(node)&&node.moduleSpecifier&&ts.isStringLiteralLike(node.moduleSpecifier)&&packages.includes(packageName(node.moduleSpecifier.text)))add('ARCH-EXTERNAL-001',file,node.moduleSpecifier.text,'bounded Content import parser','Export only bounded domain operations, never dependency capabilities');
+  if(ts.isImportDeclaration(node)&&ts.isStringLiteralLike(node.moduleSpecifier)&&packages.includes(packageName(node.moduleSpecifier.text))){
+   const names=node.importClause?.namedBindings;const allowed=imports[node.moduleSpecifier.text];
+   if(!allowed||node.importClause?.name||!names||!ts.isNamedImports(names)||names.elements.some(item=>!allowed.includes(item.propertyName?.text??item.name.text)))add('ARCH-EXTERNAL-001',file,node.moduleSpecifier.text,'bounded Content import parser','Import only the admitted byte parsers and in-memory media adapters');
+  }
+  if(ts.isCallExpression(node)&&(node.expression.kind===ts.SyntaxKind.ImportKeyword||ts.isIdentifier(node.expression)&&node.expression.text==='require')){
+   const specifier=node.arguments[0];if(specifier&&ts.isStringLiteralLike(specifier)&&packages.includes(packageName(specifier.text)))add('ARCH-EXTERNAL-001',file,specifier.text,'bounded Content import parser','Use the exact static named parser imports');
+  }
+ }
  if(root==='shared'&&(ts.isInterfaceDeclaration(node)||ts.isTypeAliasDeclaration(node))&&['Window','Document','HTMLElement','URL','Buffer','Process','MessagePort'].includes(node.name.text))add('ARCH-SHARED-001',file,node.name.text,'runtime-neutral contracts','Do not declare platform ambient types');
  const name=ts.isIdentifier(node)?node.text:ts.isStringLiteralLike(node)?node.text:undefined;
  const parent=node.parent;

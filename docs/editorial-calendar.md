@@ -55,4 +55,4 @@ The two CLI availability tests now allow their parent deadline to cover their ex
 | E04-11 | Plan history, later intentions, retained publication snapshots, archive, restore, and restart. |
 | E04-12 | Scoped saved-data answers, edited proposals, atomic application, dismissal, and stale-plan rejection. |
 
-The pilot remains deferred. E03 and E01 combined journeys are unavailable because those expansions are absent from this checkout. E04 works independently. Windows and macOS runtime acceptance remain unavailable. Automatic posting, reminders, analytics, and recurring campaigns remain outside scope.
+The pilot remains deferred. The original E04 run excluded E03 and E01. Later combined E01/calendar verification is recorded in [the E01 PR evidence](e01-pr.md). E04 works independently. Windows and macOS runtime acceptance remain unavailable. Automatic posting, reminders, analytics, and recurring campaigns remain outside scope.

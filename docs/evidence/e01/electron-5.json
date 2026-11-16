@@ -1,0 +1,9 @@
+{
+  "name": "feature content",
+  "status": "PASS",
+  "entry": "tests/electron/features/content.electron.spec.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"name\":\"Content manual release\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/a92d/content/artifacts/Content-manual-release-9dcefadc-ca0c-4ec0-816a-528e85467e7f/report.json\"}\n{\"name\":\"Content visible manual workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/a92d/content/artifacts/Content-visible-manual-workflow-d8acc358-f1be-48cf-b058-4cb79477a094/report.json\"}\n{\"name\":\"Content signed-out account screen\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/a92d/content/artifacts/Content-signed-out-account-screen-7fa9cb75-38e6-4482-b803-b9c714629969/report.json\"}\n{\"name\":\"Content delayed native export\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/a92d/content/artifacts/Content-delayed-native-export-d7b6d369-d86b-4220-984c-700f7f12b76f/report.json\"}\n{\"name\":\"E01 document workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/a92d/content/artifacts/E01-document-workflow-e607a045-f32d-48c3-b2c6-42732dc804cf/report.json\"}\n",
+  "stderr": ""
+}

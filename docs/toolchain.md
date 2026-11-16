@@ -34,3 +34,15 @@ Final static verification also covers tooling TypeScript and watch-mode pre-emit
 
 
 Audit remediation repeated a fresh locked install with the same dependency tuple. Electron 45.3.2's pinned package exposes `install-electron` and can download lazily when required; `npm ci` alone installs its JavaScript package. The deterministic setup is now `npm ci` followed by `npm run setup:electron`. CI includes this explicit step; diagnostics resolve installed files without invoking the package entrypoint/downloader. Fresh missing-native diagnosis exits2 without downloading; explicit install then real sandboxed named IPC and clean exit pass. Evidence: `docs/evidence/remediation/fresh-bootstrap.json` and `fresh-native.json`. Host/runtime versions are unchanged. Existing dependency advisory disclosures remain; fresh npm audit output is retained, not described as clean.
+
+## E01 parser dependencies
+
+E01 pins `@hyzyla/pdfium` 3.0.0, `mediabunny` 1.66.0, `fflate` 0.8.3, `@xmldom/xmldom` 0.8.15, and `tinyld` 1.3.4. Only the exact Main import parser may import their admitted named byte-processing APIs. Filesystem adapters, package namespaces, re-exports, dynamic loaders, and their use in other production files fail the architecture gate. Existing process and shared allowlists remain unchanged outside Main.
+
+The lockfile overrides mediabunny's WebCodecs declarations with `@types/dom-webcodecs` 0.1.19. The package's older declaration version conflicts with TypeScript 6's DOM declarations. The override preserves `skipLibCheck:false`; no compiler suppression or declaration shim is added.
+
+File extraction, AAC remuxing, and playback use bundled JavaScript. The product invokes no host media executable. Representative media tests use the host `ffmpeg` executable. Linux CI installs it before running those tests. Exact dependency installation and repeated compatibility evidence are recorded in [E01 acceptance](e01-acceptance.md). Existing foundation dependency advisory disclosures still apply.
+
+E01 uses the published PDFium inline browser entry with embedded WebAssembly and `fflate/browser`. Main resolves Mediabunny to its published browser bundle through one exact protected alias. The configuration audit admits no other alias, target, resolver, or replacement. The complete pre-tree-shaking module graph and archived graph reject dependency imports of Node builtins. Dependency AST checks also reject indirect host loaders, nonliteral imports, `eval`, and `Function`. PDFium’s virtual filesystem remains inside its WebAssembly memory and has no host filesystem adapter.
+
+Forge uses its supported `concurrent:false` setting to run Main and Preload sequentially within the build queue. Renderer has a separate queue that can overlap. Each target still runs the independent pre-emit process gate and complete module audit. The setting reduces simultaneous verification processes on the shared host; it does not cache or skip a gate.

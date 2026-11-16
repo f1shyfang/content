@@ -1,0 +1,13 @@
+{
+  "asarSha256": "c19da4e22ef246d56a1db3a46f440c115ab214ead99da21e783b012e3ec09473",
+  "files": {
+    ".vite/build/bootstrap.cjs": {
+      "liveVerified": "09baffc5ea095c68b89f6d81a92490f79bbdd438edf4666721e2ec69ef9fd1a7",
+      "current": "09baffc5ea095c68b89f6d81a92490f79bbdd438edf4666721e2ec69ef9fd1a7"
+    },
+    ".vite/build/preload.cjs": {
+      "liveVerified": "c155c03944a513d35d70986693a56ca0ab46dce0fc893db6f8d4b5499e4d9b4e",
+      "current": "c155c03944a513d35d70986693a56ca0ab46dce0fc893db6f8d4b5499e4d9b4e"
+    }
+  }
+}

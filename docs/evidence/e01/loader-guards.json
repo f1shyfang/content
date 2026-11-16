@@ -1,0 +1,68 @@
+[
+  {
+    "name": "direct",
+    "source": "process.getBuiltinModule('fs');",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader getBuiltinModule"
+      }
+    ]
+  },
+  {
+    "name": "computed",
+    "source": "process['getBuiltinModule']('fs');",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader getBuiltinModule"
+      }
+    ]
+  },
+  {
+    "name": "alias",
+    "source": "const load = process.getBuiltinModule; load('fs');",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader getBuiltinModule"
+      }
+    ]
+  },
+  {
+    "name": "require alias",
+    "source": "const load = require; load('fs');",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader require"
+      }
+    ]
+  },
+  {
+    "name": "computed require",
+    "source": "module['require']('fs');",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader require"
+      }
+    ]
+  },
+  {
+    "name": "computed Function",
+    "source": "new globalThis['Function']('return process')();",
+    "diagnostics": [
+      {
+        "id": "ARCH-EXTERNAL-001",
+        "file": "/home/micha/.codex/worktrees/a92d/content/artifacts/e01/review/loader-fixture-w2325Y/node_modules/tinyld/probe.js",
+        "target": "dependency host loader Function"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Live transcription assertion judgment
+
+The retained run `E01-live-recordings-and-documents-cc6c1a98-27f1-4a73-b80e-662851e20171` is FAIL and must remain so. Its error at `content-import.check.ts:174` shows “clear next actions” where the synthetic speech fixture requests “clearer next actions.” The transcript otherwise retains the team request, the attempted written-next-action practice, and “we have no measured results.” No renderer errors were reported. Later assertions were not reached; this failed report does not prove the complete live workflow.
+
+This is a small observed transcription discrepancy, not verbatim fidelity. “Clearer” has comparative nuance that “clear” loses. The single observation does not establish a merged application-code defect or identify a code repair. The inspected provider adapter retains automatic origin, marks initial passages uncertain, and gives a wording/speaker verification warning; those review affordances are appropriate to this limitation. An unchanged rerun can measure variability but cannot erase the first result.
+
+For a usable-transcript live smoke test, narrowly accepting `\bclear(?:er)?\s+next\s+actions\b` is defensible. This accepts precisely the observed minor variant rather than permitting arbitrary paraphrase. Preserve the exact negative qualification check for “no measured results,” and also check the attempted action and meeting timing so a topic-only fragment cannot pass. Preserve timestamp/playback checks, automatic provenance, uncertainty flags, original-verification warning and the separate review/approval workflow. Coverage need not become partial solely because of this word substitution: full-clip coverage and exact word accuracy are different properties.
+
+Do not describe that adjusted smoke test as proving verbatim transcription or universal ASR accuracy. Keep deterministic adapter tests strict about retaining supplied segment text and uncertainty. Do not normalize production transcripts from “clear” to “clearer,” alter the fixture to match a provider response, or drop the measured-results qualification to obtain a green run. Source corrections remain the creator's deliberate action.
+
+Read-only judgment based on the retained report, fixture, E01-05/E01-09 and current adapter source. No product or test edits and no new runtime calls were made by this reviewer.

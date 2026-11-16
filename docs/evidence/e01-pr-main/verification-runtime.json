@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "name": "startup-throw",
+      "status": "PASS",
+      "observed": "FAIL",
+      "exitCode": 1
+    },
+    {
+      "name": "missing-report",
+      "status": "PASS",
+      "observed": "FAIL",
+      "exitCode": 1
+    },
+    {
+      "name": "abnormal-exit",
+      "status": "PASS",
+      "observed": "FAIL",
+      "exitCode": 1
+    },
+    {
+      "name": "deadline",
+      "status": "PASS",
+      "observed": "FAIL",
+      "exitCode": 1
+    },
+    {
+      "name": "missing display",
+      "status": "PASS",
+      "observed": "UNAVAILABLE",
+      "exitCode": 2
+    },
+    {
+      "name": "new failing feature automatically executes and blocks normal E2E",
+      "status": "PASS",
+      "exitCode": 1
+    },
+    {
+      "name": "omitted required scenario blocks discovery",
+      "status": "PASS",
+      "exitCode": 1
+    }
+  ]
+}

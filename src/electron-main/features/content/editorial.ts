@@ -8,7 +8,7 @@ export function currentContext(w: Workspace, projectId: string): Context {
     briefRevisionId: project.briefRevisionId,
     sourceRevisionIds: project.sourceIds.map((id) => {
       const source = w.sources.find((s) => s.id === id);
-      if (!source) throw new Error("NOT_FOUND");
+      if (!source || !source.revisionId) throw new Error("NOT_FOUND");
       return source.revisionId;
     }),
   };
@@ -22,6 +22,13 @@ export function validFormat(body: Body): boolean {
         [...segment].length <= (body.channel === "x" ? 280 : 3000),
     )
   );
+}
+export function passageReviewValid(w: Workspace, context: Context, review: Workspace["reviews"][number]): boolean {
+  const selected = review.supportingPassages ?? [];
+  const keys = selected.map(item => `${item.sourceRevisionId}:${item.passageId}`);
+  if (new Set(keys).size !== keys.length) return false;
+  if (selected.some(item => !context.sourceRevisionIds.includes(item.sourceRevisionId) || !item.fidelity || !item.suitability || !w.sourceRevisions.some(rev => rev.id === item.sourceRevisionId && rev.imported?.passages.some(p => p.id === item.passageId)))) return false;
+  return context.sourceRevisionIds.every(id => !w.sourceRevisions.find(rev => rev.id === id)?.imported || selected.some(item => item.sourceRevisionId === id));
 }
 export function approved(w: Workspace, pieceId: string): boolean {
   const piece = w.pieces.find((p) => p.id === pieceId);
@@ -40,7 +47,7 @@ export function approved(w: Workspace, pieceId: string): boolean {
         same(a.context, context) &&
         latest?.id === a.reviewId &&
         latest.revisionId === piece.revisionId &&
-        same(latest.context, context),
+        same(latest.context, context) && passageReviewValid(w, context, latest),
     )
   );
 }

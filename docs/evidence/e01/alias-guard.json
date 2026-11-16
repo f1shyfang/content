@@ -1,0 +1,16 @@
+{
+  "baseline": [],
+  "mutation": [
+    {
+      "id": "ARCH-CONFIG-001",
+      "file": "vite.main.config.ts",
+      "target": "only the exact Main browser media resolution is admitted"
+    },
+    {
+      "id": "ARCH-CONFIG-001",
+      "file": "vite.main.config.ts",
+      "target": "duplicate configuration property resolve"
+    }
+  ],
+  "change": "Append duplicate quoted resolve property after the valid resolver to override it with conditions:[browser]"
+}

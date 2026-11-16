@@ -21,7 +21,12 @@
     ],
     "electron-main": [
       "electron",
-      "zod"
+      "zod",
+      "@hyzyla/pdfium",
+      "mediabunny",
+      "fflate",
+      "@xmldom/xmldom",
+      "tinyld"
     ]
   },
   "publicMain": [
