@@ -56,6 +56,6 @@ Done requires usable imports for every promised format and limit, inspectable or
 - [x] Preserve E01 on its own branch and integrate current main.
 - [x] Resolve conflicts and regenerate shared transport aggregates.
 - [x] Review imported-source and calendar semantics and add a regression.
-- [ ] Open a ready pull request.
-- [ ] Verify the merged application and inspect hosted checks and review threads.
-- [ ] Report the forge verdict and any external blocker without merging.
+- [x] Open a ready pull request.
+- [x] Verify the merged application and inspect hosted checks and review threads.
+- [x] Report the forge verdict and any external blocker without merging. Hosted CI is UNAVAILABLE because the account billing/spending limit blocks startup.

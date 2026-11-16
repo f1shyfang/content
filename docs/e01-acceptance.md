@@ -1,6 +1,6 @@
 # E01 acceptance
 
-The delivered scope is the three E01 milestones in [the product handoff](e01-product-handoff.md). [The walkthrough](e01-uploads.md) lists supported formats, concrete limits, recovery, and maintenance requirements. The implementation retains the existing F01–F34 workflow.
+The delivered scope is the three E01 milestones in [the product handoff](e01-product-handoff.md). [The walkthrough](e01-uploads.md) lists supported formats, concrete limits, recovery, and maintenance requirements. The implementation retains the existing F01–F34 workflow. This ledger records the original E01 baseline before main integration. [PR verification](e01-pr.md) records the later combined calendar/source tests, current local checks, and hosted-CI blocker.
 
 ## Product requirements
 

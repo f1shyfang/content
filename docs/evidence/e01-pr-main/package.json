@@ -1,0 +1,42 @@
+[
+  {
+    "name": "packaged executable source admission and byte provenance",
+    "status": "PASS",
+    "detail": "15 packaged files match classified current build",
+    "path": "/home/micha/.codex/worktrees/a92d/content/artifacts/package-6cdf401a-e142-4e77-803e-a91366459542/packaged-source-provenance.json"
+  },
+  {
+    "name": "production payload equivalence and excluded test hooks",
+    "status": "PASS",
+    "detail": "identical app.asar SHA256 ebbd53d28ba93731d122c1d2592fa0392cd11db958040a765560a12761f82df3; no source/test roots shipped"
+  },
+  {
+    "name": "automation-package",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/a92d/content/artifacts/automation-package-249282c3-e6d8-4f87-855c-3ab19d5b4922/report.json"
+  },
+  {
+    "name": "scratchpad-crud-restart",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/a92d/content/artifacts/scratchpad-crud-restart-d39cb164-1eb6-49cd-aebc-b18de012522e/report.json"
+  },
+  {
+    "name": "E01 document workflow",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/a92d/content/artifacts/E01-document-workflow-649f34fc-a5c4-45a4-991f-5948dc5071fd/report.json"
+  },
+  {
+    "name": "hardened fuse audit",
+    "status": "PASS",
+    "detail": "{\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}"
+  },
+  {
+    "name": "native hardened launch/render/close",
+    "status": "PASS",
+    "detail": "Native visible titled window, host screenshot and clean process exit without inspector",
+    "path": "/home/micha/.codex/worktrees/a92d/content/artifacts/package-6cdf401a-e142-4e77-803e-a91366459542/hardened.png"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "process crash atomic replacement",
+  "status": "PASS",
+  "entry": "tests/electron/persistence/crash.check.ts",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "PASS actual process termination before and after rename preserves complete old/new JSON\n",
+  "stderr": ""
+}

@@ -1,0 +1,24 @@
+{
+  "head": "c8dd88e",
+  "parents": "5854398cb7b7bad48994ab040ce0d539b0aa587c e62671d15ce5b6c2010a7d9711efad070521ba84",
+  "incoming_product_paths": [
+    "src/electron-renderer/features/content/studio.tsx"
+  ],
+  "studio_exact_previous_plus_capture_fix": true,
+  "incoming_files_count": 227,
+  "incoming_files_not_byte_identical_to_main": [
+    "docs/implementation-status.md",
+    "src/electron-renderer/features/content/studio.tsx"
+  ],
+  "account_exact_main": true,
+  "command_count": 52,
+  "commands_equal_previous_and_parent_union": true,
+  "status_lost_previous_lines": [],
+  "status_lost_main_lines": [],
+  "generated_unchanged": [
+    "src/electron-preload/generated/capabilities.generated.ts",
+    "src/shared/types/desktop.generated.ts"
+  ],
+  "live_scenario_unchanged": true,
+  "unmerged": ""
+}

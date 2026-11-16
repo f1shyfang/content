@@ -299,5 +299,6 @@
     "transcript.png": "2c8a7c500615701dc2de96dd9a37ecf85235682b4cf60c62c1b84023b7d95cdc",
     "units.log": "6fe1d8c83c55a250f9978c372059c38d65760bf65ca60337b65892badf8de79a"
   },
-  "logNormalization": "Trailing blank lines removed from captured logs for repository formatting. Test output content is unchanged."
+  "logNormalization": "Trailing blank lines removed from captured logs for repository formatting. Test output content is unchanged.",
+  "verificationPhase": "Original E01 baseline before main integration; source hashes describe that tested tree. Current merged proof is ../e01-pr-main/summary.json."
 }
