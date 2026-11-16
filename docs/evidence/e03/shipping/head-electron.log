@@ -1,0 +1,9 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:e2e
+npm notice run node --import tsx scripts/e2e.ts
+PASS foundation: /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/1.json
+PASS canonical resource and principal boundary (approved AC12): /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/2.json
+PASS sender and lifecycle security: /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/3.json
+PASS process crash atomic replacement: /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/4.json
+PASS feature content: /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/5.json
+PASS feature scratchpad: /tmp/e03-independent-head-6ef73e0/artifacts/e2e-3dd08e0e-4e5d-4c49-b8d6-fcd9f3299fcd/6.json

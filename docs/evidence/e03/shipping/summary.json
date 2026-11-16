@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "independentVerdict": "PASS+NOTES",
+  "testedCommit": "6ef73e0764b1926c6c9d5f7db999954002492daa",
+  "testedMain": "417f134b836fcdedb4e4ed34701b18c4693121d8",
+  "sourceTree": "17171f180c9df526afff28a991bee68dc0096875",
+  "recordedAt": "2026-11-16T12:41:03.566182+00:00",
+  "reason": "Main gained E04 Calendar before PR4 merged. Reconciled eight files, preserving both extensions and regenerating capabilities.",
+  "tests": {
+    "command": "npm test",
+    "unit": 289,
+    "preload": 6,
+    "generator": 6,
+    "total": 301,
+    "settings": "Default settings.",
+    "evidence": "tests.log"
+  },
+  "static": {
+    "generation": "PASS",
+    "processTypechecks": "PASS",
+    "sourceBoundaries": "PASS",
+    "lint": "PASS",
+    "sourceFiles": 100,
+    "edges": 703,
+    "evidence": "head-build.log",
+    "lintEvidence": "Coordinator command npm run generate:check && npm run typecheck && npm run lint exited0 before integration commit. Build independently repeats generation and process checks."
+  },
+  "focusedArchitecture": {
+    "status": "PASS",
+    "cases": 14,
+    "evidence": "content-boundaries.json"
+  },
+  "localPostgres": {
+    "status": "PASS",
+    "cases": 10,
+    "evidence": "cloud-schema.json"
+  },
+  "parentVerification": {
+    "status": "PASS",
+    "manual": "parent-manual.json",
+    "calendar": "parent-calendar.json"
+  },
+  "independentHeadVerification": {
+    "status": "PASS+NOTES",
+    "report": "independent-verdict.md",
+    "comment": "https://github.com/f1shyfang/content/pull/4#issuecomment-6916641601",
+    "electronGroups": 6,
+    "packageChecks": 6,
+    "electron": "electron.json",
+    "package": "package.json",
+    "asarSha256": "4ec8fe9d539b41f0ef0a16247757b958d2936ac2269fd2395af113de4b1d22b1",
+    "crossJourney": "cross-journey.json"
+  },
+  "combinedRegression": "An existing plan survives idea conversion; the new project starts with a blank brief and no piece; its explicitly created output can be planned; both extensions survive restart. Real UI independently verifies conversion, planning, later idea edits and restart.",
+  "semanticReview": {
+    "status": "PASS",
+    "reviewer": "/root/calendar_ideas_integration_review",
+    "scope": "Read-only owner/handler/provider/contract and optional-workspace integration. Identified historical calendar SQL ordering hazard; documented combined E03 validator as current target."
+  },
+  "historicalEvidence": {
+    "e03FullLocalCI": "../local-ci/summary.json",
+    "calendarFullLocalCI": "../../editorial-calendar-local-ci/summary.json",
+    "limit": "Both full435 fixture sweeps predate this integration. No full435 sweep is claimed for the integrated head. Policy/checker unchanged; focused14 capability fixtures and full source/bundle audits pass."
+  },
+  "hostedCI": {
+    "status": "UNAVAILABLE",
+    "reason": "GitHub billing/spending restriction prevents job startup."
+  },
+  "freshLiveDatabaseRead": {
+    "status": "UNAVAILABLE",
+    "reason": "Supabase connector returned permission denied for readonly function metadata query. No remote mutation attempted."
+  },
+  "observationCorrection": {
+    "evidence": "cross-selector-failure.json",
+    "detail": "First ephemeral UI driver expected an exact text node, while planned rows combine date and name. Scoped row matching corrected the observer; saved-state assertions already passed. Full rerun passes without product or deadline changes."
+  },
+  "limits": [
+    "Independent Linux verification only.",
+    "Live provider operations and Windows/macOS were not repeated.",
+    "Linux ASAR integrity is unsupported and not claimed."
+  ],
+  "buildInputs": {
+    "package.json": "f6bcccaaa5937593aaf4c62b6975f3b39e1c07568a8343f26daa19cb1fb660f6",
+    "package-lock.json": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "vitest.config.ts": "60b508b0e936e51b7a9043ecc18f6573075d94f7e88f98ba831be10443ff427a",
+    ".github/workflows/verify.yml": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+    "architecture/policy.json": "ebdd2bbb26dd4196a769fa2b9eab542da17a97dc0bf627f9da2e4f0036db0e2e",
+    "architecture/exceptions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "shippingSkill": "/mnt/c/Users/micha/.codex/skills/pstack-poteto-mode/playbooks/shipping.md"
+}

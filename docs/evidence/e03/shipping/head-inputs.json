@@ -1,0 +1,10 @@
+{
+  "revision": "6ef73e0764b1926c6c9d5f7db999954002492daa",
+  "sourceTree": "17171f180c9df526afff28a991bee68dc0096875",
+  "base": "417f134b836fcdedb4e4ed34701b18c4693121d8",
+  "lockSha256": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+  "node": "v26.13.0",
+  "gitStatus": " M docs/evidence/security-runtime.json\n",
+  "sourceAndTestDiff": "",
+  "asarSha256": "4ec8fe9d539b41f0ef0a16247757b958d2936ac2269fd2395af113de4b1d22b1"
+}
