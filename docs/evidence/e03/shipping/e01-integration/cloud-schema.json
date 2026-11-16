@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "detail": "",
+  "checks": [
+    "Legacy deployment accepts the unchanged F01-F34 workspace.",
+    "The old RPC rejects E03, reproducing the integration blocker.",
+    "The migration accepts E03 and preserves the existing workspace.",
+    "Owner isolation and legacy saves remain enforced by real PostgreSQL roles and RLS.",
+    "Partial, malformed, future-version, and unknown-key workspaces fail closed.",
+    "Two independent sessions racing one revision have exactly one winner.",
+    "Existing optional calendar validation accepts both legacy and E03 shapes and rejects malformed calendar data.",
+    "Reapplying the migration preserves existing workspace data and independent expansion fields.",
+    "Anonymous execution and direct authenticated table writes remain denied.",
+    "The private definer retains its empty search path."
+  ],
+  "scope": "Isolated local PostgreSQL. No hosted deployment or hosted account claim."
+}
