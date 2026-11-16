@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Offline account information and visible project setup",
+    "startedAt": "2026-11-16T10:37:40.206Z",
+    "completedAt": "2026-11-16T10:37:40.502Z"
+  },
+  {
+    "name": "New source, type filtering, search, row reopening, source restore and both linking entries",
+    "startedAt": "2026-11-16T10:37:40.502Z",
+    "completedAt": "2026-11-16T10:37:41.934Z"
+  },
+  {
+    "name": "Brief save, brand adoption and history loaded and saved as a new brief",
+    "startedAt": "2026-11-16T10:37:41.934Z",
+    "completedAt": "2026-11-16T10:37:42.610Z"
+  },
+  {
+    "name": "Independent pieces, downward and upward segment movement, and explicit draft saves",
+    "startedAt": "2026-11-16T10:37:42.610Z",
+    "completedAt": "2026-11-16T10:37:43.184Z"
+  },
+  {
+    "name": "Blocking question rejects approval, optional question permits it, and pieces approve separately",
+    "startedAt": "2026-11-16T10:37:43.185Z",
+    "completedAt": "2026-11-16T10:37:44.944Z"
+  },
+  {
+    "name": "Individual ready-queue copy and Open project",
+    "startedAt": "2026-11-16T10:37:44.945Z",
+    "completedAt": "2026-11-16T10:37:45.114Z"
+  },
+  {
+    "name": "Real project Save dialog delayed beyond IPC deadline, then cancelled without side effects",
+    "startedAt": "2026-11-16T10:37:45.117Z",
+    "completedAt": "2026-11-16T10:37:56.370Z"
+  },
+  {
+    "name": "Real project package Save delayed beyond IPC deadline and exact exported bytes",
+    "startedAt": "2026-11-16T10:37:56.371Z",
+    "completedAt": "2026-11-16T10:38:09.727Z"
+  },
+  {
+    "name": "Real individual ready-queue Save and exact exported bytes",
+    "startedAt": "2026-11-16T10:38:09.728Z",
+    "completedAt": "2026-11-16T10:38:11.901Z"
+  },
+  {
+    "name": "Offline chat request, explicit retry, context controls, and retained manual writing",
+    "startedAt": "2026-11-16T10:38:11.901Z",
+    "completedAt": "2026-11-16T10:38:12.981Z"
+  },
+  {
+    "name": "Full process restart and exact durable state with failed requests and delivery history",
+    "startedAt": "2026-11-16T10:38:12.996Z",
+    "completedAt": "2026-11-16T10:38:14.683Z"
+  }
+]

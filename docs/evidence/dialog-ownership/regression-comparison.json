@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "boundary": "controlled native-command adapter; no real foreign desktop window is driven",
+  "fixture": {
+    "ownedPid": 111,
+    "foreignPid": 999,
+    "foreignWindowId": "200"
+  },
+  "legacyCommit": "17db756",
+  "legacyForeignFocusAndEscapeReproduced": true,
+  "legacyCommands": [
+    {
+      "tool": "xdotool",
+      "args": [
+        "search",
+        "--onlyvisible",
+        "--name",
+        "^Export approved content$"
+      ]
+    },
+    {
+      "tool": "xdotool",
+      "args": [
+        "getwindowpid",
+        "200"
+      ]
+    },
+    {
+      "tool": "xdotool",
+      "args": [
+        "search",
+        "--onlyvisible",
+        "--name",
+        "^Export approved content$"
+      ]
+    },
+    {
+      "tool": "capture",
+      "args": [
+        "-window",
+        "root",
+        "/owned-evidence/project-saved-pending.png"
+      ]
+    },
+    {
+      "tool": "xdotool",
+      "args": [
+        "windowfocus",
+        "--sync",
+        "200"
+      ]
+    },
+    {
+      "tool": "xdotool",
+      "args": [
+        "key",
+        "--clearmodifiers",
+        "Escape"
+      ]
+    }
+  ],
+  "fixedForeignDialogRejected": true,
+  "fixedInputCommandsSent": 0,
+  "fixedCommands": [
+    [
+      "search",
+      "--all",
+      "--onlyvisible",
+      "--pid",
+      "111",
+      "--name",
+      "^Export approved content$"
+    ],
+    [
+      "getwindowpid",
+      "200"
+    ],
+    [
+      "getwindowpid",
+      "200"
+    ]
+  ]
+}

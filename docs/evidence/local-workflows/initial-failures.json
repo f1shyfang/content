@@ -1,0 +1,38 @@
+[
+  {
+    "report": "initial-failure-1.json",
+    "classification": "harness selector: wrapped Type label",
+    "profileRemoved": true,
+    "processExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  {
+    "report": "initial-failure-2.json",
+    "classification": "immediate checkbox assertion exposed the source linking failure",
+    "profileRemoved": true,
+    "processExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  {
+    "report": "initial-failure-3.json",
+    "classification": "product regression: deferred event read sends previous checked value",
+    "profileRemoved": true,
+    "processExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  {
+    "report": "initial-failure-4.json",
+    "classification": "native harness: filename selection retained extension; corrected keyboard recipe",
+    "profileRemoved": true,
+    "processExit": {
+      "code": 0,
+      "signal": null
+    }
+  }
+]

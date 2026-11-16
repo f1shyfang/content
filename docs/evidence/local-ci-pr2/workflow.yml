@@ -1,0 +1,33 @@
+name: Electron architecture
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.0
+          cache: npm
+      - run: npm ci
+      - run: npm run setup:electron
+      - run: npm run generate:check
+      - run: npm run arch:boundaries
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run arch:check
+      - run: npm run arch:test-negative
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:recovery
+      - run: npm run build
+      - run: xvfb-run -a npm run test:verification-runtime
+      - run: xvfb-run -a npm run test:scaffold
+      - run: xvfb-run -a npm run test:e2e
+      - run: sudo apt-get update && sudo apt-get install -y xdotool imagemagick
+      - run: xvfb-run -a npm run test:package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-evidence
+          path: artifacts/

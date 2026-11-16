@@ -1,0 +1,19 @@
+{
+  "name": "foundation",
+  "runId": "a9f82303-89c0-4ffe-9d6a-d84241b2c21a",
+  "profile": "/tmp/dune-verification-VQYyBx",
+  "startedAt": "2026-11-16T11:55:25.223Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "automation-package",
+  "assertions": [],
+  "rendererErrors": [],
+  "stdout": [],
+  "stderr": [],
+  "consoleMessages": [],
+  "phases": [],
+  "errorStack": "Error: UNAVAILABLE: Electron executable cannot run: Error: ENOENT: no such file or directory, access '/tmp/dune-cli-binary-yT9IJW/absent'\n    at <anonymous> (/home/micha/.codex/worktrees/ccd2/content/scripts/electron-harness.ts:17:66)\n    at async prerequisites (/home/micha/.codex/worktrees/ccd2/content/scripts/electron-harness.ts:17:2)\n    at async runElectronSequence (/home/micha/.codex/worktrees/ccd2/content/scripts/electron-harness.ts:74:3)\n    at async verify (/home/micha/.codex/worktrees/ccd2/content/scripts/verify.ts:46:48)\n    at async <anonymous> (/home/micha/.codex/worktrees/ccd2/content/scripts/verify.ts:52:48)",
+  "status": "UNAVAILABLE",
+  "detail": "UNAVAILABLE: Electron executable cannot run: Error: ENOENT: no such file or directory, access '/tmp/dune-cli-binary-yT9IJW/absent'",
+  "finishedAt": "2026-11-16T11:55:25.226Z"
+}

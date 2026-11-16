@@ -1,0 +1,863 @@
+{
+  "status": "PASS",
+  "driver": "actual production architecture checker",
+  "count": 36,
+  "records": [
+    {
+      "name": "unchanged generated injection and designated store",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    },
+    {
+      "name": "private raw executor handle cannot become another writer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/persistence/extra.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 1",
+          "owner": "<unbound fixed-resource I/O>",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/persistence/extra.ts",
+          "target": "storage-shaped method outside the declared owner at 1",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "private raw executor handle cannot be destructured into another writer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/persistence/extra.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 1",
+          "owner": "<unbound fixed-resource I/O>",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "exact audited entrypoint",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "well-typed structural helper widening",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "local structural annotation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "identity helper around whole capability",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "retained handle alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "retained dependency container alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "destructured capability alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "computed capability wiring",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "duplicate owner consumer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "duplicate owner consumer scratchpad.entries at 6",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "entry must pass scratchpad.entries whole to its declared owner exactly once at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "duplicate owner instantiation createStore",
+          "owner": "generated composition and sole feature entrypoint",
+          "replacement": "Instantiate each owner exactly once"
+        }
+      ]
+    },
+    {
+      "name": "feature entry directly writes",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "replace",
+          "owner": "declared resource owner",
+          "replacement": "Only the declared store may consume its scoped handle"
+        }
+      ]
+    },
+    {
+      "name": "feature entry directly reads",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "read",
+          "owner": "declared resource owner",
+          "replacement": "Only the declared store may consume its scoped handle"
+        }
+      ]
+    },
+    {
+      "name": "entrypoint resource parameter impersonation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource parameter outside its designated entry/owner at 9",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 9",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 9",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "replace",
+          "owner": "declared resource owner",
+          "replacement": "Only the declared store may consume its scoped handle"
+        }
+      ]
+    },
+    {
+      "name": "owner additional exported resource factory",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "multiple exported owner factories accept scratchpad.entries at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "owner delegates capability to private helper",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 16",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource parameter outside its designated entry/owner at 58",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 58",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "storage-shaped method outside the declared owner at 58",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "owner retains whole capability in returned value",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 6",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 38",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 39",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "structural whole container widening",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "anonymous structural writer",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "storage-shaped method outside the declared owner at 5",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "resource-specific handle cannot be widened",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "<non-literal resource>",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "resource-specific handle cannot impersonate another resource",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": false,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 5",
+          "owner": "other.entries",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "cross-feature capability delegation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/rogue/ownership.json",
+          "target": "ENOENT: no such file or directory, open '/home/micha/.codex/worktrees/ccd2/content/.storage-ownership-fixture-JhzQsV/src/electron-main/features/rogue/ownership.json'",
+          "owner": "one feature-local owner",
+          "replacement": "Declare one namespaced resource with an existing private owner file"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/rogue/index.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 1",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-DEP-001",
+          "file": "src/electron-main/features/rogue/index.ts",
+          "target": "src/electron-main/features/scratchpad/store.ts",
+          "owner": "feature-local contract/schema and neutral helpers",
+          "replacement": "Import only this feature’s own contract/schema; keep neutral helpers independent of product features"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/rogue/index.ts",
+          "target": "src/electron-main/features/scratchpad/store.ts",
+          "owner": "feature Main entrypoint",
+          "replacement": "Instantiate the owner once through generated composition"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/index.ts",
+          "target": "duplicate owner instantiation createStore",
+          "owner": "generated composition and sole feature entrypoint",
+          "replacement": "Instantiate each owner exactly once"
+        }
+      ]
+    },
+    {
+      "name": "generated whole factory namespace cannot escape",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory namespace retained, widened or delegated at 23",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "generated computed factory alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 23",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "generated destructured factory alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 23",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory namespace retained, widened or delegated at 23",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "generated exported namespace factory escapes authority",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 23",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "factory function alias",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 16",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 16",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 16",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "factory return retained before injection",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 10",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 16",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "duplicate capability creation",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 10",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 10",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "duplicate resource capability creation scratchpad.entries at 16",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "computed generated injection property",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 15",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "spread generated injection container",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 15",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "factory explicit generic override",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory must initialize its exact generated feature property at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource capability widened, aliased, retained or delegated outside direct owner wiring at 15",
+          "owner": "src/electron-main/features/scratchpad/store.ts",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        },
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/generated/features.generated.ts",
+          "target": "resource factory alias or creation outside literal generated wiring at 15",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "declared owner local method alias remains private and callable",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    },
+    {
+      "name": "owner method alias escapes through shorthand value",
+      "status": "PASS",
+      "diagnostic": "ARCH-OWNER-001",
+      "typecheck": true,
+      "diagnostics": [
+        {
+          "id": "ARCH-OWNER-001",
+          "file": "src/electron-main/features/scratchpad/store.ts",
+          "target": "owner-local storage method alias escapes its owner at 18",
+          "owner": "declared resource owner",
+          "replacement": "Pass the whole resource directly from generated composition through its feature entrypoint to its declared owner"
+        }
+      ]
+    },
+    {
+      "name": "pure type declarations and invariant resource identities",
+      "status": "PASS",
+      "typecheck": true,
+      "diagnostics": []
+    }
+  ]
+}

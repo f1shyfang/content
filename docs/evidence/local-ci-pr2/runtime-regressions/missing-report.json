@@ -1,0 +1,22 @@
+{
+  "exitCode": 1,
+  "stdout": "{\n  \"status\": \"FAIL\",\n  \"reason\": \"Missing or duplicate real Electron probe report\"\n}\n",
+  "stderr": "\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n\n WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.\n\n",
+  "evidence": {
+    "result": {
+      "status": "FAIL",
+      "reason": "Missing or duplicate real Electron probe report"
+    },
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "commit": "1bad56a115d241df32f2ca8495183afb62ad616e",
+    "lockHash": "4aa86d57d9f97ea877a3b769688a5b0b413f17f73c7e859d784df036b56b49e7",
+    "buildHash": "fc3afbf4695b9317bdb8e4b119767438c93d58f7c4c0e624a5128abf661a7002",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "excluded-privileged-security-fixture",
+    "screenshot": null,
+    "trace": null
+  }
+}

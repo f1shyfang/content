@@ -1,0 +1,21 @@
+{
+  "pieces": [
+    {
+      "name": "Local LinkedIn",
+      "channel": "linkedin",
+      "segments": [
+        "Synthetic post. Ask for a clear next action."
+      ],
+      "revisionId": "9fdffd4b-7374-45ea-8529-a831a94cf3ea"
+    },
+    {
+      "name": "Local X",
+      "channel": "x",
+      "segments": [
+        "Synthetic first post.",
+        "Synthetic second post."
+      ],
+      "revisionId": "e9305c60-a1fc-4c62-86c2-12a99a9f1987"
+    }
+  ]
+}

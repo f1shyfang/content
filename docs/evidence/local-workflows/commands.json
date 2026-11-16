@@ -1,0 +1,131 @@
+[
+  {
+    "name": "generate consistency + production build",
+    "command": "npm run generate:check && npm run build",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "build.log"
+  },
+  {
+    "name": "unit/preload/generator",
+    "command": "npm test",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "tests.log"
+  },
+  {
+    "name": "lint",
+    "command": "npm run lint",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "lint.log"
+  },
+  {
+    "name": "Electron groups",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE xvfb-run -a npm run test:e2e",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "e2e.log"
+  },
+  {
+    "name": "package and native hardened smoke",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE DUNE_NATIVE_TOOLS=/tmp/content-export-package-tools/root xvfb-run -a npm run test:package",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "package.log"
+  },
+  {
+    "name": "remaining local UI paths and native dialogs",
+    "command": "DUNE_NATIVE_TOOLS=/tmp/content-export-package-tools/root xvfb-run -a node --import tsx tests/electron/features/content-local.check.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "local-journey.json"
+  },
+  {
+    "name": "manual UI and checkbox regression",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE xvfb-run -a node --import tsx tests/electron/features/content-ui.check.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "manual-ui-report.json"
+  },
+  {
+    "name": "delayed/faulted export continuation",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE xvfb-run -a node --import tsx tests/electron/features/content-export.check.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "delayed-export-report.json"
+  },
+  {
+    "name": "signed-out and recovery request contract",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE xvfb-run -a node --import tsx tests/electron/features/content-account.check.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "account-report.json"
+  },
+  {
+    "name": "controlled protected sessions and real cryptography",
+    "command": "npm run test:sessions:storage && npm run test:sessions inside the isolated setup.json keyring environment",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "protected-session.log"
+  },
+  {
+    "name": "unavailable protected storage refusal",
+    "command": "CONTENT_SESSION_EXPECT_UNAVAILABLE=1 xvfb-run -a npm run test:sessions",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "unprotected-session.log"
+  },
+  {
+    "name": "controlled recovery browser and source checks",
+    "command": "env -u OPENAI_API_KEY -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY -u ELECTRON_RUN_AS_NODE xvfb-run -a npm run test:recovery",
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "recovery.log"
+  },
+  {
+    "name": "new scenario strict typecheck",
+    "command": "node node_modules/typescript/bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --types node --jsx react-jsx --esModuleInterop tests/electron/features/content-local.check.ts src/electron-renderer/client/window.d.ts",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "name": "tooling typecheck",
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.tooling.json",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "name": "skill validation",
+    "command": "python3 /mnt/c/Users/micha/.codex/skills/.system/skill-creator/scripts/quick_validate.py .agents/skills/verify-content",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "name": "original aggregate architecture command (historical interruption)",
+    "command": "npm run arch:test-negative",
+    "status": "UNAVAILABLE",
+    "exitCode": null,
+    "evidence": "architecture-interruption.json",
+    "reason": "Execution environment restarted before final constituent completed; completed cases are retained and reconciled in architecture-summary.json."
+  },
+  {
+    "name": "remaining Content capability boundary cases",
+    "command": "node --import tsx tests/architecture/content-boundaries.check.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "count": 14,
+    "evidence": "content-boundaries-command.json"
+  },
+  {
+    "name": "architecture constituent reconciliation",
+    "status": "PASS",
+    "count": 435,
+    "evidence": "architecture-summary.json"
+  },
+  {
+    "name": "follow-up process/fixture cleanup and evidence retention",
+    "status": "PASS",
+    "evidence": "cleanup.json"
+  }
+]

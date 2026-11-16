@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "cases": 435,
+  "subsystems": [
+    {
+      "name": "general",
+      "status": "PASS",
+      "count": 189,
+      "evidence": "architecture-general.json",
+      "sha256": "bf0557564f2115cb666df03bc61c8a4c6e6818660f0eb39b1f389ba82727656b"
+    },
+    {
+      "name": "executable",
+      "status": "PASS",
+      "count": 20,
+      "evidence": "architecture-executable.json",
+      "sha256": "e9ba34ed21e963af69802ab6cc2e0061b1001e870feda4d371101e7d932675b0"
+    },
+    {
+      "name": "storage",
+      "status": "PASS",
+      "count": 36,
+      "evidence": "architecture-storage.json",
+      "sha256": "ee781cece9c4770fdfce1a1f83a13e94bf53cfa88f66636bb589506fb90a84c1"
+    },
+    {
+      "name": "shared",
+      "status": "PASS",
+      "count": 173,
+      "evidence": "architecture-shared-policy.json",
+      "sha256": "8aeb5aab034e084644db9802c7a85d8d0334a0f36ac1c7e5d84a35b6fec54426"
+    },
+    {
+      "name": "barrels",
+      "status": "PASS",
+      "count": 3,
+      "evidence": "architecture-shared-barrel.json",
+      "sha256": "c3e887de9294bae07d80da132f8796a41a67302e53433f92764dc88f105262c7"
+    },
+    {
+      "name": "content",
+      "status": "PASS",
+      "count": 14,
+      "evidence": "architecture-content.json",
+      "sha256": "6f5697a364aab0a86a1b2e9ddf9b8b3fcc8af7774b3ea5dd5aec75e802d4bb73"
+    }
+  ],
+  "execution": "189 general and 20 executable cases completed in the initial invocation; full storage, shared and Content subsystems passed in the resumed runner with unchanged source. The original aggregate invocation was externally terminated and remains UNAVAILABLE in initial-attempt.json."
+}

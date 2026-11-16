@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "evidence": {
+    "name": "Content remaining local UI paths",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/ccd2/content/artifacts/Content-remaining-local-UI-paths-3e827f54-00e0-43f8-8067-5efa9f1b8214/report.json"
+  },
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/content-local-paths-cef89ff8-7c4b-4fe0-bfb9-28591f6a70d2",
+  "actions": [
+    {
+      "name": "Offline account information and visible project setup",
+      "startedAt": "2026-11-16T08:15:32.040Z",
+      "completedAt": "2026-11-16T08:15:32.219Z"
+    },
+    {
+      "name": "New source, type filtering, search, row reopening, source restore and both linking entries",
+      "startedAt": "2026-11-16T08:15:32.220Z",
+      "completedAt": "2026-11-16T08:15:33.264Z"
+    },
+    {
+      "name": "Brief save, brand adoption and history loaded and saved as a new brief",
+      "startedAt": "2026-11-16T08:15:33.265Z",
+      "completedAt": "2026-11-16T08:15:33.797Z"
+    },
+    {
+      "name": "Independent pieces, downward and upward segment movement, and explicit draft saves",
+      "startedAt": "2026-11-16T08:15:33.798Z",
+      "completedAt": "2026-11-16T08:15:34.291Z"
+    },
+    {
+      "name": "Blocking question rejects approval, optional question permits it, and pieces approve separately",
+      "startedAt": "2026-11-16T08:15:34.291Z",
+      "completedAt": "2026-11-16T08:15:35.674Z"
+    },
+    {
+      "name": "Individual ready-queue copy and Open project",
+      "startedAt": "2026-11-16T08:15:35.674Z",
+      "completedAt": "2026-11-16T08:15:35.839Z"
+    },
+    {
+      "name": "Real project Save dialog delayed beyond IPC deadline, then cancelled without side effects",
+      "startedAt": "2026-11-16T08:15:35.840Z",
+      "completedAt": "2026-11-16T08:15:47.728Z"
+    },
+    {
+      "name": "Real project package Save delayed beyond IPC deadline and exact exported bytes",
+      "startedAt": "2026-11-16T08:15:47.728Z",
+      "completedAt": "2026-11-16T08:16:00.063Z"
+    },
+    {
+      "name": "Real individual ready-queue Save and exact exported bytes",
+      "startedAt": "2026-11-16T08:16:00.064Z",
+      "completedAt": "2026-11-16T08:16:01.541Z"
+    },
+    {
+      "name": "Offline chat request, explicit retry, context controls, and retained manual writing",
+      "startedAt": "2026-11-16T08:16:01.541Z",
+      "completedAt": "2026-11-16T08:16:02.459Z"
+    },
+    {
+      "name": "Full process restart and exact durable state with failed requests and delivery history",
+      "startedAt": "2026-11-16T08:16:02.468Z",
+      "completedAt": "2026-11-16T08:16:03.439Z"
+    }
+  ],
+  "provider": "unconfigured; no provider calls",
+  "nativeSaveDialog": "real GTK dialog driven with xdotool, no dialog substitution"
+}

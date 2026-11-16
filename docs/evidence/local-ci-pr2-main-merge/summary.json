@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "testedCommit": "1b36f75b078a5895189faa2f1bc32445cf93de55",
+  "mergedMain": "417f134b836fcdedb4e4ed34701b18c4693121d8",
+  "startedAt": "2026-11-16T12:30:23.591941+00:00",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "generate:check"
+      ],
+      "status": "PASS",
+      "log": "01.log",
+      "exitCode": 0,
+      "elapsedSeconds": 1.52
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "log": "02.log",
+      "exitCode": 0,
+      "elapsedSeconds": 10.33
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "PASS",
+      "log": "03.log",
+      "exitCode": 0,
+      "elapsedSeconds": 7.07
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "log": "04.log",
+      "exitCode": 0,
+      "elapsedSeconds": 85.15
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "status": "PASS",
+      "log": "05.log",
+      "exitCode": 0,
+      "elapsedSeconds": 74.76
+    },
+    {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "npm",
+        "run",
+        "test:package"
+      ],
+      "status": "PASS",
+      "log": "06.log",
+      "exitCode": 0,
+      "elapsedSeconds": 21.5
+    }
+  ],
+  "finishedAt": "2026-11-16T12:33:32.741739+00:00",
+  "results": {
+    "unitAndScheduleTests": 252,
+    "preloadTests": 6,
+    "generatorTests": 6,
+    "totalTests": 264,
+    "electronGroups": 6,
+    "packageChecks": 6,
+    "calendarAssertions": 17
+  },
+  "conflicts": [
+    "docs/implementation-status.md",
+    "src/electron-renderer/features/content/studio.tsx"
+  ],
+  "resolution": "Retain incoming editorial calendar code with the captured checkbox boolean and both verification histories.",
+  "architectureNegativeSuite": {
+    "rerun": false,
+    "reason": "Policy, checkers, build/compiler configuration and dependencies are unchanged. The full 435-case run at 1bad56a and incoming calendar local CI remain historical baselines. Merged source and bundle boundary audits pass in the fresh build.",
+    "previousEvidence": "../local-ci-pr2/summary.json",
+    "incomingEvidence": "../editorial-calendar-local-ci/summary.json"
+  },
+  "scope": "Fresh merge validation on Linux x64; live services and cross-platform behavior excluded."
+}

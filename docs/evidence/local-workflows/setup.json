@@ -1,0 +1,32 @@
+{
+  "platform": "Linux x64 WSL2, non-root UID 1000",
+  "runtime": "Production Electron bundles under Playwright; native hardened package smoke is separate",
+  "nativeTools": {
+    "source": "Preexisting user-owned extracted Ubuntu distribution packages at /tmp/content-export-package-tools/root",
+    "environment": "DUNE_NATIVE_TOOLS=/tmp/content-export-package-tools/root",
+    "command": "DUNE_NATIVE_TOOLS=/tmp/content-export-package-tools/root xvfb-run -a node --import tsx tests/electron/features/content-local.check.ts",
+    "mutation": "No system installation or package/configuration/dependency changes"
+  },
+  "protectedStorage": {
+    "source": "Preexisting GNOME Keyring binaries and libraries at /tmp/content-session-keyring/root",
+    "isolation": [
+      "Fresh xvfb-run -a display",
+      "Fresh dbus-run-session",
+      "Unique mktemp /tmp/content-verify-keyring-XXXXXX directory",
+      "XDG_DATA_HOME, XDG_CONFIG_HOME and XDG_CACHE_HOME point inside that directory",
+      "XDG_CURRENT_DESKTOP=GNOME",
+      "Fresh random synthetic keyring password with mode 600",
+      "gnome-keyring-daemon --foreground --unlock --components=secrets with control directory inside the owned directory",
+      "Wait for org.freedesktop.secrets ownership before running test:sessions:storage then test:sessions",
+      "Trap stops and waits for only the captured daemon PID, then removes only the exact mktemp directory; dbus-run-session stops its bus"
+    ],
+    "provider": "Auth/cloud intercepted by the existing test-only bootstrap; cryptography is real Electron safeStorage using gnome_libsecret"
+  },
+  "negativeStorage": "CONTENT_SESSION_EXPECT_UNAVAILABLE=1 xvfb-run -a npm run test:sessions on the ordinary host without protected storage",
+  "notProved": [
+    "Fresh machine provisioning of display, native libraries, sandbox, xdotool, ImageMagick or GNOME Keyring",
+    "Real Supabase, OpenAI and email delivery",
+    "Windows/macOS execution",
+    "Universal power-loss durability"
+  ]
+}

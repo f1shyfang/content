@@ -58,6 +58,13 @@ const evidence = await runElectronSequence('Content visible manual workflow', as
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 1, 'source link');
   await sidebar('Projects');
   await section('Sources');
+  const linkedSource = studio().getByRole('checkbox', { name: 'Sample interview notes', exact: true });
+  await linkedSource.click();
+  await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 0, 'project checkbox unlink');
+  assert.equal(await linkedSource.isChecked(), false);
+  await linkedSource.click();
+  await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 1, 'project checkbox relink');
+  assert.equal(await linkedSource.isChecked(), true);
   await studio().getByText('Inspect source', { exact: true }).click();
   assert(await studio().getByText('Sample evidence: The team asked for clearer next actions. No measured results are available.', { exact: true }).isVisible());
   await section('Brief');
@@ -205,7 +212,7 @@ const evidence = await runElectronSequence('Content visible manual workflow', as
   await page.getByRole('heading', { name: 'Visible manual sample', exact: true }).waitFor();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '420px studio must not overflow horizontally');
   assert.equal(await button('Close chat').count(), 0);
-  return ['Visible UI brand defaults and keyboard project creation', 'Source capture, search, inspection, linking and revision history', 'Historical source text inspected after correction', 'Editor displays used and newer source versions with an Updated indicator while retaining draft wording', 'Manual angle and complete creative brief', 'LinkedIn and ordered X editing with segment removal', 'Explicit review checks and resolved blocker before independent approvals', 'Approved package preview excludes unfinished work', 'Native copy preserves approved text and excludes private notes', 'Manual publication and qualitative learning', 'Draft restore creates a new revision while retaining publication snapshot', 'Archive/restore and changed sources remove stale readiness', 'Full process restart recovers saved work', '420px keyboard-accessible studio without overflow', 'Every mutation used visible controls with chat closed'];
+  return ['Visible UI brand defaults and keyboard project creation', 'Source capture, search, inspection, library linking, project checkbox unlink/relink and revision history', 'Historical source text inspected after correction', 'Editor displays used and newer source versions with an Updated indicator while retaining draft wording', 'Manual angle and complete creative brief', 'LinkedIn and ordered X editing with segment removal', 'Explicit review checks and resolved blocker before independent approvals', 'Approved package preview excludes unfinished work', 'Native copy preserves approved text and excludes private notes', 'Manual publication and qualitative learning', 'Draft restore creates a new revision while retaining publication snapshot', 'Archive/restore and changed sources remove stale readiness', 'Full process restart recovers saved work', '420px keyboard-accessible studio without overflow', 'Every mutation used visible controls with chat closed'];
 });
 return evidence;
 }

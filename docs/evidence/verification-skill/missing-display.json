@@ -1,0 +1,34 @@
+{
+  "status": "UNAVAILABLE",
+  "mode": "doctor",
+  "output": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-doctor-071f60a7-10a0-4fc9-8016-9190589ebfdc",
+  "checks": [
+    {
+      "name": "verify-content-doctor",
+      "status": "UNAVAILABLE",
+      "detail": "UNAVAILABLE: display missing",
+      "path": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-doctor-3db1bcc5-87fb-4ab8-936e-b6e5ef8c7056/report.json"
+    },
+    {
+      "name": "Owned profile removed",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence survives cleanup: before.png",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "Evidence survives cleanup: before.aria.txt",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "name": "Evidence survives cleanup: doctor.json",
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "harnessReport": "/home/micha/.codex/worktrees/ccd2/content/artifacts/verify-content-doctor-3db1bcc5-87fb-4ab8-936e-b6e5ef8c7056/report.json",
+  "limitations": [
+    "Device workspace only",
+    "Production bundles under Playwright; hardened release, cloud, protected remembering and live AI not exercised"
+  ]
+}
