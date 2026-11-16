@@ -1,0 +1,75 @@
+[
+  {
+    "name": "build",
+    "status": "PASS",
+    "exit": 0,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 build\nnpm notice run npm run generate && npm run typecheck && electron-forge package && node --import tsx scripts/arch-check.ts --bundles\nnpm warn Unknown env config \"globalignorefile\". This will error in a future major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 generate\nnpm notice run node --import tsx scripts/generate.ts\nGenerated artifacts updated (2 features)\nnpm warn Unknown env config \"globalignorefile\". This will error in a future major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 typecheck\nnpm notice run npm run arch:boundaries && tsc -p tsconfig.shared.json && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json\nnpm warn Unknown env config \"globalignorefile\". This will error in a future major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 arch:boundaries\nnpm notice run node --import tsx scripts/arch-boundaries.ts\nPASS: 83 source files, 561 edges; complete program membership audited\n\u276f Checking your system\n\u276f Checking package manager version\n\u2714 Found npm@12.2.2\n\u2714 Checking your system\n\u276f Preparing to package application\n\u2714 Preparing to package application\n\u276f Running packaging hooks\n\u276f Running generateAssets hook\n\u2714 Running generateAssets hook\n\u276f Running prePackage hook\n\u276f [plugin-vite] Building production Vite bundles\n\u276f Building main and preload targets...\n\u276f Building renderer targets...\n\u276f Building src/electron-main/startup/bootstrap.ts\n\u276f Building src/electron-preload/bridge.ts\n\u276f Building desktop\n\u2714 Built target src/electron-preload/bridge.ts\n\u2714 Built target src/electron-main/startup/bootstrap.ts\n\u2714 Building main and preload targets...\n\u2714 Built target desktop\n\u2714 Building renderer targets...\n\u2714 [plugin-vite] Building production Vite bundles\n\u2714 Running prePackage hook\n\u2714 Running packaging hooks\n\u276f Packaging application\n\u203a Determining targets...\n\u276f Packaging for x64 on linux\n\u276f Copying files\n\u2714 Copying files\n\u276f Preparing native dependencies\n\u2714 Preparing native dependencies\n\u276f Finalizing package\n\u2714 Finalizing package\n\u2714 Packaging for x64 on linux\n\u2714 Packaging application\n\u276f Running postPackage hook\n\u2714 Running postPackage hook\nPASS: architecture policy, owner declarations and available bundle audited\n"
+  },
+  {
+    "name": "unit-preload-generator",
+    "status": "PASS",
+    "exit": 0,
+    "count": 240,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test\nnpm notice run vitest run && vitest run --config tests/electron/security/vitest.config.ts && node --import tsx tests/generator/generator.check.ts\n\n RUN  v5.1.0 /home/micha/.codex/worktrees/ddb8/content\n\n\n Test Files  24 passed (24)\n      Tests  228 passed (228)\n   Start at  17:54:33\n   Duration  6.56s (tests 79%, import 14%, transform 6%, worker 1%)\n\n\n RUN  v5.1.0 /home/micha/.codex/worktrees/ddb8/content\n\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  17:54:40\n   Duration  122ms (import 47%, tests 25%, transform 19%, worker 8%)\n\n\u2714 zero-feature outputs, complete consistency and stale/missing/extra rejection (121.064587ms)\n\u2714 two additive scaffolds, sorted deterministic output, null API, syntax and side effects (761.933311ms)\n\u2714 IDs, case collision, symlink, orphan and interrupted discovery fail closed (375.410771ms)\n\u2714 missing exports, missing and extra handlers, duplicate channel names and literal contract enforcement (358.403294ms)\n\u2714 strict ownership namespaces, duplicate resources, owner file validation and concrete generated handles (410.923372ms)\n\u2714 scaffold exclusive lock and rollback removes only newly created files (198.429063ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 2231.056167\n"
+  },
+  {
+    "name": "lint",
+    "status": "PASS",
+    "exit": 0,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 lint\nnpm notice run eslint src\n"
+  },
+  {
+    "name": "tooling-types",
+    "status": "PASS",
+    "exit": 0,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 npx\nnpm notice run 'tsc' -p tsconfig.tooling.json --noEmit\n"
+  },
+  {
+    "name": "generated-consistency",
+    "status": "PASS",
+    "exit": 0,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 generate:check\nnpm notice run node --import tsx scripts/generate.ts --check\nGenerated artifacts consistent (2 features)\n"
+  },
+  {
+    "name": "electron-groups",
+    "status": "PASS",
+    "exit": 0,
+    "count": 6,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:e2e\nnpm notice run node --import tsx scripts/e2e.ts\nPASS foundation: /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/1.json\nPASS canonical resource and principal boundary (approved AC12): /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/2.json\nPASS sender and lifecycle security: /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/3.json\nPASS process crash atomic replacement: /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/4.json\nPASS feature content: /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/5.json\nPASS feature scratchpad: /home/micha/.codex/worktrees/ddb8/content/artifacts/e2e-5b01da68-de94-4a8c-a937-dcaca8734fda/6.json\n"
+  },
+  {
+    "name": "package",
+    "status": "PASS",
+    "exit": 0,
+    "count": 6,
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 test:package\nnpm notice run node --import tsx scripts/package-test.ts\nPASS packaged executable source admission and byte provenance: 14 packaged files match classified current build\nPASS production payload equivalence and excluded test hooks: identical app.asar SHA256 417499456b6735f44ef11bd0cfcc2a6f0808bf57bbf18b40637481f95b14d4cb; no source/test roots shipped\nPASS automation-package: Executed real Electron assertions and verified clean process exit for every phase\nPASS scratchpad-crud-restart: Executed real Electron assertions and verified clean process exit for every phase\nPASS hardened fuse audit: {\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}\nPASS native hardened launch/render/close: Native visible titled window, host screenshot and clean process exit without inspector\n"
+  },
+  {
+    "name": "architecture-general-executable-storage",
+    "status": "PASS",
+    "counts": [
+      189,
+      20,
+      36
+    ],
+    "output": "npm warn Unknown builtin config \"globalignorefile\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm notice run dune-desktop@0.1.0 arch:test-negative\nnpm notice run node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts && node --import tsx tests/architecture/content-boundaries.check.ts\nPASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)\n{\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"name\": \"ordinary production entry and all process programs\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"AUD-01 exact independent-audit HTML and erased Main type\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML outside-root erased dependency ./src/electron-main/features/scratchpad/store\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML outside-root erased dependency ./src/electron-preload/transport\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"indirect import outside Renderer root\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-PROC-001\",\n        \"ARCH-CLASS-001\",\n        \"ARCH-DEP-001\"\n      ]\n    },\n    {\n      \"name\": \"alternate HTML Vite input\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"changed effective Vite lib entry\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"shadowed pre-emit plugin name cannot replace protected imported binding\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"config helper cannot supply an unchecked plugin\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"package cannot select another process artifact as Main\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"inline module HTML\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\"\n      ]\n    },\n    {\n      \"name\": \"HTML entity source confusion\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CONFIG-001\",\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"unclassified public executable copy\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"worker URL source outside root\",\n      \"status\": \"PASS\",\n      \"diagnostics\": [\n        \"ARCH-CLASS-001\"\n      ]\n    },\n    {\n      \"name\": \"watch fingerprints cover same-size HTML edits and imported configuration helper changes\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"complete module role admission rejects unknown local and virtual modules\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"dev optimizer requires metadata plus audited source provenance; unknown output, rogue source, arbitrary unmapped code and production cache imports rejected\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual typecheck\",\n      \"command\": \"npm run typecheck\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual build\",\n      \"command\": \"npm run build\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"exact AUD-01 rejected before emit by actual package\",\n      \"command\": \"npm run package\",\n      \"exit\": 1,\n      \"status\": \"PASS\"\n    }\n  ],\n  \"directory\": \"/tmp/dune-executable-sources-cHyenW\"\n}\nPASS 36 storage ownership fixtures; docs/evidence/storage-ownership-production.json\n",
+    "scheduling": "Constituent checks exited 0; the wrapper was stopped after storage to avoid rerunning independently launched suites."
+  },
+  {
+    "name": "architecture-shared-policy",
+    "status": "PASS",
+    "exit": 0,
+    "counts": [
+      173,
+      3
+    ],
+    "output": "PASS 3 actual shared-barrel checker fixtures; /home/micha/.codex/worktrees/ddb8/content/artifacts/shared-barrel-bcc4a1ef-4e3a-4418-93e5-d5a9cd9cdbfd/report.json\nPASS 173 shared purity/feature policy fixtures; /home/micha/.codex/worktrees/ddb8/content/artifacts/shared-policy-9afea2cb-dc90-4f28-b4de-13bd5237edbb/report.json\n"
+  },
+  {
+    "name": "architecture-content-capabilities",
+    "status": "PASS",
+    "exit": 0,
+    "count": 14,
+    "output": "PASS 14 Content capability boundary fixtures\n"
+  }
+]

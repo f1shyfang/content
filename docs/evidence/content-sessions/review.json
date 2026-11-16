@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "Independent source, lifecycle and generated sample review",
+  "blockingFindings": 0,
+  "resolvedFindings": [
+    "Cursor writes could overwrite a rotated token; payload transformation and durable commit now serialize together.",
+    "Initial cloud load failure prevented same-account retry; validated reads can reconcile unavailable storage.",
+    "Idle refresh revocation did not notify Renderer; account authority changes now publish the existing changed event.",
+    "Credential rotation write failure could trigger repeated refresh; fault state now blocks refresh until an explicit account action."
+  ],
+  "sampleReview": {
+    "status": "PASS",
+    "linkedinWords": 105,
+    "xSegmentCodePoints": [
+      190,
+      214
+    ],
+    "findings": "Source agency, attribution and missing-evidence qualifiers preserved. Benefits are possibilities to test. Export matches approved revisions and omits private review notes, later drafts, prompts, explanations and credentials."
+  },
+  "commentReview": {
+    "files": 28,
+    "addedComments": 0,
+    "suppressions": 0,
+    "actionableFlags": 0
+  },
+  "principles": {
+    "Model the Domain": "One account owner serializes credential and cursor state; same-account refresh preserves the account epoch.",
+    "Prove It Works": "Actual full Electron process restarts, real GNOME Keyring and real Supabase verify behavior beyond unit mocks."
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "artifact": "artifacts/content-session-94383781-8c9f-4f43-b27f-aa5102731faf.json",
+    "result": {
+      "name": "Content remembered session workflow",
+      "status": "FAIL",
+      "detail": "The expression evaluated to a falsy value:\n\n  assert(recovered.ok && recovered.value.mode === 'account')\n",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-remembered-session-workflow-46f0dc57-6c57-4fe9-b1dd-18d2090f8966/report.json"
+    },
+    "resolution": "Test timing corrected. Await each bridge response and retry until bounded deadline; product offline retry throttle preserved."
+  },
+  {
+    "artifact": "artifacts/content-session-30770bbd-7bb9-48e3-a86e-189b7a06cc6b.json",
+    "result": {
+      "name": "Content remembered session workflow",
+      "status": "FAIL",
+      "detail": "The expression evaluated to a falsy value:\n\n  assert(recovered.ok && recovered.value.mode === 'account')\n",
+      "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-remembered-session-workflow-49917528-9061-43cc-b901-83a25aabafdb/report.json"
+    },
+    "resolution": "Test timing corrected. Await each bridge response and retry until bounded deadline; product offline retry throttle preserved."
+  }
+]

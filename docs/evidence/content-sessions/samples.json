@@ -1,0 +1,64 @@
+[
+  {
+    "purpose": "angles",
+    "prompt": "Suggest two editorial angles from the selected synthetic source. Separate actual support from missing evidence. Do not invent outcomes or add unstated timing, agency or causation.",
+    "sources": [
+      "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. The project authors tried writing down the next action. The authors have no measured results, no revenue data, no percentages and no customer quotations."
+    ],
+    "change": {
+      "kind": "angles",
+      "angles": [
+        {
+          "angle": "Writing down the next action: a planning practice to try, not a proven fix.",
+          "benefit": "Offers team leaders a concrete experiment: try writing down one clear next action and test whether it provides the clarity sought.",
+          "support": "The source says, “The team asked for clearer next actions at the end of planning meetings.” It separately states, “The project authors tried writing down the next action.”",
+          "gaps": "The source does not establish that the authors’ experiment met the team’s request or improved clarity. It reports that the authors have no measured results, revenue data, percentages or customer quotations."
+        },
+        {
+          "angle": "Separate the request, the experiment and the evidence.",
+          "benefit": "Offers a way to discuss a practice without turning an attempt into a success claim: identify what was requested, what was tried and what remains unestablished.",
+          "support": "The source distinguishes the team’s request for clearer next actions from the project authors’ attempt to write down the next action. It also explicitly says, “The authors have no measured results, no revenue data, no percentages and no customer quotations.”",
+          "gaps": "The source does not explicitly identify the team and the project authors as the same group or establish a causal connection between the request and the experiment. Having no measured results does not establish that no measurement was attempted or that no results of any kind occurred."
+        }
+      ]
+    },
+    "explanation": "Both angles stay within the synthetic notes. The first presents writing down a next action as a possible practice to test, without claiming it helped. The second foregrounds the distinction between the reported request, the reported attempt and the specific evidence the authors lack. Neither treats the brief’s suggested benefit as an observed outcome."
+  },
+  {
+    "purpose": "draft",
+    "prompt": "Create a new LinkedIn post named Synthetic LinkedIn from the selected source and saved brief. Use fewer than 130 words. Attribute source facts to the notes and present any benefit as an unmeasured possibility to test. Do not invent results.",
+    "sources": [
+      "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. The project authors tried writing down the next action. The authors have no measured results, no revenue data, no percentages and no customer quotations."
+    ],
+    "change": {
+      "kind": "createPiece",
+      "name": "Synthetic LinkedIn",
+      "body": {
+        "channel": "linkedin",
+        "segments": [
+          "One next action: a planning experiment to try.\n\nThe synthetic planning notes say the team asked for clearer next actions at the end of planning meetings. Separately, the notes report that the project authors tried writing down the next action.\n\nThe notes say the authors have no measured results, no revenue data, no percentages and no customer quotations. They do not establish that writing down the next action improved clarity.\n\nFor team leaders: try writing down one clear next action at the end of a planning meeting, then test whether it makes the next step clearer. That benefit is an unmeasured possibility—not a demonstrated result."
+        ]
+      }
+    },
+    "explanation": "The post attributes the request, the authors’ attempt and the specific missing evidence to the synthetic notes. It keeps the team and project authors distinct and presents improved clarity only as an unmeasured possibility to test. The post is under 130 words."
+  },
+  {
+    "purpose": "chat",
+    "prompt": "Create a NEW X thread named Synthetic X with exactly two ordered segments, each below 240 characters. Base it on the selected synthetic source and the accepted brief. Offer a practice to try, with no measured outcome claims.",
+    "sources": [
+      "Synthetic sample. The team asked for clearer next actions at the end of planning meetings. The project authors tried writing down the next action. The authors have no measured results, no revenue data, no percentages and no customer quotations."
+    ],
+    "change": {
+      "kind": "createPiece",
+      "name": "Synthetic X",
+      "body": {
+        "channel": "x",
+        "segments": [
+          "1/2 The synthetic notes say the team asked for clearer next actions at the end of planning meetings. Separately, the notes report that the project authors tried writing down the next action.",
+          "2/2 Team leaders: try writing down one clear next action at the end of a planning meeting, then test whether it makes the next step clearer. Any clarity benefit is a possibility to test, not an established outcome."
+        ]
+      }
+    },
+    "explanation": "Both segments are below 240 characters. The first attributes the request and experiment to the notes without merging the team and project authors or implying causation. The second offers a practice to try; the notes do not establish a clarity benefit and report that the authors have no measured results."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "reason": "Only an extra blank line at account.ts EOF was removed after the final session scenarios. Rebuilt runtime JS, CSS and HTML are byte-identical.",
+  "files": {
+    ".vite/build/bootstrap.cjs": "041b133147a349b2a22a5d21c98a8cb4d0de1c6eb975a57e56fdc2e0d2de2347",
+    ".vite/build/preload.cjs": "e531a8977298f1380d2347f1ef806995ac12fb9874db4243d10d4831aeb51993",
+    ".vite/renderer/desktop/index.html": "9e409e7080e00ad6e997915b671bd054be27671582aab4686bbdb6290623c73d",
+    ".vite/renderer/desktop/assets/index.js": "1ae998dbb720290094f30eaccd723b55ee24a02685c18b94d8d90264a8f4ef12",
+    ".vite/renderer/desktop/assets/entrypoint2.css": "98de27ba24aaf919a30d5a7dea8a477645d49a75dde910865ebb2f39618fa67c",
+    ".vite/renderer/desktop/assets/entrypoint.css": "0dded329e917cac0a999d16039f04c4b361b0d5dd308a67718568d632ce5749f",
+    ".vite/renderer/desktop/assets/entrypoint-BlGIPXyz.js": "2e8912443c4f4325ac19ab3fa91494241764594d1c373e357e761960318f2e62",
+    ".vite/renderer/desktop/assets/index.css": "95689abcd8a44244d2a32f80610c02d69e6bb534e323ceabc1a5a8473fd0e416",
+    ".vite/renderer/desktop/assets/entrypoint-W8rVrLj9.js": "cf84abc87613906c9bd8f37ca6c42a54a6d66af075b63c569b76777eb067495b"
+  }
+}

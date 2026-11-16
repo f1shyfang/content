@@ -1,0 +1,21 @@
+{
+  "result": {
+    "name": "Content real cloud remembered session",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-real-cloud-remembered-session-0496a885-93cb-462c-8b1f-05a2c75ec7d2/report.json"
+  },
+  "checks": [
+    "Real cloud sign-in remembers the synthetic account and saves an approved project with its selected section",
+    "A fresh process refreshes real saved credentials and visibly reopens the same project and Delivery section",
+    "The reopened approval exports exactly the approved text and excludes private notes",
+    "Real sign-out removes private UI and saved authority through a complete restart",
+    "A real account signed in without remembering is not restored on the next launch"
+  ],
+  "synthetic": true,
+  "accountSlot": "secondAccount",
+  "providerInterception": false,
+  "crypto": "real protected OS backend",
+  "emailDelivery": "DEFERRED; no recovery or signup request sent",
+  "cleanup": "Coordinator owns synthetic account removal"
+}

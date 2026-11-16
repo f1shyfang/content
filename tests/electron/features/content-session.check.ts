@@ -212,7 +212,8 @@ try {
     return checks;
   }, undefined, { entry, timeoutMs: 240000 });
   await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, JSON.stringify({ result, checks, providerInterception: true, synthetic: true, crypto: 'real protected OS backend', exportDialog: 'Only the selected destination is substituted; file writes and contents are real.', liveProviderEvidence: false }, null, 2) + '\n');
+  const unavailableStorage = process.env.CONTENT_SESSION_EXPECT_UNAVAILABLE === '1';
+  await writeFile(output, JSON.stringify({ result, checks, providerInterception: true, synthetic: true, crypto: unavailableStorage ? 'Protected OS storage unavailable; refusal and transient sign-in verified' : 'real protected OS backend', exportDialog: unavailableStorage ? 'Not exercised in unavailable-storage scenario' : 'Only the selected destination is substituted; file writes and contents are real.', liveProviderEvidence: false }, null, 2) + '\n');
   console.log(JSON.stringify({ ...result, summary: output }));
   process.exitCode = result.status === 'PASS' ? 0 : result.status === 'UNAVAILABLE' ? 2 : 1;
 } finally {

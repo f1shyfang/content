@@ -1,0 +1,26 @@
+{
+  "result": {
+    "name": "Content remembered session workflow",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-remembered-session-workflow-52497895-551d-4f3d-b01d-b839e7e5ad9e/report.json"
+  },
+  "checks": [
+    "Remembered account creation, project creation, exact approval and section persistence use the production bridge",
+    "Application resources contain no plaintext access token, refresh token or password",
+    "A fresh Electron process restores the same account, project, section and exact approved revision",
+    "A cloud read failure after restored authentication recovers on retry without another login",
+    "Reopened approval exports exact public text through the real persistence adapter",
+    "Concurrent working requests share refresh and preserve account epoch",
+    "Sign-out clears private UI, denies reads and stays signed out after restart",
+    "Unchecked remember option requires sign-in in the next full process",
+    "A second principal receives neither the first workspace nor its resume cursor",
+    "Offline restore hides private work and recovers the same principal after connectivity returns",
+    "Revoked refresh credentials are forgotten and cannot restore private work"
+  ],
+  "providerInterception": true,
+  "synthetic": true,
+  "crypto": "real protected OS backend",
+  "exportDialog": "Only the selected destination is substituted; file writes and contents are real.",
+  "liveProviderEvidence": false
+}

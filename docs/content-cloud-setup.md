@@ -15,7 +15,7 @@ npm run dev:cloud
 
 The ignored `artifacts/content-cloud.env` contains the project origin and publishable key. Its permissions are `600`. It contains no service-role key. The existing `.env.local` supplies the separately configured AI credential.
 
-`dev:cloud` runs generation and architecture checks, then loads both files directly into Electron Forge. Do not substitute `node --env-file=... --run dev`: the tested Node runtime did not forward those file-loaded values to the script. Close any running Content development instance first, because a second instance only focuses the existing process and cannot change its configuration. The opening Account panel should show sign-in controls and **Assistance is available.**
+`dev:cloud` runs generation and architecture checks, then loads both files directly into Electron Forge. Do not substitute `node --env-file=... --run dev`: the tested Node runtime did not forward those file-loaded values to the script. Close any running Content development instance first, because a second instance only focuses the existing process and cannot change its configuration. When no remembered account is restored, the opening Account panel should show sign-in controls and **Assistance is available.**
 
 Plain `npm run dev:ai` loads only the AI file. To explicitly return to device-only mode in this configured checkout, run `env -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY npm run dev:ai`. Cloud configuration remains in its separate file, so the opt-in AI verification command continues to run without cloud.
 
@@ -23,9 +23,9 @@ For a fresh clone, create the two ignored files locally. Put `OPENAI_API_KEY` in
 
 ## Account behavior
 
-Cloud mode starts signed out. Create an account or sign in through the Account panel. Existing device-only work is not migrated or deleted. To access that device workspace again, use the same development or packaged profile without cloud variables. Development uses a separate profile from the packaged app. Closing and reopening either launch mode requires sign-in again.
+Cloud mode restores a remembered account when available. Otherwise create an account or sign in through the Account panel. Existing device-only work is not migrated or deleted. To access that device workspace again, use the same development or packaged profile without cloud variables. Development uses a separate profile from the packaged app. Select **Remember this device** before signing in to restore the account and last project section after a full restart. This option requires protected OS storage.
 
-Sessions exist only in Main memory. Restart and token expiry require signing in again. Cross-device saves use expected-revision comparison. A stale writer must reload before resubmitting. Account data is not cached in the device workspace file.
+Access tokens stay in Main memory and refresh automatically. Remembered refresh credentials use OS encryption in a separate account resource; session-only sign-in requires authentication after restart. Revoked credentials require sign-in again. See [session lifecycle](content-sessions.md). Cross-device saves use expected-revision comparison. A stale writer must reload before resubmitting. Account data is not cached in the device workspace file.
 
 On graceful close, Content aborts its own unfinished AI requests and saves them as interrupted so they can be retried after sign-in. It reloads the latest cloud workspace before that revision-checked write and preserves requests owned by other devices. Forced termination, expired sessions or a failed shutdown write can still leave a request marked running. Use Stop and then Retry after reopening in those cases.
 

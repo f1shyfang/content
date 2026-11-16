@@ -1,0 +1,16 @@
+{
+  "result": {
+    "name": "Content remembered session workflow",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-remembered-session-workflow-9f42d836-6398-4a7f-8873-bb8395aedd93/report.json"
+  },
+  "checks": [
+    "Unavailable protected storage disables remembering, rejects direct remember requests and permits transient sign-in"
+  ],
+  "providerInterception": true,
+  "synthetic": true,
+  "crypto": "Protected OS storage unavailable; refusal and transient sign-in verified",
+  "exportDialog": "Not exercised in unavailable-storage scenario",
+  "liveProviderEvidence": false
+}

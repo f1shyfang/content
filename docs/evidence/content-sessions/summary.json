@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "implementationCommit": "63403481fd700bab7f375e6fbc14e793c82bd96e",
+  "platform": "Linux x64",
+  "electron": "45.3.2",
+  "buildHash": "df9218c35c15b023f95a253766f7656829f868d287a01f81f0abc9e86c01813c",
+  "appAsarSha256": "417499456b6735f44ef11bd0cfcc2a6f0808bf57bbf18b40637481f95b14d4cb",
+  "unitPreloadGeneratorTests": 240,
+  "architectureFixtures": 435,
+  "sessionChecks": 17,
+  "sessionFullProcesses": 14,
+  "osCryptoChecks": 3,
+  "combinedCloudLiveAIChecks": 11,
+  "existingElectronGroups": 6,
+  "packageChecks": 6,
+  "independentReview": "PASS; no remaining findings",
+  "cleanup": "Both synthetic Supabase accounts globally signed out and deleted. Local credential fixture files removed. Test profiles closed cleanly.",
+  "emailDelivery": "DEFERRED; no email sent or settings changed",
+  "limits": [
+    "Ordinary WSL host has no protected keyring; remembering disabled there. Positive tests used real isolated GNOME Keyring.",
+    "Windows/macOS runtime coverage unavailable and not claimed.",
+    "No recovery of unsaved editor text after forced termination.",
+    "Provider refresh/crash recovery is bounded; sign-in may still be required.",
+    "Combined AI samples do not establish general factual reliability."
+  ],
+  "provenance": "Individual reports preserve run build hashes and baseline commits. Combined AI preceded the Create account checkbox forwarding fix; final session/Electron/package checks cover that follow-up. Final EOF whitespace cleanup has byte-identical runtime bundles and package, with recorded equality."
+}

@@ -1,0 +1,16 @@
+{
+  "general": {
+    "status": "PASS",
+    "count": 189
+  },
+  "executableSources": {
+    "status": "PASS",
+    "count": 20
+  },
+  "storageOwnership": {
+    "status": "PASS",
+    "count": 36,
+    "exit": 0
+  },
+  "scheduling": "The serial npm wrapper was stopped after its completed storage child exited 0. Shared-policy and Content capability fixtures were already running as separate processes against isolated copies to avoid sequential duplicate work. The wrapper itself is not reported as a passing command."
+}
