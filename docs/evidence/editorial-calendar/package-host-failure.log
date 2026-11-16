@@ -1,0 +1,12 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:package
+npm notice run node --import tsx scripts/package-test.ts
+PASS packaged executable source admission and byte provenance: 14 packaged files match classified current build
+PASS production payload equivalence and excluded test hooks: identical app.asar SHA256 1ce14d4c10dcc2cd091a55538fb64f30419ab29ec9df9323e45c55866b864c4b; no source/test roots shipped
+PASS automation-package: Executed real Electron assertions and verified clean process exit for every phase
+PASS scratchpad-crud-restart: Executed real Electron assertions and verified clean process exit for every phase
+PASS hardened fuse audit: {"fuses":{"0":48,"1":48,"2":48,"3":48,"4":48,"5":49,"6":48,"7":48,"8":49,"version":"1"},"integrity":"Linux ASAR integrity validation unsupported; not claimed"}
+FAIL package acceptance: AssertionError [ERR_ASSERTION]: /home/micha/.codex/worktrees/1d2d/content/artifacts/native-tools/root/usr/bin/import-im6.q16: error while loading shared libraries: liblqr-1.so.0: cannot open shared object file: No such file or directory
+
+
+127 !== 0

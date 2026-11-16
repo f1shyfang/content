@@ -4,10 +4,11 @@ type Context = Workspace['approvals'][number]['context'];
 export function sameContext(left: Context, right: Context): boolean {
   return left.briefRevisionId === right.briefRevisionId && left.sourceRevisionIds.length === right.sourceRevisionIds.length && left.sourceRevisionIds.every((id, index) => id === right.sourceRevisionIds[index]);
 }
-export function readyPieces(workspace: Workspace) {
-  return workspace.pieces.filter(piece => {
+export function currentApproval(workspace: Workspace, piece: Workspace['pieces'][number]): boolean {
     const project = workspace.projects.find(item => item.id === piece.projectId);
-    if (!project || project.archived || workspace.publications.some(item => item.pieceId === piece.id && item.revisionId === piece.revisionId)) return false;
+    if (!project || project.archived) return false;
+    const body = workspace.pieceRevisions.find(item => item.id === piece.revisionId)?.body;
+    if (!body || body.segments.some(segment => !segment.trim() || [...segment].length > (body.channel === 'x' ? 280 : 3000))) return false;
     const sourceRevisionIds = project.sourceIds.map(id => workspace.sources.find(source => source.id === id)?.revisionId);
     if (sourceRevisionIds.some(id => id === undefined)) return false;
     const current = { briefRevisionId: project.briefRevisionId, sourceRevisionIds: sourceRevisionIds.filter((id): id is string => id !== undefined) };
@@ -17,7 +18,9 @@ export function readyPieces(workspace: Workspace) {
       const review = latestReview?.id === approval.reviewId ? latestReview : undefined;
       return !!review && review.pieceId === piece.id && review.revisionId === piece.revisionId && sameContext(review.context, current) && Object.values(review.checks).every(Boolean) && !review.questions.some(item => item.blocking && !item.resolved);
     });
-  });
+}
+export function readyPieces(workspace: Workspace) {
+  return workspace.pieces.filter(piece => currentApproval(workspace, piece) && !workspace.publications.some(item => item.pieceId === piece.id && item.revisionId === piece.revisionId));
 }
 export type Draft<T> = { value: T; dirty: boolean; saving: boolean };
 export function editDraft<T>(draft: Draft<T>, value: T): Draft<T> { return { ...draft, value, dirty: true }; }

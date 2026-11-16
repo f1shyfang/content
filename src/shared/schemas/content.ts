@@ -5,6 +5,31 @@ export const revision = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEG
 export const shortText = z.string().max(500);
 export const text = z.string().max(48000);
 export const timestamp = z.string().datetime();
+export const calendarDate = z.string().date();
+export const calendarTimeZone = z.string().min(1).max(100);
+export const planDetails = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('date'), date: calendarDate, preparationDate: z.nullable(calendarDate) }),
+  z.strictObject({ kind: z.literal('timed'), date: calendarDate, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), timeZone: calendarTimeZone, instant: timestamp, preparationDate: z.nullable(calendarDate) })
+]);
+export const planOutcome = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('active') }),
+  z.strictObject({ kind: z.literal('removed') }),
+  z.strictObject({ kind: z.literal('fulfilled'), publicationId: id })
+]);
+export const planVersion = z.strictObject({ id, details: planDetails, outcome: planOutcome, createdAt: timestamp });
+export const calendarPlan = z.strictObject({ id, pieceId: id, versions: z.array(planVersion).min(1).max(200) });
+export const calendarScope = z.strictObject({ projectIds: z.array(id).min(1).max(100), from: calendarDate, to: calendarDate, timeZone: calendarTimeZone });
+export const calendarChange = z.strictObject({ pieceId: id, expectedPlanVersionId: z.nullable(id), previous: z.nullable(planDetails), next: planDetails });
+export const calendarEdit = z.strictObject({ pieceId: id, next: planDetails });
+export const calendarConversation = z.strictObject({ id, scope: calendarScope, prompt: z.string().min(1).max(4000), answer: z.string().max(48000), changes: z.array(calendarChange).max(100), status: z.enum(['answer', 'open', 'applied', 'dismissed']), appliedChanges: z.array(calendarEdit).max(100).optional(), createdAt: timestamp });
+export const calendar = z.strictObject({ displayTimeZone: calendarTimeZone, plans: z.array(calendarPlan).max(4000), conversations: z.array(calendarConversation).max(500) });
+export type PlanDetails = z.infer<typeof planDetails>;
+export type CalendarPlan = z.infer<typeof calendarPlan>;
+export type PlanVersion = z.infer<typeof planVersion>;
+export type CalendarScope = z.infer<typeof calendarScope>;
+export type CalendarChange = z.infer<typeof calendarChange>;
+export type CalendarConversation = z.infer<typeof calendarConversation>;
+export type Calendar = z.infer<typeof calendar>;
 export const reference = z.string().max(2000).refine(value => value === '' || /^https?:\/\/[^\s]+$/.test(value));
 export const channel = z.enum(['linkedin', 'x']);
 export const sourceKind = z.enum(['notes', 'transcript', 'question', 'research', 'draft']);
@@ -37,7 +62,7 @@ export const change = z.discriminatedUnion('kind', [
 ]);
 export const proposal = z.strictObject({ id, requestId: id, target, context, change, appliedChange: z.optional(change), explanation: text, appliedId: z.nullable(id), status: z.enum(['open', 'applied', 'dismissed']), createdAt: timestamp });
 export const deliveryRecord = z.strictObject({ id, pieceIds: z.array(id).max(100), revisionIds: z.array(id).max(100), method: z.enum(['copy', 'export']), createdAt: timestamp });
-export const workspace = z.strictObject({ schemaVersion: z.literal(1), revision, brand, projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000) });
+export const workspace = z.strictObject({ schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000) });
 export type Workspace = z.infer<typeof workspace>;
 export type Body = z.infer<typeof body>;
 export type BriefValue = z.infer<typeof briefValue>;
@@ -65,7 +90,7 @@ export const pieceInput = z.strictObject({ expectedRevision: revision, pieceId: 
 export const deliveryInput = z.strictObject({ projectId: z.nullable(id), pieceId: z.nullable(id) }).refine(value => (value.projectId === null) !== (value.pieceId === null));
 export const deliveryOutput = z.strictObject({ pieces: z.array(z.strictObject({ pieceId: id, revisionId: id, name: shortText, body, text })).max(100), excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
 export const recordDeliveryInput = z.strictObject({ expectedRevision: revision, pieceIds: z.array(id).min(1).max(100), revisionIds: z.array(id).min(1).max(100), method: z.enum(['copy', 'export']) });
-export const recordPublicationInput = z.strictObject({ expectedRevision: revision, pieceId: id, revisionId: id, publishedAt: z.string().date(), reference, notes: text });
+export const recordPublicationInput = z.strictObject({ expectedRevision: revision, pieceId: id, revisionId: id, publishedAt: z.string().date(), reference, notes: text, plan: z.strictObject({ planId: id, expectedPlanVersionId: id }).nullable().optional() });
 export const saveLearningInput = z.strictObject({ expectedRevision: revision, value: learning });
 export const startAssistanceInput = z.strictObject({ expectedRevision: revision, projectId: id, pieceId: z.nullable(id), sourceIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: z.string().min(1).max(48000), channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable() });
 export const requestInput = z.strictObject({ expectedRevision: revision, requestId: id });
@@ -89,3 +114,10 @@ export type ExportStatus = z.infer<typeof exportStatus>;
 export const resumeCursor = z.strictObject({ projectId: id, section: z.enum(['Brief', 'Sources', 'Write', 'Review', 'Delivery']) });
 export const getResumeOutput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });
 export const saveResumeInput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });
+
+export const savePlanInput = z.strictObject({ expectedRevision: revision, pieceId: id, expectedPlanVersionId: z.nullable(id), details: planDetails });
+export const removePlanInput = z.strictObject({ expectedRevision: revision, pieceId: id, expectedPlanVersionId: id });
+export const saveCalendarPreferencesInput = z.strictObject({ expectedRevision: revision, displayTimeZone: calendarTimeZone });
+export const askCalendarInput = z.strictObject({ expectedRevision: revision, scope: calendarScope, pieceIds: z.array(id).max(100), prompt: z.string().min(1).max(4000) });
+export const applyCalendarProposalInput = z.strictObject({ expectedRevision: revision, conversationId: id, edits: z.array(calendarEdit).min(1).max(100).nullable() });
+export const dismissCalendarProposalInput = z.strictObject({ expectedRevision: revision, conversationId: id });

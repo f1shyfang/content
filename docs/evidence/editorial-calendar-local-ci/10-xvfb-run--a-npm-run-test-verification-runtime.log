@@ -1,0 +1,4 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 test:verification-runtime
+npm notice run node --import tsx tests/verification/runtime-regressions.check.ts
+PASS verification regression evidence /home/micha/.codex/worktrees/1d2d/content/artifacts/verification-regressions-a47d83f4-a7f4-402e-a645-bd51e43baa70

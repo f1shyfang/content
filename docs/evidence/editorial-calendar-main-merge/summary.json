@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "pullRequest": 3,
+  "headBranch": "codex/editorial-calendar",
+  "mergedMain": "c0be4524438ab779074cfaf4b09aed690ceffc50",
+  "previousHead": "eac86392a81dbfb205c8979e3e4ffc4c5b946f39",
+  "conflicts": [
+    "docs/implementation-status.md"
+  ],
+  "resolution": "Preserve calendar acceptance and both incoming token-rotation verification paragraphs. Keep the incoming account fix unchanged.",
+  "checks": {
+    "unitAndScheduleTests": {
+      "status": "PASS",
+      "count": 247
+    },
+    "preloadTests": {
+      "status": "PASS",
+      "count": 6
+    },
+    "generatorChecks": {
+      "status": "PASS",
+      "count": 6
+    },
+    "generatedConsistency": "PASS",
+    "lint": "PASS",
+    "toolingTypecheck": "PASS",
+    "productionBuildAndProcessTypechecks": "PASS",
+    "sourceAndBundleBoundaryAudits": "PASS",
+    "electronGroups": {
+      "status": "PASS",
+      "count": 6
+    },
+    "linuxPackage": {
+      "status": "PASS",
+      "checks": 6
+    },
+    "scopedIndependentReview": "PASS"
+  },
+  "architectureNegativeSuite": {
+    "rerun": false,
+    "reason": "Policy, checkers, dependency manifests, and compiler/build configuration are unchanged. The earlier 435-fixture E04 run remains historical evidence; source and bundle boundary gates were rerun on the merged code."
+  },
+  "scope": "Linux x64. No hosted migration, live-provider configuration, or application deployment changed.",
+  "reviewer": "gpt-6-astra"
+}

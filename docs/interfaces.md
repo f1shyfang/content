@@ -64,3 +64,13 @@ Generated composition injects `ResourceHandle<'content.account'>` directly into 
 `signIn` and `signUp` accept optional `rememberDevice`. `getAccount` adds optional `secureStorage`, `remembered` and `sessionState` fields. No access token, refresh token, principal ID or cryptography capability crosses the bridge. `getResume` returns `{accountEpoch,cursor}` and `saveResume` accepts that same shape. A non-null cursor contains only a project UUID and one of `Brief`, `Sources`, `Write`, `Review`, or `Delivery`. Main verifies the epoch and an active project in the current workspace. Renderer never supplies the account identity. Leaving the project view clears its saved cursor. No workspace revision is consumed by navigation.
 
 Normal refresh preserves account epoch and open work. Authority changes clear private UI. Sign-out clears credentials and cursor in one atomic resource replacement. See [session lifecycle and evidence](content-sessions.md). The ten-second IPC deadline and workspace compare-and-set behavior remain unchanged.
+
+## Editorial calendar extension
+
+Content adds named `savePlan`, `removePlan`, `saveCalendarPreferences`, `askCalendar`, `applyCalendarProposal`, and `dismissCalendarProposal` commands. All mutations retain `expectedRevision`. Planning writes also capture the latest piece planning-version UUID, including terminal versions. A null version means the piece has never been planned. Save and remove return the new version UUID in the ordinary mutation result.
+
+The optional workspace `calendar` contains display timezone, plans with append-only versions, and scoped conversations. Plan details distinguish date-only values from timed values with local components, IANA timezone, and explicit instant. Preparation remains a separate nullable date. Main validates local-time correspondence. The flattened details remain within the existing wire depth limit.
+
+`recordPublication` accepts an optional explicit `plan` association containing `planId` and `expectedPlanVersionId`. Main validates the current active plan and selected piece, then appends the publication snapshot and fulfilled version atomically. Other records and export never fulfill a plan.
+
+Calendar proposals capture every targeted piece and previous planning version. Apply checks all versions and saves every accepted date in one owner commit. Edited values cannot change the target set. Conversations and plans retain the existing workspace account boundary. Calendar conversation uses deterministic saved-data queries and reviewable date proposals. The existing writing assistant is unchanged. See [calendar behavior and acceptance](editorial-calendar.md).

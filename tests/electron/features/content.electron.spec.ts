@@ -6,6 +6,7 @@ import { runElectronSequence } from '../../../scripts/electron-harness';
 import { scenario as manualUiScenario } from './content-ui.check';
 import { scenario as accountScenario } from './content-account.check';
 import { scenario as exportScenario } from './content-export.check';
+import { scenario as calendarScenario } from './content-calendar.check';
 
 const evidence = await runElectronSequence('Content manual release', async sequence => {
   const page = sequence.page;
@@ -109,6 +110,6 @@ const evidence = await runElectronSequence('Content manual release', async seque
   assert.equal(await sequence.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'small screen must not horizontally overflow');
   return ['UI project creation and draft editing', 'separate LinkedIn/X approval', 'native exact approved copy and JSON export', 'unfinished outputs excluded', 'edits and context changes remove readiness', 'publication snapshots immutable', 'learning retained', 'archive/restore', 'full process restart recovery', '420px layout without horizontal overflow'];
 });
-const checks = [evidence, await manualUiScenario(), await accountScenario(), await exportScenario()];
+const checks = [evidence, await manualUiScenario(), await accountScenario(), await exportScenario(), await calendarScenario()];
 for (const check of checks) console.log(JSON.stringify(check));
 process.exitCode = checks.some(check => check.status === 'FAIL') ? 1 : checks.some(check => check.status === 'UNAVAILABLE') ? 2 : 0;
