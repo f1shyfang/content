@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "status": "UNAVAILABLE",
+  "localStatus": "PASS",
+  "pullRequest": "https://github.com/f1shyfang/content/pull/5",
+  "testedProductCommit": "c8dd88e791868a44d400ec905c14faad3bff0b89",
+  "integratedMain": "e62671d15ce5b6c2010a7d9711efad070521ba84",
+  "verifiedAt": "2026-11-16T14:09:11+00:00",
+  "node": "26.13.0",
+  "packagedAsarSha256": "ebbd53d28ba93731d122c1d2592fa0392cd11db958040a765560a12761f82df3",
+  "packageLockSha256": "73aa13c6cd481014d82a0f061af68e330a4eddbdb833d1ec5ca5a474d4934f92",
+  "checks": [
+    {
+      "name": "production build, four process typechecks, pre-emit and complete bundle gates",
+      "status": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "name": "318 unit tests, six Preload tests, six generator checks",
+      "status": "PASS",
+      "evidence": "tests.log"
+    },
+    {
+      "name": "lint, generated consistency, tooling typecheck",
+      "status": "PASS",
+      "evidence": [
+        "lint.log",
+        "generated.log",
+        "tooling.log"
+      ]
+    },
+    {
+      "name": "six required Electron groups including E01 and calendar UI",
+      "status": "PASS",
+      "evidence": "electron.log"
+    },
+    {
+      "name": "seven package checks including hardened native launch",
+      "status": "PASS",
+      "evidence": "package.json"
+    },
+    {
+      "name": "real cloud original and calendar retention across account isolation/restart",
+      "status": "PASS",
+      "evidence": "cloud.json"
+    },
+    {
+      "name": "17 live-provider assertions on first integrated payload",
+      "status": "PASS",
+      "evidence": "live.json",
+      "scope": "Final Main and Preload bytes match this payload exactly. Final Renderer is independently covered by the current six Electron groups and seven package checks."
+    },
+    {
+      "name": "recovery browser and architecture",
+      "status": "PASS",
+      "evidence": [
+        "recovery.log",
+        "recovery-browser.json"
+      ]
+    },
+    {
+      "name": "verification runtime and scaffold Electron",
+      "status": "PASS",
+      "evidence": [
+        "verification-runtime.json",
+        "scaffold.json"
+      ],
+      "scope": "Run after calendar integration. The subsequent main delta changes the source-checkbox capture and adds independent verification tools; scaffold/gate implementations remain unchanged."
+    },
+    {
+      "name": "independent latest merge integration review",
+      "status": "PASS",
+      "evidence": [
+        "review.md",
+        "review-checks.json"
+      ]
+    },
+    {
+      "name": "full architecture rejection baseline",
+      "status": "PASS",
+      "evidence": "../e01/summary.json",
+      "scope": "456 fixtures completed before main integration. Policy, gates and ownership checkers are unchanged. Current merged source passes the positive source and bundle gates; no new full negative sweep is claimed."
+    },
+    {
+      "name": "hosted Linux CI",
+      "status": "UNAVAILABLE",
+      "evidence": "github-annotations.json",
+      "detail": "GitHub refused to start the job because recent payments failed or the spending limit needs to increase."
+    },
+    {
+      "name": "Copilot review",
+      "status": "UNAVAILABLE",
+      "detail": "GitHub reports insufficient remaining review quota. Independent source reviews passed."
+    }
+  ],
+  "history": [
+    {
+      "status": "FAIL",
+      "evidence": "live-asr-discrepancy.json",
+      "detail": "The provider returned clear instead of clearer. This is a minor real transcription discrepancy. No exact/verbatim accuracy claim is made. An unchanged full rerun passed all 17 assertions; no assertion or product deadline was relaxed."
+    },
+    {
+      "status": "FAIL",
+      "evidence": [
+        "unsupported-node18-package.log",
+        "unsupported-node18-electron.log"
+      ],
+      "detail": "A non-login shell selected unsupported system Node 18.19.1. Corrected Node 26 runs passed without product changes."
+    }
+  ],
+  "disclosures": [
+    "Native Save destinations are substituted in automated flows; actual writes and original bytes are checked.",
+    "Linux native ASAR integrity enforcement is unsupported and not claimed.",
+    "Windows/macOS, hosted CI and creator pilot remain unavailable.",
+    "Captured logs have trailing blank lines removed for repository formatting."
+  ],
+  "evidenceSha256": {
+    "build.log": "4bb475102fd755fca4d88709873d12933405469587bfc6c766b092db29fb2a04",
+    "cloud.json": "d0e64a67bae53c9f40e67ebe0870cae46611967b2bc2bed0d2d7b18ba5612bb1",
+    "comment-review.md": "1ab2c1d46bfbceb7652bd5a04be8cd2e7af332e140c3011c7b0d4ab8ff5c3690",
+    "component-hashes.json": "4fc566fcb2be1a31c4a59d7a91bea6d55e1516461ee3a88781ee29a8a20325df",
+    "electron-1.json": "61e8a61e5c0d074d8ba7415b20a18ad73ec36a709aab0bd9c19a754dd505be3d",
+    "electron-2.json": "203a4f2a2faf7490ea70f4e5f4b7b1733997b978ebbbe9d90fe48d93f2576085",
+    "electron-3.json": "aa2422c69d980d3764951cbc9088593e21789c2bb6f1c7efd54d4ce7be6e19d4",
+    "electron-4.json": "8ae97458ceadc9367eded1590d4c4303710d9594ba52adc069db1fa2bd5f923b",
+    "electron-5.json": "b7637ace2a0282896ed0fe7e5dd498e3428742682049c5b174c9248535a5a55c",
+    "electron-6.json": "e96d7fdf362405f951f56fc0af163eeff5cfd7d0852be30e19e5df8b1c75c98f",
+    "electron.log": "433905d9884b3fef8b7f671011a6a1dd0a0fdf27b52f45163393fdeb960a2ddd",
+    "generated.log": "1eb7fb91ea3f4534eddd872f8d81123b60e205921b435620edfa3e971a8a415e",
+    "github-annotations.json": "7ed06029792798647796f38e54b81efba60e27f34b70506eb44d1a58d6b079fe",
+    "github-reviews.json": "e14659097301f2d3ad8ed273f58a43637af8707bbbffad1da385972f393b9107",
+    "github-threads.json": "3e8a08aebce453c022e75a478b159f99c0a339d175c62baff78fe85551e8213d",
+    "github.json": "d649057e170e0e3040e4846a7a57433abc03017d89d6e31a24da7d549551d193",
+    "initial-integration-review.md": "97f7da8e0ba6a2f414d9c3b1b6e29961b779dfbaa018f4a0fd860edf05c5b155",
+    "lint.log": "46ea2f7b93f20bf4c6d2b35d48485eac2a39a5328cb593ef96be72122347d381",
+    "live-asr-discrepancy.json": "fcacc0185d2ab8525b7da47c4cf530723bee2e52cd9edaa52af6ae7ed4b44804",
+    "live-review.md": "c4d8167bc95f6de4ebda2f526d5b7ea82a0a5c48ed1c5632722bbf716cd35ec8",
+    "live.json": "eb150755b1567014d6d0691fe05aa1d970ad199feafbb1c5cb071fd2cda01052",
+    "native-launch.png": "e085b570262b4df3eb43bc4308eda3acb9bc892bff0187152203c6c7d631ef42",
+    "package.json": "b072a97cb1728fe01e0d2671af52b409d40912824d1a7fabf0983cafbcfaf8d7",
+    "package.log": "c287e7bbc0086b3802afe844b1ef6c33501e2031bfe6c3800437784ab8f586db",
+    "recovery-browser.json": "5e715f7d6c0a85b1c34ae837f357cc6337f7665e1beaaebdf748c00077957e1b",
+    "recovery.log": "749f2b297bbd20b57aecfc12d1d773615bfb8db6575f28baca6b41287d3a8762",
+    "review-checks.json": "d8dbb368cd04bbd71aa1b7037c48d2ad668be25178894e961ba1b2a933f9900a",
+    "review.md": "dc74253a0637a4eb682b008f2b7b2936d9159b271f6fd982cb28bab27c10f1de",
+    "scaffold.json": "efe56ce24f1cac06029a96efff1b838b7a4388efdf6234684f5fd035f99405b8",
+    "security-runtime.json": "ebe934086fd2d0b3ee002009b5da48c548a45b721de5dbf86d5f3d64b3d67925",
+    "source-manifest.json": "9a523f22315d9117a377778a381f986f330625aaaf9a807fb3f3c4803eb511ef",
+    "tests.log": "6a372f7761056dcfce3018b1c7e4d0ef4025f48d2ad6036e344af3dceeac7361",
+    "tooling.log": "9ed8c6cacc954e2370e6aefe1f799bb69c76130b4f1f00d1d3d781ebd73f14be",
+    "unsupported-node18-electron.log": "54cc53591b7521d95c900ff061a1efe3a27df7c9444e84ee008cb59b6511f1eb",
+    "unsupported-node18-package.log": "20f6292f200bae414337119969b2ddd435a968c42603922c69c30c221aa9b214",
+    "verification-runtime.json": "2b5152d216e513431d85240fa4d7a119cdf4a613277bb63a0148e3acab80369d",
+    "watch.ndjson": "b66d4563b99088c4715b023d13dfa2af5ee76e066197ea15cf8de25563faff68"
+  },
+  "reviewThreads": {
+    "unresolved": 0,
+    "evidence": "github-threads.json"
+  }
+}

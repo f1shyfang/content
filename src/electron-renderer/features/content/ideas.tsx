@@ -8,7 +8,7 @@ import type {
 } from "../../../shared/schemas/content";
 import type { ContentApi, Session } from "./session";
 import { Library } from "./library";
-import { acknowledgeIdeaDraft, editCapture, availableSelections, ideaDraftConflicts, ideaLabel } from "./ideas-model";
+import { importedExcerptChoices, acknowledgeIdeaDraft, editCapture, availableSelections, ideaDraftConflicts, ideaLabel } from "./ideas-model";
 import type { CaptureDraft, IdeaDraft } from "./ideas-model";
 
 type Field = keyof IdeaDevelopment;
@@ -91,6 +91,10 @@ export function Ideas({
   const [notice, setNotice] = useState("");
   const [sourceId, setSourceId] = useState("");
   const [excerpt, setExcerpt] = useState("");
+  const [excerptStart, setExcerptStart] = useState("");
+  const sourceRevision = workspace.sourceRevisions.find(item => item.id === head(workspace, sourceId));
+  const excerptChoices = importedExcerptChoices(sourceRevision, excerpt);
+  const chosenExcerpt = excerptChoices.length === 1 ? excerptChoices[0] : excerptChoices.find(item => String(item.start) === excerptStart);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [projectName, setProjectName] = useState("");
   const [selectedFields, setSelectedFields] = useState<Field[]>(fields);
@@ -683,7 +687,7 @@ export function Ideas({
                 Source from library
                 <select
                   value={sourceId}
-                  onChange={(event) => setSourceId(event.target.value)}
+                  onChange={(event) => { setSourceId(event.target.value); setExcerptStart(""); }}
                 >
                   <option value="">Choose a source</option>
                   {workspace.sources.map((source) => {
@@ -691,7 +695,7 @@ export function Ideas({
                       (item) => item.id === source.revisionId,
                     );
                     return (
-                      <option key={source.id} value={source.id}>
+                      <option key={source.id} value={source.id} disabled={!rev}>
                         {rev?.title}
                       </option>
                     );
@@ -702,11 +706,13 @@ export function Ideas({
                 Excerpt (optional)
                 <textarea
                   value={excerpt}
-                  onChange={(event) => setExcerpt(event.target.value)}
+                  onChange={(event) => { setExcerpt(event.target.value); setExcerptStart(""); }}
                 />
               </label>
+              {excerptChoices.length > 1 && excerptChoices.length <= 300 && <label>Excerpt location<select value={excerptStart} onChange={event => setExcerptStart(event.target.value)}><option value="">Choose the intended passage</option>{excerptChoices.map(choice => <option key={choice.start} value={choice.start}>{choice.label}</option>)}</select></label>}
+              {excerptChoices.length > 300 && <p>Choose a longer excerpt to identify the intended passage.</p>}
               <button
-                disabled={!sourceId}
+                disabled={!sourceId || !sourceRevision || (!!sourceRevision.imported && !!excerpt && !chosenExcerpt) || excerptChoices.length > 300}
                 onClick={() => {
                   const revisionId = head(workspace, sourceId);
                   if (epoch !== null && revisionId) {
@@ -729,6 +735,7 @@ export function Ideas({
                           sourceId,
                           sourceRevisionId: revisionId,
                           excerpt,
+                          ...(chosenExcerpt ? { selection: { start: chosenExcerpt.start, end: chosenExcerpt.end } } : {}),
                         }),
                       )
                       .then((result) =>

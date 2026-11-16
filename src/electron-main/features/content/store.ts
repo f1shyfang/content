@@ -1,4 +1,5 @@
-import { randomUUID } from "node:crypto";
+import { selectImportedMaterial, validImportedSources } from './imported-snapshot';
+import { createHash, randomUUID } from "node:crypto";
 import { isWire } from "../../../shared/contracts/wire";
 import * as s from "../../../shared/schemas/content";
 import type {
@@ -12,10 +13,10 @@ import type { ErrorCode, Result } from "../../../shared/types/ipc";
 import type { ResourceHandle } from "../../persistence/public";
 import { ResourceWriteError } from "../../persistence/public";
 import type { CommandContext } from "../../ipc/public";
-import { currentContext, ready, same, validFormat } from "./editorial";
+import { currentContext, passageReviewValid, ready, same, validFormat } from "./editorial";
 import { answer, checkScope, ensureCalendar, latest, requirePiece, save, validCalendar } from "./calendar";
 import { validDetails, validZone } from "./calendar-time";
-import { deliverApprovedText } from "../../startup/delivery";
+import { deliverApprovedText, saveRetainedOriginal } from "../../startup/delivery";
 import type { ContentServices } from "./services";
 import type { Account } from "./account-types";
 import type { ContentHandlers } from "./handlers";
@@ -101,9 +102,9 @@ function validReferences(w: Workspace): boolean {
       proposals.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId)) ||
       messages.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId))) return false;
   return (
-    validCalendar(w) &&
+    validCalendar(w) && validImportedSources(w) &&
     w.sources.every((source) =>
-      w.sourceRevisions.some(
+      (source.revisionId === null && !!source.import) || w.sourceRevisions.some(
         (revision) =>
           revision.id === source.revisionId && revision.sourceId === source.id,
       ),
@@ -112,7 +113,7 @@ function validReferences(w: Workspace): boolean {
       (project) =>
         new Set(project.sourceIds).size === project.sourceIds.length &&
         project.sourceIds.every((id) =>
-          w.sources.some((source) => source.id === id),
+          w.sources.some((source) => source.id === id && source.revisionId !== null),
         ) &&
         w.briefs.some(
           (brief) =>
@@ -129,8 +130,16 @@ function validReferences(w: Workspace): boolean {
         ),
     ) &&
     w.sourceRevisions.every((revision) =>
-      w.sources.some((source) => source.id === revision.sourceId),
+      w.sources.some((source) => source.id === revision.sourceId) &&
+      (!revision.imported || (new Set(revision.imported.passages.map(p => p.id)).size === revision.imported.passages.length && revision.text === revision.imported.passages.map(p => p.text).join("\n\n"))),
     ) &&
+    w.sources.every(source => {
+      const imp = source.import; if (!imp) return source.revisionId !== null;
+      const bytes = Buffer.from(imp.base64, "base64");
+      if (bytes.toString("base64") !== imp.base64 || bytes.length > imp.byteLength || (imp.retained && (bytes.length !== imp.byteLength || createHash("sha256").update(bytes).digest("hex") !== imp.sha256)) || (!imp.retained && imp.sha256 !== "")) return false;
+      if (!imp.attempts.some(attempt => attempt.id === imp.runId) || new Set(imp.attempts.map(attempt => attempt.id)).size !== imp.attempts.length) return false;
+      return !imp.candidateRevisionId || w.sourceRevisions.some(revision => revision.id === imp.candidateRevisionId && revision.sourceId === source.id && !!revision.imported);
+    }) &&
     w.briefs.every((brief) =>
       w.projects.some((project) => project.id === brief.projectId),
     ) &&
@@ -154,9 +163,10 @@ function conflict(condition: boolean): void {
 export async function createStore(
   handle: ResourceHandle<"content.workspace">,
   publish: (event: string, value: unknown) => void,
-  services: ContentServices,
+  services: ContentServices & { processImport?: (input: { bytes: Uint8Array; format: s.ImportFormat; signal: AbortSignal }) => Promise<{ passages: s.Passage[]; coverage: "complete" | "partial"; limitations: string; durationSeconds: number | null }> },
   deliver: typeof deliverApprovedText = deliverApprovedText,
   resumeAccount?: Account,
+  saveOriginalFile: typeof saveRetainedOriginal = (filename, bytes, write) => saveRetainedOriginal(filename, bytes, write),
 ) {
   if (claimed.has(handle)) throw new Error("Duplicate content owner");
   claimed.add(handle);
@@ -167,8 +177,12 @@ export async function createStore(
     tail = Promise.resolve(),
     epoch = 0;
   const controllers = new Map<string, AbortController>();
+  const importControllers = new Map<string, AbortController>();
+  let audioCache: { sourceId: string; digest: string; audio: Uint8Array; mime: "audio/mp4" | "audio/mpeg" | "audio/wav"; sha256: string } | null = null;
+  const ownedImports = new Map<string, string>();
+  const unresolvedImports = new Map<string, string>();
   const ownedRequests = new Set<string>();
-  const exports = new Map<string, { selector: DeliveryInput; status: s.ExportStatus }>();
+  const exports = new Map<string, { selector: DeliveryInput | { sourceId: string }; status: s.ExportStatus }>();
   let exportActive = false;
   await services.initialize?.();
   const account = () => services.getAccount();
@@ -184,6 +198,11 @@ export async function createStore(
       epoch++;
       for (const controller of controllers.values()) controller.abort();
       controllers.clear();
+      for (const controller of importControllers.values()) controller.abort();
+      importControllers.clear();
+      audioCache = null;
+      ownedImports.clear();
+      unresolvedImports.clear();
       ownedRequests.clear();
       exports.clear();
       state = empty();
@@ -307,6 +326,12 @@ export async function createStore(
     if (!parsed.success || !isWire({ ok: true, value: normalized }, maxBytes))
       return fail("LIMIT_EXCEEDED");
     next = parsed.data;
+    if (!validReferences(next)) return fail("INVALID_INPUT");
+    const imports = next.sources.flatMap(source => source.import ? [source.import] : []);
+    if (imports.length) {
+      const reserved = imports.reduce((total, imp) => total + (["uploading", "queued", "processing"].includes(imp.status) ? 512 * 1024 + (imp.status === "uploading" ? Math.ceil((imp.byteLength - Buffer.from(imp.base64, "base64").length) / 3) * 4 : 0) : 0), 128 * 1024);
+      if (Buffer.byteLength(JSON.stringify(next)) + reserved > maxBytes) return fail("LIMIT_EXCEEDED");
+    }
     if (scope.mode === "account") {
       const saved = await services.saveWorkspace(next, state.revision);
       if (!saved.ok) return saved;
@@ -585,7 +610,16 @@ export async function createStore(
           state = candidate;
           available = true;
         } else if (!available) return fail("STORE_UNAVAILABLE");
-        return ok(structuredClone(state));
+        const snapshot = structuredClone(state);
+        for (const source of snapshot.sources) {
+          const imp = source.import;
+          if (imp && imp.status === "processing" && unresolvedImports.get(source.id) === imp.runId) {
+            imp.status = "interrupted"; imp.error = "interrupted";
+            const attempt = imp.attempts.find(item => item.id === imp.runId);
+            if (attempt) { attempt.status = "interrupted"; attempt.error = "interrupted"; }
+          }
+        }
+        return ok(snapshot);
       }, false, true),
     captureIdea: mutate(
       (w, i) => {
@@ -652,6 +686,7 @@ export async function createStore(
         ),
       );
       if (!rev.text.includes(i.excerpt)) throw new Error("INVALID_INPUT");
+      const imported = rev.imported ? selectImportedMaterial(rev, i.excerpt, i.selection) : undefined;
       const id = randomUUID();
       idea.sources.push({
         id,
@@ -662,6 +697,7 @@ export async function createStore(
         sourceText: rev.text,
         reference: rev.reference,
         excerpt: i.excerpt,
+        ...(imported ? { selection: imported.selection } : {}),
         createdAt: now(),
       });
       touchIdea(idea);
@@ -709,6 +745,8 @@ export async function createStore(
         for (const ref of selected) {
           const sid = randomUUID(),
             rid = randomUUID();
+          const original = requireValue(w.sourceRevisions.find(item => item.id === ref.sourceRevisionId));
+          const imported = original.imported ? selectImportedMaterial(original, ref.excerpt, ref.selection) : undefined;
           sourceIds.push(sid);
           sourceRevisionIds.push(rid);
           w.sources.push({ id: sid, revisionId: rid });
@@ -718,6 +756,7 @@ export async function createStore(
             title: ref.title,
             kind: ref.kind,
             text: ref.excerpt || ref.sourceText,
+            ...(imported ? { imported: imported.imported } : {}),
             reference: ref.reference,
             tags: [],
             createdAt: at,
@@ -727,6 +766,7 @@ export async function createStore(
               sourceId: ref.sourceId,
               sourceRevisionId: ref.sourceRevisionId,
               excerpt: ref.excerpt,
+              ...(imported ? { selection: imported.selection } : {}),
             },
           });
         }
@@ -933,11 +973,14 @@ export async function createStore(
     saveSource: mutate((w, i) => {
       const id = i.sourceId ?? randomUUID(),
         rid = randomUUID();
-      if (i.sourceId) {
-        const source = requireValue(w.sources.find((x) => x.id === id));
-        source.revisionId = rid;
-      } else w.sources.push({ id, revisionId: rid });
+      const source = i.sourceId ? requireValue(w.sources.find((x) => x.id === id)) : undefined;
+      const previous = source?.revisionId ? requireValue(w.sourceRevisions.find(x => x.id === source.revisionId)) : undefined;
+      if ((source?.import && !previous?.imported) || (previous?.imported && previous.text !== i.text)) throw new Error("INVALID_INPUT");
+      if (source) source.revisionId = rid;
+      else w.sources.push({ id, revisionId: rid });
       w.sourceRevisions.push({
+        ...(previous?.imported ? { imported: previous.imported } : {}),
+        ...(previous?.provenance ? { provenance: previous.provenance } : {}),
         id: rid,
         sourceId: id,
         title: i.title,
@@ -961,9 +1004,114 @@ export async function createStore(
       source.revisionId = id;
       return id;
     }),
+    beginImport: mutate((w, i) => {
+      if (w.sources.some(x => x.id === i.importId)) throw new Error("CONFLICT");
+      if (i.projectId && !w.projects.some(p => p.id === i.projectId && !p.archived)) throw new Error("NOT_FOUND");
+      if (Buffer.byteLength(JSON.stringify(w)) + Math.ceil(i.byteLength / 3) * 4 + 640 * 1024 > maxBytes) throw new Error("LIMIT_EXCEEDED");
+      const runId = randomUUID();
+      w.sources.push({ id: i.importId, revisionId: null, import: { filename: i.filename, format: i.format, byteLength: i.byteLength, base64: "", sha256: "", retained: false, destinationProjectId: i.projectId, title: i.title, status: "uploading", stage: "upload", error: "", runId, candidateRevisionId: null, durationSeconds: null, attempts: [{ id: runId, status: "uploading", error: "", createdAt: now(), baseRevisionId: null, resultRevisionId: null }] } });
+      return i.importId;
+    }, (w, i) => { const source = w.sources.find(x => x.id === i.importId); if (!source) return undefined; const imp = source.import; if (!imp || imp.destinationProjectId !== i.projectId || imp.title !== i.title || imp.filename !== i.filename || imp.format !== i.format || imp.byteLength !== i.byteLength) throw new Error("CONFLICT"); return { id: source.id }; }),
+    uploadImportChunk: mutate((w, i) => {
+      const imp = requireValue(requireValue(w.sources.find(x => x.id === i.importId)).import);
+      const bytes = Buffer.from(i.base64, "base64");
+      const current = Buffer.from(imp.base64, "base64");
+      if (bytes.length === 0 || bytes.length > 49152 || bytes.toString("base64") !== i.base64 || i.offset !== current.length || imp.status !== "uploading" || current.length + bytes.length > imp.byteLength) throw new Error("INVALID_INPUT");
+      const combined = Buffer.concat([current, bytes]);
+      imp.base64 = combined.toString("base64");
+      if (combined.length === imp.byteLength) { imp.retained = true; imp.sha256 = createHash("sha256").update(combined).digest("hex"); imp.status = "queued"; imp.stage = ["txt", "docx", "pdf"].includes(imp.format) ? "extraction" : "transcription"; imp.attempts[imp.attempts.length - 1]!.status = "queued"; }
+      return i.importId;
+    }, (w, i) => {
+      const imp = w.sources.find(x => x.id === i.importId)?.import; if (!imp) return undefined;
+      const current = Buffer.from(imp.base64, "base64"), bytes = Buffer.from(i.base64, "base64");
+      if (bytes.length && bytes.length <= 49152 && bytes.toString("base64") === i.base64 && i.offset + bytes.length <= current.length && current.subarray(i.offset, i.offset + bytes.length).equals(bytes)) return { id: i.importId };
+      return undefined;
+    }),
+    processImport: async (i, c) => startImport(i, c, "process"),
+    retryImport: async (i, c) => startImport(i, c, "retry"),
+    reprocessImport: async (i, c) => startImport(i, c, "reprocess"),
+    cancelImport: async (i, c) => {
+      const result = await mutate((w, input: typeof i) => {
+        const imp = requireValue(requireValue(w.sources.find(x => x.id === input.importId)).import);
+        if (!["uploading", "queued", "processing", "interrupted", "failed"].includes(imp.status)) throw new Error("CONFLICT");
+        imp.status = "cancelled"; imp.error = ""; imp.attempts[imp.attempts.length - 1]!.status = "cancelled"; return input.importId;
+      })(i, c);
+      if (result.ok) importControllers.get(i.importId)?.abort();
+      return result;
+    },
+    adoptImportResult: mutate((w, i) => {
+      const source = requireValue(w.sources.find(x => x.id === i.importId)); const imp = requireValue(source.import);
+      conflict(source.revisionId !== i.expectedSourceRevisionId || imp.candidateRevisionId !== i.candidateRevisionId);
+      requireValue(w.sourceRevisions.find(x => x.id === i.candidateRevisionId && x.sourceId === source.id && x.imported));
+      source.revisionId = i.candidateRevisionId; imp.candidateRevisionId = null; imp.status = w.sourceRevisions.find(x => x.id === source.revisionId)?.imported?.coverage === "partial" ? "partial" : "completed"; return source.id;
+    }),
+    correctImportPassage: mutate((w, i) => {
+      const source = requireValue(w.sources.find(x => x.id === i.sourceId));
+      const previous = requireValue(w.sourceRevisions.find(x => x.id === source.revisionId && x.sourceId === source.id));
+      const imported = structuredClone(requireValue(previous.imported)); const passage = requireValue(imported.passages.find(x => x.id === i.passageId));
+      passage.text = i.text; passage.speaker = i.speaker; passage.uncertain = i.uncertain;
+      const id = randomUUID(); const text = imported.passages.map(x => x.text).join("\n\n");
+      if (text.length > 48000) throw new Error("LIMIT_EXCEEDED");
+      w.sourceRevisions.push({ ...previous, id, text, imported: { ...imported, origin: "correction" }, createdAt: now() }); source.revisionId = id; return id;
+    }),
+    saveOriginal: (i, c) => enqueue(c, () => {
+      const selector = { sourceId: i.sourceId }; const prior = exports.get(i.exportId);
+      if (prior) return same(prior.selector, selector) ? ok(prior.status) : fail("CONFLICT");
+      if (exportActive) return fail("BUSY");
+      const imp = requireValue(requireValue(state.sources.find(x => x.id === i.sourceId)).import);
+      if (!imp.retained) return fail("CONFLICT");
+      const bytes = Buffer.from(imp.base64, "base64");
+      if (bytes.length !== imp.byteLength || createHash("sha256").update(bytes).digest("hex") !== imp.sha256) return fail("CONFLICT");
+      if (exports.size >= 32) { const oldest = exports.keys().next().value; if (oldest !== undefined) exports.delete(oldest); }
+      const job: { selector: { sourceId: string }; status: s.ExportStatus } = { selector, status: { status: "pending" } }; exports.set(i.exportId, job);
+      const scope = { epoch: accountEpoch, mode: accountMode }; const digest = imp.sha256; exportActive = true; let fileSaved = false;
+      void saveOriginalFile(imp.filename, bytes, async write => {
+        const result = await enqueue(c, async () => {
+          if (accountEpoch !== scope.epoch || accountMode !== scope.mode || !operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+          const current = state.sources.find(x => x.id === i.sourceId)?.import;
+          if (!current?.retained || current.sha256 !== digest || createHash("sha256").update(Buffer.from(current.base64, "base64")).digest("hex") !== digest) return fail("CONFLICT");
+          await write(); fileSaved = true; return ok(null);
+        });
+        if (!result.ok) throw new Error(result.error.code);
+      }).then(saved => { job.status = { status: "completed", receipt: { cancelled: !saved, count: saved ? 1 : 0, excluded: [] } }; }).catch((error: unknown) => {
+        const code = error instanceof Error ? error.message : ""; job.status = { status: "failed", code: code === "FORBIDDEN" || code === "CONFLICT" || code === "STORE_UNAVAILABLE" || code === "BUSY" || code === "LIMIT_EXCEEDED" ? code : "INTERNAL", fileSaved };
+      }).finally(() => { exportActive = false; });
+      return ok(job.status);
+    }),
+    readImportAudioChunk: (i, c) => enqueue(c, async () => {
+      const imp = requireValue(requireValue(state.sources.find(x => x.id === i.sourceId)).import);
+      if (!imp.retained || !["mp3", "m4a", "wav", "mp4", "mov"].includes(imp.format)) return fail("INVALID_INPUT");
+      const original = Buffer.from(imp.base64, "base64");
+      if (original.length !== imp.byteLength || createHash("sha256").update(original).digest("hex") !== imp.sha256) return fail("CONFLICT");
+      const digest = imp.sha256;
+      let cached = audioCache;
+      if (!cached || cached.sourceId !== i.sourceId || cached.digest !== digest) {
+        if (!services.prepareImportAudio) return fail("UNAVAILABLE");
+        const controller = new AbortController(); const key = `audio:${i.sourceId}`; importControllers.set(key, controller);
+        try {
+          const result = await services.prepareImportAudio(original, imp.format, controller.signal);
+          if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+          const current = state.sources.find(x => x.id === i.sourceId)?.import;
+          if (!current?.retained || current.sha256 !== digest) return fail("CONFLICT");
+          if (!(result.audio instanceof Uint8Array) || result.audio.byteLength === 0 || result.audio.byteLength > 1048576 || !Number.isFinite(result.durationSeconds) || result.durationSeconds <= 0 || result.durationSeconds > 60 || (result.mime !== "audio/mp4" && result.mime !== "audio/mpeg" && result.mime !== "audio/wav")) return fail("UNAVAILABLE");
+          cached = { sourceId: i.sourceId, digest, audio: result.audio, mime: result.mime, sha256: createHash("sha256").update(result.audio).digest("hex") }; audioCache = cached;
+        } catch { return fail("UNAVAILABLE"); }
+        finally { if (importControllers.get(key) === controller) importControllers.delete(key); }
+      }
+      if (i.offset >= cached.audio.byteLength) return fail("INVALID_INPUT");
+      return ok({ base64: Buffer.from(cached.audio.subarray(i.offset, i.offset + 49152)).toString("base64"), totalBytes: cached.audio.byteLength, mime: cached.mime, sha256: cached.sha256 });
+    }),
+    readOriginalChunk: (i, c) => enqueue(c, () => {
+      const imp = requireValue(requireValue(state.sources.find(x => x.id === i.sourceId)).import);
+      if (!imp.retained || i.offset >= imp.byteLength) throw new Error("INVALID_INPUT");
+      const bytes = Buffer.from(imp.base64, "base64");
+      if (bytes.length !== imp.byteLength || createHash("sha256").update(bytes).digest("hex") !== imp.sha256) throw new Error("INVALID_INPUT");
+      return ok({ base64: bytes.subarray(i.offset, i.offset + 49152).toString("base64"), totalBytes: imp.byteLength, filename: imp.filename, format: imp.format, sha256: imp.sha256 });
+    }),
     linkSource: mutate((w, i) => {
       const p = requireValue(w.projects.find((x) => x.id === i.projectId));
-      requireValue(w.sources.find((x) => x.id === i.sourceId));
+      const source = requireValue(w.sources.find((x) => x.id === i.sourceId));
+      if (!source.revisionId) throw new Error("CONFLICT");
       const had = p.sourceIds.includes(i.sourceId);
       if (had !== i.linked) {
         p.sourceIds = i.linked
@@ -1006,6 +1154,10 @@ export async function createStore(
     }),
     saveReview: mutate((w, i) => {
       const p = requireValue(w.pieces.find((x) => x.id === i.pieceId));
+      const context = currentContext(w, p.projectId);
+      const selected = i.supportingPassages ?? [];
+      const keys = selected.map(x => `${x.sourceRevisionId}:${x.passageId}`);
+      if (new Set(keys).size !== keys.length || selected.some(x => !context.sourceRevisionIds.includes(x.sourceRevisionId) || !w.sourceRevisions.some(r => r.id === x.sourceRevisionId && r.imported?.passages.some(passage => passage.id === x.passageId)))) throw new Error("INVALID_INPUT");
       const id = randomUUID();
       w.reviews.push({
         id,
@@ -1015,6 +1167,7 @@ export async function createStore(
         checks: i.checks,
         questions: i.questions,
         notes: i.notes,
+        ...(i.supportingPassages ? { supportingPassages: i.supportingPassages } : {}),
       });
       return id;
     }),
@@ -1031,6 +1184,7 @@ export async function createStore(
         );
       if (
         !review ||
+        !passageReviewValid(w, context, review) ||
         !Object.values(review.checks).every(Boolean) ||
         review.questions.some((q) => q.blocking && !q.resolved)
       )
@@ -1169,7 +1323,7 @@ export async function createStore(
           : null;
         const sourceRevisionIds = input.sourceIds.map((id) => {
           if (!project.sourceIds.includes(id)) throw new Error("INVALID_INPUT");
-          return requireValue(w.sources.find((x) => x.id === id)).revisionId;
+          return requireValue(requireValue(w.sources.find((x) => x.id === id)).revisionId ?? undefined);
         });
         if (input.selection) {
           if (!piece) throw new Error("INVALID_INPUT");
@@ -1266,8 +1420,7 @@ export async function createStore(
               w.sourceRevisions.find((x) => x.id === rid),
             );
             conflict(!p.sourceIds.includes(rev.sourceId));
-            return requireValue(w.sources.find((x) => x.id === rev.sourceId))
-              .revisionId;
+            return requireValue(requireValue(w.sources.find((x) => x.id === rev.sourceId)).revisionId ?? undefined);
           }),
           status: "pending",
           error: "",
@@ -1437,6 +1590,72 @@ export async function createStore(
       enqueue(c, () => services.recoverAccount(i), true),
   };
   const internal: CommandContext = { isAuthorized: () => true };
+  async function startImport(i: { expectedRevision: number; importId: string }, c: CommandContext, mode: "process" | "retry" | "reprocess") {
+    const result = await enqueue<{ revision: number; id: string; runId: string | null; digest: string | null }>(c, async () => {
+      const source = requireValue(state.sources.find(x => x.id === i.importId)); const imp = requireValue(source.import);
+      if ((mode === "process" && ["processing", "completed", "partial", "candidate"].includes(imp.status)) || (mode === "retry" && ["completed", "partial"].includes(imp.status))) return ok({ revision: state.revision, id: source.id, runId: null, digest: null });
+      if (i.expectedRevision !== state.revision) return fail("CONFLICT");
+      if (!imp.retained || !services.processImport) return fail("STORE_UNAVAILABLE");
+      if (mode === "process" && imp.status !== "queued") return fail("CONFLICT");
+      if (mode === "retry" && !["failed", "interrupted", "cancelled"].includes(imp.status) && !(imp.status === "processing" && !importControllers.has(i.importId))) return fail("CONFLICT");
+      if (mode === "reprocess" && (!source.revisionId || !["completed", "partial", "candidate", "failed", "interrupted", "cancelled"].includes(imp.status))) return fail("CONFLICT");
+      const next = structuredClone(state); const target = requireValue(next.sources.find(x => x.id === i.importId)); const item = requireValue(target.import);
+      if (mode !== "process") { if (item.attempts.length >= 20) return fail("LIMIT_EXCEEDED"); item.runId = randomUUID(); item.attempts.push({ id: item.runId, status: "processing", error: "", createdAt: now(), baseRevisionId: target.revisionId, resultRevisionId: null }); }
+      item.status = "processing"; item.error = ""; item.attempts[item.attempts.length - 1]!.status = "processing";
+      const saved = await commit(next); return saved.ok ? ok({ revision: state.revision, id: target.id, runId: item.runId, digest: item.sha256 }) : saved;
+    });
+    if (result.ok && result.value.runId && result.value.digest) { unresolvedImports.delete(i.importId); ownedImports.set(i.importId, result.value.runId); void launchImport(i.importId, result.value.runId, result.value.digest, epoch); }
+    return result.ok ? ok({ revision: result.value.revision, id: result.value.id }) : result;
+  }
+  async function updateImportRun(id: string, runId: string, digest: string, runEpoch: number, apply: (next: Workspace, target: Workspace["sources"][number], item: s.SourceImport) => void): Promise<Result<null>> {
+    for (let n = 0; n < 3; n++) {
+      if (epoch !== runEpoch || !operationAuthorized()) return fail("FORBIDDEN");
+      const next = structuredClone(state); const target = next.sources.find(x => x.id === id); const item = target?.import;
+      if (!target || !item || item.runId !== runId || item.sha256 !== digest || item.status !== "processing") return fail("CONFLICT");
+      apply(next, target, item);
+      const saved = await commit(next);
+      if (saved.ok || saved.error.code !== "CONFLICT" || accountMode !== "account") return saved;
+      const loaded = await services.loadWorkspace();
+      if (!loaded.ok) return loaded;
+      if (epoch !== runEpoch || !operationAuthorized()) return fail("FORBIDDEN");
+      const latest = loaded.value ?? empty();
+      if (!s.workspace.safeParse(latest).success || !isWire({ ok: true, value: latest }, maxBytes) || !validReferences(latest)) return fail("STORE_UNAVAILABLE");
+      state = latest;
+    }
+    return fail("CONFLICT");
+  }
+  async function launchImport(id: string, runId: string, digest: string, runEpoch: number): Promise<void> {
+    const source = state.sources.find(x => x.id === id); const imp = source?.import;
+    if (!imp || !services.processImport) return;
+    const controller = new AbortController(); importControllers.set(id, controller);
+    try {
+      const result = await services.processImport({ bytes: Buffer.from(imp.base64, "base64"), format: imp.format, signal: controller.signal });
+      const completion = await enqueue(internal, async () => {
+        return updateImportRun(id, runId, digest, runEpoch, (next, target, item) => {
+        const imported = s.importedRevision.safeParse({ runId, origin: "automatic", coverage: result.coverage, limitations: result.limitations, passages: result.passages });
+        const text = result.passages.map(x => x.text).join("\n\n");
+        if (!imported.success || !text.trim() || text.length > 48000 || (result.durationSeconds !== null && (!Number.isFinite(result.durationSeconds) || result.durationSeconds <= 0 || result.durationSeconds > 60))) throw new Error("unreadable");
+        const revisionId = randomUUID(); const previous = next.sourceRevisions.find(x => x.id === target.revisionId);
+        next.sourceRevisions.push({ id: revisionId, sourceId: id, title: previous?.title ?? item.title, kind: ["txt", "docx", "pdf"].includes(item.format) ? "research" : "transcript", text, reference: previous?.reference ?? "", tags: previous?.tags ?? [], createdAt: now(), imported: imported.data });
+        item.durationSeconds = result.durationSeconds; const attempt = requireValue(item.attempts.find(x => x.id === runId)); attempt.resultRevisionId = revisionId;
+        if (target.revisionId) { item.candidateRevisionId = revisionId; item.status = "candidate"; attempt.status = "candidate"; }
+        else { target.revisionId = revisionId; item.status = result.coverage === "partial" ? "partial" : "completed"; attempt.status = item.status; if (item.destinationProjectId) { const project = requireValue(next.projects.find(x => x.id === item.destinationProjectId)); if (!project.sourceIds.includes(id)) { project.sourceIds.push(id); const old = requireValue(next.briefs.find(x => x.id === project.briefRevisionId)); brief(next, project.id, old.value); } } }
+        });
+      });
+      if (!completion.ok && completion.error.code !== "FORBIDDEN") throw new Error("provider");
+    } catch (error) {
+      const failure = await enqueue(internal, () => updateImportRun(id, runId, digest, runEpoch, (_next, _target, item) => {
+        const code = error instanceof Error ? error.message : "provider";
+        const allowed = ["unsupported", "unreadable", "protected", "limit", "language", "noText", "noSpeech", "noAudio", "provider"] as const;
+        const safe = allowed.find(x => x === code) ?? "provider"; item.status = "failed"; item.error = safe; const attempt = requireValue(item.attempts.find(x => x.id === runId)); attempt.status = "failed"; attempt.error = safe;
+      }));
+      if (!failure.ok && epoch === runEpoch) {
+        const item = state.sources.find(x => x.id === id)?.import;
+        if (item?.runId === runId && item.sha256 === digest && item.status === "processing") unresolvedImports.set(id, runId);
+      }
+    } finally { if (importControllers.get(id) === controller) { importControllers.delete(id); if (accepting && ownedImports.get(id) === runId) ownedImports.delete(id); } }
+  }
+
   async function markRequestFailed(
     id: string,
     runEpoch: number,
@@ -1701,6 +1920,15 @@ export async function createStore(
       controllers.delete(id);
     }
   }
+  if (available && account().mode === "device" && state.sources.some(source => source.import && ["queued", "processing"].includes(source.import.status))) {
+    const next = structuredClone(state);
+    for (const source of next.sources) if (source.import && ["queued", "processing"].includes(source.import.status)) {
+      source.import.status = "interrupted"; source.import.error = "interrupted";
+      const attempt = source.import.attempts.find(item => item.id === source.import!.runId);
+      if (attempt) { attempt.status = "interrupted"; attempt.error = "interrupted"; }
+    }
+    if (!(await commit(next)).ok) available = false;
+  }
   if (
     available &&
     account().mode === "device" &&
@@ -1722,9 +1950,11 @@ export async function createStore(
       accepting = false;
       epoch++;
       for (const controller of controllers.values()) controller.abort();
+      for (const controller of importControllers.values()) controller.abort();
+      audioCache = null;
       try {
         await tail;
-        if (scope.mode !== "account" || ownedRequests.size === 0) return;
+        if (scope.mode !== "account" || (ownedRequests.size === 0 && ownedImports.size === 0)) return;
         operationAccount = scope;
         if (!operationAuthorized()) throw new Error("Account changed during shutdown");
         const loaded = await services.loadWorkspace();
@@ -1742,6 +1972,12 @@ export async function createStore(
             request.error = "Assistance was interrupted when Content closed. Try again.";
             interrupted = true;
           }
+        for (const source of next.sources) if (source.import?.status === "processing" && ownedImports.get(source.id) === source.import.runId) {
+          source.import.status = "interrupted"; source.import.error = "interrupted";
+          const attempt = source.import.attempts.find(item => item.id === source.import!.runId);
+          if (attempt) { attempt.status = "interrupted"; attempt.error = "interrupted"; }
+          interrupted = true;
+        }
         if (interrupted && !(await commit(next)).ok)
           throw new Error("Interrupted assistance could not be saved during shutdown");
       } finally {

@@ -13,6 +13,10 @@ try {
   const initial = await audit(directory, { cruiser: false });
   assert.deepEqual(initial.diagnostics, [], 'approved Content adapters must pass');
   const cases = [
+    ['Document parser outside import adapter', 'src/electron-main/features/content/parser-probe.ts', "import {PDFiumLibrary} from '@hyzyla/pdfium/inline';void PDFiumLibrary;", 'ARCH-EXTERNAL-001'],
+    ['Media parser outside import adapter', 'src/electron-main/features/content/parser-probe.ts', "import {Input} from 'mediabunny';void Input;", 'ARCH-EXTERNAL-001'],
+    ['Original file save from another feature', 'src/electron-main/features/scratchpad/original-probe.ts', "import {saveRetainedOriginal} from '../../startup/delivery';void saveRetainedOriginal;", 'ARCH-OWNER-001'],
+    ['Original byte writer outside chosen-file adapter', 'src/electron-main/startup/original-probe.ts', "import {writeChosenOriginal} from '../persistence/export';void writeChosenOriginal;", 'ARCH-OWNER-001'],
     ['Main fetch alias outside fixed service adapter', 'src/electron-main/startup/network-probe.ts', "const request=fetch;void request;", 'ARCH-NETWORK-001'],
     ['Computed global networking capability', 'src/electron-main/startup/network-probe.ts', "const request=globalThis['fetch'];void request;", 'ARCH-NETWORK-001'],
     ['Electron network alias outside service adapter', 'src/electron-main/startup/network-probe.ts', "import {net as network} from 'electron';void network;", 'ARCH-NETWORK-001'],
@@ -36,6 +40,24 @@ try {
       assert(result.diagnostics.some(item => item.id === diagnostic), `${name} must fail ${diagnostic}`);
       results.push({ name, status: 'PASS', diagnostic });
     } finally { await fs.rm(target); }
+  }
+  const parser = path.join(directory, 'src/electron-main/features/content/import-processing.ts');
+  const parserSource = await fs.readFile(parser, 'utf8');
+  for (const [name, contents] of [
+    ['Media filesystem wrapper inside parser', "import {FilePathSource} from 'mediabunny';void FilePathSource;"],
+    ['Media namespace hides privileged wrappers', "import * as media from 'mediabunny';void media;"],
+    ['PDF root dynamic loaders', "import * as pdf from '@hyzyla/pdfium';void pdf;"],
+    ['Dynamic parser namespace', "void import('mediabunny');"],
+    ['CommonJS parser namespace', "void require('mediabunny');"],
+    ['Re-exported media filesystem wrapper', "export {FilePathSource} from 'mediabunny';"],
+    ['Re-exported media namespace', "export * from 'mediabunny';"],
+  ]) {
+    try {
+      await fs.writeFile(parser, `${parserSource}\n${contents}\n`);
+      const result = await audit(directory, { cruiser: false });
+      assert(result.diagnostics.some(item => item.id === 'ARCH-EXTERNAL-001'), `${name} must fail ARCH-EXTERNAL-001`);
+      results.push({ name: name!, status: 'PASS', diagnostic: 'ARCH-EXTERNAL-001' });
+    } finally { await fs.writeFile(parser, parserSource); }
   }
   await fs.mkdir('artifacts', { recursive: true });
   await fs.writeFile('artifacts/content-boundaries.json', JSON.stringify({ status: 'PASS', results }, null, 2));

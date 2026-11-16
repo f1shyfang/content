@@ -1,0 +1,10 @@
+
+> dune-desktop@0.1.0 test:e2e
+> node --import tsx scripts/e2e.ts
+
+FAIL foundation: /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/1.json
+FAIL canonical resource and principal boundary (approved AC12): /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/2.json
+FAIL sender and lifecycle security: /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/3.json
+PASS process crash atomic replacement: /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/4.json
+FAIL feature content: /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/5.json
+FAIL feature scratchpad: /home/micha/.codex/worktrees/a92d/content/artifacts/e2e-bc63cdbf-584a-4849-b26a-6ecb938b8676/6.json

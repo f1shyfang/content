@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "baseline": "PASS",
+  "mutation": "FAIL",
+  "diagnostic": {
+    "id": "ARCH-EXTERNAL-001",
+    "file": "src/electron-main/features/content/import-processing.ts",
+    "target": "mediabunny",
+    "owner": "bounded Content import parser",
+    "replacement": "Export only bounded domain operations, never dependency capabilities"
+  },
+  "checkerSha256": "c58ab1adba90c66f76876c28a7dddef5f94e5a36c73205ca8b41f8eff278a0ba",
+  "command": "node --import tsx artifacts/e01/review/parser-reexport-probe.ts"
+}

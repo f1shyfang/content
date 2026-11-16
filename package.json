@@ -39,7 +39,10 @@
     "test:ideas": "node --import tsx tests/electron/features/content-ideas.check.ts",
     "test:ideas:cloud-schema": "node --import tsx tests/ideas/cloud-migration.check.ts",
     "test:ideas:cloud": "node --import tsx tests/electron/features/content-ideas-cloud.check.ts",
-    "test:ideas:live": "node --import tsx tests/electron/features/content-ideas-live.check.ts"
+    "test:ideas:live": "node --import tsx tests/electron/features/content-ideas-live.check.ts",
+    "test:imports": "node --import tsx tests/electron/features/content-import.check.ts",
+    "test:imports:live": "node --env-file=.env.local --import tsx tests/electron/features/content-import.check.ts --live",
+    "test:imports:cloud": "node --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-import-cloud.check.ts"
   },
   "config": {
     "forge": "./forge.config.cjs"
@@ -65,9 +68,17 @@
     "esbuild": true
   },
   "dependencies": {
+    "@hyzyla/pdfium": "3.0.0",
+    "@xmldom/xmldom": "0.8.15",
+    "fflate": "0.8.3",
+    "mediabunny": "1.66.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tinyld": "1.3.4",
     "zod": "3.25.76"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "@types/dom-webcodecs": "0.1.19"
+  }
 }

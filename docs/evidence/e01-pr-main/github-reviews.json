@@ -1,0 +1,17 @@
+{
+  "reviews": [
+    {
+      "id": "PRR_kwDOVu4puM8AAAABYNylGQ",
+      "state": "COMMENTED",
+      "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+      "submitted_at": "2026-11-16T12:34:58Z",
+      "author": {
+        "login": "copilot-pull-request-reviewer",
+        "name": "copilot-pull-request-reviewer",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "id": null
+      }
+    }
+  ]
+}

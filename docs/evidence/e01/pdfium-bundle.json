@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "node_modules/@hyzyla/pdfium/dist/index.esm.base64.js",
+      "sha256": "ea1adda7bd66062e2753e3e0fc18441a4a8041a903536cdd79dd815b47fdd606",
+      "imports": [
+        {
+          "kind": "dynamic",
+          "specifier": "\"./pdfium.wasm.base64-B7PS-qOK.js\""
+        }
+      ],
+      "hostLoads": []
+    },
+    {
+      "file": "node_modules/@hyzyla/pdfium/dist/pdfium.wasm.base64-B7PS-qOK.js",
+      "sha256": "0e64e366c330819a119681f9ae628816430ff09607842d8976b47dc28135b9f7",
+      "imports": [],
+      "hostLoads": []
+    }
+  ],
+  "wasmImports": [
+    {
+      "module": "env",
+      "name": "invoke_viii",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "invoke_ii",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "invoke_iii",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "invoke_iiii",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "invoke_iiiii",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "emscripten_errn",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_fcntl64",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_ioctl",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_tzset_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_abort_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "emscripten_date_now",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_openat",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_fstat64",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_stat64",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_newfstatat",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_lstat64",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_sync",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_ftruncate64",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_localtime_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_gmtime_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_munmap_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_mmap_js",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_getdents64",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_unlinkat",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "__syscall_rmdir",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "emscripten_resize_heap",
+      "kind": "function"
+    },
+    {
+      "module": "env",
+      "name": "_emscripten_throw_longjmp",
+      "kind": "function"
+    }
+  ],
+  "note": "WASM imports are supplied by the package JS adapter. Its fd handlers use MEMFS, not Node/WASI host bindings. Browser fetch/XHR fallback remains in the generic adapter; inline init supplies fixed embedded bytes."
+}

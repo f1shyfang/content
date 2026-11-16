@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite';
 import { mkdir,writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { checkRuntimeModule } from './architecture/executable-sources';
+import { checkRuntimeModule,checkRuntimeImport } from './architecture/executable-sources';
 import type { Add,Target } from './architecture/executable-sources';
 export function bundleAudit(target:Target):Plugin {
  const normalize=(id:string)=>id.startsWith(process.cwd()+path.sep)?path.relative(process.cwd(),id).replaceAll('\\','/'):id;
@@ -11,7 +11,7 @@ export function bundleAudit(target:Target):Plugin {
    for(const id of this.getModuleIds()){
     const info=this.getModuleInfo(id);const external=info?.code===null;
     checkRuntimeModule(process.cwd(),id,target,external,reject);
-    for(const imported of [...(info?.importedIds??[]),...(info?.dynamicallyImportedIds??[])]){const dependency=this.getModuleInfo(imported);checkRuntimeModule(process.cwd(),imported,target,dependency?.code===null,reject);}
+    for(const imported of [...(info?.importedIds??[]),...(info?.dynamicallyImportedIds??[])]){checkRuntimeImport(id,imported,reject);const dependency=this.getModuleInfo(imported);checkRuntimeModule(process.cwd(),imported,target,dependency?.code===null,reject);}
    }
    for(const output of Object.values(bundle)){
     if(output.type==='asset'&&/\.(?:[cm]?js|html)$/i.test(output.fileName)&&!(target==='renderer'&&output.fileName==='index.html'))reject('ARCH-CLASS-001',`build:${target}`,`executable asset without admitted module graph: ${output.fileName}`);

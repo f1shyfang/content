@@ -1,8 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import type { IdeaValue } from '../../../src/shared/schemas/content';
-import { acknowledgeIdeaDraft, ideaLabel } from '../../../src/electron-renderer/features/content/ideas-model';
+import type { IdeaValue, Workspace } from '../../../src/shared/schemas/content';
+import { acknowledgeIdeaDraft, ideaLabel, importedExcerptChoices } from '../../../src/electron-renderer/features/content/ideas-model';
 
 const value: IdeaValue = { title:'First', notes:'', development:{ audience:'', angle:'', benefit:'', takeaway:'', preferredFormat:'' }, triage:'captured', starred:false, tags:[] };
+
+it('identifies repeated imported excerpts by their actual location and enclosing page', () => {
+  const revision: Workspace['sourceRevisions'][number] = { id:'revision', sourceId:'source', title:'Text', kind:'research', text:'😀 note\n\nnote', reference:'', tags:[], createdAt:'2026-11-17T00:00:00.000Z', imported: { runId:'run', origin:'automatic', coverage:'complete', limitations:'', passages:[
+    { id:'first', text:'😀 note', page:1, startSeconds:null, endSeconds:null, speaker:'', uncertain:false },
+    { id:'second', text:'note', page:2, startSeconds:null, endSeconds:null, speaker:'', uncertain:false },
+  ] } };
+  const choices = importedExcerptChoices(revision, 'note');
+  expect(choices.map(({ start, end }) => ({ start, end }))).toEqual([{ start:3, end:7 }, { start:9, end:13 }]);
+  expect(choices[0]!.label).toContain('Page 1');
+  expect(choices[1]!.label).toContain('Page 2');
+  expect(importedExcerptChoices(undefined, 'note')).toEqual([]);
+});
 
 describe('idea draft acknowledgements', () => {
   it('labels an untitled idea from its thought and respects later renaming', () => {

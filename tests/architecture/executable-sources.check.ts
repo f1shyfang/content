@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { audit } from '../../scripts/arch-boundaries';
-import { executableFingerprint,executableFingerprintFiles,runtimeRole } from '../../scripts/architecture/executable-sources';
+import { auditExecutableSources,checkRuntimeImport,checkRuntimeModule,executableFingerprint,executableFingerprintFiles,runtimeRole } from '../../scripts/architecture/executable-sources';
 const root=process.cwd();const directory=await fs.mkdtemp(path.join(tmpdir(),'dune-executable-sources-'));
 const results:{name:string;status:'PASS';diagnostics?:string[];command?:string;exit?:number|null}[]=[];
 async function reset():Promise<void>{await fs.rm(directory,{recursive:true,force:true});await fs.cp(root,directory,{recursive:true,filter:source=>!['node_modules','.git','.vite','out','artifacts','.agents','.codex','.aws'].some(name=>path.relative(root,source).split(path.sep)[0]===name)&&!path.relative(root,source).split(path.sep).some(part=>['.storage-ownership-fixture-','.shared-policy-','.run-','.generate-stage-','.feature-stage-'].some(prefix=>part.startsWith(prefix)))});await fs.symlink(path.join(root,'node_modules'),path.join(directory,'node_modules'),'dir');}
@@ -35,6 +35,27 @@ try{
  await reset();const inputs=executableFingerprintFiles(directory).map(file=>path.relative(directory,file));for(const file of ['index.html','forge.config.cjs','vite.renderer.config.ts','scripts/boundary-build-plugin.ts','scripts/architecture/executable-sources.ts'])assert(inputs.includes(file),`watch fingerprint must include ${file}`);const initialFingerprint=executableFingerprint(directory);const htmlFile=path.join(directory,'index.html');const original=await fs.readFile(htmlFile,'utf8');await fs.writeFile(htmlFile,original.replace('Desktop','DesktoP'));assert.notEqual(executableFingerprint(directory),initialFingerprint);await fs.writeFile(htmlFile,original);const helper=path.join(directory,'scripts/bundle-audit-plugin.ts');const helperSource=await fs.readFile(helper,'utf8');await fs.writeFile(helper,helperSource.replace('audit-','Audit-'));assert.notEqual(executableFingerprint(directory),initialFingerprint);results.push({name:'watch fingerprints cover same-size HTML edits and imported configuration helper changes',status:'PASS'});
  for(const [id,allowed] of [['rogue.ts',false],['\0rogue',false],['src/electron-main/features/scratchpad/store.ts',false],['src/electron-renderer/App.tsx',true],['src/shared/contracts/ipc.ts',true],['\0vite/preload-helper.js',true],['node_modules/react/index.js',true]] as const)assert.equal(!!runtimeRole(directory,id,'renderer'),allowed,id);
  results.push({name:'complete module role admission rejects unknown local and virtual modules',status:'PASS'});
+ await reset();
+ const mainConfig=await fs.readFile(path.join(directory,'vite.main.config.ts'),'utf8');
+ for(const [name,changed]of [
+  ['other package alias',mainConfig.replace("find:'mediabunny'","find:'electron'")],
+  ['Node media entry',mainConfig.replace('dist/bundles/mediabunny.mjs','dist/modules/src/index.js')],
+  ['extra resolver',mainConfig.replace("find:'mediabunny'","customResolver:()=>'',find:'mediabunny'")],
+  ['duplicate resolve',mainConfig.replace('plugins:[','resolve:{alias:[]},plugins:[')],
+  ['quoted duplicate resolve',mainConfig.replace('plugins:[','"resolve":{conditions:["browser"]},plugins:[')],
+  ['extra alias',mainConfig.replace("alias:[{","alias:[{find:'x',replacement:'y'},{")],
+  ['escaped URL pathname',mainConfig.replace("fileURLToPath(new URL('./node_modules/mediabunny/dist/bundles/mediabunny.mjs',import.meta.url))","new URL('./node_modules/mediabunny/dist/bundles/mediabunny.mjs',import.meta.url).pathname")],
+  ['computed resolver',mainConfig.replace('resolve:{',"['resolve']:{")],
+ ]as const){
+  await fs.writeFile(path.join(directory,'vite.main.config.ts'),changed);const diagnostics:string[]=[];auditExecutableSources(directory,id=>diagnostics.push(id));assert(diagnostics.includes('ARCH-CONFIG-001'),name);results.push({name:`reject ${name}`,status:'PASS'});
+ }
+ await fs.writeFile(path.join(directory,'vite.main.config.ts'),mainConfig);
+ const rendererConfig=await fs.readFile(path.join(directory,'vite.renderer.config.ts'),'utf8');await fs.writeFile(path.join(directory,'vite.renderer.config.ts'),rendererConfig.replace('defineConfig({','defineConfig({resolve:{alias:[]},'));const rendererDiagnostics:string[]=[];auditExecutableSources(directory,id=>rendererDiagnostics.push(id));assert(rendererDiagnostics.includes('ARCH-CONFIG-001'));await fs.writeFile(path.join(directory,'vite.renderer.config.ts'),rendererConfig);results.push({name:'reject Renderer package alias',status:'PASS'});
+ for(const importer of ['node_modules/mediabunny/dist/modules/src/node.js',path.join(directory,'node_modules/mediabunny/dist/modules/src/node.js')])for(const imported of ['fs','node:fs','fs/promises','node:fs/promises','module','node:worker_threads']){const diagnostics:string[]=[];checkRuntimeImport(importer,imported,id=>diagnostics.push(id));assert(diagnostics.includes('ARCH-EXTERNAL-001'),`${importer} -> ${imported}`);}
+ for(const id of ['node_modules/mediabunny/dist/modules/src/index.js','node_modules/fflate/esm/index.mjs','node_modules/@hyzyla/pdfium/dist/index.esm.js'])assert.equal(runtimeRole(directory,id,'main'),undefined,id);
+ const loaderDirectory=await fs.mkdtemp(path.join(tmpdir(),'dune-loader-audit-'));const loaderFile=path.join(loaderDirectory,'node_modules/tinyld/probe.js');await fs.mkdir(path.dirname(loaderFile),{recursive:true});
+ try{for(const code of ["process.getBuiltinModule('fs').readFileSync('x')","process['getBuiltinModule']('fs')","const load=process.getBuiltinModule;load('fs')","const load=Reflect.get(process,'getBuiltinModule');load('fs')","process.getBuiltinModule('module').createRequire(import.meta.url)","process['binding']('fs')","const load=process._linkedBinding;load('fs')","require('fs')","const load=require;load('fs')","module['require']('fs')","const run=eval;run('process')","import(location.href)","new Function('return process')","new globalThis['Function']('return process')()"]){await fs.writeFile(loaderFile,code);const diagnostics:string[]=[];checkRuntimeModule(loaderDirectory,loaderFile,'main',false,id=>diagnostics.push(id));assert(diagnostics.includes('ARCH-EXTERNAL-001'),code);}}finally{await fs.rm(loaderDirectory,{recursive:true,force:true});}
+ results.push({name:'vendor Node edges, server entries, indirect builtin loaders and executable loaders rejected',status:'PASS'});
  const vendorFixture=await fs.mkdtemp(path.join(tmpdir(),'dune-vite-provenance-'));
  try{
   const cache=path.join(vendorFixture,'node_modules/.vite/deps');await fs.mkdir(cache,{recursive:true});await fs.mkdir(path.join(vendorFixture,'node_modules/react'),{recursive:true});await fs.writeFile(path.join(vendorFixture,'node_modules/react/index.js'),'export const ready=true;');

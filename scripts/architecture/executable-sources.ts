@@ -11,6 +11,7 @@ const entries:Record<Target,string>={main:'src/electron-main/startup/bootstrap.t
 const sourceRoot=(target:Target)=>`src/electron-${target}/`;
 const builtins=new Set(builtinModules.flatMap(name=>[name,name.replace(/^node:/,''),`node:${name.replace(/^node:/,'')}`]));
 const virtual=new Set(['\0vite/modulepreload-polyfill.js','\0vite/preload-helper.js']);
+const mediaBrowserBundle='node_modules/mediabunny/dist/bundles/mediabunny.mjs';
 function diagnostic(add:Add,id:string,file:string,target:string):void {add(id,file,target,'classified process source and protected build inputs','Use the owning process root or runtime-neutral shared contracts; preserve the fixed HTML/build entrypoints');}
 function optimizedDevelopmentRole(cwd:string,id:string):boolean {
  const [name,query,...extra]=id.split('?');if(!name||extra.length||query!==undefined&&!/^v=[a-f0-9]+$/.test(query))return false;
@@ -53,8 +54,11 @@ export function runtimeRole(cwd:string,id:string,target:Target,external=false,de
  const local=normalize(path.relative(cwd,absolute));
  if(local===entries.renderer)return target==='renderer'?'renderer-html':undefined;
  if(local.startsWith(sourceRoot(target))||local.startsWith('src/shared/'))return !fs.existsSync(absolute)||fs.realpathSync(absolute)===absolute?'repository-source':undefined;
- const dependencies:Record<Target,readonly string[]>={main:['zod'],preload:['zod'],renderer:['react','react-dom','scheduler','zod']};
+ const dependencies:Record<Target,readonly string[]>={main:['zod','@hyzyla/pdfium','mediabunny','fflate','@xmldom/xmldom','tinyld'],preload:['zod'],renderer:['react','react-dom','scheduler','zod']};
  const packageNames=[...normalize(absolute).matchAll(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)/g)].map(match=>match[1]!);
+ if(packageNames.includes('@hyzyla/pdfium')&&!['index.esm.base64.js','pdfium.wasm.base64-B7PS-qOK.js'].some(file=>normalize(absolute).endsWith('/node_modules/@hyzyla/pdfium/dist/'+file)))return undefined;
+ if(packageNames.includes('mediabunny')&&!normalize(absolute).endsWith('/'+mediaBrowserBundle))return undefined;
+ if(packageNames.includes('fflate')&&!normalize(absolute).endsWith('/node_modules/fflate/esm/browser.js'))return undefined;
  if(packageNames.length&&packageNames.every(name=>dependencies[target].includes(name))){
   const real=fs.existsSync(absolute)?normalize(fs.realpathSync(absolute)):normalize(absolute);
   const actualPackages=[...real.matchAll(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)/g)].map(match=>match[1]!);
@@ -65,6 +69,36 @@ export function runtimeRole(cwd:string,id:string,target:Target,external=false,de
 }
 export function checkRuntimeModule(cwd:string,id:string,target:Target,external:boolean,add:Add,development=false):void {
  if(!runtimeRole(cwd,id,target,external,development))diagnostic(add,'ARCH-CLASS-001',`build:${target}`,normalize(id));
+ if(!external&&normalize(id).includes('node_modules/'))auditDependencyLoaders(cwd,id,add);
+}
+export function checkRuntimeImport(importer:string,imported:string,add:Add):void {
+ if(normalize(importer).includes('node_modules/')&&builtins.has(imported))diagnostic(add,'ARCH-EXTERNAL-001',normalize(importer),`dependency host import ${imported}`);
+}
+const loaderAuditCache=new Map<string,{digest:string;violations:string[]}>();
+function auditDependencyLoaders(cwd:string,id:string,add:Add):void {
+ const file=path.resolve(cwd,id);if(!fs.existsSync(file))return;
+ const text=fs.readFileSync(file,'utf8');const digest=createHash('sha256').update(text).digest('hex');let result=loaderAuditCache.get(file);
+ if(!result||result.digest!==digest){
+  const violations:string[]=[];const source=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true);
+  const visit=(node:ts.Node):void=>{
+   if((ts.isIdentifier(node)||ts.isStringLiteralLike(node))&&['getBuiltinModule','createRequire','binding','_linkedBinding'].includes(node.text))violations.push(node.text);
+   if((ts.isIdentifier(node)||ts.isStringLiteralLike(node))&&['require','eval','Function'].includes(node.text)){
+    const call=node.parent;
+    const staticModuleRequire=ts.isIdentifier(node)&&node.text==='require'&&ts.isCallExpression(call)&&call.expression===node&&call.arguments.length===1&&ts.isStringLiteralLike(call.arguments[0]!)&&!builtins.has(call.arguments[0].text)&&call.arguments[0].text!=='electron';
+    const functionTypeCheck=ts.isIdentifier(node)&&node.text==='Function'&&ts.isBinaryExpression(call)&&call.operatorToken.kind===ts.SyntaxKind.InstanceOfKeyword&&call.right===node;
+    if(!staticModuleRequire&&!functionTypeCheck)violations.push(node.text);
+   }
+   if(ts.isCallExpression(node)||ts.isNewExpression(node)){
+    const expression=node.expression;
+    const name=ts.isIdentifier(expression)?expression.text:ts.isPropertyAccessExpression(expression)?expression.name.text:undefined;
+    if(name&&['getBuiltinModule','createRequire','eval','Function'].includes(name))violations.push(name);
+    if(name==='require'&&(!node.arguments?.[0]||!ts.isStringLiteralLike(node.arguments[0])||builtins.has(node.arguments[0].text)||node.arguments[0].text==='electron'))violations.push('require');
+    if(expression.kind===ts.SyntaxKind.ImportKeyword&&(!node.arguments?.[0]||!ts.isStringLiteralLike(node.arguments[0])))violations.push('nonliteral import');
+   }
+   ts.forEachChild(node,visit);
+  };visit(source);result={digest,violations:[...new Set(violations)]};loaderAuditCache.set(file,result);
+ }
+ for(const violation of result.violations)diagnostic(add,'ARCH-EXTERNAL-001',normalize(id),`dependency host loader ${violation}`);
 }
 /** Deliberately small, fail-closed HTML entry grammar; it never executes build or product code. */
 export function auditHtml(cwd:string,relative:string,add:Add):string[] {
@@ -128,7 +162,7 @@ export function auditExecutableSources(cwd:string,add:Add):string[] {
     if(!named||!ts.isNamedImports(named))diagnostic(add,'ARCH-CONFIG-001',file,'build imports must use explicit protected named bindings');
     else for(const element of named.elements){const imported=element.propertyName?.text??element.name.text;bindings.set(element.name.text,{exported:imported,from});}
     if(from.startsWith('.')&&!fs.existsSync(path.resolve(cwd,`${from}.ts`)))diagnostic(add,'ARCH-CONFIG-001',file,`missing configuration adapter ${from}`);
-    if(!['vite','./scripts/boundary-build-plugin','./scripts/bundle-audit-plugin'].includes(from))diagnostic(add,'ARCH-CONFIG-001',file,`unapproved configuration helper ${from}`);
+    if(!['vite','./scripts/boundary-build-plugin','./scripts/bundle-audit-plugin'].includes(from)&&!(target==='main'&&from==='node:url'&&named&&ts.isNamedImports(named)&&named.elements.length===1&&named.elements[0]?.name.text==='fileURLToPath'&&!named.elements[0].propertyName))diagnostic(add,'ARCH-CONFIG-001',file,`unapproved configuration helper ${from}`);
    }else if(!ts.isExportAssignment(statement)&&!ts.isEmptyStatement(statement))diagnostic(add,'ARCH-CONFIG-001',file,'configuration must remain a declarative defineConfig export without local bindings or executable statements');
   }
   const exported=source.statements.filter(ts.isExportAssignment);
@@ -137,6 +171,8 @@ export function auditExecutableSources(cwd:string,add:Add):string[] {
   const object=call&&ts.isCallExpression(call)?call.arguments[0]:undefined;
   if(exported.length!==1||!define||define.exported!=='defineConfig'||define.from!=='vite'||!object||!ts.isObjectLiteralExpression(object))diagnostic(add,'ARCH-CONFIG-001',file,'expected imported defineConfig with a literal configuration');
   else {
+   const resolve=object.properties.filter(property=>property.name&&(ts.isIdentifier(property.name)||ts.isStringLiteralLike(property.name))&&property.name.text==='resolve');
+   if(resolve.length&&(target!=='main'||resolve.length!==1||!approvedMediaResolve(resolve[0]!,bindings)))diagnostic(add,'ARCH-CONFIG-001',file,'only the exact Main browser media resolution is admitted');
    const plugins=object.properties.find(property=>ts.isPropertyAssignment(property)&&property.name.getText(source)==='plugins');
    const list=plugins&&ts.isPropertyAssignment(plugins)&&ts.isArrayLiteralExpression(plugins.initializer)?plugins.initializer:undefined;
    const roles=new Set<string>();
@@ -154,9 +190,13 @@ export function auditExecutableSources(cwd:string,add:Add):string[] {
    for(const gate of ['boundaryBuildGate','bundleAudit'])if(!roles.has(gate))diagnostic(add,'ARCH-CONFIG-001',file,`missing imported ${gate} gate`);
   }
   const visit=(node:ts.Node):void=>{
+   if(ts.isObjectLiteralExpression(node)){
+    const keys=new Set<string>();for(const property of node.properties){const name=property.name;if(name&&(ts.isIdentifier(name)||ts.isStringLiteralLike(name))){if(keys.has(name.text))diagnostic(add,'ARCH-CONFIG-001',file,`duplicate configuration property ${name.text}`);keys.add(name.text);}}
+   }
    if(ts.isPropertyAssignment(node)){
     const key=ts.isIdentifier(node.name)||ts.isStringLiteralLike(node.name)?node.name.text:undefined;
     if(!key)diagnostic(add,'ARCH-CONFIG-001',file,'computed configuration property');
+    if(key==='alias'&&(!ts.isObjectLiteralExpression(node.parent)||!ts.isPropertyAssignment(node.parent.parent)||node.parent.parent.name.getText(source)!=='resolve'||node.parent.parent.parent!==object||!approvedMediaResolve(node.parent.parent,bindings)||target!=='main'))diagnostic(add,'ARCH-CONFIG-001',file,'unapproved package alias');
     if(key&&['root','input','entry','publicDir'].includes(key)){
      const values=literalInput(node.initializer);
      const expected=key==='root'?'.':entries[target];
@@ -192,6 +232,17 @@ export function auditExecutableSources(cwd:string,add:Add):string[] {
  };scanSources(path.join(cwd,'src'));
  const publicDirectory=path.join(cwd,'public');if(fs.existsSync(publicDirectory)&&fs.readdirSync(publicDirectory).length)diagnostic(add,'ARCH-CLASS-001','public/','unclassified copied public inputs');
  return [...closure];
+}
+function approvedMediaResolve(node:ts.Node,bindings:Map<string,{exported:string;from:string}>):boolean {
+ if(!ts.isPropertyAssignment(node)||!ts.isObjectLiteralExpression(node.initializer)||node.initializer.properties.length!==1)return false;
+ const alias=node.initializer.properties[0];if(!alias||!ts.isPropertyAssignment(alias)||!ts.isIdentifier(alias.name)||alias.name.text!=='alias'||!ts.isArrayLiteralExpression(alias.initializer)||alias.initializer.elements.length!==1)return false;
+ const entry=alias.initializer.elements[0];if(!entry||!ts.isObjectLiteralExpression(entry)||entry.properties.length!==2)return false;
+ const [find,replacement]=entry.properties;
+ if(!find||!replacement||!ts.isPropertyAssignment(find)||!ts.isIdentifier(find.name)||find.name.text!=='find'||!ts.isStringLiteralLike(find.initializer)||find.initializer.text!=='mediabunny'||!ts.isPropertyAssignment(replacement)||!ts.isIdentifier(replacement.name)||replacement.name.text!=='replacement')return false;
+ const call=replacement.initializer;if(!ts.isCallExpression(call)||!ts.isIdentifier(call.expression)||call.arguments.length!==1)return false;
+ const binding=bindings.get(call.expression.text);if(binding?.from!=='node:url'||binding.exported!=='fileURLToPath')return false;
+ const url=call.arguments[0];if(!url||!ts.isNewExpression(url)||!ts.isIdentifier(url.expression)||url.expression.text!=='URL'||url.arguments?.length!==2)return false;
+ return !!url.arguments[0]&&ts.isStringLiteralLike(url.arguments[0])&&url.arguments[0].text==='./'+mediaBrowserBundle&&url.arguments[1]?.getText()==='import.meta.url';
 }
 const importClosureCache=new Map<string,{digest:string;specifiers:string[]}>();
 /** Include config imports and all admitted production inputs in watch invalidation. */
