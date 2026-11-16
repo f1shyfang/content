@@ -1,0 +1,6 @@
+{
+  "status": "UNAVAILABLE",
+  "reason": "Coordinator stopped the extra architecture sweep after all requested Electron/live-provider suites completed. Raw runner exit 1 reflects termination, not a diagnosed product regression; full negative-suite PASS is not claimed.",
+  "completed": "189 general production-checker fixtures and 20 executable-source fixtures passed.",
+  "notCompleted": "Storage/shared/content negative fixture stages."
+}

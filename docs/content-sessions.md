@@ -12,7 +12,9 @@ Main owns `content.account` separately from `content.workspace`. The account rec
 
 Electron safeStorage provides OS encryption. The pinned Electron 45 implementation uses the synchronous API so Linux's selected backend can be checked explicitly. Only `gnome_libsecret`, `kwallet`, `kwallet5` and `kwallet6` are accepted on Linux. `basic_text`, unknown backends, unavailable storage and unsupported operating systems disable remembering. There is no plaintext or browser-storage fallback. The synchronous Electron API is deprecated; migration to its asynchronous replacement requires evidence that the selected provider protects the encryption key. A successful encryption round trip alone does not establish that protection. [Electron safeStorage documentation](https://www.electronjs.org/docs/latest/api/safe-storage).
 
-The ordinary WSL test host has no Secret Service keyring. Its unavailable-storage behavior is tested separately. Positive Linux coverage uses real GNOME Keyring on an isolated D-Bus session, with packages extracted into a test-owned temporary directory. No system keyring was installed or host setting changed. Windows DPAPI and macOS Keychain paths are implemented but are not covered by this Linux runtime evidence.
+During the original implementation tests, the ordinary WSL host had no Secret Service keyring. That run verified unavailable-storage behavior separately. Positive Linux coverage used real GNOME Keyring on an isolated D-Bus session, with packages extracted into a test-owned temporary directory. Those tests did not change the host keyring.
+
+A subsequent [actual-host setup](content-wsl-host.md) installed a user-local protected GNOME Keyring and verified encryption, locking after service restart, user unlock and decryption in a new Electron process. Remember this device is now available on that host. Windows DPAPI and macOS Keychain paths are implemented but are not covered by this Linux runtime evidence.
 
 ## Refresh and failure behavior
 
@@ -58,6 +60,6 @@ The final session run also covers **Create account** forwarding the remember cho
 
 Two initial controlled-session runs failed on test timing assumptions during offline retry. The test now waits for each bridge response in a bounded Node-side loop and respects the retry delay. Those [initial failures](evidence/content-sessions/initial-failures.json) remain recorded separately from the passing rerun. No production fallback was added to satisfy the test.
 
-Both synthetic cloud accounts were globally signed out and deleted after verification. No test email was sent. Current-host protected storage, Windows/macOS runtime coverage, general-user email delivery and universal power-loss durability are not claimed.
+Both synthetic cloud accounts were globally signed out and deleted after verification. No test email was sent. Actual-host protected storage was verified in the separate follow-up linked above. Windows and macOS runtime coverage, general-user email delivery and universal power-loss durability remain outside the verified scope.
 
 The Model the Domain principle put credential and cursor updates in one atomic owner. Prove It Works required full process restarts with a real keyring and real provider, with simulated-provider results labeled separately.

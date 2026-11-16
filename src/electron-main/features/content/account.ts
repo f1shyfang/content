@@ -41,13 +41,19 @@ export function createAccount(handle: ResourceHandle<'content.account'>, protect
   const updatePayload = (ticket: number, update: (current: Payload) => Payload): Promise<boolean> => {
     const operation = writes.then(async () => {
       if (ticket !== generation || !payload) return false;
-      const next = update(payload);
-      const ciphertext = protection.encrypt(JSON.stringify(next));
-      await handle.replace(JSON.stringify({ version: 1, ciphertext }));
-      if (ticket !== generation) return false;
-      payload = next;
-      cursor = next.cursor;
-      return true;
+      try {
+        const next = update(payload);
+        const ciphertext = protection.encrypt(JSON.stringify(next));
+        await handle.replace(JSON.stringify({ version: 1, ciphertext }));
+        if (ticket !== generation) return false;
+        payload = next;
+        cursor = next.cursor;
+        return true;
+      } catch (error) {
+        // Revoke queued updates before releasing the write queue after uncertainty.
+        if (ticket === generation) { clearTimer(); ++generation; session = null; ++epoch; state = 'forgetFailed'; notify(); }
+        throw error;
+      }
     });
     writes = operation.then(() => {}, () => {});
     return operation;
@@ -73,7 +79,7 @@ export function createAccount(handle: ResourceHandle<'content.account'>, protect
       if (payload) {
         try {
           if (!await updatePayload(ticket, current => ({ ...current, email: result.session.email, refreshToken: result.session.refreshToken }))) return false;
-        } catch { if (ticket === generation) { session = null; ++epoch; state = 'forgetFailed'; notify(); } return false; }
+        } catch { return false; }
       }
       if (ticket !== generation) return false;
       session = result.session; state = 'active'; schedule();
