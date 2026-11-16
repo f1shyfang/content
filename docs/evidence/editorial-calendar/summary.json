@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "scope": "E04-01 through E04-12, Linux x64",
+  "checks": {
+    "productionBuild": "PASS",
+    "generatedConsistency": "PASS",
+    "lint": "PASS",
+    "bundleArchitecture": "PASS",
+    "toolingTypecheck": "PASS",
+    "unitTests": {
+      "status": "PASS",
+      "count": 244
+    },
+    "preloadTests": {
+      "status": "PASS",
+      "count": 6
+    },
+    "generatorChecks": {
+      "status": "PASS",
+      "count": 6
+    },
+    "electronGroups": {
+      "status": "PASS",
+      "count": 6
+    },
+    "calendarElectron": {
+      "status": "PASS",
+      "assertions": 17,
+      "processes": 2,
+      "terminalProposalRegression": "PASS"
+    },
+    "linuxPackage": {
+      "status": "PASS",
+      "checks": 6
+    },
+    "architectureRejections": {
+      "status": "PASS",
+      "count": 435
+    },
+    "isolatedPostgres": "PASS",
+    "approvedHostedMigration": "PASS",
+    "architectureCompletedGroups": {
+      "initialRejections": 189,
+      "executableSources": 20,
+      "storageOwnership": 36,
+      "sharedPolicy": 173,
+      "sharedBarrel": 3,
+      "contentCapabilities": 14
+    }
+  },
+  "evidence": {
+    "build": "build.log",
+    "tests": "tests.log",
+    "e2e": "e2e.json",
+    "calendar": "electron.json",
+    "package": "package.json",
+    "cloud": "cloud.json",
+    "localDatabase": "postgres.json",
+    "sourceManifest": "source-manifest.json",
+    "cloudReadback": "cloud-readback.json",
+    "cloudLive": "cloud-live.json",
+    "cloudCleanup": "cloud-cleanup.json",
+    "storageOwnership": "storage-ownership.json",
+    "executableSources": "executable-sources.json",
+    "terminalProposalBefore": "terminal-proposal-before.json",
+    "review": "review.md",
+    "sharedPolicy": "shared-policy.json",
+    "sharedBarrel": "shared-barrel.json",
+    "contentCapabilities": "content-boundaries.json",
+    "architecture": "architecture.log"
+  },
+  "unavailable": [
+    "Combined E03/E01 journeys because these expansions are absent",
+    "Windows and macOS runtime/package acceptance"
+  ],
+  "limits": [
+    "Calendar conversation uses deterministic saved-data queries and date proposals",
+    "Hosted calendar Auth sign-in was not repeated; hosted persistence/isolation and device Electron were tested separately",
+    "Linux ASAR integrity validation is unsupported"
+  ],
+  "acceptanceScenarios": [
+    {
+      "id": 1,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 2,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "evidence": "electron.json; tests/main/content/calendar.test.ts"
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 5,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 6,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 7,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 8,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 9,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 10,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 11,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 12,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 13,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 14,
+      "status": "PASS",
+      "evidence": "electron.json; tests/main/content/calendar.test.ts"
+    },
+    {
+      "id": 15,
+      "status": "PASS",
+      "evidence": "electron.json; tests/main/content/calendar.test.ts"
+    },
+    {
+      "id": 16,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 17,
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "id": 18,
+      "status": "PASS",
+      "evidence": "cloud-live.json; tests/main/content/calendar.test.ts; e2e.json"
+    },
+    {
+      "id": 19,
+      "status": "PASS",
+      "evidence": "electron.json; e2e.json"
+    }
+  ],
+  "implementationCommits": [
+    "da4d066",
+    "8811c8f"
+  ],
+  "corrections": [
+    {
+      "issue": "Terminal proposal edits could mask recorded values",
+      "status": "PASS",
+      "before": "terminal-proposal-before.json",
+      "after": "electron.json",
+      "commit": "8811c8f"
+    }
+  ],
+  "requirements": {
+    "E04-01": "PASS",
+    "E04-02": "PASS",
+    "E04-03": "PASS",
+    "E04-04": "PASS",
+    "E04-05": "PASS",
+    "E04-06": "PASS",
+    "E04-07": "PASS",
+    "E04-08": "PASS",
+    "E04-09": "PASS",
+    "E04-10": "PASS",
+    "E04-11": "PASS",
+    "E04-12": "PASS"
+  },
+  "acceptance": "All 19 applicable product scenarios pass for Linux x64. E03/E01 combined journeys and other operating systems are outside this accepted scope.",
+  "sourceVerification": "The final production manifest matches the tested working-tree bytes and committed production sources. Rejection policy, configuration and dependency graph stayed unchanged during the terminal-proposal rendering correction."
+}

@@ -1,0 +1,145 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 arch:test-negative
+npm notice run node --import tsx scripts/arch-test-negative.ts && node --import tsx tests/architecture/executable-sources.check.ts && node --import tsx tests/architecture/storage-ownership.check.ts && node --import tsx tests/architecture/shared-policy.check.ts && node --import tsx tests/architecture/content-boundaries.check.ts
+PASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "ordinary production entry and all process programs",
+      "status": "PASS"
+    },
+    {
+      "name": "AUD-01 exact independent-audit HTML and erased Main type",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "HTML outside-root erased dependency ./src/electron-main/features/scratchpad/store",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "HTML outside-root erased dependency ./src/electron-preload/transport",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "indirect import outside Renderer root",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-PROC-001",
+        "ARCH-CLASS-001",
+        "ARCH-DEP-001"
+      ]
+    },
+    {
+      "name": "alternate HTML Vite input",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "changed effective Vite lib entry",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "shadowed pre-emit plugin name cannot replace protected imported binding",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "config helper cannot supply an unchecked plugin",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "package cannot select another process artifact as Main",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "inline module HTML",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001"
+      ]
+    },
+    {
+      "name": "HTML entity source confusion",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CONFIG-001",
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "unclassified public executable copy",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "worker URL source outside root",
+      "status": "PASS",
+      "diagnostics": [
+        "ARCH-CLASS-001"
+      ]
+    },
+    {
+      "name": "watch fingerprints cover same-size HTML edits and imported configuration helper changes",
+      "status": "PASS"
+    },
+    {
+      "name": "complete module role admission rejects unknown local and virtual modules",
+      "status": "PASS"
+    },
+    {
+      "name": "dev optimizer requires metadata plus audited source provenance; unknown output, rogue source, arbitrary unmapped code and production cache imports rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual typecheck",
+      "command": "npm run typecheck",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual build",
+      "command": "npm run build",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "exact AUD-01 rejected before emit by actual package",
+      "command": "npm run package",
+      "exit": 1,
+      "status": "PASS"
+    }
+  ],
+  "directory": "/tmp/dune-executable-sources-XUFFON"
+}
+PASS 36 storage ownership fixtures; docs/evidence/storage-ownership-production.json
+PASS 3 actual shared-barrel checker fixtures; /home/micha/.codex/worktrees/1d2d/content/artifacts/shared-barrel-67a8f67d-15c4-4a89-8122-8c56e08b18c4/report.json
+PASS 173 shared purity/feature policy fixtures; /home/micha/.codex/worktrees/1d2d/content/artifacts/shared-policy-0f7c7573-e6b1-49b0-9c7d-df0c90b014d6/report.json
+PASS 14 Content capability boundary fixtures

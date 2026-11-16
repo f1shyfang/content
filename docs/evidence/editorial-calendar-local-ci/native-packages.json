@@ -1,0 +1,9 @@
+[
+  "liblqr-1-0\t0.4.2-2.1build2",
+  "libxdo3\t1:3.20160805.1-5build1",
+  "xdotool\t1:3.20160805.1-5build1",
+  "libmagickwand-6.q16-7t64\t8:6.9.12.98+dfsg1-5.2build2",
+  "imagemagick-6-common\t8:6.9.12.98+dfsg1-5.2build2",
+  "libmagickcore-6.q16-7t64\t8:6.9.12.98+dfsg1-5.2build2",
+  "imagemagick-6.q16\t8:6.9.12.98+dfsg1-5.2build2"
+]

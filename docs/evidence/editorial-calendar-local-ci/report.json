@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "commit": "df90dface60fc4250dc4c6784cd39f7ed63995e1",
+  "workflow": ".github/workflows/verify.yml",
+  "workflowSha256": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+  "node": "v26.13.0",
+  "npm": "12.2.2",
+  "setup": {
+    "lockedInstall": "PASS; 01-install.log",
+    "electronInstall": "PASS; 02-electron.log",
+    "browser": "Chromium installed with Playwright; existing host libraries validated by ldd and recovery browser tests",
+    "nativeTools": "Distribution packages extracted under ignored artifacts/native-tools/root; passwordless sudo unavailable",
+    "checkoutAndNode": "Existing clean checkout and exact CI Node version verified",
+    "artifactUpload": "Evidence retained locally; no hosted artifact upload claimed"
+  },
+  "checks": [
+    {
+      "command": "npm run generate:check",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:11:18.666592+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/01-npm-run-generate-check.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T11:11:20.144126+00:00"
+    },
+    {
+      "command": "npm run arch:boundaries",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:11:20.144384+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/02-npm-run-arch-boundaries.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T11:11:53.053100+00:00"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:11:53.100752+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/03-npm-run-typecheck.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T11:12:42.304159+00:00"
+    },
+    {
+      "command": "npm run lint",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:12:42.305823+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/04-npm-run-lint.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T11:12:49.633248+00:00"
+    },
+    {
+      "command": "npm run arch:check",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:12:49.633673+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/05-npm-run-arch-check.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T11:13:20.712550+00:00"
+    },
+    {
+      "command": "npm run arch:test-negative",
+      "status": "PASS",
+      "startedAt": "2026-11-16T11:13:20.718313+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/06-npm-run-arch-test-negative.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:05:28.800275+00:00"
+    },
+    {
+      "command": "npm test",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:05:28.831796+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/07-npm-test.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:05:37.434364+00:00"
+    },
+    {
+      "command": "npm run test:recovery",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:05:37.434920+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/08-npm-run-test-recovery.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:05:39.600438+00:00"
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:05:39.608658+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/09-npm-run-build.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:06:52.127744+00:00"
+    },
+    {
+      "command": "xvfb-run -a npm run test:verification-runtime",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:06:52.128136+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/10-xvfb-run--a-npm-run-test-verification-runtime.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:07:05.611526+00:00"
+    },
+    {
+      "command": "xvfb-run -a npm run test:scaffold",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:07:05.611809+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/11-xvfb-run--a-npm-run-test-scaffold.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:08:34.699574+00:00"
+    },
+    {
+      "command": "xvfb-run -a npm run test:e2e",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:08:34.735958+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/12-xvfb-run--a-npm-run-test-e2e.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:09:44.348471+00:00"
+    },
+    {
+      "command": "xvfb-run -a npm run test:package",
+      "status": "PASS",
+      "startedAt": "2026-11-16T12:09:44.348814+00:00",
+      "log": "docs/evidence/editorial-calendar-local-ci/13-xvfb-run--a-npm-run-test-package.log",
+      "exitCode": 0,
+      "completedAt": "2026-11-16T12:10:03.438983+00:00"
+    }
+  ],
+  "retention": "Log paths point to retained copies. Original report remains artifacts/ci-local/report.json."
+}
