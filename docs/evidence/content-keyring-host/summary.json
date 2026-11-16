@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "backend": "gnome_libsecret",
+  "electron": "45.3.2",
+  "serviceEnabled": true,
+  "daemonRestartLocked": true,
+  "userUnlocked": true,
+  "newProcessDecryption": "PASS",
+  "encryptedCollectionMode": "0600",
+  "cloudConfigured": true,
+  "aiConfigured": true,
+  "rememberCheckboxEnabled": true,
+  "rememberCheckboxSelected": true,
+  "emailDelivery": "DEFERRED",
+  "packages": [
+    {
+      "metadata": "Package: gcr\nVersion: 3.41.2-1build3",
+      "sha256": "5c239a7ec1a732c649ab4c043cd55a5c7a2c673df4e486a8317e42a25cc9f928"
+    },
+    {
+      "metadata": "Package: gnome-keyring\nVersion: 46.1-2ubuntu0.2",
+      "sha256": "86629a081c91dd8004655f5f48d8a5bfb75dde8c4e69ef7401b15568c2eacafb"
+    },
+    {
+      "metadata": "Package: libgck-1-0\nVersion: 3.41.2-1build3",
+      "sha256": "bceace92f5cbbf55ab2c963a426f73335c887f0c1c45c7b0b7d7610b36d9afde"
+    },
+    {
+      "metadata": "Package: libgcr-base-3-1\nVersion: 3.41.2-1build3",
+      "sha256": "b702e0ef02517caf5a3e35b9b663dfc22935315dc2e7dc507e78435963ff2e24"
+    },
+    {
+      "metadata": "Package: libgcr-ui-3-1\nVersion: 3.41.2-1build3",
+      "sha256": "e48fd6e74dddbb1a522abd4b9f2a40b10bc73c93c7279809817dd71377a6d090"
+    },
+    {
+      "metadata": "Package: libp11-kit0\nVersion: 0.25.3-4ubuntu2.2",
+      "sha256": "e7c58aeac19d89f5f1492dfaa52b8623bcd56edc40983f5243ad56d94f477bf2"
+    },
+    {
+      "metadata": "Package: libsecret-1-0\nVersion: 0.21.4-1build3",
+      "sha256": "7d7263ffc92c33042328f99c93433a846e8d9e549876dab18ba18606e6541ecd"
+    },
+    {
+      "metadata": "Package: libsecret-common\nVersion: 0.21.4-1build3",
+      "sha256": "41866e9026e451fd25a4cbe887fa56c43219f9f3eda88d1831452ba6d6b8bb5b"
+    },
+    {
+      "metadata": "Package: libsecret-tools\nVersion: 0.21.4-1build3",
+      "sha256": "cfee37009d2d6996e2695da806ca955c05e92cc2ef7da60bb6f9a412d616b0d6"
+    }
+  ],
+  "recordedDate": "2026-11-16",
+  "scope": "Actual WSL host follow-up, separate from the isolated session acceptance suite",
+  "source": "User-local setup-evidence.json and observed setup recorded during the host configuration task",
+  "fullWslReboot": "UNAVAILABLE: not performed",
+  "accountSignInDuringHostSetup": "UNAVAILABLE: left to the user",
+  "temporarySyntheticProbeRemoved": true,
+  "systemPackagesChanged": false,
+  "localPackagesAutomaticallyUpdated": false
+}

@@ -1,8 +1,10 @@
 # Content first-release review
 
+All features F01–F34 from the product handoff are implemented. The feature matrix below records the tested scope for each feature. Implementation completion does not mean every release exit has been accepted. General-user email delivery remains deferred, and the creator pilot has not run. Windows and macOS packaging and runtime verification remain outside the verified Linux release scope.
+
 Content provides the local editorial workflow and configured live OpenAI assistance. The approved AI key is stored in the ignored `.env.local`. Cloud is enabled through `npm run dev:cloud`, using the separate ignored cloud configuration file. Separately authorized cloud storage and isolation checks passed, and default-link email delivery and password reset now pass for a connected team mailbox. The full first release is **not fully accepted**. Four live functional scenarios and 22 controlled grounding and precision replays pass after adding a separate source review and bounded correction. [Precision evidence and independent sample review](content-precision.md) describe the limits. See the [live AI verification report](content-live-ai.md) for evidence and limits.
 
-The [combined cloud and live AI workflow](content-cloud-live.md) now passes 12 checks across three application processes. Exact saved records survive a full restart and sign-in. Graceful-close interruption is fixed and verified. The custom recovery requirement is removed; [default Supabase recovery](content-recovery.md) defines the current scope.
+The earlier [combined cloud and live AI workflow](content-cloud-live.md) passed 12 checks across three application processes. The subsequent [session release verification](content-sessions.md) passed 11 combined cloud and live AI checks plus separate remembered-session tests. Exact saved records survive a full restart, and graceful-close interruption is verified. The [configured WSL host](content-wsl-host.md) now has a protected keyring and a launcher for the packaged app with cloud and live AI. The custom recovery requirement is removed; [default Supabase recovery](content-recovery.md) defines the current scope.
 
 The product source is [the supplied handoff](content-product-handoff.md). The application uses the requested name Content. The five Dune rules remain enforced. [Architecture](content-architecture.md), [interfaces](interfaces.md), and [decisions](content-decisions.tsv) document the extension.
 
@@ -75,7 +77,7 @@ The manual scenarios use clearly labelled sample material. The visible workflow 
 | 9 Recover from failure | PASS for tested scope | Local fault injection plus real stop/retry/dismiss. Real provider outage behavior is not claimed. |
 | 10 Missing evidence | PASS for tested scope | Live discussion rejects an unsupported 40% claim. Controlled causal, number, quotation and population replays are corrected and rechecked or safely withheld. Supported and hypothetical controls pass unchanged. General factual reliability still requires editorial review. |
 | 11 Source history | PASS locally | Corrections retain earlier text and draft-used context; dependencies remain visible. |
-| 12 Resume and restore | PASS locally | Real process restart plus archive/restore and historical records. Combined cloud and live AI verification restores the exact project, drafts, accepted proposals, approvals, publication and learning after full restart and reauthentication. Separate cloud verification covers independent-session conflicts. |
+| 12 Resume and restore | PASS for tested scope | Real process restart plus archive/restore and historical records. Combined cloud and live AI verification restores the exact project, drafts, accepted proposals, approvals, publication and learning after full restart. Separate real Supabase session tests verify remembered sign-in, last project section, sign-out and session-only restart. Cloud verification also covers independent-session conflicts. |
 | 13 Private work | PASS for tested scope | Separate live REST and Electron checks verify two-account isolation, signed-out privacy, RLS and denied direct writes. Separate default-recovery verification now passes for the tested team mailbox. |
 | 14 Essential interface | PASS for tested scope | Visible keyboard-assisted workflow, labels/statuses and 420px studio without page overflow. No exhaustive assistive-technology audit claimed. |
 
@@ -84,6 +86,10 @@ The manual scenarios use clearly labelled sample material. The visible workflow 
 Milestone 1's **local manual journey passes**, including saved-work return and exact approved/published identities. Separate cloud storage/isolation and default-link password recovery checks pass. Recovery delivery was verified for a team mailbox; arbitrary customer-address mail delivery and email-confirmation settings were not changed. These configuration limits remain before a general customer release.
 
 Milestones 2 and 3 now have representative live functional evidence. The [live report](content-live-ai.md) preserves both passing checks and earlier model quality/action-selection failures. This is not an exhaustive usefulness or grounding evaluation, and the original milestones are not declared unconditionally complete. Production uses the real provider adapter. Milestone 4 remains outside this implementation exit and requires a separately arranged pilot. No participants were contacted.
+
+## Optional next enhancement
+
+A guided first-post experience could help a new user create a project, add sources, generate a draft, review it and export without a walkthrough. This is a proposed enhancement beyond F01–F34. It is not implemented or part of the remaining original feature checklist.
 
 ## Decisions and limits
 

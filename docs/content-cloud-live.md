@@ -46,6 +46,6 @@ The scenario proves this synthetic combined workflow. It does not establish univ
 
 Forced termination, an expired session or a failed shutdown cloud write can still leave a request marked running. After sign-in, use Stop and then Retry in that case. The app does not guess that a request on another device is abandoned.
 
-Password recovery and confirmation delivery remain unavailable under the existing deferral. The creator pilot, other operating systems and signing remain outside this run. Full original release acceptance is not claimed.
+Password recovery and confirmation delivery were unavailable in this historical run. The creator pilot, other operating systems and signing remain outside this run. Full original release acceptance is not claimed.
 
 Subsequent scope change (2026-11-16): the user removed the custom recovery requirement. See [default Supabase recovery](content-recovery.md) for current behavior and verification; this report preserves the earlier run as executed.
