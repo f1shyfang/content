@@ -57,6 +57,32 @@ function fixture() {
   };
 }
 describe("idea backlog", () => {
+  it("preserves calendar plans through idea conversion and restart", async () => {
+    const f = fixture(), store = await createStore(f.handle, () => {}, f.services);
+    const existingProject = value(await store.createProject({ expectedRevision: 0, name: "Existing project" }, allowed)).id!;
+    const existingPiece = value(await store.createPiece({ expectedRevision: 1, projectId: existingProject, name: "Planned post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePlan({ expectedRevision: 2, pieceId: existingPiece, expectedPlanVersionId: null, details: { kind: "date", date: "2026-11-20", preparationDate: null } }, allowed));
+    let snapshot = value(await store.readWorkspace(null, allowed));
+    const previousCalendar = structuredClone(snapshot.calendar);
+    const captured = value(await store.captureIdea({ expectedRevision: snapshot.revision, expectedAccountEpoch: 0, captureId: randomUUID(), text: "A separate thought", title: "" }, allowed));
+    const converted = value(await store.convertIdea({ expectedRevision: captured.revision, expectedAccountEpoch: 0, ideaId: captured.id!, expectedIdeaVersion: 0, name: "Converted idea", sourceSelections: [], fields: [] }, allowed));
+    snapshot = value(await store.readWorkspace(null, allowed));
+    expect(snapshot.calendar).toEqual(previousCalendar);
+    expect(snapshot.pieces.filter(piece => piece.projectId === converted.id)).toHaveLength(0);
+    expect(Object.values(snapshot.briefs.find(brief => brief.projectId === converted.id)!.value).every(field => field === "")).toBe(true);
+    const created = value(await store.createPiece({ expectedRevision: snapshot.revision, projectId: converted.id!, name: "First output", channel: "x" }, allowed));
+    value(await store.savePlan({ expectedRevision: created.revision, pieceId: created.id!, expectedPlanVersionId: null, details: { kind: "date", date: "2026-11-21", preparationDate: null } }, allowed));
+    snapshot = value(await store.readWorkspace(null, allowed));
+    await store.dispose();
+    const reopened = await createStore(f.freshHandle(), () => {}, f.services);
+    try {
+      const restored = value(await reopened.readWorkspace(null, allowed));
+      expect(restored).toEqual(snapshot);
+      expect(restored.ideas![0]!.projectId).toBe(converted.id);
+      expect(restored.calendar!.plans.map(plan => plan.pieceId)).toEqual([existingPiece, created.id]);
+      expect(restored.publications).toHaveLength(0);
+    } finally { await reopened.dispose(); }
+  });
   it("records conversation activity without invalidating its proposal version", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-15T00:00:00.000Z"));

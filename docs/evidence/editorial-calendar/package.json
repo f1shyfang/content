@@ -1,0 +1,36 @@
+[
+  {
+    "name": "packaged executable source admission and byte provenance",
+    "status": "PASS",
+    "detail": "14 packaged files match classified current build",
+    "path": "/home/micha/.codex/worktrees/1d2d/content/artifacts/package-5b814b8d-fe43-4264-8dcf-0eb13296dde6/packaged-source-provenance.json"
+  },
+  {
+    "name": "production payload equivalence and excluded test hooks",
+    "status": "PASS",
+    "detail": "identical app.asar SHA256 8c4c7abddf5e8826bb7b4f644a73392e47b6362cc51323d407c26920b0ad232e; no source/test roots shipped"
+  },
+  {
+    "name": "automation-package",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/1d2d/content/artifacts/automation-package-a80bfcf8-b3e9-4a20-8d59-9603bb8ba978/report.json"
+  },
+  {
+    "name": "scratchpad-crud-restart",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "path": "/home/micha/.codex/worktrees/1d2d/content/artifacts/scratchpad-crud-restart-a28a8918-c666-41b5-890c-3b59a7cd843e/report.json"
+  },
+  {
+    "name": "hardened fuse audit",
+    "status": "PASS",
+    "detail": "{\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}"
+  },
+  {
+    "name": "native hardened launch/render/close",
+    "status": "PASS",
+    "detail": "Native visible titled window, host screenshot and clean process exit without inspector",
+    "path": "/home/micha/.codex/worktrees/1d2d/content/artifacts/package-5b814b8d-fe43-4264-8dcf-0eb13296dde6/hardened.png"
+  }
+]

@@ -23,7 +23,7 @@ export function validFormat(body: Body): boolean {
     )
   );
 }
-export function ready(w: Workspace, pieceId: string): boolean {
+export function approved(w: Workspace, pieceId: string): boolean {
   const piece = w.pieces.find((p) => p.id === pieceId);
   if (!piece || !w.projects.some((project) => project.id === piece.projectId && !project.archived)) return false;
   const revision = w.pieceRevisions.find(
@@ -41,9 +41,11 @@ export function ready(w: Workspace, pieceId: string): boolean {
         latest?.id === a.reviewId &&
         latest.revisionId === piece.revisionId &&
         same(latest.context, context),
-    ) &&
-    !w.publications.some(
-      (p) => p.pieceId === piece.id && p.revisionId === piece.revisionId,
     )
+  );
+}
+export function ready(w: Workspace, pieceId: string): boolean {
+  return approved(w, pieceId) && !w.publications.some(
+    publication => publication.pieceId === pieceId && w.pieces.some(piece => piece.id === pieceId && piece.revisionId === publication.revisionId),
   );
 }

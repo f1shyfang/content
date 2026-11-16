@@ -13,6 +13,8 @@ import type { ResourceHandle } from "../../persistence/public";
 import { ResourceWriteError } from "../../persistence/public";
 import type { CommandContext } from "../../ipc/public";
 import { currentContext, ready, same, validFormat } from "./editorial";
+import { answer, checkScope, ensureCalendar, latest, requirePiece, save, validCalendar } from "./calendar";
+import { validDetails, validZone } from "./calendar-time";
 import { deliverApprovedText } from "../../startup/delivery";
 import type { ContentServices } from "./services";
 import type { Account } from "./account-types";
@@ -99,6 +101,7 @@ function validReferences(w: Workspace): boolean {
       proposals.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId)) ||
       messages.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId))) return false;
   return (
+    validCalendar(w) &&
     w.sources.every((source) =>
       w.sourceRevisions.some(
         (revision) =>
@@ -1083,6 +1086,12 @@ export async function createStore(
         ),
       );
       const id = randomUUID();
+      if (i.plan) {
+        requirePiece(w, i.pieceId);
+        const current = latest(w, i.pieceId);
+        conflict(!current || current.plan.id !== i.plan.planId || current.version.id !== i.plan.expectedPlanVersionId || current.version.outcome.kind !== 'active');
+        current!.plan.versions.push({ id: randomUUID(), details: structuredClone(current!.version.details), outcome: { kind: 'fulfilled', publicationId: id }, createdAt: now() });
+      }
       w.publications.push({
         id,
         pieceId: i.pieceId,
@@ -1094,6 +1103,49 @@ export async function createStore(
         recordedAt: now(),
       });
       return id;
+    }),
+    savePlan: mutate((w, i) => save(w, i.pieceId, i.expectedPlanVersionId, i.details, now())),
+    removePlan: mutate((w, i) => {
+      requirePiece(w, i.pieceId);
+      const current = latest(w, i.pieceId);
+      conflict(!current || current.version.id !== i.expectedPlanVersionId || current.version.outcome.kind !== 'active');
+      const id = randomUUID();
+      current!.plan.versions.push({ id, details: structuredClone(current!.version.details), outcome: { kind: 'removed' }, createdAt: now() });
+      return id;
+    }),
+    saveCalendarPreferences: mutate((w, i) => {
+      if (!validZone(i.displayTimeZone)) throw new Error('INVALID_INPUT');
+      ensureCalendar(w).displayTimeZone = i.displayTimeZone;
+      return null;
+    }),
+    askCalendar: mutate((w, i) => {
+      const at = now();
+      const result = answer(w, i.scope, i.pieceIds, i.prompt, at);
+      const id = randomUUID();
+      ensureCalendar(w).conversations.push({ id, scope: structuredClone(i.scope), prompt: i.prompt, answer: result.answer, changes: result.changes, status: result.changes.length ? 'open' : 'answer', createdAt: at });
+      return id;
+    }),
+    applyCalendarProposal: mutate((w, i) => {
+      const conversation = requireValue(w.calendar?.conversations.find(x => x.id === i.conversationId));
+      conflict(conversation.status !== 'open');
+      checkScope(w, conversation.scope);
+      const edits = i.edits ?? conversation.changes.map(x => ({ pieceId: x.pieceId, next: x.next }));
+      if (edits.length !== conversation.changes.length || new Set(edits.map(x => x.pieceId)).size !== edits.length || edits.some(x => !conversation.changes.some(y => y.pieceId === x.pieceId) || !validDetails(x.next))) throw new Error('INVALID_INPUT');
+      for (const change of conversation.changes) {
+        requirePiece(w, change.pieceId, conversation.scope);
+        conflict((latest(w, change.pieceId)?.version.id ?? null) !== change.expectedPlanVersionId);
+      }
+      const at = now();
+      for (const edit of edits) save(w, edit.pieceId, conversation.changes.find(x => x.pieceId === edit.pieceId)!.expectedPlanVersionId, edit.next, at);
+      conversation.status = 'applied';
+      conversation.appliedChanges = structuredClone(edits);
+      return conversation.id;
+    }),
+    dismissCalendarProposal: mutate((w, i) => {
+      const conversation = requireValue(w.calendar?.conversations.find(x => x.id === i.conversationId));
+      conflict(conversation.status !== 'open');
+      conversation.status = 'dismissed';
+      return conversation.id;
     }),
     saveLearning: mutate((w, i) => {
       requireValue(w.publications.find((x) => x.id === i.value.publicationId));

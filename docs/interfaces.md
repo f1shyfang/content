@@ -76,3 +76,13 @@ An idea keeps immutable original thought, editable notes/development, independen
 Idea requests use dedicated records and the existing bounded, grounded provider capability. Only explicit source references become evidence. Proposal application validates idea/source context and records the accepted edit. Notes append; development proposals replace the explicitly reviewed development fields. AI cannot change triage, stars, archive, conversion, or approval. Request activity updates recency without changing the proposal's idea version.
 
 User mutations and uncertain outcomes are never automatically retried. Internal request failure cleanup can reconcile once after a known cloud compare-and-set noncommit. It reloads and validates the latest workspace and account before changing only its own still-active request. See [Idea Backlog behavior and acceptance](content-ideas.md).
+
+## Editorial calendar extension
+
+Content adds named `savePlan`, `removePlan`, `saveCalendarPreferences`, `askCalendar`, `applyCalendarProposal`, and `dismissCalendarProposal` commands. All mutations retain `expectedRevision`. Planning writes also capture the latest piece planning-version UUID, including terminal versions. A null version means the piece has never been planned. Save and remove return the new version UUID in the ordinary mutation result.
+
+The optional workspace `calendar` contains display timezone, plans with append-only versions, and scoped conversations. Plan details distinguish date-only values from timed values with local components, IANA timezone, and explicit instant. Preparation remains a separate nullable date. Main validates local-time correspondence. The flattened details remain within the existing wire depth limit.
+
+`recordPublication` accepts an optional explicit `plan` association containing `planId` and `expectedPlanVersionId`. Main validates the current active plan and selected piece, then appends the publication snapshot and fulfilled version atomically. Other records and export never fulfill a plan.
+
+Calendar proposals capture every targeted piece and previous planning version. Apply checks all versions and saves every accepted date in one owner commit. Edited values cannot change the target set. Conversations and plans retain the existing workspace account boundary. Calendar conversation uses deterministic saved-data queries and reviewable date proposals. The existing writing assistant is unchanged. See [calendar behavior and acceptance](editorial-calendar.md).

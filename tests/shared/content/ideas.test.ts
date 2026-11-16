@@ -24,6 +24,10 @@ describe('Idea Backlog public contract', () => {
     expect(workspace.safeParse(legacy).success).toBe(true);
     const expanded = { ...legacy, ideas: [], ideaRequests: [], ideaMessages: [], ideaProposals: [] };
     expect(workspace.safeParse(expanded).success).toBe(true);
+    const calendar = { displayTimeZone: 'UTC', plans: [], conversations: [] };
+    expect(workspace.safeParse({ ...legacy, calendar }).success).toBe(true);
+    expect(workspace.safeParse({ ...expanded, calendar }).success).toBe(true);
+    expect(workspace.safeParse({ ...legacy, calendar, ideas: [] }).success).toBe(false);
     expect(workspace.safeParse({ ...legacy, ideas: [] }).success).toBe(false);
     expect(workspace.safeParse({ ...expanded, ideaRequests: null }).success).toBe(false);
     expect(workspace.safeParse({ ...expanded, schemaVersion: 2 }).success).toBe(false);

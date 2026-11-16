@@ -1,0 +1,27 @@
+RUN npm run generate:check
+PASS npm run generate:check
+RUN npm run arch:boundaries
+PASS npm run arch:boundaries
+RUN npm run typecheck
+PASS npm run typecheck
+RUN npm run lint
+PASS npm run lint
+RUN npm run arch:check
+PASS npm run arch:check
+RUN npm run arch:test-negative
+PASS npm run arch:test-negative
+RUN npm test
+PASS npm test
+RUN npm run test:recovery
+PASS npm run test:recovery
+RUN npm run build
+PASS npm run build
+RUN xvfb-run -a npm run test:verification-runtime
+PASS xvfb-run -a npm run test:verification-runtime
+RUN xvfb-run -a npm run test:scaffold
+PASS xvfb-run -a npm run test:scaffold
+RUN xvfb-run -a npm run test:e2e
+PASS xvfb-run -a npm run test:e2e
+RUN xvfb-run -a npm run test:package
+PASS xvfb-run -a npm run test:package
+PASS all local application CI checks

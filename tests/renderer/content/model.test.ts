@@ -8,7 +8,7 @@ function fixture(): Workspace {
   return { schemaVersion:1, revision:5, brand:{ name:'', description:'', audience:'', tone:'', examples:'', avoid:'' },
     projects:[{ id:'project', name:'Project', archived:false, sourceIds:['source'], briefRevisionId:'brief', createdAt:now, updatedAt:now }],
     sources:[{ id:'source', revisionId:'source-revision' }], sourceRevisions:[], briefs:[],
-    pieces:[{ id:'piece', projectId:'project', name:'Post', revisionId:'revision' }], pieceRevisions:[],
+    pieces:[{ id:'piece', projectId:'project', name:'Post', revisionId:'revision' }], pieceRevisions:[{ id:'revision', pieceId:'piece', body:{ channel:'linkedin', segments:['hello'] }, context, createdAt:now }],
     reviews:[{ id:'review', pieceId:'piece', revisionId:'revision', context, checks:{ accuracy:true, support:true, clarity:true, voice:true, takeaway:true, action:true, format:true }, questions:[], notes:'' }],
     approvals:[{ id:'approval', pieceId:'piece', revisionId:'revision', context, reviewId:'review', approvedBy:'Owner', createdAt:now }],
     publications:[], learnings:[], requests:[], proposals:[], messages:[], deliveries:[] };
@@ -20,6 +20,11 @@ describe('ready queue', () => {
     expect(readyPieces(workspace)).toEqual([]);
     workspace.publications[0]!.revisionId = 'old'; expect(readyPieces(workspace)).toHaveLength(1);
     workspace.projects[0]!.archived = true; expect(readyPieces(workspace)).toEqual([]);
+  });
+  it('excludes a current revision with invalid format despite an older approval', () => {
+    const workspace = fixture();
+    workspace.pieceRevisions[0]!.body.segments = [' '.repeat(3)]; expect(readyPieces(workspace)).toEqual([]);
+    workspace.pieceRevisions[0]!.body.segments = ['x'.repeat(3001)]; expect(readyPieces(workspace)).toEqual([]);
   });
   it('requires the exact reviewed source sequence after relinking', () => {
     const workspace = fixture(); workspace.projects[0]!.sourceIds.push('second'); workspace.sources.push({ id: 'second', revisionId: 'second-revision' });
