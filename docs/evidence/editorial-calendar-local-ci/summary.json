@@ -1,0 +1,62 @@
+{
+  "localApplicationCI": "PASS",
+  "mergeReadiness": "BLOCKED_BY_HOSTED_ACTIONS_BILLING",
+  "testedCommit": "df90dface60fc4250dc4c6784cd39f7ed63995e1",
+  "baseCommit": "c0be4524438ab779074cfaf4b09aed690ceffc50",
+  "workflow": ".github/workflows/verify.yml",
+  "workflowSha256": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+  "platform": "Ubuntu 24.04.5 on WSL, Linux x64",
+  "node": "v26.13.0",
+  "npm": "12.2.2",
+  "applicationCommands": 13,
+  "failures": 0,
+  "tests": {
+    "unitAndSchedule": 247,
+    "preload": 6,
+    "generator": 6,
+    "electronGroups": 6,
+    "packageChecks": 6,
+    "architectureSuiteCases": {
+      "general": 189,
+      "executableSource": 20,
+      "storageOwnership": 36,
+      "sharedPurityAndFeaturePolicy": 173,
+      "sharedBarrel": 3,
+      "contentCapability": 14,
+      "total": 435,
+      "counting": "Includes positive baselines, production-checker cases and helper assertions; not 435 independent rejection fixtures."
+    }
+  },
+  "setup": "Fresh npm ci and setup:electron passed. Playwright Chromium installed without --with-deps because passwordless sudo is unavailable. Existing browser libraries passed ldd and real recovery tests. Native tools use extracted distribution packages through DUNE_NATIVE_TOOLS. The 13 application commands are unchanged from the workflow. Checkout and setup-node are represented by the verified clean checkout and exact runtime. Artifacts are retained locally, not uploaded by GitHub Actions.",
+  "hostedCI": {
+    "status": "UNAVAILABLE",
+    "reportedChecks": "FAILURE",
+    "cause": "GitHub annotations state jobs did not start because recent account payments failed or spending limit needs to increase.",
+    "evidence": "github-annotations.json",
+    "watcher": "github-watch.ndjson",
+    "override": false
+  },
+  "reviewThreads": {
+    "unresolved": 0,
+    "observed": "2026-11-16",
+    "source": "GitHub connector list_pull_request_review_threads",
+    "evidence": "github-review-threads.json"
+  },
+  "scope": "Local Linux workflow validation only. No application source, dependency, CI policy, billing, hosted migration, deployment or merge changed. Existing live-provider and cross-platform acceptance limits remain.",
+  "files": {
+    "storage-ownership.json": "docs/evidence/storage-ownership-production.json",
+    "security-runtime.json": "docs/evidence/security-runtime.json",
+    "executable-source.json": "artifacts/aud01-remediation.json",
+    "shared-policy.json": "artifacts/shared-policy-54726eed-a025-4c4d-a4fc-934a12ceb6f5/report.json",
+    "shared-barrel.json": "artifacts/shared-barrel-09846a09-96b2-41b4-9caa-e742fc7bca42/report.json",
+    "content-boundaries.json": "artifacts/content-boundaries.json",
+    "verification-runtime.json": "artifacts/verification-regressions-a47d83f4-a7f4-402e-a645-bd51e43baa70/report.json",
+    "scaffold.json": "artifacts/generator-electron-d654fedc-ef8f-4219-93e7-a0df9fd4f0f9/result.json",
+    "electron.json": "artifacts/e2e-30a4db08-87d6-4cb6-9b48-cc3fa97ba9c1/report.json",
+    "package.json": "artifacts/package-8747ee27-df12-4a46-a34c-d0abb9e6251a/report.json",
+    "package-source-provenance.json": "artifacts/package-8747ee27-df12-4a46-a34c-d0abb9e6251a/packaged-source-provenance.json"
+  },
+  "runner": "The temporary workflow-derived runner remains at artifacts/ci-local/run.py. This report retains its command list, exit codes and complete command logs. All 13 exit codes are zero.",
+  "forgeSnapshot": "github-pr.json",
+  "dependencyAudit": "Fresh npm ci reports 8 vulnerabilities (7 moderate, 1 high). Dependency applicability was not assessed in this CI run; dependency manifests and lockfile are unchanged."
+}
