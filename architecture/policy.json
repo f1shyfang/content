@@ -27,7 +27,8 @@
   "publicMain": [
     "ipc/public.ts",
     "persistence/public.ts",
-    "startup/delivery.ts"
+    "startup/delivery.ts",
+    "security/credentials.ts"
   ],
   "publicRenderer": [
     "client/desktop.ts",

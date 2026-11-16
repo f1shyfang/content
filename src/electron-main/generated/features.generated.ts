@@ -7,7 +7,7 @@ import { createFeature as create0 } from '../features/content/index';
 import { createFeature as create1 } from '../features/scratchpad/index';
 export async function registerFeatures(dataDirectory:string) {
  const disposers: (()=>void | Promise<void>)[] = [];
- const feature0 = await create0({workspace:createResourceHandle(dataDirectory,"content.workspace"),publish:(event:string,value:unknown)=>{
+ const feature0 = await create0({account:createResourceHandle(dataDirectory,"content.account"),workspace:createResourceHandle(dataDirectory,"content.workspace"),publish:(event:string,value:unknown)=>{
   if(event==="changed")publishFeature("content","changed",contract0.events["changed"],value);
  }});
  registerFeature("content",contract0,feature0.handlers);

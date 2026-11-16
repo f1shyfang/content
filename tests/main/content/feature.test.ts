@@ -1398,4 +1398,15 @@ describe("content owner", () => {
     await store.dispose();
   });
 
+  it("recovers a restored account after its first workspace read fails", async () => {
+    const f = fixture();
+    f.services.getAccount = () => ({ epoch: 7, configured: true, mode: "account", email: "person@example.com", aiAvailable: false });
+    f.services.loadWorkspace = vi.fn().mockResolvedValueOnce({ ok: false, error: { code: "UNAVAILABLE", message: "Offline", requestId: "test" } }).mockResolvedValue({ ok: true, value: null });
+    const store = await createStore(f.handle, () => {}, f.services);
+    expect(value(await store.getAccount(null, allowed))).toMatchObject({ epoch: 7, mode: "account" });
+    expect(value(await store.readWorkspace(null, allowed)).revision).toBe(0);
+    expect((await store.createProject({ expectedRevision: 0, name: "Recovered" }, allowed)).ok).toBe(true);
+    await store.dispose();
+  });
+
 });

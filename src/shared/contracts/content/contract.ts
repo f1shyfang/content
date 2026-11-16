@@ -29,6 +29,8 @@ export const contract = defineContract({ version: 1, commands: {
   retryAssistance: { input: s.requestInput, output: s.mutationOutput },
   applyProposal: { input: s.applyProposalInput, output: s.mutationOutput },
   dismissProposal: { input: s.proposalInput, output: s.mutationOutput },
+  getResume: { input: s.readInput, output: s.getResumeOutput },
+  saveResume: { input: s.saveResumeInput, output: s.getResumeOutput },
   getAccount: { input: s.readInput, output: s.accountOutput },
   signIn: { input: s.signInInput, output: s.accountActionOutput },
   signUp: { input: s.signInInput, output: s.accountActionOutput },

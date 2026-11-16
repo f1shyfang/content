@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Desktop } from '../../../shared/types/desktop.generated';
 import { useSession } from './session';
 import type { Session } from './session';
@@ -8,6 +8,8 @@ import { Settings } from './settings';
 import { Ready } from './ready';
 import { Account } from './account';
 import { projectNextAction } from './overview';
+import { createResume } from './resume';
+import type { Cursor } from './resume';
 import './style.css';
 
 export default function Feature({ api }: { api: Desktop['content'] }) {
@@ -21,14 +23,32 @@ function ContentWorkspace({ api, session }: { api: Desktop['content']; session: 
   const [archived, setArchived] = useState(false);
   const [name, setName] = useState('');
   const workspace = session.workspace;
-  const openProject = (id: string) => { setVisited(previous => previous.includes(id) ? previous : [...previous, id]); setProjectId(id); setPage('Projects'); };
+  const workspaceRef = useRef(workspace); workspaceRef.current = workspace;
+  const resume = useRef<ReturnType<typeof createResume> | null>(null);
+  const userNavigated = useRef(false);
+  const [resumeNotice, setResumeNotice] = useState('');
+  const [sections, setSections] = useState<Record<string, Cursor['section']>>({});
+  useEffect(() => {
+    if (!workspace || session.accountEpoch === null) return;
+    const controller = createResume(api, session.accountEpoch, cursor => {
+      if (!workspaceRef.current?.projects.some(project => project.id === cursor.projectId && !project.archived)) return;
+      setSections(previous => ({ ...previous, [cursor.projectId]: cursor.section }));
+      setVisited(previous => previous.includes(cursor.projectId) ? previous : [...previous, cursor.projectId]);
+      setProjectId(cursor.projectId); setPage('Projects');
+    }, setResumeNotice);
+    resume.current = controller; if (!userNavigated.current) void controller.restore();
+    return () => { controller.dispose(); if (resume.current === controller) resume.current = null; };
+  }, [api, session.accountEpoch, !!workspace]);
+  const openProject = (id: string) => { userNavigated.current = true; setVisited(previous => previous.includes(id) ? previous : [...previous, id]); setProjectId(id); setPage('Projects'); resume.current?.navigate({ projectId: id, section: sections[id] ?? 'Brief' }); };
+  const changePage = (item: string) => { userNavigated.current = true; setPage(item); resume.current?.navigate(null); };
+  const changeSection = (id: string, section: Cursor['section']) => { userNavigated.current = true; setSections(previous => ({ ...previous, [id]: section })); resume.current?.navigate({ projectId: id, section }); };
   return <div className="content-app">
     <aside className="content-sidebar"><div className="content-wordmark"><span>C</span><strong>Content</strong></div><p className="content-side-label">Workspace</p>
-      {['Projects', 'Sources', 'Ready to share', 'Brand & account'].map(item => <button className={page === item ? 'nav active' : 'nav'} key={item} onClick={() => setPage(item)}>{item}</button>)}
+      {['Projects', 'Sources', 'Ready to share', 'Brand & account'].map(item => <button className={page === item ? 'nav active' : 'nav'} key={item} onClick={() => changePage(item)}>{item}</button>)}
       <div className="content-sidebar-bottom"><span className="status-dot" /> {session.status}</div>
     </aside>
-    <main className="content-main"><header className="content-top"><span>Your editorial workspace</span><span aria-live="polite">{session.status}</span></header>
-      {!workspace ? <div className="content-page narrow"><h1>{session.account?.mode === 'signedOut' ? 'Access your workspace' : 'Opening your workspace'}</h1><p role="status">{session.status}</p><Account api={api} session={session} /><button onClick={() => void session.refresh()}>Try workspace again</button></div> : <><div hidden={page !== 'Sources'}><Library workspace={workspace} api={api} session={session} projectId={projectId} /></div><div hidden={page !== 'Brand & account'}><Settings workspace={workspace} api={api} session={session} /></div><div hidden={page !== 'Ready to share'}><Ready workspace={workspace} api={api} onOpen={openProject} /></div><div hidden={page !== 'Projects'}>{workspace.projects.filter(item => visited.includes(item.id)).map(project => <div key={project.id} hidden={projectId !== project.id}><Studio workspace={workspace} project={project} api={api} session={session} onBack={() => setProjectId(null)} /></div>)}<div hidden={projectId !== null}><div className="content-page"><div className="content-heading"><div><p className="content-kicker">Your work</p><h1>Projects</h1><p>Turn your original material into something worth sharing.</p></div></div>
+    <main className="content-main"><header className="content-top"><span>Your editorial workspace</span><span aria-live="polite">{resumeNotice || session.status}</span></header>
+      {!workspace ? <div className="content-page narrow"><h1>{session.account?.mode === 'signedOut' ? 'Access your workspace' : 'Opening your workspace'}</h1><p role="status">{session.status}</p><Account api={api} session={session} /><button onClick={() => void session.refresh()}>Try workspace again</button></div> : <><div hidden={page !== 'Sources'}><Library workspace={workspace} api={api} session={session} projectId={projectId} /></div><div hidden={page !== 'Brand & account'}><Settings workspace={workspace} api={api} session={session} /></div><div hidden={page !== 'Ready to share'}><Ready workspace={workspace} api={api} onOpen={openProject} /></div><div hidden={page !== 'Projects'}>{workspace.projects.filter(item => visited.includes(item.id)).map(project => <div key={project.id} hidden={projectId !== project.id}><Studio workspace={workspace} project={project} api={api} session={session} section={sections[project.id] ?? 'Brief'} onSection={section => changeSection(project.id, section)} onBack={() => { userNavigated.current = true; setProjectId(null); resume.current?.navigate(null); }} /></div>)}<div hidden={projectId !== null}><div className="content-page"><div className="content-heading"><div><p className="content-kicker">Your work</p><h1>Projects</h1><p>Turn your original material into something worth sharing.</p></div></div>
         <form className="content-create" onSubmit={event => { event.preventDefault(); if (name.trim()) void session.mutate(expectedRevision => api.createProject({ expectedRevision, name: name.trim() })).then(result => { if (result?.id) { openProject(result.id); setName(''); } }); }}><label>Project name<input value={name} onChange={event => setName(event.target.value)} placeholder="What are you working on?" /></label><button className="primary" type="submit">New project</button></form>
         <div className="content-toolbar"><label className="search-label">Search projects<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by name" /></label><label className="check"><input type="checkbox" checked={archived} onChange={event => setArchived(event.target.checked)} /> Show archived</label></div>
         <div className="project-list">{workspace.projects.filter(item => item.archived === archived && item.name.toLowerCase().includes(query.toLowerCase())).slice().sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)).map(item => <button className="project-row" key={item.id} onClick={() => openProject(item.id)}><span><strong>{item.name}</strong><small>{projectNextAction(workspace, item).status} · Updated {new Date(item.updatedAt).toLocaleDateString()}</small></span><span>{projectNextAction(workspace, item).action} ↗</span></button>)}</div>

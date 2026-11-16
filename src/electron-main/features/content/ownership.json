@@ -1,1 +1,12 @@
-[{"resource":"content.workspace","ownerFile":"store.ts","formatVersion":1}]
+[
+  {
+    "resource": "content.workspace",
+    "ownerFile": "store.ts",
+    "formatVersion": 1
+  },
+  {
+    "resource": "content.account",
+    "ownerFile": "account.ts",
+    "formatVersion": 1
+  }
+]

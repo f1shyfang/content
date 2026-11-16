@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createServices } from '../../../src/electron-main/features/content/services';
+import { createServices as createServicesInternal } from '../../../src/electron-main/features/content/services';
+import { createAccount } from '../../../src/electron-main/features/content/account';
+import { resourceHandleBrand } from '../../../src/electron-main/persistence/types';
+import type { ResourceHandle } from '../../../src/electron-main/persistence/public';
+function createServices() {
+  const handle: ResourceHandle<'content.account'> = { [resourceHandleBrand]: { resource: 'content.account', invariant: v => v }, read: async () => null, replace: async () => {} };
+  return createServicesInternal(createAccount(handle, { available: () => false, encrypt: () => '', decrypt: () => '' }));
+}
 import type { Change, Request, Workspace } from '../../../src/shared/schemas/content';
 
 const env = { ...process.env };
@@ -29,13 +36,13 @@ const state: Workspace = {
 describe('content provider adapters', () => {
   it('uses device mode for absent or unsafe cloud configuration', () => {
     delete process.env.CONTENT_SUPABASE_URL; delete process.env.CONTENT_SUPABASE_ANON_KEY; delete process.env.OPENAI_API_KEY;
-    expect(createServices().getAccount()).toEqual({ epoch: 0, configured: false, mode: 'device', email: '', aiAvailable: false });
+    expect(createServices().getAccount()).toMatchObject({ epoch: 0, configured: false, mode: 'device', email: '', aiAvailable: false });
     process.env.CONTENT_SUPABASE_URL = 'https://evil.example'; process.env.CONTENT_SUPABASE_ANON_KEY = 'x';
     expect(createServices().getAccount().mode).toBe('device');
   });
   it('signs in, sends CAS and clears an expired server session without replay', async () => {
     process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
-    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', expires_in: 3600, user: { email: 'a@example.com' } })).mockResolvedValueOnce(json({}, 401));
+    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', refresh_token: 'refresh', expires_in: 3600, user: { id: uuid, email: 'a@example.com' } })).mockResolvedValueOnce(json({}, 401));
     vi.stubGlobal('fetch', fetchMock);
     const services = createServices();
     expect((await services.signIn({ email: 'a@example.com', password: 'password' })).ok).toBe(true);
@@ -46,7 +53,7 @@ describe('content provider adapters', () => {
   });
   it('sends one CAS mutation and reports a conflict without retry', async () => {
     process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
-    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', expires_in: 3600, user: { email: 'a@example.com' } })).mockResolvedValueOnce(json(false)); vi.stubGlobal('fetch', fetchMock);
+    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', refresh_token: 'refresh', expires_in: 3600, user: { id: uuid, email: 'a@example.com' } })).mockResolvedValueOnce(json(false)); vi.stubGlobal('fetch', fetchMock);
     const services = createServices(); await services.signIn({ email: 'a@example.com', password: 'password' });
     const value = { schemaVersion: 1, revision: 1, brand: { name: '', description: '', audience: '', tone: '', examples: '', avoid: '' }, projects: [], sources: [], sourceRevisions: [], briefs: [], pieces: [], pieceRevisions: [], reviews: [], approvals: [], publications: [], learnings: [], requests: [], proposals: [], messages: [], deliveries: [] } as Workspace;
     const result = await services.saveWorkspace(value, 0);
@@ -127,15 +134,14 @@ describe('content provider adapters', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { headers: { 'content-length': '9000000' } })));
     await expect(createServices().generate(request, state, new AbortController().signal)).rejects.toThrow('AI_LIMIT_EXCEEDED');
   });
-  it('uses an epoch to invalidate an expired or superseded session', async () => {
-    vi.useFakeTimers(); process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
-    let resolveLoad: (value: Response) => void = () => {};
-    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', expires_in: 1, user: { email: 'a@example.com' } })).mockImplementationOnce(() => new Promise<Response>(resolve => { resolveLoad = resolve; })); vi.stubGlobal('fetch', fetchMock);
+  it('uses an epoch to invalidate a server-rejected session without replay', async () => {
+    process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
+    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'token', refresh_token: 'refresh', expires_in: 3600, user: { id: uuid, email: 'a@example.com' } })).mockResolvedValueOnce(json({}, 401)); vi.stubGlobal('fetch', fetchMock);
     const services = createServices(); await services.signIn({ email: 'a@example.com', password: 'password' });
     expect(services.getAccount().epoch).toBe(1);
-    const load = services.loadWorkspace(); vi.advanceTimersByTime(1100); resolveLoad(json([]));
-    expect((await load).ok).toBe(false); expect(services.getAccount()).toMatchObject({ epoch: 2, mode: 'signedOut' });
-    await services.signIn({ email: 'bad', password: '' }); expect(services.getAccount().epoch).toBe(3);
+    expect((await services.loadWorkspace()).ok).toBe(false);
+    expect(services.getAccount()).toMatchObject({ epoch: 2, mode: 'signedOut' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
   it('supports chat proposals and isolates prior discussion by project', async () => {
     process.env.OPENAI_API_KEY = 'test-key';

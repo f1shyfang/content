@@ -13,9 +13,9 @@ import type { ResourceHandle } from "../../persistence/public";
 import { ResourceWriteError } from "../../persistence/public";
 import type { CommandContext } from "../../ipc/public";
 import { currentContext, ready, same, validFormat } from "./editorial";
-import { createServices } from "./services";
 import { deliverApprovedText } from "../../startup/delivery";
 import type { ContentServices } from "./services";
+import type { Account } from "./account-types";
 import type { ContentHandlers } from "./handlers";
 const maxBytes = 4 * 1024 * 1024;
 const claimed = new WeakSet<ResourceHandle<"content.workspace">>();
@@ -143,8 +143,9 @@ function conflict(condition: boolean): void {
 export async function createStore(
   handle: ResourceHandle<"content.workspace">,
   publish: (event: string, value: unknown) => void,
-  services: ContentServices = createServices(),
+  services: ContentServices,
   deliver: typeof deliverApprovedText = deliverApprovedText,
+  resumeAccount?: Account,
 ) {
   if (claimed.has(handle)) throw new Error("Duplicate content owner");
   claimed.add(handle);
@@ -158,6 +159,7 @@ export async function createStore(
   const ownedRequests = new Set<string>();
   const exports = new Map<string, { selector: DeliveryInput; status: s.ExportStatus }>();
   let exportActive = false;
+  await services.initialize?.();
   const account = () => services.getAccount();
   const initialAccount = account();
   let accountEpoch = initialAccount.epoch;
@@ -180,6 +182,7 @@ export async function createStore(
       } catch {}
     }
   }
+  resumeAccount?.onChange(syncAccount);
   function operationAuthorized(): boolean {
     const current = account();
     const scope = operationAccount;
@@ -511,9 +514,10 @@ export async function createStore(
           )
             return fail("STORE_UNAVAILABLE");
           state = candidate;
-        }
+          available = true;
+        } else if (!available) return fail("STORE_UNAVAILABLE");
         return ok(structuredClone(state));
-      }),
+      }, false, true),
     createProject: mutate((w, i) => {
       const id = randomUUID(),
         bid = randomUUID(),
@@ -971,7 +975,24 @@ export async function createStore(
       p.status = "dismissed";
       return p.id;
     }),
-    getAccount: (_i, c) => enqueue(c, () => ok(services.getAccount()), true),
+    getAccount: (_i, c) => enqueue(c, async () => {
+      const before = account();
+      await services.retryAccount?.();
+      const after = account();
+      if (before.mode !== 'account' && after.mode === 'account') { syncAccount(); await load(); }
+      return ok(after);
+    }, true),
+    getResume: (_i, c) => enqueue(c, () => {
+      const cursor = resumeAccount?.getCursor() ?? null;
+      const valid = cursor && state.projects.some(project => project.id === cursor.projectId && !project.archived) ? cursor : null;
+      return ok({ accountEpoch, cursor: valid });
+    }),
+    saveResume: (i, c) => enqueue(c, async () => {
+      if (i.accountEpoch !== accountEpoch) return fail('CONFLICT');
+      if (i.cursor && !state.projects.some(project => project.id === i.cursor!.projectId && !project.archived)) return fail('NOT_FOUND');
+      if (accountMode !== 'device' && (!resumeAccount || !await resumeAccount.setCursor(i.cursor))) return fail('STORE_UNAVAILABLE');
+      return ok({ accountEpoch, cursor: i.cursor });
+    }),
     signIn: (i, c) =>
       enqueue(
         c,
@@ -1195,7 +1216,7 @@ export async function createStore(
           throw new Error("Interrupted assistance could not be saved during shutdown");
       } finally {
         operationAccount = undefined;
-        services.dispose();
+        await services.dispose();
       }
     },
   };

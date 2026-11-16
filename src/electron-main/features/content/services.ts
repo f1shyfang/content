@@ -3,10 +3,12 @@ import { z } from 'zod';
 import { accountOutput, signInInput, emailInput, accountActionOutput, workspace, change } from '../../../shared/schemas/content';
 import type { Workspace, Request, Change } from '../../../shared/schemas/content';
 import type { Result, ErrorCode } from '../../../shared/types/ipc';
+import type { Account, Session } from './account-types';
 
 const failure = <T>(code: ErrorCode, message: string): Result<T> => ({ ok: false, error: { code, message, requestId: '' } });
 const success = <T>(value: T): Result<T> => ({ ok: true, value });
-const sessionSchema = z.object({ access_token: z.string().min(1).max(8192), expires_in: z.number().positive().max(86400), user: z.object({ email: z.string().email().max(320) }) });
+const sessionSchema = z.object({ access_token: z.string().min(1).max(8192), refresh_token: z.string().min(1).max(8192), expires_in: z.number().positive().max(86400), user: z.object({ id: z.string().uuid(), email: z.string().email().max(320) }) });
+function parseSession(value: unknown): Session | null { const parsed = sessionSchema.safeParse(value); if (!parsed.success) return null; const s = parsed.data; return { accessToken: s.access_token, refreshToken: s.refresh_token, expiresAt: Date.now() + s.expires_in * 1000, userId: s.user.id, email: s.user.email }; }
 const MAX_RESPONSE = 8 * 1024 * 1024;
 const MAX_WORKSPACE = 4 * 1024 * 1024;
 class ProviderLimit extends Error {}
@@ -14,10 +16,10 @@ class ProviderTimeout extends Error {}
 class GroundingUncertain extends Error {}
 class ProviderUnavailable extends Error {}
 
-async function jsonFetch(url: string, init: RequestInit, external?: AbortSignal): Promise<{ status: number; data: unknown }> {
+async function jsonFetch(url: string, init: RequestInit, external?: AbortSignal, timeoutMs = 30000): Promise<{ status: number; data: unknown }> {
   const controller = new AbortController();
   let timedOut = false;
-  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 30000);
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
   const abort = () => controller.abort();
   external?.addEventListener('abort', abort, { once: true });
   if (external?.aborted) controller.abort();
@@ -104,7 +106,9 @@ function groundingFields(value: { change: Change; explanation: string }): Ground
 }
 
 export interface ContentServices {
+  initialize?(): Promise<void>;
   getAccount(): z.output<typeof accountOutput>;
+  retryAccount?(): Promise<void>;
   signIn(input: z.input<typeof signInInput>): Promise<Result<z.output<typeof accountActionOutput>>>;
   signUp(input: z.input<typeof signInInput>): Promise<Result<z.output<typeof accountActionOutput>>>;
   signOut(): Promise<Result<z.output<typeof accountActionOutput>>>;
@@ -112,10 +116,10 @@ export interface ContentServices {
   loadWorkspace(): Promise<Result<Workspace | null>>;
   saveWorkspace(value: Workspace, expectedRevision: number): Promise<Result<null>>;
   generate(request: Request, state: Workspace, signal: AbortSignal): Promise<{ change: Change; explanation: string }>;
-  dispose(): void;
+  dispose(): void | Promise<void>;
 }
 
-export function createServices(): ContentServices {
+export function createServices(account: Account): ContentServices {
   const origin = cloudOrigin(process.env.CONTENT_SUPABASE_URL);
   const anon = process.env.CONTENT_SUPABASE_ANON_KEY || '';
   const configured = !!origin && !!anon && anon.length <= 8192;
@@ -123,45 +127,58 @@ export function createServices(): ContentServices {
   const modelValue = process.env.CONTENT_OPENAI_MODEL || 'gpt-6.1-sol';
   const model = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(modelValue) ? modelValue : '';
   const aiAvailable = !!key && !!model;
-  let session: { token: string; email: string; expires: number } | null = null;
-  let epoch = 0;
-  const current = () => { if (session && session.expires <= Date.now()) { session = null; ++epoch; } return session; };
   const headers = (token?: string) => ({ 'Content-Type': 'application/json', apikey: anon, ...(token ? { Authorization: `Bearer ${token}` } : {}) });
-  async function auth(path: string, body: unknown, signup = false): Promise<Result<z.output<typeof accountActionOutput>>> {
-    const generation = ++epoch;
-    session = null;
+  const provider = {
+    async refresh(token: string): Promise<{ kind: 'ok'; session: Session } | { kind: 'invalid' } | { kind: 'offline' }> {
+      if (!origin || !configured) return { kind: 'offline' };
+      try {
+        const response = await jsonFetch(`${origin}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', headers: headers(), body: JSON.stringify({ refresh_token: token }) }, undefined, 7000);
+        if (response.status === 400 || response.status === 401 || response.status === 403) return { kind: 'invalid' };
+        if (response.status < 200 || response.status >= 300) return { kind: 'offline' };
+        const parsed = parseSession(response.data);
+        return parsed ? { kind: 'ok', session: parsed } : { kind: 'offline' };
+      } catch { return { kind: 'offline' }; }
+    }
+  };
+  async function auth(path: string, input: z.input<typeof signInInput>, signup = false): Promise<Result<z.output<typeof accountActionOutput>>> {
+    const parsedInput = signInInput.safeParse(input);
+    if (!parsedInput.success) return failure('INVALID_INPUT', 'Invalid account details.');
     if (!configured || !origin) return failure('UNAVAILABLE', 'Account service is unavailable.');
+    const { email, password, rememberDevice } = parsedInput.data;
+    const ticket = await account.beginAuth();
+    if (ticket === null) return failure('STORE_UNAVAILABLE', 'Could not forget the saved account on this device.');
     try {
-      const response = await jsonFetch(`${origin}/auth/v1/${path}`, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
-      if (generation !== epoch) return failure('UNAVAILABLE', 'Account action was superseded.');
+      const response = await jsonFetch(`${origin}/auth/v1/${path}`, { method: 'POST', headers: headers(), body: JSON.stringify({ email, password }) }, undefined, 7000);
       if (response.status < 200 || response.status >= 300) return failure('UNAVAILABLE', 'Account action failed.');
-      const parsed = sessionSchema.safeParse(response.data);
-      if (!parsed.success) return signup ? success({ status: 'checkEmail' }) : failure('UNAVAILABLE', 'Account action failed.');
-      session = { token: parsed.data.access_token, email: parsed.data.user.email, expires: Date.now() + parsed.data.expires_in * 1000 };
+      const parsed = parseSession(response.data);
+      if (!parsed) return signup ? success({ status: 'checkEmail' }) : failure('UNAVAILABLE', 'Account action failed.');
+      if (!await account.accept(parsed, !!rememberDevice, ticket)) return failure('STORE_UNAVAILABLE', 'Account could not be remembered securely.');
       return success({ status: 'signedIn' });
     } catch { return failure('UNAVAILABLE', 'Account service is unavailable.'); }
   }
   async function cloud(path: string, init: RequestInit): Promise<Result<unknown>> {
-    const active = current();
-    if (!origin || !configured || !active) return failure('UNAVAILABLE', 'Sign in to use account storage.');
-    const generation = epoch;
+    const generation = account.snapshot(configured, aiAvailable).epoch;
+    const token = await account.token();
+    if (!origin || !configured || !token || generation !== account.snapshot(configured, aiAvailable).epoch) return failure('UNAVAILABLE', 'Account session is unavailable.');
     try {
-      const response = await jsonFetch(`${origin}${path}`, { ...init, headers: headers(active.token) });
-      current();
-      if (generation !== epoch) return failure('UNAVAILABLE', 'Account session changed. Reconcile before retrying.');
-      if (response.status === 401 || response.status === 403) { session = null; ++epoch; return failure('UNAVAILABLE', 'Account session expired. Sign in again.'); }
+      const response = await jsonFetch(`${origin}${path}`, { ...init, headers: headers(token) }, undefined, 7000);
+      if (generation !== account.snapshot(configured, aiAvailable).epoch) return failure('UNAVAILABLE', 'Account session changed. Reconcile before retrying.');
+      if (response.status === 401 || response.status === 403) { await account.invalidate(); return failure('UNAVAILABLE', 'Account session expired. Sign in again.'); }
       if (response.status < 200 || response.status >= 300) return failure('UNAVAILABLE', 'Account storage request failed. Reconcile before retrying.');
       return success(response.data);
     } catch { return failure('TIMEOUT', 'Account storage outcome is unknown. Reconcile before retrying.'); }
   }
   return {
-    getAccount: () => { const active = current(); return { epoch, configured, mode: !configured ? 'device' : active ? 'account' : 'signedOut', email: active?.email ?? '', aiAvailable }; },
-    signIn: input => { const value = signInInput.safeParse(input); if (!value.success) { ++epoch; session = null; return Promise.resolve(failure('INVALID_INPUT', 'Invalid account details.')); } return auth('token?grant_type=password', value.data); },
-    signUp: input => { const value = signInInput.safeParse(input); if (!value.success) { ++epoch; session = null; return Promise.resolve(failure('INVALID_INPUT', 'Invalid account details.')); } return auth('signup', value.data, true); },
+    initialize: () => account.initialize(origin, provider),
+    getAccount: () => account.snapshot(configured, aiAvailable),
+    retryAccount: () => account.retry(),
+    signIn: input => auth('token?grant_type=password', input),
+    signUp: input => auth('signup', input, true),
     async signOut() {
-      const active = current(); ++epoch; session = null;
-      if (active && origin) {
-        try { const response = await jsonFetch(`${origin}/auth/v1/logout?scope=local`, { method: 'POST', headers: headers(active.token) }); if (response.status < 200 || response.status >= 300) return failure('UNAVAILABLE', 'Signed out locally. Provider sign out failed.'); }
+      const result = await account.signOut();
+      if (!result.ok) return failure('STORE_UNAVAILABLE', 'Could not forget the saved account on this device.');
+      if (result.token && origin) {
+        try { const response = await jsonFetch(`${origin}/auth/v1/logout?scope=local`, { method: 'POST', headers: headers(result.token) }, undefined, 7000); if (response.status < 200 || response.status >= 300) return failure('UNAVAILABLE', 'Signed out locally. Provider sign out failed.'); }
         catch { return failure('UNAVAILABLE', 'Signed out locally. Provider sign out failed.'); }
       }
       return success({ status: 'signedOut' });
@@ -319,6 +336,6 @@ export function createServices(): ContentServices {
       finally { clearTimeout(timeout); signal.removeEventListener('abort', abort); }
 
     },
-    dispose() { ++epoch; session = null; }
+    dispose() { return account.dispose(); }
   };
 }

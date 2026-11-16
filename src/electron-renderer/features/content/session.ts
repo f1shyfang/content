@@ -87,7 +87,8 @@ export function useSession(api: Api) {
     });
     return answer;
   }, [refresh]);
-  return { workspace, status, refresh, mutate, accountEpoch, account };
+  const clearPrivateView = useCallback(() => { generation.current++; revision.current = 0; uncertain.current = true; setWorkspace(null); }, []);
+  return { workspace, status, refresh, mutate, accountEpoch, account, clearPrivateView };
 }
 export type Session = ReturnType<typeof useSession>;
 export type ContentApi = Api;

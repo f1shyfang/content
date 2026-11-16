@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createServices } from '../../../src/electron-main/features/content/services';
+import { createServices as createServicesInternal } from '../../../src/electron-main/features/content/services';
+import { createAccount } from '../../../src/electron-main/features/content/account';
+import { resourceHandleBrand } from '../../../src/electron-main/persistence/types';
+import type { ResourceHandle } from '../../../src/electron-main/persistence/public';
+function createServices() {
+  const handle: ResourceHandle<'content.account'> = { [resourceHandleBrand]: { resource: 'content.account', invariant: v => v }, read: async () => null, replace: async () => {} };
+  return createServicesInternal(createAccount(handle, { available: () => false, encrypt: () => '', decrypt: () => '' }));
+}
 import type { Change, Request, Workspace } from '../../../src/shared/schemas/content';
 
 const sourceId = '00000000-0000-4000-8000-000000000001';

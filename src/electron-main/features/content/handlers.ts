@@ -32,6 +32,8 @@ export function createHandlers(store: ContentHandlers): ContentHandlers {
     applyProposal: store.applyProposal,
     dismissProposal: store.dismissProposal,
     getAccount: store.getAccount,
+    getResume: store.getResume,
+    saveResume: store.saveResume,
     signIn: store.signIn,
     signUp: store.signUp,
     signOut: store.signOut,

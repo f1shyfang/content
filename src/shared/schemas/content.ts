@@ -71,8 +71,8 @@ export const startAssistanceInput = z.strictObject({ expectedRevision: revision,
 export const requestInput = z.strictObject({ expectedRevision: revision, requestId: id });
 export const applyProposalInput = z.strictObject({ expectedRevision: revision, proposalId: id, editedChange: z.nullable(change) });
 export const proposalInput = z.strictObject({ expectedRevision: revision, proposalId: id });
-export const accountOutput = z.strictObject({ epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean() });
-export const signInInput = z.strictObject({ email: z.string().email().max(320), password: z.string().min(8).max(256) });
+export const accountOutput = z.strictObject({ epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
+export const signInInput = z.strictObject({ email: z.string().email().max(320), password: z.string().min(8).max(256), rememberDevice: z.boolean().optional() });
 export const emailInput = z.strictObject({ email: z.string().email().max(320) });
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
 
@@ -85,3 +85,7 @@ export const exportStatus = z.discriminatedUnion('status', [
   z.strictObject({ status: z.literal('failed'), code: z.enum(['FORBIDDEN', 'CONFLICT', 'INTERNAL', 'STORE_UNAVAILABLE', 'BUSY', 'LIMIT_EXCEEDED']), fileSaved: z.boolean() })
 ]);
 export type ExportStatus = z.infer<typeof exportStatus>;
+
+export const resumeCursor = z.strictObject({ projectId: id, section: z.enum(['Brief', 'Sources', 'Write', 'Review', 'Delivery']) });
+export const getResumeOutput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });
+export const saveResumeInput = z.strictObject({ accountEpoch: revision, cursor: z.nullable(resumeCursor) });

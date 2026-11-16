@@ -21,6 +21,12 @@ try {
     ['Clipboard import outside delivery adapter', 'src/electron-main/startup/network-probe.ts', "import {clipboard as sink} from 'electron';sink.writeText('unapproved');", 'ARCH-OWNER-001'],
     ['Native delivery from a different owner', 'src/electron-main/features/scratchpad/delivery-probe.ts', "import {deliverApprovedText} from '../../startup/delivery';void deliverApprovedText('copy','unapproved');", 'ARCH-OWNER-001'],
     ['Direct exporter import outside native adapter', 'src/electron-main/startup/export-probe.ts', "import {writeChosenExport} from '../persistence/export';void writeChosenExport('/tmp/not-selected','unapproved');", 'ARCH-OWNER-001']
+    ,['OS cryptography alias outside adapter', 'src/electron-main/startup/credential-probe.ts', "import {safeStorage as vault} from 'electron';void vault;", 'ARCH-API-001']
+    ,['Computed OS cryptography capability', 'src/electron-main/startup/credential-probe.ts', "import * as electron from 'electron';void electron['safeStorage'];", 'ARCH-API-001']
+    ,['Credential protection from wrong feature owner', 'src/electron-main/features/content/credential-probe.ts', "import {credentialProtection} from '../../security/credentials';void credentialProtection;", 'ARCH-OWNER-001']
+    ,['Credential owner type import from service', 'src/electron-main/features/content/credential-probe.ts', "import type {createAccount} from './account';type Owner=typeof createAccount;", 'ARCH-OWNER-001']
+    ,['Plaintext credential fallback', 'src/electron-main/startup/credential-probe.ts', "import {safeStorage} from 'electron';safeStorage.setUsePlainTextEncryption(true);", 'ARCH-API-001']
+    ,['Computed plaintext credential fallback', 'src/electron-main/security/credential-probe.ts', "import {safeStorage} from 'electron';const key='setUsePlainTextEncryption';safeStorage[key](true);", 'ARCH-API-001']
   ] as const;
   for (const [name, file, contents, diagnostic] of cases) {
     const target = path.join(directory, file);

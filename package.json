@@ -32,7 +32,10 @@
     "dev:cloud": "npm run generate && npm run arch:boundaries && node --env-file=.env.local --env-file=artifacts/content-cloud.env node_modules/@electron-forge/cli/dist/electron-forge.js start",
     "test:ai": "node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts",
     "test:cloud:ai": "node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-cloud-live.check.ts",
-    "test:recovery": "node --import tsx tests/recovery/architecture.check.ts && node tests/recovery/browser.check.mjs"
+    "test:recovery": "node --import tsx tests/recovery/architecture.check.ts && node tests/recovery/browser.check.mjs",
+    "test:sessions:storage": "node --import tsx tests/electron/features/content-session-storage.check.ts",
+    "test:sessions": "node --import tsx tests/electron/features/content-session.check.ts",
+    "test:sessions:live": "node --env-file=.env.local --env-file=artifacts/content-cloud.env --import tsx tests/electron/features/content-session-live.check.ts"
   },
   "config": {
     "forge": "./forge.config.cjs"
