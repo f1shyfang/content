@@ -121,5 +121,13 @@
   ],
   "cloudConfigurationChanged": false,
   "liveAiConfigurationChanged": false,
-  "emailDeliverySetup": "DEFERRED"
+  "emailDeliverySetup": "DEFERRED",
+  "manualDesktopFollowUp": {
+    "status": "PASS",
+    "date": "2026-11-16",
+    "timezone": "Australia/Sydney",
+    "evidence": "manual-delayed-save.json",
+    "screenshot": "manual-delayed-save.png",
+    "clockObservationSpanSeconds": 111
+  }
 }

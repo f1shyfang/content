@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "testedCommit": "ecb7981fa4b08f2ebb8d1dfc08c9d5f5c982fbd4",
+  "date": "2026-11-16",
+  "timezone": "Australia/Sydney",
+  "platform": "Linux desktop",
+  "method": "Actual desktop mouse/keyboard input and screenshots; unmodified native save dialog and file writer. Windows computer-use initialization failed for the Linux workspace, so Linux desktop input was used.",
+  "account": "User signed in directly; cloud enabled. No credentials recorded.",
+  "liveAi": "Enabled; no generation requested or verified during this export.",
+  "surface": "Ready to share",
+  "pieceName": "A clearer weekly handoff - LinkedIn",
+  "revisionId": "4e352843-3720-4138-a96a-4ce42efef698",
+  "timing": {
+    "dialogObservedAt": "2026-11-16T15:58:44+11:00",
+    "pendingObservedAt": "2026-11-16T15:59:10+11:00",
+    "beforeSaveClickAt": "2026-11-16T16:00:35+11:00",
+    "clockObservationSpanSeconds": 111,
+    "description": "About 1 minute 50 seconds with the dialog open; observations bracket waiting and precede the Save click, rather than measuring the exact dialog lifetime."
+  },
+  "pendingObservation": {
+    "message": "Waiting for export...",
+    "exportButtonDisabled": true,
+    "errorVisible": false
+  },
+  "savedObservation": {
+    "message": "Exported 1 piece.",
+    "exportButtonEnabled": true,
+    "errorVisible": false,
+    "screenshot": "manual-delayed-save.png"
+  },
+  "output": {
+    "path": "/home/micha/content-approved.json",
+    "bytes": 1514,
+    "sha256": "28acc8ca4b35dd878d9d8fcf31b77436094cc3df25ffde692e99fa52687b82ca",
+    "pieceCount": 1,
+    "channel": "linkedin",
+    "comparisonPath": "/home/micha/Downloads/a-clearer-weekly-handoff-linkedin.json",
+    "parsedJsonMatchesPreviousApprovedExport": true
+  },
+  "scope": "One successful native delayed save of the existing approved LinkedIn revision in the signed-in cloud workspace. This follow-up did not test cancellation, write failure, other platforms or AI generation. Earlier automated checks remain separate historical evidence.",
+  "emailDeliverySetup": "DEFERRED"
+}

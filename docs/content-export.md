@@ -27,6 +27,16 @@ xvfb-run -a node --import tsx tests/electron/features/content-export.check.ts
 
 Broader validation also corrected disposable architecture/scaffold fixtures that omitted the existing `web/recovery` artifact. The fixtures now copy that required input; no audit rule or diagnostic was relaxed.
 
+### Desktop follow-up: 16 November 2026
+
+**PASS.** The approved “A clearer weekly handoff - LinkedIn” post was exported again from **Ready to share** in the running Linux desktop app at commit `ecb7981fa4b08f2ebb8d1dfc08c9d5f5c982fbd4`. The user signed in directly. Cloud and live AI were enabled; this check exported the existing approved revision and did not generate new content.
+
+The real native Save dialog remained open for about 1 minute 50 seconds. Clock observations span 111 seconds, from 15:58:44 to 16:00:35 AEDT (Australia/Sydney), with the latter taken immediately before clicking Save. After 26 seconds, Content still displayed **“Waiting for export...”** with Export disabled and no error. After saving, it displayed **“Exported 1 piece.”**, restored the Export button and showed no timeout or unknown-outcome error.
+
+The resulting `/home/micha/content-approved.json` contained one LinkedIn piece, 1,514 bytes, with approved revision `4e352843-3720-4138-a96a-4ce42efef698`. Its parsed JSON exactly matched the previous approved export at `/home/micha/Downloads/a-clearer-weekly-handoff-linkedin.json`.
+
+This follow-up used actual desktop mouse/keyboard input and the native dialog, without substituting the dialog or delaying the file writer. The Windows computer-use helper could not initialize in the Linux workspace, so Linux desktop input and screenshots were used. File comparison was read-only. The [test record](evidence/content-export/manual-delayed-save.json) includes the output hash and scope; the [success screenshot](evidence/content-export/manual-delayed-save.png) records the visible result. This does not extend verification to Windows or macOS. Email delivery setup remains deferred.
+
 ## Limits
 
 Status records are in memory, scoped to an account epoch, and bounded to the latest 32 operations. They disappear on account change or process restart. View unmount stops its polling; returning to that view does not restore the old tracking ID. Main still prevents a second simultaneous dialog. After a crash, lost status or navigation away, inspect the destination and delivery history before explicitly exporting again.
