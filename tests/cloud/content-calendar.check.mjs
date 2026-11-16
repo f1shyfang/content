@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+const directory = mkdtempSync(path.join(tmpdir(), 'content-calendar-postgres-'));
+const socket = path.join(directory, 'socket');
+mkdirSync(socket);
+const bin = process.env.PG_BIN || execFileSync('pg_config', ['--bindir'], { encoding: 'utf8' }).trim();
+const command = (name, args, input) => execFileSync(path.join(bin, name), args, { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] });
+const sql = source => command('psql', ['-h', socket, '-p', '5432', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-At'], source);
+let started = false;
+try {
+  command('initdb', ['-D', path.join(directory, 'data'), '-A', 'trust', '--no-locale']);
+  command('pg_ctl', ['-D', path.join(directory, 'data'), '-l', path.join(directory, 'postgres.log'), '-o', `-k ${socket} -h '' -p 5432`, '-w', 'start']);
+  started = true;
+  sql("create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;");
+  sql(readFileSync('docs/content-cloud.sql', 'utf8'));
+  const original = sql("select pg_get_functiondef('content_private.save_workspace(jsonb,bigint)'::regprocedure)");
+  assert(original.includes('<> 17'));
+  const migration = readFileSync('docs/content-calendar-cloud.sql', 'utf8');
+  sql(migration);
+  sql(migration);
+  const owner = '00000000-0000-4000-8000-000000000001';
+  const other = '00000000-0000-4000-8000-000000000002';
+  sql(`insert into auth.users values ('${owner}'), ('${other}');`);
+  const base = { schemaVersion: 1, revision: 1, brand: {} };
+  for (const key of ['projects', 'sources', 'sourceRevisions', 'briefs', 'pieces', 'pieceRevisions', 'reviews', 'approvals', 'publications', 'learnings', 'requests', 'proposals', 'messages', 'deliveries']) base[key] = [];
+  const literal = value => "'" + JSON.stringify(value).replaceAll("'", "''") + "'::jsonb";
+  const asOwner = query => `set role authenticated; set request.jwt.claim.sub='${owner}'; ${query}`;
+  const save = (value, expected) => sql(asOwner(`select public.content_save_workspace(${literal(value)}, ${expected});`));
+  assert.match(save(base, 0), /\bt\b/);
+  const extended = { ...base, revision: 2, calendar: { displayTimeZone: 'Australia/Sydney', plans: [], conversations: [] } };
+  assert.match(save(extended, 1), /\bt\b/);
+  assert.match(save(extended, 1), /\bf\b/);
+  assert.match(sql(`set role authenticated; set request.jwt.claim.sub='${other}'; select count(*) from public.content_workspace;`), /\b0\b/);
+  const before = sql('select revision, value from public.content_workspace;');
+  for (const value of [
+    { ...extended, revision: 3, extra: true },
+    { ...extended, revision: 3, calendar: null },
+    { ...extended, revision: 3, calendar: { ...extended.calendar, plans: {} } },
+    { ...extended, revision: 3, calendar: { ...extended.calendar, conversations: null } },
+    { ...extended, revision: 3, calendar: { ...extended.calendar, extra: true } },
+  ]) assert.throws(() => save(value, 2), /Command failed/);
+  assert.equal(sql('select revision, value from public.content_workspace;'), before);
+  assert.throws(() => sql('set role anon; select public.content_save_workspace(null, 0);'), /Command failed/);
+  assert.throws(() => sql(asOwner('update public.content_workspace set revision=99;')), /Command failed/);
+  assert.throws(() => sql('set role authenticated; select public.content_save_workspace(null, 0);'), /Command failed/);
+  const definition = sql("select pg_get_functiondef('content_private.save_workspace(jsonb,bigint)'::regprocedure)");
+  assert(definition.includes('SECURITY DEFINER'));
+  assert(definition.includes("SET search_path TO ''"));
+  assert(definition.includes('owner = owner_id AND revision = p_expected_revision') || definition.includes('owner = owner_id and revision = p_expected_revision'));
+  console.log(JSON.stringify({ status: 'PASS', checks: ['Old workspace accepted', 'Optional calendar accepted', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
+} finally {
+  if (started) command('pg_ctl', ['-D', path.join(directory, 'data'), '-m', 'fast', '-w', 'stop']);
+  rmSync(directory, { recursive: true, force: true });
+}
