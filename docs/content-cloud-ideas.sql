@@ -1,0 +1,39 @@
+begin;
+create or replace function content_private.save_workspace(p_value jsonb, p_expected_revision bigint) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare changed integer; owner_id uuid := auth.uid();
+begin
+  if owner_id is null or p_expected_revision is null or p_expected_revision < 0 or p_expected_revision >= 9007199254740991
+     or p_value is null or jsonb_typeof(p_value) <> 'object' or p_value->>'schemaVersion' is distinct from '1'
+     or p_value->>'revision' is distinct from (p_expected_revision + 1)::text
+     or octet_length(p_value::text) > 4194304
+     or jsonb_typeof(p_value->'brand') is distinct from 'object'
+     or (p_value ? 'calendar' and (
+       jsonb_typeof(p_value->'calendar') is distinct from 'object'
+       or (select count(*) from jsonb_object_keys(p_value->'calendar')) <> 3
+       or jsonb_typeof(p_value->'calendar'->'displayTimeZone') is distinct from 'string'
+       or jsonb_typeof(p_value->'calendar'->'plans') is distinct from 'array'
+       or jsonb_typeof(p_value->'calendar'->'conversations') is distinct from 'array'
+     ))
+     or exists (select 1 from unnest(array['projects','sources','sourceRevisions','briefs','pieces','pieceRevisions','reviews','approvals','publications','learnings','requests','proposals','messages','deliveries']) as names(name)
+                where jsonb_typeof(p_value->names.name) is distinct from 'array')
+     or not (
+       ((select count(*) from jsonb_object_keys(p_value)) = (case when p_value ? 'calendar' then 18 else 17 end)
+         and not (p_value ?| array['ideas','ideaRequests','ideaProposals','ideaMessages']))
+       or ((select count(*) from jsonb_object_keys(p_value)) = (case when p_value ? 'calendar' then 22 else 21 end)
+         and not exists (select 1 from unnest(array['ideas','ideaRequests','ideaProposals','ideaMessages']) as names(name)
+                         where jsonb_typeof(p_value->names.name) is distinct from 'array'))
+     ) then
+    raise exception 'Invalid workspace';
+  end if;
+  if p_expected_revision = 0 then
+    insert into public.content_workspace(owner, revision, value)
+      values (owner_id, 1, p_value) on conflict do nothing;
+  else
+    update public.content_workspace set revision = p_expected_revision + 1, value = p_value
+      where owner = owner_id and revision = p_expected_revision;
+  end if;
+  get diagnostics changed = row_count;
+  return changed = 1;
+end $$;
+commit;

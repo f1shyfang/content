@@ -1,0 +1,6 @@
+{
+  "name": "E03 real cloud account continuity and isolation",
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "path": "/home/micha/.codex/worktrees/1e7e/content/artifacts/E03-real-cloud-account-continuity-and-isolation-950e5bc7-78cb-4dcb-9341-6d80d4a707b8/report.json"
+}
