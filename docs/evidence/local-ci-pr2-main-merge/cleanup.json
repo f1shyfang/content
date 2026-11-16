@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "reports": [
+    {
+      "report": "artifacts/Content-manual-release-3509d832-1649-41a3-8fd5-d09f25e6f1cb/report.json",
+      "removedProfile": "/tmp/dune-verification-HaXK9O",
+      "exitedPids": [
+        237071,
+        237190
+      ]
+    },
+    {
+      "report": "artifacts/Content-visible-manual-workflow-fe7817c8-a69f-436a-b0bc-bfe51171b9a9/report.json",
+      "removedProfile": "/tmp/dune-verification-kI5b9g",
+      "exitedPids": [
+        237302,
+        237461
+      ]
+    },
+    {
+      "report": "artifacts/Content-editorial-calendar-8ad3c8b1-d2aa-4841-a83d-600f4e072893/report.json",
+      "removedProfile": "/tmp/dune-verification-cl81pX",
+      "exitedPids": [
+        238147,
+        238273
+      ]
+    },
+    {
+      "report": "artifacts/foundation-41f51064-439c-4982-b048-f26f873e0e8e/report.json",
+      "removedProfile": "/tmp/dune-verification-3HZu4N",
+      "exitedPids": []
+    },
+    {
+      "report": "artifacts/Content-signed-out-account-screen-97e3932e-848b-4791-bf40-a07b168b3856/report.json",
+      "removedProfile": "/tmp/dune-verification-RKKVH4",
+      "exitedPids": [
+        237577
+      ]
+    },
+    {
+      "report": "artifacts/automation-package-26350a0f-7db5-4d03-a8a1-4ce1fafb8a9e/report.json",
+      "removedProfile": "/tmp/dune-verification-LVxN6i",
+      "exitedPids": [
+        239383
+      ]
+    },
+    {
+      "report": "artifacts/scratchpad-crud-restart-8c2072a2-300b-4ff8-8f7a-f0ec948c40a4/report.json",
+      "removedProfile": "/tmp/dune-verification-39QfOa",
+      "exitedPids": [
+        238420,
+        238533
+      ]
+    },
+    {
+      "report": "artifacts/foundation-1979cc07-facf-41ad-8a7a-bb5f7b0d4908/report.json",
+      "removedProfile": "/tmp/dune-verification-WXfCIA",
+      "exitedPids": []
+    },
+    {
+      "report": "artifacts/scratchpad-crud-restart-ce137b1b-ebc3-479d-8514-93b1149d7b5c/report.json",
+      "removedProfile": "/tmp/dune-verification-XjQdU2",
+      "exitedPids": [
+        239499,
+        239611
+      ]
+    },
+    {
+      "report": "artifacts/canonical-boundary-regression-4feb63be-d418-4227-b746-b8cabde5b541/report.json",
+      "removedProfile": "/tmp/dune-verification-VeBzic",
+      "exitedPids": [
+        236708
+      ]
+    },
+    {
+      "report": "artifacts/foundation-e26a823c-4231-4195-b5ce-95429b7b859f/report.json",
+      "removedProfile": "/tmp/dune-verification-5IPWj0",
+      "exitedPids": []
+    },
+    {
+      "report": "artifacts/scratchpad-multiwindow-timeout-0cd58f8d-0def-4458-8f24-1d82f5b63694/report.json",
+      "removedProfile": "/tmp/dune-verification-yO4BfR",
+      "exitedPids": [
+        238683
+      ]
+    },
+    {
+      "report": "artifacts/foundation-51ea11b4-edcd-48d7-8296-ea45b517781b/report.json",
+      "removedProfile": "/tmp/dune-verification-oYqRxK",
+      "exitedPids": [
+        236526
+      ]
+    },
+    {
+      "report": "artifacts/missing-display-5c46794f-4a75-4697-b3ff-5c5b27b26b0f/report.json",
+      "removedProfile": "/tmp/dune-verification-rHLSzk",
+      "exitedPids": []
+    },
+    {
+      "report": "artifacts/Content-delayed-native-export-7ad63b65-f49a-4fdf-b997-2f448bd111f5/report.json",
+      "removedProfile": "/tmp/dune-verification-lIR39y",
+      "exitedPids": [
+        237691
+      ]
+    }
+  ]
+}
