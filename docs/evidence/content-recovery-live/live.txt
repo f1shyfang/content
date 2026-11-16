@@ -1,0 +1,10 @@
+PASS Content requested a real default recovery email
+PASS Delivered email link reached the deployed HTTPS form and verified its account
+PASS Deployed page changed the password once and closed its recovery session under production CSP
+PASS Recovery URL is clean and browser persistence is empty
+PASS Original emailed link cannot be reused and reloading does not restore a session
+PASS Old password is rejected by Supabase
+PASS New password signs in through the actual Content UI
+PASS Reset account saves and reopens its project after a full Content restart
+PASS Content signs out and clears the private workspace
+{"status":"PASS","report":"/home/micha/.codex/worktrees/ddb8/content/artifacts/content-recovery-live/live-summary.json"}

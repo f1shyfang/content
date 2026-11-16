@@ -35,7 +35,7 @@ The current project's Auth settings allow email signup and automatically confirm
 
 Content uses the standard Supabase recovery-email request. The custom numeric-code flow, template modification and related SMTP or plan-upgrade prerequisite were removed at the user's request on 2026-11-16. The default link-based template was already active and remains unchanged.
 
-The current Site URL is `http://localhost:3000`, and no reset form is served there by Content. Supabase's default email still requires a working application destination to complete a password reset. Delivery and reset completion remain unverified. See [the current recovery decision and behavior](content-recovery.md).
+The Site URL and exact redirect allowlist now use `https://content-account-recovery.vercel.app/`. Real email delivery, password reset and new-password Content sign-in pass, including saving and reopening a project. The default template remains unchanged. Built-in email delivery is limited to organization team-member addresses. See [recovery setup and verification](content-recovery.md).
 
 The earlier [entitlement rejection](evidence/content-cloud-recovery/result.json) and prepared template are retained as historical evidence only. Do not apply that obsolete template as part of setup.
 
@@ -59,4 +59,4 @@ The deployed SQL is [content-cloud.sql](content-cloud.sql). Its SHA-256 is `a367
 
 The [database audit](evidence/content-cloud/database-audit.json) records enabled RLS, owner-only SELECT, no direct authenticated writes, denied anonymous function execution, empty function search paths and the private definer owner. The API advertises only `public` and `graphql_public` as exposed schemas. Post-deployment security and performance advisors returned no lints. A second migration applies [content-cloud-policy.sql](content-cloud-policy.sql) to evaluate the authenticated user once per query. The initial database audit predates this equivalent policy expression change. [Migration records](evidence/content-cloud/deployment.json) identify both applied versions.
 
-Full F01 release acceptance still requires evidence that the default recovery link leads to a completed reset. This deployment does not claim signing, other operating systems, AI factual reliability or hosted CI acceptance.
+The separate default-recovery live run now verifies delivery and completed reset for a connected team mailbox. Arbitrary customer-address delivery remains outside the current built-in mail configuration. This deployment does not claim signing, other operating systems, AI factual reliability or hosted CI acceptance.

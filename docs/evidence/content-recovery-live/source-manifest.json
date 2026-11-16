@@ -1,0 +1,14 @@
+{
+  ".github/workflows/verify.yml": "8837a887d619bd84ca9c310317e44497f212abb11ec2be12366003fcd5ee839a",
+  "package.json": "6f7435a8db7ea626068924587657597fea696d87c346576b580e0dd8cf4daee7",
+  "scripts/architecture/executable-sources.ts": "df6c52ff8995f750c1e2cd0ecd2944ec021d90ffccf64d21acc8c8d9a03c084d",
+  "scripts/architecture/recovery-site.ts": "5f2ac4507dc84fd3f2ba99619491c9a55aba243b350165a9456fabb5abc3111f",
+  "tests/recovery/architecture.check.ts": "9b73bb2f59fd1f5639cabae17ebc651e2e5c7b01ec9db2c52a3ea6ad0e355273",
+  "tests/recovery/browser.check.mjs": "f97d4a7914af1bd58f163ad95f0606313c5dd9bd49fbae76024f9ad996f60f2e",
+  "tests/recovery/live.check.ts": "821d66266ee565b073181c10ed95e57dbccaec8d9742cb5982f907cca1cdcbc9",
+  "web/recovery/config.js": "2ab9d3ed3b29fd15f2b8b05e9a73801b5c455e6ca4d9dd66d61678c65cc2c678",
+  "web/recovery/index.html": "85ac499c2cfde7807583093bf04939c35f6c12dde1dabdc6de23eae29be910af",
+  "web/recovery/recovery.js": "2e5b13984eac0b738b392d0705658af622209399f413915dfbabe40b337d0a2d",
+  "web/recovery/styles.css": "cce8fa857b0073028e735df9e6b61aa1acbbc64711c10c2a8e4c44b43577714c",
+  "web/recovery/vercel.json": "2743af82d97c39dc61f918c284c45ee711f35f536f092c7437b0b05f580109cc"
+}

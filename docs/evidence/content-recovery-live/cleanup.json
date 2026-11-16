@@ -1,0 +1,10 @@
+{
+  "temporaryAccounts": 1,
+  "recoveryEmailsSent": 2,
+  "accountPreviouslyAbsent": true,
+  "sessionsRevokedBeforeDeletion": true,
+  "remainingMatchingUsers": 0,
+  "remainingSessions": 0,
+  "remainingWorkspaceRows": 0,
+  "privateFixtureRemoved": true
+}

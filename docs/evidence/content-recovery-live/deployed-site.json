@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "url": "https://content-account-recovery.vercel.app/",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "age": "51",
+    "cache-control": "no-store",
+    "content-disposition": "inline",
+    "content-encoding": "br",
+    "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://tnlaeeyenowarngrzops.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Mon, 16 Nov 2026 03:03:04 GMT",
+    "etag": "W/\"b024d5eda627495d4e7a44ef8393480f\"",
+    "last-modified": "Mon, 16 Nov 2026 03:02:13 GMT",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "no-referrer",
+    "server": "Vercel",
+    "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-vercel-cache": "HIT",
+    "x-vercel-id": "syd1::mfdgd-1794798184623-393757e4f01d"
+  },
+  "files": {
+    "index.html": "85ac499c2cfde7807583093bf04939c35f6c12dde1dabdc6de23eae29be910af",
+    "recovery.js": "2e5b13984eac0b738b392d0705658af622209399f413915dfbabe40b337d0a2d",
+    "config.js": "2ab9d3ed3b29fd15f2b8b05e9a73801b5c455e6ca4d9dd66d61678c65cc2c678",
+    "styles.css": "cce8fa857b0073028e735df9e6b61aa1acbbc64711c10c2a8e4c44b43577714c"
+  },
+  "missingLinkHandled": true,
+  "chromiumSandbox": true
+}

@@ -1,0 +1,4 @@
+{
+  "globalSignOutStatus": 204,
+  "accessJwtMayRemainValidUntilExpiry": true
+}

@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS for default-link end-to-end recovery with a team mailbox",
+  "baseCommit": "db283b12d84dd633866af12923daae42d05d7df8",
+  "destination": "https://content-account-recovery.vercel.app/",
+  "deployment": "dpl_F3c1ayfyhowpST9vrmuKDPjztoCV",
+  "providerInterception": false,
+  "defaultEmailTemplateChanged": false,
+  "smtpOrBillingChanged": false,
+  "siteUrlAndExactAllowlistChanged": true,
+  "liveRecoveryEmails": 2,
+  "checks": [
+    {
+      "name": "Real default email delivery, deployed reset, old-password denial, Content sign-in, save and reopen",
+      "status": "PASS",
+      "count": 9,
+      "evidence": "live-summary.json"
+    },
+    {
+      "name": "Exact deployed static files and production security headers",
+      "status": "PASS",
+      "evidence": "deployed-site.json"
+    },
+    {
+      "name": "Two full Electron processes exit cleanly with sandbox and isolation",
+      "status": "PASS",
+      "evidence": "electron.json"
+    },
+    {
+      "name": "Deterministic browser recovery scenarios",
+      "status": "PASS",
+      "count": 9,
+      "evidence": "browser.json"
+    },
+    {
+      "name": "Hosted-source admission and security negative cases",
+      "status": "PASS",
+      "count": 9,
+      "evidence": "architecture.json"
+    },
+    {
+      "name": "Existing executable admission and pre-emit regressions",
+      "status": "PASS",
+      "count": 20,
+      "evidence": "executable-admission.json"
+    },
+    {
+      "name": "Unit, preload and generator tests",
+      "status": "PASS",
+      "count": 202,
+      "evidence": "tests.txt"
+    },
+    {
+      "name": "Six Electron regression groups",
+      "status": "PASS",
+      "count": 6,
+      "evidence": "e2e.txt"
+    },
+    {
+      "name": "Build, independent process types and bundle audit",
+      "status": "PASS",
+      "evidence": "build.txt"
+    },
+    {
+      "name": "Lint, tooling types, generated consistency",
+      "status": "PASS",
+      "evidence": [
+        "lint.txt",
+        "typecheck.txt",
+        "generated.txt"
+      ]
+    },
+    {
+      "name": "Independent code and documentation review",
+      "status": "PASS",
+      "evidence": "independent-review.md"
+    },
+    {
+      "name": "Synthetic sessions, account and workspace cleanup",
+      "status": "PASS",
+      "evidence": "cleanup.json"
+    }
+  ],
+  "initialFailure": "Test tracing was not resumed before shared restart; fixed and full live rerun passed. See initial-live-summary.json.",
+  "limits": [
+    "Built-in Supabase mail restricts recipients to organization team members; arbitrary customer-address delivery is not verified.",
+    "No email-confirmation configuration change or test.",
+    "Access JWTs can remain valid until expiry after logout.",
+    "No new live AI calls because AI and Electron product code are unchanged.",
+    "Static deployment is separate from Git pushes; redeploy as documented."
+  ]
+}

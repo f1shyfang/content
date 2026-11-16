@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "admitted static site",
+    "extra executable rejected",
+    "cross-process import rejected",
+    "browser persistence rejected",
+    "computed storage access rejected",
+    "remote script rejected",
+    "unsafe CSP rejected",
+    "secret config rejected",
+    "hosted source cannot enter any Electron bundle"
+  ]
+}

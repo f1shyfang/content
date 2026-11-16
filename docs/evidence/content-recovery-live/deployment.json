@@ -1,0 +1,13 @@
+{
+  "provider": "Vercel",
+  "teamId": "team_pd9HhgflntwKiC7xVcTl9olP",
+  "projectId": "prj_qXf9BSufSAaQarpRwBFwm6nFAplZ",
+  "deploymentId": "dpl_F3c1ayfyhowpST9vrmuKDPjztoCV",
+  "productionUrl": "https://content-account-recovery.vercel.app/",
+  "state": "READY",
+  "deploymentProtection": false,
+  "sourceDirectory": "web/recovery",
+  "connectorCreate": "403 forbidden",
+  "fallback": "Authenticated Vercel CLI 65.16.0 with explicit same team/project",
+  "automaticGitDeployment": false
+}

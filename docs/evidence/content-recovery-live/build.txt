@@ -1,0 +1,55 @@
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 build
+npm notice run npm run generate && npm run typecheck && electron-forge package && node --import tsx scripts/arch-check.ts --bundles
+npm warn Unknown env config "globalignorefile". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 generate
+npm notice run node --import tsx scripts/generate.ts
+Generated artifacts updated (2 features)
+npm warn Unknown env config "globalignorefile". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 typecheck
+npm notice run npm run arch:boundaries && tsc -p tsconfig.shared.json && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json
+npm warn Unknown env config "globalignorefile". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice run dune-desktop@0.1.0 arch:boundaries
+npm notice run node --import tsx scripts/arch-boundaries.ts
+PASS: 74 source files, 502 edges; complete program membership audited
+❯ Checking your system
+❯ Checking package manager version
+✔ Found npm@12.2.2
+✔ Checking your system
+❯ Preparing to package application
+✔ Preparing to package application
+❯ Running packaging hooks
+❯ Running generateAssets hook
+✔ Running generateAssets hook
+❯ Running prePackage hook
+❯ [plugin-vite] Building production Vite bundles
+❯ Building main and preload targets...
+❯ Building renderer targets...
+❯ Building src/electron-main/startup/bootstrap.ts
+❯ Building src/electron-preload/bridge.ts
+❯ Building desktop
+✔ Built target src/electron-preload/bridge.ts
+✔ Built target src/electron-main/startup/bootstrap.ts
+✔ Building main and preload targets...
+✔ Built target desktop
+✔ Building renderer targets...
+✔ [plugin-vite] Building production Vite bundles
+✔ Running prePackage hook
+✔ Running packaging hooks
+❯ Packaging application
+› Determining targets...
+❯ Packaging for x64 on linux
+❯ Copying files
+✔ Copying files
+❯ Preparing native dependencies
+✔ Preparing native dependencies
+❯ Finalizing package
+✔ Finalizing package
+✔ Packaging for x64 on linux
+✔ Packaging application
+❯ Running postPackage hook
+✔ Running postPackage hook
+PASS: architecture policy, owner declarations and available bundle audited

@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-16T03:05:41.364Z",
+  "status": "FAIL",
+  "detail": "Live verification failed; inspect private local evidence",
+  "checks": [
+    "Content requested a real default recovery email",
+    "Delivered email link reached the deployed HTTPS form and verified its account",
+    "Deployed page changed the password once and closed its recovery session under production CSP",
+    "Recovery URL is clean and browser persistence is empty",
+    "Original emailed link cannot be reused and reloading does not restore a session",
+    "Old password is rejected by Supabase",
+    "New password signs in through the actual Content UI"
+  ],
+  "destination": "https://content-account-recovery.vercel.app/",
+  "providerInterception": false,
+  "emailDelivery": true,
+  "failure": "Test stopped Playwright tracing for credentials but did not resume it before the shared restart routine. Recovery, password rejection and new-password sign-in had passed."
+}

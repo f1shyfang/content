@@ -3,6 +3,7 @@ import path from 'node:path';
 import { builtinModules } from 'node:module';
 import ts from 'typescript';
 import { createHash } from 'node:crypto';
+import { auditRecoverySite } from './recovery-site';
 export type Target='main'|'preload'|'renderer';
 export type Add=(id:string,file:string,target:string,owner?:string,replacement?:string)=>void;
 const normalize=(value:string)=>value.replaceAll('\\','/');
@@ -114,7 +115,7 @@ function literalInput(node:ts.Expression|undefined):string[]|undefined {
 }
 /** Inventory executable roots without evaluating untrusted configs during source admission. */
 export function auditExecutableSources(cwd:string,add:Add):string[] {
- const closure=new Set(auditHtml(cwd,'index.html',add));
+ const closure=new Set([...auditHtml(cwd,'index.html',add), ...auditRecoverySite(cwd,add)]);
  try{const manifest=JSON.parse(fs.readFileSync(path.join(cwd,'package.json'),'utf8'));if(manifest.main!=='.vite/build/bootstrap.cjs'||manifest.config?.forge!=='./forge.config.cjs')diagnostic(add,'ARCH-CONFIG-001','package.json','package entrypoint/artifact mapping differs from protected bootstrap');}catch{diagnostic(add,'ARCH-CONFIG-001','package.json','missing or invalid package entrypoint mapping');}
  for(const target of ['main','preload','renderer'] as const){
   const file=`vite.${target}.config.ts`;const absolute=path.join(cwd,file);
@@ -215,7 +216,7 @@ export function executableFingerprintFiles(cwd:string):string[] {
    const base=path.resolve(path.dirname(absolute),specifier);for(const candidate of [base,`${base}.ts`,`${base}.tsx`,`${base}.js`,`${base}.cjs`,`${base}.mjs`,`${base}.json`,path.join(base,'index.ts')])if(fs.existsSync(candidate)&&fs.statSync(candidate).isFile()){visit(candidate);break;}
   }
  };
- for(const file of ['src','public','index.html','forge.config.cjs','vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts','package.json','package-lock.json','architecture/policy.json','architecture/exceptions.json','architecture/platform-ownership.json','tsconfig.base.json','tsconfig.shared.json','tsconfig.main.json','tsconfig.preload.json','tsconfig.renderer.json','scripts/arch-boundaries.ts','scripts/arch-check.ts'])visit(path.join(cwd,file));
+ for(const file of ['src','web','public','index.html','forge.config.cjs','vite.main.config.ts','vite.preload.config.ts','vite.renderer.config.ts','package.json','package-lock.json','architecture/policy.json','architecture/exceptions.json','architecture/platform-ownership.json','tsconfig.base.json','tsconfig.shared.json','tsconfig.main.json','tsconfig.preload.json','tsconfig.renderer.json','scripts/arch-boundaries.ts','scripts/arch-check.ts'])visit(path.join(cwd,file));
  return [...files].sort();
 }
 export const runtimeEntry=(target:Target)=>entries[target];

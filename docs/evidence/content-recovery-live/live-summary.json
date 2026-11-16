@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-16T03:07:20.428Z",
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+  "checks": [
+    "Content requested a real default recovery email",
+    "Delivered email link reached the deployed HTTPS form and verified its account",
+    "Deployed page changed the password once and closed its recovery session under production CSP",
+    "Recovery URL is clean and browser persistence is empty",
+    "Original emailed link cannot be reused and reloading does not restore a session",
+    "Old password is rejected by Supabase",
+    "New password signs in through the actual Content UI",
+    "Reset account saves and reopens its project after a full Content restart",
+    "Content signs out and clears the private workspace"
+  ],
+  "destination": "https://content-account-recovery.vercel.app/",
+  "providerInterception": false,
+  "emailDelivery": true
+}

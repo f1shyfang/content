@@ -1,0 +1,6 @@
+{
+  "siteUrl": "https://content-account-recovery.vercel.app/",
+  "redirectAllowList": "https://content-account-recovery.vercel.app/",
+  "defaultRecoveryLinkPresent": true,
+  "customSmtpConfigured": false
+}

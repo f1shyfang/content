@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reset password | Content</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./recovery.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div class="brand" aria-label="Content"><span class="brand-mark" aria-hidden="true">C</span><span>Content</span></div>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">ACCOUNT RECOVERY</p>
+      <h1 id="title">Reset your password</h1>
+      <p class="intro">Choose a new password for your Content account.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Checking your recovery link…</p>
+      <p id="account" class="account" hidden></p>
+      <form id="reset-form" hidden novalidate>
+        <label for="password">New password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+        <p class="hint">Use 8 to 128 characters.</p>
+        <label for="confirm-password">Confirm new password</label>
+        <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button id="submit" type="submit">Update password</button>
+      </form>
+      <p class="footer">Return to Content to sign in after updating your password.</p>
+    </section>
+  </main>
+</body>
+</html>
