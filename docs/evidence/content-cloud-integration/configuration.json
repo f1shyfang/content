@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-16",
+  "project": "tnlaeeyenowarngrzops",
+  "status": "PASS",
+  "aiConfigured": true,
+  "cloudConfigured": true,
+  "keyType": "publishable",
+  "checks": [
+    {
+      "name": "Auth endpoint accepts configured publishable key",
+      "status": "PASS"
+    },
+    {
+      "name": "Email signup remains enabled with automatic confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous workspace read denied",
+      "status": "PASS"
+    },
+    {
+      "name": ".env.local remains private",
+      "status": "PASS"
+    },
+    {
+      "name": ".env.local remains ignored",
+      "status": "PASS"
+    },
+    {
+      "name": ".env.local remains untracked",
+      "status": "PASS"
+    },
+    {
+      "name": "artifacts/content-cloud.env remains private",
+      "status": "PASS"
+    },
+    {
+      "name": "artifacts/content-cloud.env remains ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "artifacts/content-cloud.env remains untracked",
+      "status": "PASS"
+    }
+  ],
+  "newAccountsCreated": 0,
+  "applicationDataWritten": false,
+  "recovery": "UNAVAILABLE; user deferred",
+  "secretsIncluded": false
+}

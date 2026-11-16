@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS for cloud activation",
+  "sourceChat": {
+    "title": "Configure deferred cloud check",
+    "id": "01a1df69-3775-72c3-a74c-2e05bac995c7"
+  },
+  "project": "tnlaeeyenowarngrzops",
+  "command": "npm run dev:cloud",
+  "checks": [
+    {
+      "name": "Deployed URL and two migrations match handoff; security advisor has no lints",
+      "status": "PASS",
+      "evidence": "backend-readback.json"
+    },
+    {
+      "name": "Nine current configuration and read-only endpoint checks",
+      "status": "PASS",
+      "evidence": "configuration.json"
+    },
+    {
+      "name": "Actual dev:cloud command opens cloud sign-in and available AI together",
+      "status": "PASS",
+      "evidence": "cloud-and-ai.png"
+    },
+    {
+      "name": "Generation and process boundary checks during startup",
+      "status": "PASS",
+      "detail": "2 features; 73 source files; 496 edges; complete program membership audited"
+    },
+    {
+      "name": "Generated consistency and git diff whitespace",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent package/docs/comment/generated-scope review",
+      "status": "PASS",
+      "detail": "Read-only reviewer found no blocking findings."
+    },
+    {
+      "name": "Code-based password recovery and confirmation delivery",
+      "status": "UNAVAILABLE",
+      "evidence": "../content-cloud-recovery/result.json"
+    }
+  ],
+  "firstAttempt": "launch-before.json",
+  "priorAccountWorkflowEvidence": "../content-cloud/live-results.json",
+  "priorAccountWorkflowCounts": {
+    "pass": 27,
+    "fail": 0,
+    "unavailable": 1
+  },
+  "limits": [
+    "Current checks do not repeat authenticated account write/restart/isolation scenarios. Those are preserved from the cloud handoff.",
+    "AI availability is confirmed in the cloud UI. No new billable AI request was made during this configuration-only integration.",
+    "No schema, Auth, SMTP, billing, application source, shared contract or architecture policy changed.",
+    "Existing device work is separate and was not migrated.",
+    "The app is left signed out for the user. Full F01 recovery and the creator pilot remain open."
+  ],
+  "principle": "Prove It Works required inspecting the actual launched window; this caught the inherited --env-file/--run forwarding failure."
+}

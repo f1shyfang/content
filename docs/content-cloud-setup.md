@@ -2,7 +2,7 @@
 
 The deferred account workspace is deployed to Supabase project `tnlaeeyenowarngrzops`. Migration `20261115133527_content_account_workspace` applies the existing Content schema without changing the Electron process boundaries.
 
-The application implementation is in `/home/micha/.codex/worktrees/ddb8/content`. This checkout contains the foundation plus the cloud deployment evidence. The active implementation chat is `Implement Content F01–F34`.
+The application implementation is in `/home/micha/.codex/worktrees/ddb8/content`. This checkout contains Content, the account adapter and the cloud deployment evidence. On 2026-11-16, the implementation chat integrated the handoff from `Configure deferred cloud check` and enabled cloud startup at the user's request.
 
 ## Start the configured application
 
@@ -10,16 +10,20 @@ Run these commands in the implementation worktree.
 
 ```sh
 cd /home/micha/.codex/worktrees/ddb8/content
-node --env-file=.env.local --env-file=artifacts/content-cloud.env --run dev
+npm run dev:cloud
 ```
 
 The ignored `artifacts/content-cloud.env` contains the project origin and publishable key. Its permissions are `600`. It contains no service-role key. The existing `.env.local` supplies the separately configured AI credential.
 
-The separate file preserves the other chat's cloud-disabled AI verification commands. Plain `npm run dev:ai` still runs without cloud unless the shell already defines cloud variables. The cloud startup command above explicitly enables it.
+`dev:cloud` runs generation and architecture checks, then loads both files directly into Electron Forge. Do not substitute `node --env-file=... --run dev`: the tested Node runtime did not forward those file-loaded values to the script. Close any running Content development instance first, because a second instance only focuses the existing process and cannot change its configuration. The opening Account panel should show sign-in controls and **Assistance is available.**
+
+Plain `npm run dev:ai` loads only the AI file. To explicitly return to device-only mode in this configured checkout, run `env -u CONTENT_SUPABASE_URL -u CONTENT_SUPABASE_ANON_KEY npm run dev:ai`. Cloud configuration remains in its separate file, so the opt-in AI verification command continues to run without cloud.
+
+For a fresh clone, create the two ignored files locally. Put `OPENAI_API_KEY` in `.env.local`. Put `CONTENT_SUPABASE_URL` and `CONTENT_SUPABASE_ANON_KEY` in `artifacts/content-cloud.env`, using the project HTTPS origin and publishable key. Restrict both files to mode `600`. Never use a secret or service-role key in the application. See [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys).
 
 ## Account behavior
 
-Cloud mode starts signed out. Create an account or sign in through the Account panel. Existing device-only work is not migrated or deleted. To access that device workspace again, start without the cloud environment file and without cloud variables in the shell.
+Cloud mode starts signed out. Create an account or sign in through the Account panel. Existing device-only work is not migrated or deleted. To access that device workspace again, use the same development or packaged profile without cloud variables. Development uses a separate profile from the packaged app. Closing and reopening either launch mode requires sign-in again.
 
 Sessions exist only in Main memory. Restart and token expiry require signing in again. Cross-device saves use expected-revision comparison. A stale writer must reload before resubmitting. Account data is not cached in the device workspace file.
 
@@ -36,6 +40,8 @@ The user chose to leave code-based recovery blocked for now. No recovery email w
 Resume by configuring custom SMTP or upgrading the project plan, applying the prepared template through the Management API, and testing inbox delivery and password reset through the app. The connected Gmail mailbox is available for the delivery test. [Supabase email-template documentation](https://supabase.com/docs/guides/auth/auth-email-templates) describes the template variables and API fields.
 
 ## Verification results
+
+The integration on 2026-11-16 rechecked the project URL, both migrations and security advisories. Nine configuration and read-only endpoint checks passed. The first launch exposed an environment-forwarding failure in the handoff command; `dev:cloud` now loads both files directly into Forge. [Integration evidence](evidence/content-cloud-integration/summary.json) records the current launch separately from the earlier account workflow tests. No accounts or workspace records were created during this integration.
 
 The [live results](evidence/content-cloud/live-results.json) record 27 PASS, 0 FAIL and 1 UNAVAILABLE. The unavailable result is email confirmation and recovery. REST checks prove owner-only reads, denied direct writes, anonymous denial and one winner from two independent sessions racing the same revision.
 

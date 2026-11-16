@@ -29,6 +29,7 @@
     "test:verification-runtime": "node --import tsx tests/verification/runtime-regressions.check.ts",
     "setup:electron": "install-electron",
     "dev:ai": "npm run generate && npm run arch:boundaries && node --env-file=.env.local node_modules/@electron-forge/cli/dist/electron-forge.js start",
+    "dev:cloud": "npm run generate && npm run arch:boundaries && node --env-file=.env.local --env-file=artifacts/content-cloud.env node_modules/@electron-forge/cli/dist/electron-forge.js start",
     "test:ai": "node --env-file=.env.local --import tsx tests/electron/features/content-live.check.ts"
   },
   "config": {

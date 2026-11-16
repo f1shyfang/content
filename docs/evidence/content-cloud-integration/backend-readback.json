@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-16",
+  "project": {
+    "url": "https://tnlaeeyenowarngrzops.supabase.co"
+  },
+  "migrations": {
+    "migrations": [
+      {
+        "version": "20261115133527",
+        "name": "content_account_workspace"
+      },
+      {
+        "version": "20261115133742",
+        "name": "content_account_policy_initplan"
+      }
+    ]
+  },
+  "security": {
+    "result": {
+      "lints": []
+    }
+  },
+  "schemaChanges": false,
+  "authChanges": false
+}

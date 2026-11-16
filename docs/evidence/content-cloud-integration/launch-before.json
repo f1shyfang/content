@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-16",
+  "status": "FAIL",
+  "command": "node --env-file=.env.local --env-file=artifacts/content-cloud.env --run dev",
+  "observed": "Content opened in device mode. The child shell and Forge process lacked all three provider configuration variables.",
+  "resolution": "dev:cloud now invokes the Forge JavaScript entry directly under node --env-file, matching dev:ai.",
+  "applicationSourceChanged": false
+}
