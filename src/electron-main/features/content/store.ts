@@ -992,20 +992,6 @@ export async function createStore(
         },
         true,
       ),
-    resetPassword: (i, c) =>
-      enqueue(
-        c,
-        async () => {
-          const result = await services.resetPassword(i);
-          syncAccount();
-          if (result.ok && result.value.status === "signedIn") {
-            await load();
-            if (!available) return fail("STORE_UNAVAILABLE");
-          }
-          return result;
-        },
-        true,
-      ),
     recoverAccount: (i, c) =>
       enqueue(c, () => services.recoverAccount(i), true),
   };

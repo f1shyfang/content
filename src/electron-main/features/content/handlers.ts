@@ -34,7 +34,6 @@ export function createHandlers(store: ContentHandlers): ContentHandlers {
     signIn: store.signIn,
     signUp: store.signUp,
     signOut: store.signOut,
-    resetPassword: store.resetPassword,
     recoverAccount: store.recoverAccount,
   };
 }

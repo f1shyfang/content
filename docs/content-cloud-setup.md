@@ -31,19 +31,17 @@ On graceful close, Content aborts its own unfinished AI requests and saves them 
 
 The current project's Auth settings allow email signup and automatically confirm email addresses. This is the existing project setting. Email verification has not been enabled or tested by this task.
 
-## Recovery remains deferred
+## Default Supabase recovery
 
-The app expects an emailed numeric recovery code. The [prepared template](evidence/content-cloud-recovery/recovery-email.html) includes `{{ .Token }}` and instructions for the Content Account panel.
+Content uses the standard Supabase recovery-email request. The custom numeric-code flow, template modification and related SMTP or plan-upgrade prerequisite were removed at the user's request on 2026-11-16. The default link-based template was already active and remains unchanged.
 
-The Management API rejected the template update with HTTP 400 and `entitlement_required` for `auth.email_templates`. Supabase requires custom SMTP or a paid plan for template modification on this project. Readback confirmed that the existing link-based recovery template and subject remain unchanged. No plan, SMTP setting or application code changed.
+The current Site URL is `http://localhost:3000`, and no reset form is served there by Content. Supabase's default email still requires a working application destination to complete a password reset. Delivery and reset completion remain unverified. See [the current recovery decision and behavior](content-recovery.md).
 
-The user chose to leave code-based recovery blocked for now. No recovery email was sent and no test account was created in this attempt. Delivery and code-based password reset remain UNAVAILABLE. [Attempt evidence](evidence/content-cloud-recovery/result.json) preserves the rejection separately from the previous passing cloud checks.
-
-Resume by configuring custom SMTP or upgrading the project plan, applying the prepared template through the Management API, and testing inbox delivery and password reset through the app. The connected Gmail mailbox is available for the delivery test. [Supabase email-template documentation](https://supabase.com/docs/guides/auth/auth-email-templates) describes the template variables and API fields.
+The earlier [entitlement rejection](evidence/content-cloud-recovery/result.json) and prepared template are retained as historical evidence only. Do not apply that obsolete template as part of setup.
 
 ## Verification results
 
-The subsequent [combined cloud and live AI test](content-cloud-live.md) passed 12 checks across three full application processes. It exercised real AI proposals, approval and delivery, exact account restoration after reopening, and graceful-close interruption. Both temporary accounts were revoked and removed. Password recovery remains deferred.
+The subsequent [combined cloud and live AI test](content-cloud-live.md) passed 12 checks across three full application processes. It exercised real AI proposals, approval and delivery, exact account restoration after reopening, and graceful-close interruption. Both temporary accounts were revoked and removed. That run did not test password recovery; the current default-email behavior is documented above.
 
 The integration on 2026-11-16 rechecked the project URL, both migrations and security advisories. Nine configuration and read-only endpoint checks passed. The first launch exposed an environment-forwarding failure in the handoff command; `dev:cloud` now loads both files directly into Forge. [Integration evidence](evidence/content-cloud-integration/summary.json) records the current launch separately from the earlier account workflow tests. No accounts or workspace records were created during this integration.
 
@@ -61,4 +59,4 @@ The deployed SQL is [content-cloud.sql](content-cloud.sql). Its SHA-256 is `a367
 
 The [database audit](evidence/content-cloud/database-audit.json) records enabled RLS, owner-only SELECT, no direct authenticated writes, denied anonymous function execution, empty function search paths and the private definer owner. The API advertises only `public` and `graphql_public` as exposed schemas. Post-deployment security and performance advisors returned no lints. A second migration applies [content-cloud-policy.sql](content-cloud-policy.sql) to evaluate the authenticated user once per query. The initial database audit predates this equivalent policy expression change. [Migration records](evidence/content-cloud/deployment.json) identify both applied versions.
 
-Full F01 release acceptance still requires recovery email evidence. This deployment does not claim signing, other operating systems, AI factual reliability or hosted CI acceptance.
+Full F01 release acceptance still requires evidence that the default recovery link leads to a completed reset. This deployment does not claim signing, other operating systems, AI factual reliability or hosted CI acceptance.

@@ -1,8 +1,8 @@
 # Content first-release review
 
-Content provides the local editorial workflow and configured live OpenAI assistance. The approved AI key is stored in the ignored `.env.local`. Cloud is enabled through `npm run dev:cloud`, using the separate ignored cloud configuration file. Separately authorized cloud storage and isolation checks passed, while email confirmation and recovery remain **UNAVAILABLE** and user-deferred. The full first release is **not fully accepted**. Four live functional scenarios and 22 controlled grounding and precision replays pass after adding a separate source review and bounded correction. [Precision evidence and independent sample review](content-precision.md) describe the limits. See the [live AI verification report](content-live-ai.md) for evidence and limits.
+Content provides the local editorial workflow and configured live OpenAI assistance. The approved AI key is stored in the ignored `.env.local`. Cloud is enabled through `npm run dev:cloud`, using the separate ignored cloud configuration file. Separately authorized cloud storage and isolation checks passed, while default-link delivery and password-reset completion remain **UNAVAILABLE**. The full first release is **not fully accepted**. Four live functional scenarios and 22 controlled grounding and precision replays pass after adding a separate source review and bounded correction. [Precision evidence and independent sample review](content-precision.md) describe the limits. See the [live AI verification report](content-live-ai.md) for evidence and limits.
 
-The [combined cloud and live AI workflow](content-cloud-live.md) now passes 12 checks across three application processes. Exact saved records survive a full restart and sign-in. Graceful-close interruption is fixed and verified. Password recovery remains deferred.
+The [combined cloud and live AI workflow](content-cloud-live.md) now passes 12 checks across three application processes. Exact saved records survive a full restart and sign-in. Graceful-close interruption is fixed and verified. The custom recovery requirement is removed; [default Supabase recovery](content-recovery.md) defines the current scope.
 
 The product source is [the supplied handoff](content-product-handoff.md). The application uses the requested name Content. The five Dune rules remain enforced. [Architecture](content-architecture.md), [interfaces](interfaces.md), and [decisions](content-decisions.tsv) document the extension.
 
@@ -23,7 +23,7 @@ PASS means the local implementation has the representative automated evidence li
 
 | Feature | Status | Implemented behavior and evidence boundary |
 | --- | --- | --- |
-| F01 Private account | UNAVAILABLE | Account UI, recovery, private storage adapter and SQL isolation implemented. Signed-out UI blocks reads. Separate real account-isolation, session-race and reauthenticated remote-return checks pass. Email confirmation and code-based recovery remain unavailable and user-deferred. |
+| F01 Private account | UNAVAILABLE | Account UI, default recovery-email request, private storage adapter and SQL isolation implemented. Signed-out UI blocks reads. Separate real account-isolation, session-race and reauthenticated remote-return checks pass. The custom numeric-code flow is removed. Default-link delivery and completed reset remain unverified. |
 | F02 Brand | PASS | Saved profile, project defaults and explicit adoption of changed guidance. Visible UI scenario. |
 | F03 Projects | PASS | Create, rename, reopen, archive and restore without losing history. UI and owner tests. |
 | F04 Overview | PASS | Search, archived filter, recent ordering and derived next actions. Overview tests and UI project navigation. |
@@ -81,7 +81,7 @@ The manual scenarios use clearly labelled sample material. The visible workflow 
 
 ## Milestone exits
 
-Milestone 1's **local manual journey passes**, including saved-work return and exact approved/published identities. Separate cloud storage/isolation checks pass, but full F01 acceptance still lacks email confirmation and recovery. Milestone 1 is not claimed complete in its original scope.
+Milestone 1's **local manual journey passes**, including saved-work return and exact approved/published identities. Separate cloud storage/isolation checks pass, but full F01 acceptance still lacks email-confirmation and default-link reset-completion evidence. Milestone 1 is not claimed complete in its original scope.
 
 Milestones 2 and 3 now have representative live functional evidence. The [live report](content-live-ai.md) preserves both passing checks and earlier model quality/action-selection failures. This is not an exhaustive usefulness or grounding evaluation, and the original milestones are not declared unconditionally complete. Production uses the real provider adapter. Milestone 4 remains outside this implementation exit and requires a separately arranged pilot. No participants were contacted.
 
@@ -89,6 +89,6 @@ Milestones 2 and 3 now have representative live functional evidence. The [live r
 
 Model the Domain led to immutable normalized revision records and derived readiness. Foundational Thinking put exact contracts and ownership before parallel implementation. Separate Before Serializing Shared State kept workers in separate worktrees and integration under one coordinator. Prove It Works required visible UI, native delivery and hardened-package evidence beyond typechecking.
 
-The local workspace retains the foundation's 4 MiB limit and bounded commands; quota failures do not truncate writing. Account sessions stay in Main memory and require sign-in after restart or expiry. There is no token refresh or silent local fallback from account mode. JSON export preserves X boundaries explicitly. Publishing is always manually recorded. Windows/macOS, signing/notarization, universal cloud durability and general model factual reliability are not claimed. The separate [cloud handoff](content-cloud-setup.md) records 27 PASS and one UNAVAILABLE; its user-deferred recovery remains open.
+The local workspace retains the foundation's 4 MiB limit and bounded commands; quota failures do not truncate writing. Account sessions stay in Main memory and require sign-in after restart or expiry. There is no token refresh or silent local fallback from account mode. JSON export preserves X boundaries explicitly. Publishing is always manually recorded. Windows/macOS, signing/notarization, universal cloud durability and general model factual reliability are not claimed. The separate [cloud handoff](content-cloud-setup.md) records 27 PASS and one UNAVAILABLE; its recovery result is historical; the current default-link destination remains unverified.
 
 See [current live evidence](evidence/content-precision/summary.json) and the preserved [initial local evidence](evidence/content-release/summary.json). Earlier failed test runs remain available in local artifacts. A native window-detection timeout on the shared desktop was followed by a passing package run in the isolated X display used by CI. The corrected Scratchpad regression explicitly opens its feature because Content is now the default route. Historical foundation acceptance records are preserved separately.

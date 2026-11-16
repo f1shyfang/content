@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-16",
+  "project": "tnlaeeyenowarngrzops",
+  "siteUrl": "http://localhost:3000",
+  "redirectAllowList": "",
+  "defaultRecoveryLinkPresent": true,
+  "customNumericCodePresent": false,
+  "readOnly": true,
+  "hostedConfigurationChanged": false
+}

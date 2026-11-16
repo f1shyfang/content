@@ -1,0 +1,9 @@
+{
+  "name": "feature content",
+  "status": "FAIL",
+  "entry": "tests/electron/features/content.electron.spec.ts",
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "{\"name\":\"Content manual release\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-manual-release-ec7b2706-c880-43eb-b2b5-a3ea0bf681d4/report.json\"}\n{\"name\":\"Content visible manual workflow\",\"status\":\"PASS\",\"detail\":\"Executed real Electron assertions and verified clean process exit for every phase\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-visible-manual-workflow-3a92e8c1-85fd-4dfa-a074-5e34611ab4f8/report.json\"}\n{\"name\":\"Content signed-out account screen\",\"status\":\"FAIL\",\"detail\":\"electronApplication.evaluate: ReferenceError: __name is not defined\\n    at eval (eval at evaluate (:370:30), <anonymous>:1:67)\\n    at UtilityScript.evaluate (<anonymous>:372:16)\\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\",\"path\":\"/home/micha/.codex/worktrees/ddb8/content/artifacts/Content-signed-out-account-screen-9f5647ec-9a67-4005-96d5-8ee887a711d1/report.json\"}\n",
+  "stderr": ""
+}

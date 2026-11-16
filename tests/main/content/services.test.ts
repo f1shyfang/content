@@ -53,6 +53,19 @@ describe('content provider adapters', () => {
     expect(result.ok).toBe(false); if (!result.ok) expect(result.error.code).toBe('CONFLICT');
     expect(fetchMock).toHaveBeenCalledTimes(2); expect(JSON.parse(fetchMock.mock.calls[1]![1].body).p_expected_revision).toBe(0);
   });
+  it('requests the default recovery email without a code, password or redirect override', async () => {
+    process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
+    const fetchMock = vi.fn().mockResolvedValue(json({})); vi.stubGlobal('fetch', fetchMock);
+    const services = createServices();
+    expect(await services.recoverAccount({ email: 'a@example.com' })).toEqual({ ok: true, value: { status: 'checkEmail' } });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('https://project.supabase.co/auth/v1/recover');
+    expect(options.method).toBe('POST');
+    expect(JSON.parse(options.body)).toEqual({ email: 'a@example.com' });
+    expect(options.headers.Authorization).toBeUndefined();
+    expect(services.getAccount()).toMatchObject({ mode: 'signedOut', epoch: 0 });
+  });
   it('sends explicit recovery requests without exposing provider errors', async () => {
     process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
     const fetchMock = vi.fn().mockResolvedValue(json({ secret: 'provider detail' }, 500)); vi.stubGlobal('fetch', fetchMock);
@@ -123,22 +136,6 @@ describe('content provider adapters', () => {
     const load = services.loadWorkspace(); vi.advanceTimersByTime(1100); resolveLoad(json([]));
     expect((await load).ok).toBe(false); expect(services.getAccount()).toMatchObject({ epoch: 2, mode: 'signedOut' });
     await services.signIn({ email: 'bad', password: '' }); expect(services.getAccount().epoch).toBe(3);
-  });
-  it('verifies recovery OTP and updates the password without retaining a session', async () => {
-    process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
-    const fetchMock = vi.fn().mockResolvedValueOnce(json({ access_token: 'recovery-token', expires_in: 3600, user: { email: 'a@example.com' } })).mockResolvedValueOnce(json({})); vi.stubGlobal('fetch', fetchMock);
-    const services = createServices(); const result = await services.resetPassword({ email: 'a@example.com', token: '123456', password: 'new-password' });
-    expect(result).toEqual({ ok: true, value: { status: 'signedOut' } }); expect(services.getAccount()).toMatchObject({ mode: 'signedOut', epoch: 1 });
-    expect(JSON.parse(fetchMock.mock.calls[0]![1].body)).toEqual({ email: 'a@example.com', token: '123456', type: 'recovery' });
-    expect(fetchMock.mock.calls[1]![0]).toBe('https://project.supabase.co/auth/v1/user'); expect(fetchMock.mock.calls[1]![1].method).toBe('PUT');
-  });
-  it('does not use a recovery session after sign-out supersedes verification', async () => {
-    process.env.CONTENT_SUPABASE_URL = 'https://project.supabase.co'; process.env.CONTENT_SUPABASE_ANON_KEY = 'anon';
-    let resolveVerify: (value: Response) => void = () => {};
-    const fetchMock = vi.fn().mockImplementationOnce(() => new Promise<Response>(resolve => { resolveVerify = resolve; })); vi.stubGlobal('fetch', fetchMock);
-    const services = createServices(); const pending = services.resetPassword({ email: 'a@example.com', token: '123456', password: 'new-password' }); await services.signOut();
-    resolveVerify(json({ access_token: 'recovery-token', expires_in: 3600, user: { email: 'a@example.com' } }));
-    expect((await pending).ok).toBe(false); expect(fetchMock).toHaveBeenCalledTimes(1); expect(services.getAccount().mode).toBe('signedOut');
   });
   it('supports chat proposals and isolates prior discussion by project', async () => {
     process.env.OPENAI_API_KEY = 'test-key';

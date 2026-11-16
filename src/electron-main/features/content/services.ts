@@ -1,6 +1,6 @@
 import { ready, same } from './editorial';
 import { z } from 'zod';
-import { accountOutput, signInInput, emailInput, accountActionOutput, resetPasswordInput, workspace, change } from '../../../shared/schemas/content';
+import { accountOutput, signInInput, emailInput, accountActionOutput, workspace, change } from '../../../shared/schemas/content';
 import type { Workspace, Request, Change } from '../../../shared/schemas/content';
 import type { Result, ErrorCode } from '../../../shared/types/ipc';
 
@@ -109,7 +109,6 @@ export interface ContentServices {
   signUp(input: z.input<typeof signInInput>): Promise<Result<z.output<typeof accountActionOutput>>>;
   signOut(): Promise<Result<z.output<typeof accountActionOutput>>>;
   recoverAccount(input: z.input<typeof emailInput>): Promise<Result<z.output<typeof accountActionOutput>>>;
-  resetPassword(input: z.input<typeof resetPasswordInput>): Promise<Result<z.output<typeof accountActionOutput>>>;
   loadWorkspace(): Promise<Result<Workspace | null>>;
   saveWorkspace(value: Workspace, expectedRevision: number): Promise<Result<null>>;
   generate(request: Request, state: Workspace, signal: AbortSignal): Promise<{ change: Change; explanation: string }>;
@@ -173,23 +172,6 @@ export function createServices(): ContentServices {
       if (!origin || !configured) return failure('UNAVAILABLE', 'Account service is unavailable.');
       try { const response = await jsonFetch(`${origin}/auth/v1/recover`, { method: 'POST', headers: headers(), body: JSON.stringify(parsed.data) }); return response.status >= 200 && response.status < 300 ? success({ status: 'checkEmail' }) : failure('UNAVAILABLE', 'Recovery request failed.'); }
       catch { return failure('UNAVAILABLE', 'Recovery request failed.'); }
-    },
-    async resetPassword(input) {
-      const generation = ++epoch;
-      session = null;
-      const parsed = resetPasswordInput.safeParse(input);
-      if (!parsed.success) return failure('INVALID_INPUT', 'Invalid recovery details.');
-      if (!configured || !origin) return failure('UNAVAILABLE', 'Account service is unavailable.');
-      try {
-        const verified = await jsonFetch(`${origin}/auth/v1/verify`, { method: 'POST', headers: headers(), body: JSON.stringify({ email: parsed.data.email, token: parsed.data.token, type: 'recovery' }) });
-        if (generation !== epoch) return failure('UNAVAILABLE', 'Account action was superseded.');
-        const recovery = sessionSchema.safeParse(verified.data);
-        if (verified.status < 200 || verified.status >= 300 || !recovery.success || recovery.data.user.email.toLowerCase() !== parsed.data.email.toLowerCase()) return failure('UNAVAILABLE', 'Recovery verification failed.');
-        const updated = await jsonFetch(`${origin}/auth/v1/user`, { method: 'PUT', headers: headers(recovery.data.access_token), body: JSON.stringify({ password: parsed.data.password }) });
-        if (generation !== epoch) return failure('UNAVAILABLE', 'Account action was superseded. Password change outcome may be unknown.');
-        if (updated.status < 200 || updated.status >= 300) return failure('UNAVAILABLE', 'Password update failed.');
-        return success({ status: 'signedOut' });
-      } catch { return failure('UNAVAILABLE', 'Recovery failed. Password change outcome may be unknown.'); }
     },
     async loadWorkspace() {
       const result = await cloud('/rest/v1/content_workspace?select=value', { method: 'GET' });

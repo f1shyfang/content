@@ -1,0 +1,15 @@
+{
+  "src/electron-main/features/content/handlers.ts": "affc92e6b7252ae7d6bd67026b9cef7e4a0418289909aca1a30d8ba47d700594",
+  "src/electron-main/features/content/services.ts": "15c1a5654b87f64255da101e8da6746cb9e12d14cd06b6679bf11c1080ccb07b",
+  "src/electron-main/features/content/store.ts": "edfd675ccb6fcaa1539c5655b538cf9f0189228e263b813440810b4fd6e96c16",
+  "src/electron-preload/generated/capabilities.generated.ts": "d176c023368a1f28aec2e46fc8f01f9500f7b8267fd0ab215a164be237038ed2",
+  "src/electron-renderer/features/content/account.tsx": "6103cd93a498c35dfed67aea5bef455e4e0adccd33cf1153b569f53197ff09cf",
+  "src/shared/contracts/content/contract.ts": "609a6377640e3d7214e62c1ceec7504849c3c244619dd437359df4e4f9481ef6",
+  "src/shared/schemas/content.ts": "1162bdad8e93d3463e4d04b33c2bd94f98bee7b4fd05b19666f83fefea948c73",
+  "src/shared/types/desktop.generated.ts": "7f436849ff534a4fed8733b88d1c02b1fde71242781b6667c210f00cb87e33cd",
+  "tests/electron/features/content-account.check.ts": "69c0f2368f9c3f1523a72cc317c95cc044668eb8ffcab34f7a0ead88a1ca3a1a",
+  "tests/main/content/cloud-restart.test.ts": "70c0261b6682d6f266d604b87b398e9dfcaff40a1cef371e53931f1a50d5c503",
+  "tests/main/content/feature.test.ts": "10a42cdba28567cca4a6787b74bd0a30ffe322a51e6c6c7ba2c6dceac94687d3",
+  "tests/main/content/grounding-owner.test.ts": "65d37078d261ba797d33a3485aafef2eac1772ed7708d917c843a9f83719a697",
+  "tests/main/content/services.test.ts": "41d0f18d83f7406e06522319d9ce87b0f418161bb5662a81a5389edf1ea413b9"
+}

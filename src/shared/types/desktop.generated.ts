@@ -22,7 +22,6 @@ export type Desktop = {
   "recordPublication":(input:input<typeof contract0.commands.recordPublication.input>)=>Promise<Result<output<typeof contract0.commands.recordPublication.output>>>;
   "recoverAccount":(input:input<typeof contract0.commands.recoverAccount.input>)=>Promise<Result<output<typeof contract0.commands.recoverAccount.output>>>;
   "renameProject":(input:input<typeof contract0.commands.renameProject.input>)=>Promise<Result<output<typeof contract0.commands.renameProject.output>>>;
-  "resetPassword":(input:input<typeof contract0.commands.resetPassword.input>)=>Promise<Result<output<typeof contract0.commands.resetPassword.output>>>;
   "restorePiece":(input:input<typeof contract0.commands.restorePiece.input>)=>Promise<Result<output<typeof contract0.commands.restorePiece.output>>>;
   "restoreProject":(input:input<typeof contract0.commands.restoreProject.input>)=>Promise<Result<output<typeof contract0.commands.restoreProject.output>>>;
   "restoreSource":(input:input<typeof contract0.commands.restoreSource.input>)=>Promise<Result<output<typeof contract0.commands.restoreSource.output>>>;

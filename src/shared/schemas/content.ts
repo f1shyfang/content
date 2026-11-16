@@ -77,5 +77,3 @@ export const emailInput = z.strictObject({ email: z.string().email().max(320) })
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
 
 export const deliveryReceipt = z.strictObject({ cancelled: z.boolean(), count: revision, excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
-
-export const resetPasswordInput = z.strictObject({ email: z.string().email().max(320), token: z.string().refine(value => /^[0-9]{6,10}$/.test(value)), password: z.string().min(8).max(256) });

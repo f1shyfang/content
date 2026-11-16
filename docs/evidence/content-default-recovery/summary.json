@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-16",
+  "status": "PASS for requested custom-recovery removal",
+  "baseCommit": "8046355c33d22e9bce8f39e32ec8e618dc318122",
+  "scope": "Retain default Supabase email request; remove custom numeric-code/password-update implementation and custom-template prerequisite.",
+  "hostedConfigurationChanged": false,
+  "recoveryEmailsSent": 0,
+  "providerInterceptionInAccountTest": true,
+  "liveAiRerun": false,
+  "liveAiReason": "No AI logic changed; previous combined cloud/live AI evidence remains separate.",
+  "checks": [
+    {
+      "name": "202 unit, preload and generator tests (190 + 6 + 6)",
+      "status": "PASS",
+      "evidence": "tests.txt"
+    },
+    {
+      "name": "Production build, process typechecks, architecture and bundle audit",
+      "status": "PASS",
+      "evidence": "build.txt"
+    },
+    {
+      "name": "Lint",
+      "status": "PASS",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "Tooling typecheck after test fix",
+      "status": "PASS",
+      "evidence": "tooling.txt"
+    },
+    {
+      "name": "Generated artifacts match contracts",
+      "status": "PASS",
+      "evidence": "generate.txt"
+    },
+    {
+      "name": "Six Electron regression groups; Content group rerun after mock serialization fix",
+      "status": "PASS",
+      "evidence": [
+        "initial-e2e.txt",
+        "content-rerun.txt"
+      ]
+    },
+    {
+      "name": "Default recovery request and signed-out privacy in real Electron with intercepted provider traffic",
+      "status": "PASS",
+      "evidence": "account-electron.json"
+    },
+    {
+      "name": "Independent static review",
+      "status": "PASS",
+      "evidence": "independent-review.md"
+    },
+    {
+      "name": "Read-only provider configuration: default recovery link template already active",
+      "status": "PASS",
+      "evidence": "provider-config.json"
+    },
+    {
+      "name": "Live recovery email delivery and completed password reset",
+      "status": "UNAVAILABLE",
+      "reason": "No email sent. Site URL is localhost:3000; Content does not provide a reset form at that destination."
+    }
+  ],
+  "initialFailure": {
+    "status": "FAIL",
+    "cause": "Test callback serialization referenced the tsx __name helper in Electron Main. Fixed by direct fetch assignment; targeted Content group rerun PASS.",
+    "evidence": "initial-account-harness-failure.json"
+  }
+}

@@ -32,6 +32,5 @@ export const contract = defineContract({ version: 1, commands: {
   signIn: { input: s.signInInput, output: s.accountActionOutput },
   signUp: { input: s.signInInput, output: s.accountActionOutput },
   signOut: { input: s.readInput, output: s.accountActionOutput },
-  resetPassword: { input: s.resetPasswordInput, output: s.accountActionOutput },
   recoverAccount: { input: s.emailInput, output: s.accountActionOutput }
 }, events: { changed: s.changed } });

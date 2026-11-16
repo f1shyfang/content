@@ -38,7 +38,6 @@ function fixture() {
     signIn: async () => ({ ok: true, value: { status: "signedIn" } }),
     signUp: async () => ({ ok: true, value: { status: "checkEmail" } }),
     signOut: async () => ({ ok: true, value: { status: "signedOut" } }),
-    resetPassword: async () => ({ ok: true, value: { status: "signedIn" } }),
     recoverAccount: async () => ({ ok: true, value: { status: "checkEmail" } }),
     loadWorkspace: async () => ({ ok: true, value: null }),
     saveWorkspace: async () => ({ ok: true, value: null }),

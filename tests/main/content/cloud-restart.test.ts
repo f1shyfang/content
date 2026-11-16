@@ -30,7 +30,6 @@ function cloudFixture() {
       signUp: async () => ({ ok: true, value: { status: 'checkEmail' } }),
       signOut: async () => { ++epoch; signedIn = false; return { ok: true, value: { status: 'signedOut' } }; },
       recoverAccount: async () => ({ ok: true, value: { status: 'checkEmail' } }),
-      resetPassword: async () => ({ ok: true, value: { status: 'signedOut' } }),
       loadWorkspace: async () => ({ ok: true, value: structuredClone(remote) }),
       saveWorkspace: async (workspace, expectedRevision) => {
         if (expectedRevision !== (remote?.revision ?? 0)) return { ok: false, error: { code: 'CONFLICT', message: 'Workspace changed', requestId: '' } };
