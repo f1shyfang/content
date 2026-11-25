@@ -22,7 +22,7 @@ export async function scenario() {
       let page = await openChat();
       await page.getByLabel('Project name', { exact: true }).filter({ visible: true }).fill('XYZ Brand');
       await page.getByRole('button', { name: 'New project', exact: true }).click();
-      await page.getByLabel('Message', { exact: true }).filter({ visible: true }).fill('Unsent original draft');
+      await page.locator('.chat-panel:visible .chat-composer textarea').fill('Unsent original draft');
       await page.getByText('New folder', { exact: true }).click();
       await page.getByLabel('Folder name', { exact: true }).fill('LinkedIn');
       await page.getByLabel('Default writing channel').selectOption('linkedin');
@@ -34,9 +34,9 @@ export async function scenario() {
       await page.getByRole('button', { name: 'Create thread' }).click();
       await page.getByRole('heading', { name: 'Launch ideas', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Conversation', exact: true }).click();
-      assert.equal(await page.getByLabel('Message', { exact: true }).filter({ visible: true }).inputValue(), 'Unsent original draft');
+      assert.equal(await page.locator('.chat-panel:visible .chat-composer textarea').inputValue(), 'Unsent original draft');
       const launchThread = page.getByRole('button', { name: 'Launch ideas', exact: true });
-      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').getByText('LinkedIn', { exact: true }).click();
+      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').filter({ hasText: /^LinkedIn$/ }).click();
       await launchThread.click();
       await page.getByRole('button', { name: 'Open in Projects', exact: true }).click();
       await page.getByRole('button', { name: 'Open chat', exact: true }).click();
@@ -45,11 +45,11 @@ export async function scenario() {
       await page.getByRole('button', { name: 'Open full chat', exact: true }).click();
       await page.getByText('Context for this request', { exact: true }).filter({ visible: true }).click();
       assert(await page.getByLabel('Include all drafts (0)', { exact: true }).filter({ visible: true }).isChecked());
-      await page.getByLabel('Message', { exact: true }).filter({ visible: true }).fill('Synthetic question for the launch');
+      await page.locator('.chat-panel:visible .chat-composer textarea').fill('Synthetic question for the launch');
       await page.getByRole('button', { name: 'Send request' }).click();
-      await page.getByText('Synthetic question for the launch', { exact: true }).waitFor();
+      await page.locator('.chat-history:visible').getByText('Synthetic question for the launch', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Open in Projects', exact: true }).click();
-      await page.getByText('Synthetic question for the launch', { exact: true }).waitFor();
+      await page.locator('.chat-history:visible').getByText('Synthetic question for the launch', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Stop', exact: true }).waitFor();
       assert.equal(await page.getByLabel('Include all drafts (0)', { exact: true }).filter({ visible: true }).isChecked(), false);
       await sequence.application.evaluate(() => Reflect.get(globalThis, 'waitForContentChatReview')());
@@ -60,7 +60,7 @@ export async function scenario() {
       await page.getByRole('heading', { name: 'Launch ideas', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Conversation', exact: true }).click();
       assert.equal(await page.getByText('Manage thread', { exact: true }).count(), 0);
-      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').getByText('LinkedIn', { exact: true }).click();
+      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').filter({ hasText: /^LinkedIn$/ }).click();
       await launchThread.click();
       await page.getByText('Manage thread', { exact: true }).click();
       const manage = page.locator('.chat-page-actions details').filter({ hasText: 'Manage thread' });
@@ -78,7 +78,7 @@ export async function scenario() {
       await sequence.restart();
       page = await openChat();
       await page.getByRole('button', { name: 'Launch plans', exact: true }).click();
-      await page.getByText('Synthetic question for the launch', { exact: true }).waitFor();
+      await page.locator('.chat-history:visible').getByText('Synthetic question for the launch', { exact: true }).waitFor();
       const snapshot = await page.evaluate(async () => window.desktop.content.readWorkspace());
       assert(snapshot.ok);
       assert.equal(snapshot.value.chat?.threads.length, 1);
