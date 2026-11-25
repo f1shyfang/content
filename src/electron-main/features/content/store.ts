@@ -1440,7 +1440,6 @@ export async function createStore(
         const id = randomUUID();
         w.requests.push({
           ...old,
-          ...(old.draftRevisionIds ? { draftRevisionIds: captureDrafts(w, p.id) } : {}),
           id,
           retryOf: old.id,
           target: {

@@ -3,7 +3,7 @@ import type { Workspace } from '../../../shared/schemas/content';
 import type { ContentApi, Session } from './session';
 import { Chat } from './chat';
 import { ProjectBrand } from './project-brand';
-import { FolderForm, projectThreads, ThreadForm, useChatNavigation } from './chat-navigation';
+import { FolderForm, ThreadForm, useChatNavigation } from './chat-navigation';
 import './chat.css';
 
 type Props = {
@@ -27,9 +27,9 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
   const project = projects.find(item => item.id === projectId) ?? projects[0];
   const thread = project ? navigation.threadFor(workspace, project.id) : null;
   const storedThread = !!workspace.chat?.threads.some(item => item.id === thread?.id);
-  const legacyThread = !!thread && !storedThread && workspace.requests.some(item => item.target.projectId === thread.projectId);
+  const legacyThread = !!thread && !storedThread && workspace.requests.some(item => item.target.projectId === thread.projectId && item.threadId === undefined);
   const controls = project && { workspace, api, session, projectId: project.id };
-  const threadButton = (item: ReturnType<typeof projectThreads>[number]) => <button
+  const threadButton = (item: ReturnType<typeof navigation.threadsFor>[number]) => <button
     type="button" className="chat-thread-link" key={item.id} aria-current={thread?.id === item.id ? 'true' : undefined}
     onClick={() => { onSelect(item.projectId); navigation.select(item.projectId, item.id); }}>
     {item.name}{item.archived && <small>Archived</small>}
@@ -54,7 +54,7 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
       </details>
       <label className="check"><input type="checkbox" checked={showArchived} onChange={event => setShowArchived(event.target.checked)} /> Show archived threads</label>
       {projects.map(item => {
-        const threads = projectThreads(workspace, item.id).filter(value => !value.archived || showArchived);
+        const threads = navigation.threadsFor(workspace, item.id).filter(value => !value.archived || showArchived);
         const folders = workspace.chat?.folders.filter(folder => folder.projectId === item.id) ?? [];
         const expanded = item.id === project?.id;
         return <div className="chat-project" key={item.id}>

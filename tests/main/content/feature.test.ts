@@ -1472,3 +1472,21 @@ it("retains a running request in its original thread even if the thread is moved
   expect(code(await store.dismissProposal({ expectedRevision: completed.revision, proposalId: completed.proposals[0]!.id }, allowed))).toBe("CONFLICT");
   await store.dispose();
 });
+
+it("retries with the draft revisions originally included even after a new draft is created", async () => {
+  const f = fixture();
+  const store = await createStore(f.handle, () => {}, f.services);
+  const read = async () => value(await store.readWorkspace(null, allowed));
+  const projectId = value(await store.createProject({ expectedRevision: 0, name: "Brand" }, allowed)).id!;
+  value(await store.createPiece({ expectedRevision: 1, projectId, name: "First draft", channel: "linkedin" }, allowed));
+  const originalRevision = (await read()).pieces[0]!.revisionId;
+  const requestId = value(await store.startAssistance({
+    expectedRevision: 2, projectId, pieceId: null, sourceIds: [], includeBrief: true, includeBrand: true, includeDrafts: true,
+    purpose: "chat", prompt: "Compare the saved drafts", channel: "linkedin", selection: null,
+  }, allowed)).id!;
+  await vi.waitFor(async () => expect((await read()).requests[0]?.status).toBe("failed"));
+  value(await store.createPiece({ expectedRevision: (await read()).revision, projectId, name: "Later draft", channel: "linkedin" }, allowed));
+  value(await store.retryAssistance({ expectedRevision: (await read()).revision, requestId }, allowed));
+  expect((await read()).requests.at(-1)?.draftRevisionIds).toEqual([originalRevision]);
+  await store.dispose();
+});

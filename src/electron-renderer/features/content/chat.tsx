@@ -50,12 +50,7 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
   const [purpose, setPurpose] = useState<'angles' | 'draft' | 'revise' | 'chat'>('chat');
   const [targetId, setTargetId] = useState('');
   const [channelOverride, setChannelOverride] = useState<'linkedin' | 'x' | null>(null);
-  const [excludedSources, setExcludedSources] = useState<string[]>([]);
-  const [includeBrief, setIncludeBrief] = useState(true);
-  const [includeBrand, setIncludeBrand] = useState(true);
-  const [includeHistory, setIncludeHistory] = useState(true);
-  const [includeReview, setIncludeReview] = useState(true);
-  const [includeDrafts, setIncludeDrafts] = useState(false);
+  const { excludedSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts } = navigation.contextFor(thread.id);
   const submitting = navigation.submitting.has(thread.id);
   const [notice, setNotice] = useState('');
   const history = useRef<HTMLDivElement>(null);
@@ -63,7 +58,8 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
   const target = fullPage ? pieces.find(item => item.id === targetId) : piece;
   const revision = workspace.pieceRevisions.find(item => item.id === target?.revisionId);
   const folder = workspace.chat?.folders.find(item => item.id === thread.folderId);
-  const channel = revision?.body.channel ?? channelOverride ?? folder?.channel ?? 'linkedin';
+  const defaultChannel = folder?.channel ?? project.preferredFormat ?? 'linkedin';
+  const channel = revision?.body.channel ?? channelOverride ?? defaultChannel;
   const targeted = (purpose === 'revise' || purpose === 'chat') && selection !== null && !!target;
   const dirty = !!(target && dirtyByPiece[target.id]);
   const requests = workspace.requests.filter(item => item.target.projectId === project.id &&
@@ -99,7 +95,7 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
     }).then(result => {
       if (result) {
         navigation.clearSentPrompt(thread.id, prompt);
-        setIncludeDrafts(false);
+        navigation.updateContext(thread.id, () => ({ includeDrafts: false }));
         setNotice('Request sent.');
       } else {
         setNotice(tooLarge && includeDrafts
@@ -139,17 +135,19 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
       <details>
         <summary>Context for this request</summary>
         <p>Project: {project.name}<br />Piece: {target?.name ?? 'None selected'}</p>
-        <label className="check"><input type="checkbox" checked={includeBrief} onChange={event => setIncludeBrief(event.target.checked)} /> Brief</label>
-        <label className="check"><input type="checkbox" checked={includeBrand} onChange={event => setIncludeBrand(event.target.checked)} /> Brand</label>
-        <label className="check"><input type="checkbox" checked={includeHistory} onChange={event => setIncludeHistory(event.target.checked)} /> Recent conversation and proposals</label>
-        <label className="check"><input type="checkbox" checked={includeReview} onChange={event => setIncludeReview(event.target.checked)} /> Review state</label>
-        <label className="check"><input type="checkbox" checked={includeDrafts} onChange={event => setIncludeDrafts(event.target.checked)} /> Include all drafts ({pieces.length})</label>
+        <label className="check"><input type="checkbox" checked={includeBrief} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeBrief: checked })); }} /> Brief</label>
+        <label className="check"><input type="checkbox" checked={includeBrand} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeBrand: checked })); }} /> Brand</label>
+        <label className="check"><input type="checkbox" checked={includeHistory} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeHistory: checked })); }} /> Recent conversation and proposals</label>
+        <label className="check"><input type="checkbox" checked={includeReview} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeReview: checked })); }} /> Review state</label>
+        <label className="check"><input type="checkbox" checked={includeDrafts} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeDrafts: checked })); }} /> Include all drafts ({pieces.length})</label>
         {project.sourceIds.map(id => {
           const source = workspace.sources.find(item => item.id === id);
           const sourceRevision = workspace.sourceRevisions.find(item => item.id === source?.revisionId);
           return <label className="check" key={id}><input type="checkbox" checked={!excludedSources.includes(id)} onChange={event => {
             const checked = event.target.checked;
-            setExcludedSources(previous => checked ? previous.filter(value => value !== id) : [...previous, id]);
+            navigation.updateContext(thread.id, ({ excludedSources: previous }) => ({
+              excludedSources: checked ? previous.filter(value => value !== id) : [...previous, id],
+            }));
           }} />{sourceRevision?.title}</label>;
         })}
       </details>
@@ -163,8 +161,8 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
         {fullPage ? <label>Draft target<select value={targetId} onChange={event => setTargetId(event.target.value)}>
           <option value="">Whole project</option>{pieces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select></label> : target && <small>Draft target: {target.name}</small>}
-        <label>Writing channel<select value={channelOverride ?? ''} disabled={!!revision} onChange={event => setChannelOverride(event.target.value === 'x' ? 'x' : event.target.value === 'linkedin' ? 'linkedin' : null)}>
-          <option value="">{revision ? channel === 'x' ? 'X' : 'LinkedIn' : `Default · ${folder?.channel === 'x' ? 'X' : 'LinkedIn'}`}</option><option value="linkedin">LinkedIn</option><option value="x">X</option>
+        <label>Writing channel<select value={revision ? '' : channelOverride ?? ''} disabled={!!revision} onChange={event => setChannelOverride(event.target.value === 'x' ? 'x' : event.target.value === 'linkedin' ? 'linkedin' : null)}>
+          <option value="">{revision ? channel === 'x' ? 'X' : 'LinkedIn' : `Default · ${defaultChannel === 'x' ? 'X' : 'LinkedIn'}`}</option><option value="linkedin">LinkedIn</option><option value="x">X</option>
         </select></label>
       </div>
       <label>Message<textarea value={prompt} onChange={event => navigation.editPrompt(thread.id, event.target.value)} rows={3} maxLength={48000} /></label>

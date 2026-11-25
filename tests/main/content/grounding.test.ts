@@ -789,3 +789,12 @@ it('uses the active project brand and keeps legacy workspace brand as a fallback
   expect(transport.sent.filter(item => item.text.format.name === 'content_proposal').map(item => JSON.parse(item.input[1]!.content).brand.name))
     .toEqual(['Project brand', 'Workspace brand']);
 });
+
+it('rejects a provider rewrite that changes the selected draft channel', async () => {
+  const state = workspace();
+  state.pieces = [{ id: 'piece', projectId, name: 'Draft post', revisionId: 'saved' }];
+  state.pieceRevisions = [{ id: 'saved', pieceId: 'piece', body: { channel: 'linkedin', segments: ['Original'] }, context: request.context, createdAt: timestamp }];
+  const transport = staged([{ name: 'content_proposal', value: { change: { kind: 'piece', body: { channel: 'x', segments: ['Unexpected format'] } }, explanation: '' } }]);
+  await expect(generate({ ...request, purpose: 'revise', target: { projectId, pieceId: 'piece', revisionId: 'saved' } }, state)).rejects.toThrow('AI_GROUNDING_UNCERTAIN');
+  expect(transport.fetchMock).toHaveBeenCalledTimes(1);
+});

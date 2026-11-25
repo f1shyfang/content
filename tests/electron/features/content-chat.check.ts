@@ -22,6 +22,7 @@ export async function scenario() {
       let page = await openChat();
       await page.getByLabel('Project name', { exact: true }).filter({ visible: true }).fill('XYZ Brand');
       await page.getByRole('button', { name: 'New project', exact: true }).click();
+      await page.getByLabel('Message', { exact: true }).filter({ visible: true }).fill('Unsent original draft');
       await page.getByText('New folder', { exact: true }).click();
       await page.getByLabel('Folder name', { exact: true }).fill('LinkedIn');
       await page.getByLabel('Default writing channel').selectOption('linkedin');
@@ -32,19 +33,35 @@ export async function scenario() {
       await page.getByLabel('Thread folder').selectOption({ label: 'LinkedIn' });
       await page.getByRole('button', { name: 'Create thread' }).click();
       await page.getByRole('heading', { name: 'Launch ideas', exact: true }).waitFor();
-      await page.getByLabel('Message', { exact: true }).fill('Synthetic question for the launch');
+      await page.getByRole('button', { name: 'Conversation', exact: true }).click();
+      assert.equal(await page.getByLabel('Message', { exact: true }).filter({ visible: true }).inputValue(), 'Unsent original draft');
+      const launchThread = page.getByRole('button', { name: 'Launch ideas', exact: true });
+      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').getByText('LinkedIn', { exact: true }).click();
+      await launchThread.click();
+      await page.getByRole('button', { name: 'Open in Projects', exact: true }).click();
+      await page.getByRole('button', { name: 'Open chat', exact: true }).click();
+      await page.getByText('Context for this request', { exact: true }).filter({ visible: true }).click();
+      await page.getByLabel('Include all drafts (0)', { exact: true }).filter({ visible: true }).check();
+      await page.getByRole('button', { name: 'Open full chat', exact: true }).click();
+      await page.getByText('Context for this request', { exact: true }).filter({ visible: true }).click();
+      assert(await page.getByLabel('Include all drafts (0)', { exact: true }).filter({ visible: true }).isChecked());
+      await page.getByLabel('Message', { exact: true }).filter({ visible: true }).fill('Synthetic question for the launch');
       await page.getByRole('button', { name: 'Send request' }).click();
       await page.getByText('Synthetic question for the launch', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Open in Projects', exact: true }).click();
-      await page.getByRole('button', { name: 'Open chat', exact: true }).click();
       await page.getByText('Synthetic question for the launch', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Stop', exact: true }).waitFor();
+      assert.equal(await page.getByLabel('Include all drafts (0)', { exact: true }).filter({ visible: true }).isChecked(), false);
       await sequence.application.evaluate(() => Reflect.get(globalThis, 'waitForContentChatReview')());
       assert.equal(await page.getByText('Reviewed synthetic reply', { exact: true }).filter({ visible: true }).count(), 0);
       await sequence.application.evaluate(() => Reflect.get(globalThis, 'releaseContentChatReview')());
       await page.getByText('Reviewed synthetic reply', { exact: true }).filter({ visible: true }).waitFor();
       await page.getByRole('button', { name: 'Open full chat', exact: true }).click();
       await page.getByRole('heading', { name: 'Launch ideas', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Conversation', exact: true }).click();
+      assert.equal(await page.getByText('Manage thread', { exact: true }).count(), 0);
+      if (!await launchThread.isVisible()) await page.locator('.chat-tree summary').getByText('LinkedIn', { exact: true }).click();
+      await launchThread.click();
       await page.getByText('Manage thread', { exact: true }).click();
       const manage = page.locator('.chat-page-actions details').filter({ hasText: 'Manage thread' });
       await manage.getByLabel('Thread name', { exact: true }).fill('Launch plans');
@@ -67,11 +84,12 @@ export async function scenario() {
       assert.equal(snapshot.value.chat?.threads.length, 1);
       assert.equal(snapshot.value.requests[0]?.threadId, snapshot.value.chat?.threads[0]?.id);
       assert.equal(snapshot.value.requests[0]?.channel, 'linkedin');
+      assert.deepEqual(snapshot.value.requests[0]?.draftRevisionIds, []);
       assert.equal(snapshot.value.requests[0]?.status, 'completed');
       assert.equal(snapshot.value.messages.at(-1)?.text, 'Reviewed synthetic reply');
       await page.setViewportSize({ width: 420, height: 850 });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'chat fits a narrow viewport');
-      return ['Project, folder and thread creation through visible controls', 'Shared sidebar and full-page conversation',
+      return ['Project, folder and thread creation through visible controls', 'Shared sidebar and full-page conversation', 'Unsent text stays reachable after creating a thread',
         'Reviewed reply appears in the sidebar after switching views', 'Thread rename, move, archive and restore', 'Full process restart restores history'];
     }, undefined, { entry: 'tests/electron/features/content-chat-main.cjs' });
   } finally {

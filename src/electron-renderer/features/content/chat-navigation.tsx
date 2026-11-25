@@ -6,18 +6,31 @@ import type { ContentApi, Session } from './session';
 type Thread = NonNullable<Workspace['chat']>['threads'][number];
 type Channel = NonNullable<Workspace['chat']>['folders'][number]['channel'];
 
-export function projectThreads(workspace: Workspace, projectId: string): Thread[] {
+export function projectThreads(workspace: Workspace, projectId: string, keepImplicit = false): Thread[] {
   const threads = workspace.chat?.threads.filter(thread => thread.projectId === projectId) ?? [];
-  if (threads.length) return threads;
-  const previous = workspace.requests.some(request => request.target.projectId === projectId);
-  return [{ id: projectId, projectId, folderId: null, name: previous ? 'Previous conversation' : 'Conversation', archived: false }];
+  if (threads.length && (!keepImplicit || threads.some(thread => thread.id === projectId))) return threads;
+  const previous = workspace.requests.some(request => request.target.projectId === projectId && request.threadId === undefined);
+  return [{ id: projectId, projectId, folderId: null, name: previous ? 'Previous conversation' : 'Conversation', archived: false }, ...threads];
 }
 
+const defaultContext = {
+  includeBrief: true,
+  includeBrand: true,
+  includeHistory: true,
+  includeReview: true,
+  includeDrafts: false,
+  excludedSources: [] as string[],
+};
+type ContextChoices = typeof defaultContext;
+
 type Navigation = {
+  threadsFor: (workspace: Workspace, projectId: string) => Thread[];
   threadFor: (workspace: Workspace, projectId: string) => Thread;
   select: (projectId: string, threadId: string) => void;
   openFullChat: (projectId: string) => void;
   prompts: Record<string, string>;
+  contextFor: (threadId: string) => ContextChoices;
+  updateContext: (threadId: string, update: (previous: ContextChoices) => Partial<ContextChoices>) => void;
   editPrompt: (threadId: string, prompt: string) => void;
   submitting: ReadonlySet<string>;
   beginSend: (threadId: string) => boolean;
@@ -36,11 +49,14 @@ export function useChatNavigation() {
 export function ChatNavigationProvider({ children, openFullChat }: { children: ReactNode; openFullChat: (projectId: string) => void }) {
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [prompts, setPrompts] = useState<Record<string, string>>({});
+  const [contexts, setContexts] = useState<Record<string, ContextChoices>>({});
   const sending = useRef(new Set<string>());
   const [submitting, setSubmitting] = useState<ReadonlySet<string>>(() => new Set());
+  const threadsFor = (workspace: Workspace, projectId: string) => projectThreads(workspace, projectId, !!prompts[projectId]);
   return <ChatNavigation.Provider value={{
+    threadsFor,
     threadFor: (workspace, projectId) => {
-      const threads = projectThreads(workspace, projectId);
+      const threads = threadsFor(workspace, projectId);
       return threads.find(thread => thread.id === selected[projectId]) ??
         threads.find(thread => thread.name === 'Previous conversation' && !thread.archived) ??
         threads.find(thread => !thread.archived) ?? threads[0]!;
@@ -48,6 +64,11 @@ export function ChatNavigationProvider({ children, openFullChat }: { children: R
     select: (projectId, threadId) => setSelected(previous => ({ ...previous, [projectId]: threadId })),
     openFullChat,
     prompts,
+    contextFor: threadId => contexts[threadId] ?? defaultContext,
+    updateContext: (threadId, update) => setContexts(previous => {
+      const context = previous[threadId] ?? defaultContext;
+      return { ...previous, [threadId]: { ...context, ...update(context) } };
+    }),
     editPrompt: (threadId, prompt) => setPrompts(previous => ({ ...previous, [threadId]: prompt })),
     submitting,
     beginSend: threadId => {
@@ -70,7 +91,7 @@ export function ThreadPicker({ workspace, projectId }: { workspace: Workspace; p
   const thread = navigation.threadFor(workspace, projectId);
   const folders = workspace.chat?.folders ?? [];
   return <label>Thread<select value={thread.id} onChange={event => navigation.select(projectId, event.target.value)}>
-    {projectThreads(workspace, projectId).filter(item => !item.archived || item.id === thread.id).map(item => {
+    {navigation.threadsFor(workspace, projectId).filter(item => !item.archived || item.id === thread.id).map(item => {
       const folder = folders.find(value => value.id === item.folderId);
       return <option value={item.id} key={item.id}>
         {folder && `${folder.name} / `}{item.name}{item.archived ? ' (archived)' : ''}
@@ -100,17 +121,25 @@ export function FolderForm({ projectId, api, session }: Omit<Controls, 'workspac
 
 export function ThreadForm({ workspace, projectId, api, session, thread }: Controls & { thread?: Thread }) {
   const navigation = useChatNavigation();
-  const [name, setName] = useState(thread?.name ?? '');
-  const [folderId, setFolderId] = useState(thread?.folderId ?? '');
+  const [editedName, setName] = useState<string>();
+  const [editedFolder, setFolderId] = useState<string>();
+  const name = editedName ?? thread?.name ?? '';
+  const folderId = editedFolder ?? thread?.folderId ?? '';
   const folders = workspace.chat?.folders.filter(folder => folder.projectId === projectId) ?? [];
   return <form className="chat-management" onSubmit={event => {
     event.preventDefault();
     const submitted = name.trim();
-    if (!submitted) return;
+    const nameChanged = !thread || editedName !== undefined && submitted !== thread.name;
+    const folderChanged = !thread || editedFolder !== undefined && (folderId || null) !== thread.folderId;
+    if (!submitted || !nameChanged && !folderChanged) return;
     void session.mutate(expectedRevision => thread
-      ? api.updateChatThread({ expectedRevision, threadId: thread.id, name: submitted, folderId: folderId || null })
+      ? api.updateChatThread({
+        expectedRevision, threadId: thread.id,
+        ...(nameChanged ? { name: submitted } : {}),
+        ...(folderChanged ? { folderId: folderId || null } : {}),
+      })
       : api.createChatThread({ expectedRevision, projectId, name: submitted, folderId: folderId || null }))
-      .then(result => { if (result?.id) { navigation.select(projectId, result.id); if (!thread) setName(''); } });
+      .then(result => { if (result?.id) { navigation.select(projectId, result.id); setName(undefined); setFolderId(undefined); } });
   }}>
     <label>Thread name<input required maxLength={120} value={name} onChange={event => setName(event.target.value)} /></label>
     <label>Thread folder<select value={folderId} onChange={event => setFolderId(event.target.value)}>
