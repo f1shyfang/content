@@ -745,3 +745,47 @@ describe('Content grounding admission', () => {
     expect(calls).toBe(2);
   });
 });
+
+it('sends only active thread history and explicitly included draft revisions', async () => {
+  const state = workspace();
+  const sibling = { ...request, id: 'sibling', threadId: 'other-thread' };
+  const previous = { ...request, id: 'previous', threadId: 'active-thread' };
+  const current = { ...request, includeHistory: true, threadId: previous.threadId };
+  state.requests = [sibling, previous, current];
+  state.messages = [
+    { id: 'm1', projectId, requestId: sibling.id, role: 'user', text: 'Sibling conversation', createdAt: timestamp },
+    { id: 'm2', projectId, requestId: previous.id, role: 'user', text: 'Active conversation', createdAt: timestamp },
+  ];
+  state.pieces = [{ id: 'piece', projectId, name: 'Draft post', revisionId: 'draft-new' }];
+  state.pieceRevisions = [
+    { id: 'draft-old', pieceId: 'piece', body: { channel: 'linkedin', segments: ['Captured wording'] }, context: request.context, createdAt: timestamp },
+    { id: 'draft-new', pieceId: 'piece', body: { channel: 'linkedin', segments: ['Later wording'] }, context: request.context, createdAt: timestamp },
+  ];
+  const reply = discussion('We tried writing one next action.');
+  const transport = staged([
+    { name: 'content_proposal', value: reply }, { name: 'content_grounding', value: supported() },
+    { name: 'content_proposal', value: reply }, { name: 'content_grounding', value: supported() },
+  ]);
+  await generate(current, state);
+  await generate({ ...current, draftRevisionIds: ['draft-old'] }, state);
+  const ordinary = JSON.parse(transport.sent[0]!.input[1]!.content);
+  const withDrafts = JSON.parse(transport.sent[2]!.input[1]!.content);
+  expect(ordinary.priorDiscussion).toEqual([{ role: 'user', text: 'Active conversation' }]);
+  expect(ordinary.drafts).toEqual([]);
+  expect(withDrafts.drafts).toEqual([{ name: 'Draft post', body: { channel: 'linkedin', segments: ['Captured wording'] } }]);
+  expect(JSON.parse(transport.sent[3]!.input[1]!.content).sources).toEqual(JSON.parse(transport.sent[1]!.input[1]!.content).sources);
+});
+
+it('uses the active project brand and keeps legacy workspace brand as a fallback', async () => {
+  const state = workspace();
+  state.brand.name = 'Workspace brand';
+  state.projects[0]!.brand = { ...state.brand, name: 'Project brand' };
+  const reply = discussion('We tried writing one next action.');
+  const stages = [{ name: 'content_proposal', value: reply }, { name: 'content_grounding', value: supported() }] as const;
+  const transport = staged([...stages, ...stages]);
+  await generate({ ...request, includeBrand: true }, state);
+  delete state.projects[0]!.brand;
+  await generate({ ...request, includeBrand: true }, state);
+  expect(transport.sent.filter(item => item.text.format.name === 'content_proposal').map(item => JSON.parse(item.input[1]!.content).brand.name))
+    .toEqual(['Project brand', 'Workspace brand']);
+});

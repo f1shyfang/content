@@ -1410,3 +1410,65 @@ describe("content owner", () => {
   });
 
 });
+
+it("creates a project folder and conversation that survive restart", async () => {
+  const f = fixture();
+  const store = await createStore(f.handle, () => {}, f.services);
+  const projectId = value(await store.createProject({ expectedRevision: 0, name: "XYZ Brand" }, allowed)).id!;
+  const folderId = value(await store.createChatFolder({ expectedRevision: 1, projectId, name: "LinkedIn", channel: "linkedin" }, allowed)).id!;
+  const threadId = value(await store.createChatThread({ expectedRevision: 2, projectId, folderId, name: "Launch ideas" }, allowed)).id!;
+  await store.dispose();
+  const reopened = await createStore({ ...f.handle }, () => {}, f.services);
+  const snapshot = value(await reopened.readWorkspace(null, allowed));
+  expect(snapshot.chat?.folders).toMatchObject([{ id: folderId, projectId, name: "LinkedIn", channel: "linkedin" }]);
+  expect(snapshot.chat?.threads).toMatchObject([{ id: threadId, projectId, folderId, name: "Launch ideas", archived: false }]);
+  await reopened.dispose();
+});
+
+it("keeps prior requests in the previous conversation when a new thread is moved and archived", async () => {
+  const f = fixture();
+  const store = await createStore(f.handle, () => {}, f.services);
+  const read = async () => value(await store.readWorkspace(null, allowed));
+  const projectId = value(await store.createProject({ expectedRevision: 0, name: "Brand" }, allowed)).id!;
+  const requestId = value(await store.startAssistance({
+    expectedRevision: 1, projectId, pieceId: null, sourceIds: [], includeBrief: true, includeBrand: false,
+    purpose: "chat", prompt: "Earlier message", channel: "linkedin", selection: null,
+  }, allowed)).id!;
+  await vi.waitFor(async () => expect((await read()).requests[0]?.status).toBe("failed"));
+  const folderId = value(await store.createChatFolder({ expectedRevision: (await read()).revision, projectId, name: "X", channel: "x" }, allowed)).id!;
+  const threadId = value(await store.createChatThread({ expectedRevision: (await read()).revision, projectId, folderId: null, name: "New chat" }, allowed)).id!;
+  value(await store.updateChatThread({ expectedRevision: (await read()).revision, threadId, name: "New ideas", folderId, archived: true }, allowed));
+  const after = await read();
+  const previous = after.chat?.threads.find(thread => thread.name === "Previous conversation");
+  expect(previous?.id).toBe(projectId);
+  expect(after.requests.find(request => request.id === requestId)?.threadId).toBe(previous?.id);
+  expect(after.messages[0]?.requestId).toBe(requestId);
+  expect(after.chat?.threads.find(thread => thread.id === threadId)).toMatchObject({ name: "New ideas", folderId, archived: true });
+  value(await store.updateChatThread({ expectedRevision: after.revision, threadId, archived: false }, allowed));
+  expect((await read()).chat?.threads.find(thread => thread.id === threadId)?.archived).toBe(false);
+  await store.dispose();
+});
+
+it("retains a running request in its original thread even if the thread is moved and archived", async () => {
+  const f = fixture();
+  const answer = Promise.withResolvers<Awaited<ReturnType<ContentServices["generate"]>>>();
+  f.services.generate = () => answer.promise;
+  const store = await createStore(f.handle, () => {}, f.services);
+  const read = async () => value(await store.readWorkspace(null, allowed));
+  const projectId = value(await store.createProject({ expectedRevision: 0, name: "Brand" }, allowed)).id!;
+  const threadId = value(await store.createChatThread({ expectedRevision: 1, projectId, folderId: null, name: "Ideas" }, allowed)).id!;
+  const folderId = value(await store.createChatFolder({ expectedRevision: 2, projectId, name: "Channel", channel: "linkedin" }, allowed)).id!;
+  const requestId = value(await store.startAssistance({
+    expectedRevision: 3, projectId, threadId, pieceId: null, sourceIds: [], includeBrief: true, includeBrand: true,
+    purpose: "chat", prompt: "Earlier message", channel: "linkedin", selection: null,
+  }, allowed)).id!;
+  await vi.waitFor(async () => expect((await read()).requests[0]?.status).toBe("running"));
+  value(await store.updateChatThread({ expectedRevision: (await read()).revision, threadId, folderId, archived: true }, allowed));
+  answer.resolve({ change: { kind: "discussion", text: "Reviewed reply" }, explanation: "" });
+  await vi.waitFor(async () => expect((await read()).requests[0]?.status).toBe("completed"));
+  const completed = await read();
+  expect(completed.requests[0]).toMatchObject({ id: requestId, threadId });
+  expect(completed.messages.at(-1)).toMatchObject({ role: "assistant", text: "Reviewed reply", requestId });
+  expect(code(await store.dismissProposal({ expectedRevision: completed.revision, proposalId: completed.proposals[0]!.id }, allowed))).toBe("CONFLICT");
+  await store.dispose();
+});

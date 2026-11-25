@@ -19,6 +19,8 @@ export type Desktop = {
   "convertIdea":(input:input<typeof contract0.commands.convertIdea.input>)=>Promise<Result<output<typeof contract0.commands.convertIdea.output>>>;
   "copyDelivery":(input:input<typeof contract0.commands.copyDelivery.input>)=>Promise<Result<output<typeof contract0.commands.copyDelivery.output>>>;
   "correctImportPassage":(input:input<typeof contract0.commands.correctImportPassage.input>)=>Promise<Result<output<typeof contract0.commands.correctImportPassage.output>>>;
+  "createChatFolder":(input:input<typeof contract0.commands.createChatFolder.input>)=>Promise<Result<output<typeof contract0.commands.createChatFolder.output>>>;
+  "createChatThread":(input:input<typeof contract0.commands.createChatThread.input>)=>Promise<Result<output<typeof contract0.commands.createChatThread.output>>>;
   "createPiece":(input:input<typeof contract0.commands.createPiece.input>)=>Promise<Result<output<typeof contract0.commands.createPiece.output>>>;
   "createProject":(input:input<typeof contract0.commands.createProject.input>)=>Promise<Result<output<typeof contract0.commands.createProject.output>>>;
   "dismissCalendarProposal":(input:input<typeof contract0.commands.dismissCalendarProposal.input>)=>Promise<Result<output<typeof contract0.commands.dismissCalendarProposal.output>>>;
@@ -56,6 +58,7 @@ export type Desktop = {
   "saveOriginal":(input:input<typeof contract0.commands.saveOriginal.input>)=>Promise<Result<output<typeof contract0.commands.saveOriginal.output>>>;
   "savePiece":(input:input<typeof contract0.commands.savePiece.input>)=>Promise<Result<output<typeof contract0.commands.savePiece.output>>>;
   "savePlan":(input:input<typeof contract0.commands.savePlan.input>)=>Promise<Result<output<typeof contract0.commands.savePlan.output>>>;
+  "saveProjectBrand":(input:input<typeof contract0.commands.saveProjectBrand.input>)=>Promise<Result<output<typeof contract0.commands.saveProjectBrand.output>>>;
   "saveResume":(input:input<typeof contract0.commands.saveResume.input>)=>Promise<Result<output<typeof contract0.commands.saveResume.output>>>;
   "saveReview":(input:input<typeof contract0.commands.saveReview.input>)=>Promise<Result<output<typeof contract0.commands.saveReview.output>>>;
   "saveSource":(input:input<typeof contract0.commands.saveSource.input>)=>Promise<Result<output<typeof contract0.commands.saveSource.output>>>;
@@ -67,6 +70,7 @@ export type Desktop = {
   "startIdeaAssistance":(input:input<typeof contract0.commands.startIdeaAssistance.input>)=>Promise<Result<output<typeof contract0.commands.startIdeaAssistance.output>>>;
   "stopAssistance":(input:input<typeof contract0.commands.stopAssistance.input>)=>Promise<Result<output<typeof contract0.commands.stopAssistance.output>>>;
   "stopIdeaAssistance":(input:input<typeof contract0.commands.stopIdeaAssistance.input>)=>Promise<Result<output<typeof contract0.commands.stopIdeaAssistance.output>>>;
+  "updateChatThread":(input:input<typeof contract0.commands.updateChatThread.input>)=>Promise<Result<output<typeof contract0.commands.updateChatThread.output>>>;
   "uploadImportChunk":(input:input<typeof contract0.commands.uploadImportChunk.input>)=>Promise<Result<output<typeof contract0.commands.uploadImportChunk.output>>>;
   "onChanged":(listener:(value:output<typeof contract0.events.changed>)=>void)=>()=>void;
  };

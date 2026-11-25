@@ -51,7 +51,27 @@ try {
   assert(definition.includes('SECURITY DEFINER'));
   assert(definition.includes("SET search_path TO ''"));
   assert(definition.includes('owner = owner_id AND revision = p_expected_revision') || definition.includes('owner = owner_id and revision = p_expected_revision'));
-  console.log(JSON.stringify({ status: 'PASS', checks: ['Old workspace accepted', 'Optional calendar accepted', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
+  sql(readFileSync('docs/content-cloud-ideas.sql', 'utf8'));
+  const ideas = { ideas: [], ideaRequests: [], ideaProposals: [], ideaMessages: [] };
+  const chat = { folders: [], threads: [] };
+  const withChat = { ...extended, revision: 3, chat };
+  assert.throws(() => save(withChat, 2), /Command failed/);
+  const chatMigration = readFileSync('docs/content-chat-cloud.sql', 'utf8');
+  sql(chatMigration);
+  sql(chatMigration);
+  assert.match(save(withChat, 2), /\bt\b/);
+  assert.match(save(withChat, 2), /\bf\b/);
+  assert.match(sql(`set role authenticated; set request.jwt.claim.sub='${other}'; select count(*) from public.content_workspace;`), /\b0\b/);
+  const chatOnly = { ...base, revision: 4, chat };
+  for (const input of [{ ...chatOnly, chat: null }, { ...chatOnly, chat: { folders: {}, threads: [] } }, { ...chatOnly, chat: { ...chat, extra: true } }, { ...chatOnly, extra: true }]) {
+    assert.throws(() => save(input, 3), /Command failed/);
+  }
+  assert.match(save(chatOnly, 3), /\bt\b/);
+  assert.match(save({ ...withChat, ...ideas, revision: 5 }, 4), /\bt\b/);
+  assert.throws(() => save({ ...withChat, ideas: [], revision: 6 }, 5), /Command failed/);
+  assert.match(save({ ...base, ...ideas, revision: 6 }, 5), /\bt\b/);
+  assert.match(save({ ...base, revision: 7 }, 6), /\bt\b/);
+  console.log(JSON.stringify({ status: 'PASS', checks: ['Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
 } finally {
   if (started) command('pg_ctl', ['-D', path.join(directory, 'data'), '-m', 'fast', '-w', 'stop']);
   rmSync(directory, { recursive: true, force: true });

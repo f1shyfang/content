@@ -28,7 +28,7 @@ The label fallback is needed for labels containing explanatory children. Keep `p
 | [Sources and brief](sources-brief.md) | F05–F09, F11, F15: library, linking, history and editorial direction | `content-ui.check.ts` + `content-local.check.ts` |
 | [Writing and review](writing-review.md) | F12, F14, F17–F23: LinkedIn/X, revision history, approval, ready queue | `content-ui.check.ts` + `content-local.check.ts` |
 | [Delivery and learning](delivery-learning.md) | F24–F26: project/individual copy and export, publication and learning | Both UI scenarios; `content-export.check.ts` for boundary regression |
-| [Account and assistance](account-assistance.md) | F01, F10, F13, F16, F19, F27–F34: sign-in, recovery, resume, optional chat/proposals | `content-local.check.ts` offline state/retry; controlled account/session suites; opt-in live suites |
+| [Account and assistance](account-assistance.md) | F01, F10, F13, F16, F19, F27–F34: sign-in, recovery, resume, project chat, threads and proposals | `content-chat.check.ts` shared views and restart; `content-local.check.ts` offline state/retry; controlled account/session suites; opt-in live suites |
 
 ## Coverage accounting
 
