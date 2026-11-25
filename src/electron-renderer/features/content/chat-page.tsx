@@ -1,0 +1,98 @@
+import { useState } from 'react';
+import type { Workspace } from '../../../shared/schemas/content';
+import type { ContentApi, Session } from './session';
+import { Chat } from './chat';
+import { ProjectBrand } from './project-brand';
+import { FolderForm, ThreadForm, useChatNavigation } from './chat-navigation';
+import './chat.css';
+
+type Props = {
+  workspace: Workspace;
+  api: ContentApi;
+  session: Session;
+  projectId: string | null;
+  onSelect: (projectId: string) => void;
+  onOpenProject: (projectId: string) => void;
+  dirtyPieces: Record<string, string[]>;
+  dirtyBriefs: Record<string, boolean>;
+};
+
+export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenProject, dirtyPieces, dirtyBriefs }: Props) {
+  const [name, setName] = useState('');
+  const [projectFormOpen, setProjectFormOpen] = useState(false);
+  const [showArchived, setShowArchived] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const navigation = useChatNavigation();
+  const projects = workspace.projects.filter(item => !item.archived);
+  const project = projects.find(item => item.id === projectId) ?? projects[0];
+  const thread = project ? navigation.threadFor(workspace, project.id) : null;
+  const storedThread = !!workspace.chat?.threads.some(item => item.id === thread?.id);
+  const legacyThread = !!thread && !storedThread && workspace.requests.some(item => item.target.projectId === thread.projectId && item.threadId === undefined);
+  const controls = project && { workspace, api, session, projectId: project.id };
+  const threadButton = (item: ReturnType<typeof navigation.threadsFor>[number]) => <button
+    type="button" className="chat-thread-link" key={item.id} aria-current={thread?.id === item.id ? 'true' : undefined}
+    onClick={() => { onSelect(item.projectId); navigation.select(item.projectId, item.id); }}>
+    {item.name}{item.archived && <small>Archived</small>}
+  </button>;
+
+  return <div className="chat-page">
+    <nav className="chat-browser" aria-label="Chat projects and threads">
+      <h1>Chat</h1>
+      <details open={projects.length === 0 || projectFormOpen} onToggle={event => {
+        if (projects.length > 0) setProjectFormOpen(event.currentTarget.open);
+      }}>
+        <summary>Create project</summary>
+        <form className="chat-management" onSubmit={event => {
+        event.preventDefault();
+        const submitted = name.trim();
+        if (submitted) void session.mutate(expectedRevision => api.createProject({ expectedRevision, name: submitted, independentBrand: true }))
+          .then(result => { if (result?.id) { onSelect(result.id); setName(''); setProjectFormOpen(false); } });
+      }}>
+        <label>Project name<input required maxLength={500} value={name} onChange={event => setName(event.target.value)} /></label>
+        <button type="submit">New project</button>
+        </form>
+      </details>
+      <label className="check"><input type="checkbox" checked={showArchived} onChange={event => setShowArchived(event.target.checked)} /> Show archived threads</label>
+      {projects.map(item => {
+        const threads = navigation.threadsFor(workspace, item.id).filter(value => !value.archived || showArchived);
+        const folders = workspace.chat?.folders.filter(folder => folder.projectId === item.id) ?? [];
+        const expanded = item.id === project?.id;
+        return <div className="chat-project" key={item.id}>
+          <button className="chat-project-link" type="button" aria-expanded={expanded} onClick={() => {
+            onSelect(item.id);
+            setCreating(false);
+          }}>{item.name}</button>
+          {expanded && <div className="chat-tree">
+            {threads.filter(value => value.folderId === null).map(threadButton)}
+            {folders.map(folder => <details key={folder.id} open={folder.id === thread?.folderId || undefined}>
+              <summary>{folder.name}</summary>
+              {threads.filter(value => value.folderId === folder.id).map(threadButton)}
+            </details>)}
+          </div>}
+        </div>;
+      })}
+      {controls && <div key={controls.projectId} className="chat-project-actions">
+        <details><summary>New folder</summary><FolderForm {...controls} /></details>
+        <button type="button" aria-expanded={creating} onClick={() => setCreating(!creating)}>New thread</button>
+        {creating && <ThreadForm {...controls} />}
+      </div>}
+    </nav>
+    <div className="chat-page-conversation">
+      {project && thread && controls ? <>
+        <div className="chat-page-actions">
+          <button type="button" onClick={() => onOpenProject(project.id)}>Open in Projects</button>
+          <ProjectBrand key={project.id} project={project} workspaceBrand={workspace.brand} api={api} session={session} />
+          {(storedThread || legacyThread) && <details key={thread.id}>
+            <summary>Manage thread</summary>
+            <ThreadForm {...controls} thread={thread} />
+            <button type="button" onClick={() => void session.mutate(expectedRevision => api.updateChatThread({
+              expectedRevision, threadId: thread.id, archived: !thread.archived,
+            }))}>{thread.archived ? 'Restore thread' : 'Archive thread'}</button>
+          </details>}
+        </div>
+        <Chat fullPage workspace={workspace} project={project} api={api} session={session}
+          briefDirty={!!dirtyBriefs[project.id]} dirtyByPiece={Object.fromEntries((dirtyPieces[project.id] ?? []).map(id => [id, true]))} />
+      </> : <div className="content-empty"><h2>Start a project to chat</h2></div>}
+    </div>
+  </div>;
+}

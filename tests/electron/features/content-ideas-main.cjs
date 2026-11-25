@@ -6,7 +6,11 @@ app.setPath('userData', process.env.DUNE_TEST_PROFILE);
 delete process.env.CONTENT_SUPABASE_URL;
 delete process.env.CONTENT_SUPABASE_ANON_KEY;
 process.env.OPENAI_API_KEY = 'e03-synthetic-replay';
-const storeFile = path.join(process.env.DUNE_TEST_PROFILE, 'resources/content/workspace.json');
+// Production bootstrap retains the pre-rename profile under the app-data directory.
+const profile = path.resolve(process.env.DUNE_TEST_PROFILE);
+const dataDirectory = path.join(app.getPath('appData'), 'dune-desktop');
+if (!dataDirectory.startsWith(profile + path.sep)) throw new Error('Idea replay data directory escaped the isolated profile');
+const storeFile = path.join(dataDirectory, 'resources/content/workspace.json');
 if (fs.existsSync(storeFile)) {
   const workspace = JSON.parse(fs.readFileSync(storeFile, 'utf8'));
   const historical = workspace.ideas?.flatMap(idea => idea.sources).find(reference => workspace.sources.some(source => source.id === reference.sourceId && source.revisionId !== reference.sourceRevisionId));

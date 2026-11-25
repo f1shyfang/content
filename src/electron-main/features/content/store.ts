@@ -13,6 +13,7 @@ import type { ErrorCode, Result } from "../../../shared/types/ipc";
 import type { ResourceHandle } from "../../persistence/public";
 import { ResourceWriteError } from "../../persistence/public";
 import type { CommandContext } from "../../ipc/public";
+import { activeChatProject, assistanceThread, captureDrafts, chatFolderForProject, ensureChat, validChat } from "./chat";
 import { currentContext, passageReviewValid, ready, same, validFormat } from "./editorial";
 import { answer, checkScope, ensureCalendar, latest, requirePiece, save, validCalendar } from "./calendar";
 import { validDetails, validZone } from "./calendar-time";
@@ -40,17 +41,11 @@ const emptyBrief = (): BriefValue => ({
   interpretation: "",
   payoff: "",
 });
+const emptyBrand = () => ({ name: "", description: "", audience: "", tone: "", examples: "", avoid: "" });
 const empty = (): Workspace => ({
   schemaVersion: 1,
   revision: 0,
-  brand: {
-    name: "",
-    description: "",
-    audience: "",
-    tone: "",
-    examples: "",
-    avoid: "",
-  },
+  brand: emptyBrand(),
   projects: [],
   sources: [],
   sourceRevisions: [],
@@ -103,6 +98,7 @@ function validReferences(w: Workspace): boolean {
       messages.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId))) return false;
   return (
     validCalendar(w) && validImportedSources(w) &&
+    validChat(w) &&
     w.sources.every((source) =>
       (source.revisionId === null && !!source.import) || w.sourceRevisions.some(
         (revision) =>
@@ -919,6 +915,7 @@ export async function createStore(
         id,
         name: i.name,
         archived: false,
+        ...(i.independentBrand ? { brand: { ...emptyBrand(), name: i.name } } : {}),
         sourceIds: [],
         briefRevisionId: bid,
         createdAt: at,
@@ -929,8 +926,8 @@ export async function createStore(
         projectId: id,
         value: {
           ...emptyBrief(),
-          audience: w.brand.audience,
-          tone: w.brand.tone,
+          audience: i.independentBrand ? "" : w.brand.audience,
+          tone: i.independentBrand ? "" : w.brand.tone,
         },
         sourceRevisionIds: [],
         createdAt: at,
@@ -955,6 +952,11 @@ export async function createStore(
       p.updatedAt = now();
       return p.id;
     }),
+    saveProjectBrand: mutate((w, i) => {
+      const project = activeChatProject(w, i.projectId);
+      project.brand = i.value;
+      return project.id;
+    }),
     saveBrand: mutate((w, i) => {
       w.brand = i.value;
       return null;
@@ -966,8 +968,8 @@ export async function createStore(
       );
       return brief(w, p.id, {
         ...old.value,
-        audience: w.brand.audience,
-        tone: w.brand.tone,
+        audience: (p.brand ?? w.brand).audience,
+        tone: (p.brand ?? w.brand).tone,
       });
     }),
     saveSource: mutate((w, i) => {
@@ -1309,6 +1311,30 @@ export async function createStore(
       w.learnings.push(i.value);
       return i.value.publicationId;
     }),
+    createChatFolder: mutate((w, input) => {
+      activeChatProject(w, input.projectId);
+      const id = randomUUID();
+      ensureChat(w).folders.push({ id, projectId: input.projectId, name: input.name, channel: input.channel });
+      return id;
+    }),
+    createChatThread: mutate((w, input) => {
+      activeChatProject(w, input.projectId);
+      chatFolderForProject(w, input.projectId, input.folderId);
+      const id = randomUUID();
+      ensureChat(w).threads.push({ id, projectId: input.projectId, folderId: input.folderId, name: input.name, archived: false });
+      return id;
+    }),
+    updateChatThread: mutate((w, input) => {
+      const thread = requireValue(ensureChat(w).threads.find(item => item.id === input.threadId));
+      activeChatProject(w, thread.projectId);
+      if (input.folderId !== undefined) {
+        chatFolderForProject(w, thread.projectId, input.folderId);
+        thread.folderId = input.folderId;
+      }
+      if (input.name !== undefined) thread.name = input.name;
+      if (input.archived !== undefined) thread.archived = input.archived;
+      return thread.id;
+    }),
     startAssistance: async (i, c) => {
       const result = await mutate((w, input: typeof i) => {
         const project = requireValue(
@@ -1321,6 +1347,8 @@ export async function createStore(
               ),
             )
           : null;
+        conflict(input.expectedPieceRevisionId !== undefined && piece?.revisionId !== input.expectedPieceRevisionId);
+        const draftRevisionIds = input.includeDrafts ? captureDrafts(w, project.id) : undefined;
         const sourceRevisionIds = input.sourceIds.map((id) => {
           if (!project.sourceIds.includes(id)) throw new Error("INVALID_INPUT");
           return requireValue(requireValue(w.sources.find((x) => x.id === id)).revisionId ?? undefined);
@@ -1340,9 +1368,12 @@ export async function createStore(
             throw new Error("CONFLICT");
         }
         const id = randomUUID();
+        const threadId = assistanceThread(w, project.id, input.threadId);
         w.requests.push({
           id,
           retryOf: null,
+          ...(threadId ? { threadId } : {}),
+          ...(draftRevisionIds ? { draftRevisionIds } : {}),
           target: {
             projectId: project.id,
             pieceId: piece?.id ?? null,
@@ -1394,6 +1425,7 @@ export async function createStore(
           w.requests.find((x) => x.id === input.requestId),
         );
         conflict(old.status !== "failed" && old.status !== "stopped");
+        if (old.threadId) assistanceThread(w, old.target.projectId, old.threadId);
         const p = requireValue(
           w.projects.find((x) => x.id === old.target.projectId),
         );
@@ -1404,6 +1436,7 @@ export async function createStore(
               ),
             )
           : null;
+        if (old.selection && piece?.revisionId !== old.target.revisionId) conflict(true);
         const id = randomUUID();
         w.requests.push({
           ...old,
@@ -1451,9 +1484,9 @@ export async function createStore(
           : null;
         conflict((p?.revisionId ?? null) !== target.revisionId);
         const change: Change = i.editedChange ?? proposal.change;
-        const selection = requireValue(
-          w.requests.find((request) => request.id === proposal.requestId),
-        ).selection;
+        const request = requireValue(w.requests.find(item => item.id === proposal.requestId));
+        if (request.threadId) assistanceThread(w, target.projectId, request.threadId);
+        const selection = request.selection;
         if (
           selection &&
           (change.kind !== "replaceText" ||
@@ -1526,6 +1559,8 @@ export async function createStore(
     ),
     dismissProposal: mutate((w, i) => {
       const p = requireValue(w.proposals.find((x) => x.id === i.proposalId));
+      const request = w.requests.find(item => item.id === p.requestId);
+      if (request?.threadId) assistanceThread(w, p.target.projectId, request.threadId);
       conflict(p.status !== "open");
       p.status = "dismissed";
       return p.id;

@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Workspace, Change, Proposal, BriefValue, Body } from '../../../shared/schemas/content';
 import type { ContentApi, Session } from './session';
 import { sameContext } from './model';
+import { ThreadPicker, useChatNavigation } from './chat-navigation';
 type Project = Workspace['projects'][number]; type Piece = Workspace['pieces'][number];
 const briefLabels = { audience:'Audience', purpose:'Purpose', takeaway:'Main takeaway', angle:'Angle', tone:'Tone', supportingMaterial:'Supporting material', desiredAction:'Desired action', excerpt:'Source excerpt', interpretation:'Interpretation', payoff:'Audience payoff' };
-function ProposalCard({ proposal, workspace, project, stale, api, session }: { proposal: Proposal; workspace: Workspace; project: Project; stale: boolean; api: ContentApi; session: Session }) {
+function ProposalCard({ proposal, workspace, project, stale, archived, api, session }: { archived: boolean; proposal: Proposal; workspace: Workspace; project: Project; stale: boolean; api: ContentApi; session: Session }) {
  const [draft, setEdited] = useState<Change>(proposal.change); const [editingRequested, setEditing] = useState(false); const [notice, setNotice] = useState('');
- const edited = proposal.status === 'applied' ? proposal.appliedChange ?? proposal.change : draft; const editing = proposal.status === 'open' && editingRequested;
+ const edited = proposal.status === 'applied' ? proposal.appliedChange ?? proposal.change : draft; const canManage = proposal.status === 'open' && !archived; const editing = canManage && editingRequested;
  const targetPiece = workspace.pieces.find(value => value.id === proposal.target.pieceId);
  const originalPiece = workspace.pieceRevisions.find(value => value.id === proposal.target.revisionId && value.pieceId === proposal.target.pieceId);
  const originalBrief = workspace.briefs.find(value => value.id === proposal.context.briefRevisionId && value.projectId === proposal.target.projectId);
@@ -21,15 +22,152 @@ function ProposalCard({ proposal, workspace, project, stale, api, session }: { p
   {edited.kind === 'createPiece' && <><label>Piece name<input readOnly={!editing} value={edited.name} onChange={event => setEdited({ ...edited, name:event.target.value })} /></label>{bodyEditor(edited.body, body => setEdited({ ...edited, body }))}</>}
   {edited.kind === 'piece' && <><h3>Before · saved piece</h3>{originalPiece ? <div><p>{originalPiece.body.channel === 'x' ? 'X thread' : 'LinkedIn post'}</p>{originalPiece.body.segments.map((segment, index) => <div key={index}><strong>{originalPiece.body.channel === 'x' ? `Segment ${index + 1}` : 'Post text'}</strong><p className="preserve">{segment || 'Empty'}</p></div>)}</div> : <p>The original piece revision is unavailable.</p>}<h3>After · proposed piece</h3>{bodyEditor(edited.body, body => setEdited({ kind:'piece', body }))}</>}
   {edited.kind === 'discussion' && <p className="preserve">{edited.text}</p>}
-  {edited.kind === 'angles' && <>{edited.angles.map((angle, index) => <div className="angle-choice" key={index}>{(['angle','benefit','support','gaps'] as const).map(field => <label key={field}>{({ angle:'Angle', benefit:'Audience benefit', support:'Support', gaps:'Gaps' })[field]}<textarea readOnly={!editing} value={angle[field]} onChange={event => setEdited({ ...edited, angles:edited.angles.map((item, i) => i === index ? { ...item, [field]:event.target.value } : item) })} /></label>)}{proposal.status === 'open' && <button disabled={stale || !angle.angle.trim() || !workspace.briefs.some(item => item.id === project.briefRevisionId)} onClick={() => { const current = workspace.briefs.find(item => item.id === project.briefRevisionId); if (current) apply({ kind:'brief', value:{ ...current.value, angle:angle.angle, payoff:angle.benefit, supportingMaterial:[current.value.supportingMaterial, angle.support && `Support: ${angle.support}`, angle.gaps && `Gaps: ${angle.gaps}`].filter(Boolean).join('\n\n') } }); }}>Use this angle</button>}</div>)}{proposal.status === 'open' && <button onClick={() => setEditing(!editing)}>{editing ? 'Done editing' : 'Edit angles'}</button>}</>}
-  {proposal.status === 'open' && <><div className="button-row">{edited.kind !== 'angles' && edited.kind !== 'discussion' && <><button disabled={stale || originalMissing} onClick={() => apply(edited)}>Apply</button><button onClick={() => setEditing(!editing)}>{editing ? 'Done editing' : 'Edit'}</button></>}<button onClick={dismiss}>Dismiss</button></div>{stale && <p>Request an updated suggestion before applying.</p>}{edited.kind === 'discussion' && <p>Ask a follow-up to request a change.</p>}</>}<p role="status">{notice}</p>
+  {edited.kind === 'angles' && <>{edited.angles.map((angle, index) => <div className="angle-choice" key={index}>{(['angle','benefit','support','gaps'] as const).map(field => <label key={field}>{({ angle:'Angle', benefit:'Audience benefit', support:'Support', gaps:'Gaps' })[field]}<textarea readOnly={!editing} value={angle[field]} onChange={event => setEdited({ ...edited, angles:edited.angles.map((item, i) => i === index ? { ...item, [field]:event.target.value } : item) })} /></label>)}{canManage && <button disabled={stale || !angle.angle.trim() || !workspace.briefs.some(item => item.id === project.briefRevisionId)} onClick={() => { const current = workspace.briefs.find(item => item.id === project.briefRevisionId); if (current) apply({ kind:'brief', value:{ ...current.value, angle:angle.angle, payoff:angle.benefit, supportingMaterial:[current.value.supportingMaterial, angle.support && `Support: ${angle.support}`, angle.gaps && `Gaps: ${angle.gaps}`].filter(Boolean).join('\n\n') } }); }}>Use this angle</button>}</div>)}{canManage && <button onClick={() => setEditing(!editing)}>{editing ? 'Done editing' : 'Edit angles'}</button>}</>}
+  {canManage && <><div className="button-row">{edited.kind !== 'angles' && edited.kind !== 'discussion' && <><button disabled={stale || originalMissing} onClick={() => apply(edited)}>Apply</button><button onClick={() => setEditing(!editing)}>{editing ? 'Done editing' : 'Edit'}</button></>}<button onClick={dismiss}>Dismiss</button></div>{stale && <p>Request an updated suggestion before applying.</p>}{edited.kind === 'discussion' && <p>Ask a follow-up to request a change.</p>}</>}<p role="status">{notice}</p>
  </div>;
 }
-export function Chat({ workspace, project, piece, selection, dirtyByPiece, briefDirty, api, session }: { workspace: Workspace; project: Project; piece: Piece | undefined; selection: { segment: number; start: number; end: number; text: string } | null; dirtyByPiece: Record<string, boolean>; briefDirty: boolean; api: ContentApi; session: Session }) {
- const [prompt, setPrompt] = useState(''); const promptRef = useRef(prompt); promptRef.current = prompt;
- const [purpose, setPurpose] = useState<'angles'|'draft'|'revise'|'chat'>('chat'); const [sourceIds, setSourceIds] = useState(project.sourceIds); const [includeBrief, setIncludeBrief] = useState(true); const [includeBrand, setIncludeBrand] = useState(true); const [includeHistory, setIncludeHistory] = useState(true); const [includeReview, setIncludeReview] = useState(true); const [notice, setNotice] = useState('');
- const dirty = !!(piece && dirtyByPiece[piece.id]);
- const requests = workspace.requests.filter(item => item.target.projectId === project.id); const proposals = workspace.proposals.filter(item => item.target.projectId === project.id); const targeted = (purpose === 'revise' || purpose === 'chat') && selection !== null;
- const send = () => { if (!prompt.trim()) { setNotice('Enter a message before sending.'); return; } if (targeted && dirty) { setNotice('Save the draft before requesting a change to selected text.'); return; } const submitted = prompt; setNotice('Sending request'); void session.mutate(expectedRevision => api.startAssistance({ expectedRevision, projectId:project.id, pieceId:piece?.id ?? null, sourceIds:sourceIds.filter(id => project.sourceIds.includes(id)), includeBrief, includeBrand, includeHistory, includeReview, purpose, prompt:submitted, channel:workspace.pieceRevisions.find(item => item.id === piece?.revisionId)?.body.channel ?? 'linkedin', selection:targeted ? selection : null })).then(result => { if (result) { if (promptRef.current === submitted) setPrompt(''); setNotice('Request sent.'); } else setNotice('Request was not acknowledged. Your message is retained.'); }); };
- return <aside className="chat-panel"><h2>Assistant</h2><p>Discuss this project or request a proposal. Nothing changes until you apply it.</p><details><summary>Context for this request</summary><p>Requests include the selected project and piece. Choose whether to include the brief, brand, recent same-project conversation and proposals, review state, and source attachments below.</p><p>Project: {project.name}<br />Piece: {piece?.name ?? 'None selected'}</p><label className="check"><input type="checkbox" checked={includeBrief} onChange={event => setIncludeBrief(event.target.checked)} /> Brief</label><label className="check"><input type="checkbox" checked={includeBrand} onChange={event => setIncludeBrand(event.target.checked)} /> Brand</label><label className="check"><input type="checkbox" checked={includeHistory} onChange={event => setIncludeHistory(event.target.checked)} /> Recent conversation and proposals</label><label className="check"><input type="checkbox" checked={includeReview} onChange={event => setIncludeReview(event.target.checked)} /> Review state</label>{project.sourceIds.map(id => { const source = workspace.sources.find(item => item.id === id); const revision = workspace.sourceRevisions.find(item => item.id === source?.revisionId); return <label className="check" key={id}><input type="checkbox" checked={sourceIds.includes(id)} onChange={event => setSourceIds(event.target.checked ? [...sourceIds, id] : sourceIds.filter(value => value !== id))} />{revision?.title}</label>; })}</details><div className="chat-history">{workspace.messages.filter(item => item.projectId === project.id).map(item => <div className={`chat-message ${item.role}`} key={item.id}><strong>{item.role === 'user' ? 'You' : 'Assistant'}</strong><p className="preserve">{item.text}</p></div>)}{requests.map(item => <div className="request-row" key={item.id}><strong>{item.purpose}</strong> · {item.status}{item.error && <p>{item.error}</p>}{(item.status === 'pending' || item.status === 'running') && <button onClick={() => void session.mutate(expectedRevision => api.stopAssistance({ expectedRevision, requestId:item.id }))}>Stop</button>}{(item.status === 'failed' || item.status === 'stopped') && <button onClick={() => void session.mutate(expectedRevision => api.retryAssistance({ expectedRevision, requestId:item.id }))}>Retry</button>}</div>)}{proposals.map(item => { const targetPiece = workspace.pieces.find(value => value.id === item.target.pieceId); const stale = briefDirty || !!(item.target.pieceId && dirtyByPiece[item.target.pieceId]) || !!targetPiece && targetPiece.revisionId !== item.target.revisionId || !sameContext(item.context, { briefRevisionId: project.briefRevisionId, sourceRevisionIds: project.sourceIds.map(id => workspace.sources.find(source => source.id === id)?.revisionId ?? '') }); return <ProposalCard key={item.id} proposal={item} workspace={workspace} project={project} stale={stale} api={api} session={session} />; })}</div>{targeted && selection && <p>Selected passage: {selection.text}</p>}{targeted && dirty && <p>Save your draft before requesting a targeted revision.</p>}<label>Request type<select value={purpose} onChange={event => setPurpose(event.target.value === 'angles' || event.target.value === 'draft' || event.target.value === 'revise' ? event.target.value : 'chat')}><option value="chat">Discuss</option><option value="angles">Find angles</option><option value="draft">Draft</option><option value="revise">Revise</option></select></label><label>Message<textarea value={prompt} onChange={event => setPrompt(event.target.value)} rows={4} /></label><button className="primary" disabled={!prompt.trim() || targeted && dirty} onClick={send}>Send request</button><p role="status">{notice}</p></aside>;
+type ChatProps = {
+  workspace: Workspace;
+  project: Project;
+  piece?: Piece | undefined;
+  selection?: { segment: number; start: number; end: number; text: string } | null;
+  dirtyByPiece: Record<string, boolean>;
+  briefDirty?: boolean;
+  api: ContentApi;
+  session: Session;
+  fullPage?: boolean;
+};
+
+export function Chat(props: ChatProps) {
+  const navigation = useChatNavigation();
+  const thread = navigation.threadFor(props.workspace, props.project.id);
+  return <ChatConversation key={thread.id} {...props} thread={thread} />;
+}
+
+function ChatConversation({ workspace, project, piece, selection = null, dirtyByPiece, briefDirty, api, session, fullPage, thread }: ChatProps & { thread: NonNullable<Workspace['chat']>['threads'][number] }) {
+  const navigation = useChatNavigation();
+  const prompt = navigation.prompts[thread.id] ?? '';
+  const [purpose, setPurpose] = useState<'angles' | 'draft' | 'revise' | 'chat'>('chat');
+  const [targetId, setTargetId] = useState('');
+  const [channelOverride, setChannelOverride] = useState<'linkedin' | 'x' | null>(null);
+  const { excludedSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts } = navigation.contextFor(thread.id);
+  const submitting = navigation.submitting.has(thread.id);
+  const [notice, setNotice] = useState('');
+  const history = useRef<HTMLDivElement>(null);
+  const pieces = workspace.pieces.filter(item => item.projectId === project.id);
+  const target = fullPage ? pieces.find(item => item.id === targetId) : piece;
+  const revision = workspace.pieceRevisions.find(item => item.id === target?.revisionId);
+  const folder = workspace.chat?.folders.find(item => item.id === thread.folderId);
+  const defaultChannel = folder?.channel ?? project.preferredFormat ?? 'linkedin';
+  const channel = revision?.body.channel ?? channelOverride ?? defaultChannel;
+  const targeted = (purpose === 'revise' || purpose === 'chat') && selection !== null && !!target;
+  const dirty = !!(target && dirtyByPiece[target.id]);
+  const requests = workspace.requests.filter(item => item.target.projectId === project.id &&
+    (item.threadId ?? project.id) === thread.id);
+  const requestIds = new Set(requests.map(item => item.id));
+  const messages = workspace.messages.filter(item => item.projectId === project.id && requestIds.has(item.requestId));
+  const proposals = workspace.proposals.filter(item => item.target.projectId === project.id && requestIds.has(item.requestId));
+  const transcript = [
+    ...messages.map(item => ({ kind: 'message' as const, item })),
+    ...requests.filter(item => item.status !== 'completed').map(item => ({ kind: 'request' as const, item })),
+    ...proposals.filter(item => item.change.kind !== 'discussion').map(item => ({ kind: 'proposal' as const, item })),
+  ].sort((left, right) => left.item.createdAt.localeCompare(right.item.createdAt));
+  const latestStatus = requests.at(-1)?.status;
+  useEffect(() => {
+    if (history.current) history.current.scrollTop = history.current.scrollHeight;
+  }, [messages.length, proposals.length, latestStatus]);
+
+  const send = () => {
+    if (submitting || thread.archived || !prompt.trim() || (purpose === 'revise' && !target) || dirty) return;
+    if (!navigation.beginSend(thread.id)) return;
+    let tooLarge = false;
+    setNotice('Sending request');
+    void session.mutate(async expectedRevision => {
+      const result = await api.startAssistance({
+        expectedRevision, projectId: project.id, threadId: thread.id, pieceId: target?.id ?? null,
+        ...(target ? { expectedPieceRevisionId: target.revisionId } : {}),
+        sourceIds: project.sourceIds.filter(id => !excludedSources.includes(id)),
+        includeBrief, includeBrand, includeHistory, includeReview, includeDrafts, purpose, prompt, channel,
+        selection: targeted ? selection : null,
+      });
+      tooLarge = !result.ok && result.error.code === 'LIMIT_EXCEEDED';
+      return result;
+    }).then(result => {
+      if (result) {
+        navigation.clearSentPrompt(thread.id, prompt);
+        navigation.updateContext(thread.id, () => ({ includeDrafts: false }));
+        setNotice('Request sent.');
+      } else {
+        setNotice(tooLarge && includeDrafts
+          ? 'This request exceeds the size limit. Turn off Include all drafts and try again.'
+          : 'Request was not acknowledged. Your message is retained. Check the workspace status.');
+      }
+    }).finally(() => navigation.finishSend(thread.id));
+  };
+  const proposalContext = {
+    briefRevisionId: project.briefRevisionId,
+    sourceRevisionIds: project.sourceIds.map(id => workspace.sources.find(source => source.id === id)?.revisionId ?? ''),
+  };
+  return <section className="chat-panel" aria-label={fullPage ? thread.name : 'Assistant'}>
+    <header className="chat-heading">
+      <div><h2>{fullPage ? thread.name : 'Assistant'}</h2><small>{project.name}</small></div>
+      {!fullPage && <button onClick={() => navigation.openFullChat(project.id)}>Open full chat</button>}
+    </header>
+    {!fullPage && <ThreadPicker workspace={workspace} projectId={project.id} />}
+    <div className="chat-history" ref={history} role="region" aria-label="Conversation" tabIndex={0}>
+      {messages.length === 0 && <p>Ask a question, explore angles, or request a draft.</p>}
+      {transcript.map(({ kind, item }) => {
+        if (kind === 'message') return <div className={`chat-message ${item.role}`} key={item.id}>
+          <strong>{item.role === 'user' ? 'You' : 'Assistant'}</strong><p className="preserve">{item.text}</p>
+        </div>;
+        if (kind === 'request') return <div className="request-row" key={item.id}>
+          <div role="status"><strong>{item.purpose}</strong> · {item.status}{item.error && <p>{item.error}</p>}</div>
+          {(item.status === 'pending' || item.status === 'running') && <button onClick={() => void session.mutate(expectedRevision => api.stopAssistance({ expectedRevision, requestId: item.id }))}>Stop</button>}
+          {!thread.archived && (item.status === 'failed' || item.status === 'stopped') && <button onClick={() => void session.mutate(expectedRevision => api.retryAssistance({ expectedRevision, requestId: item.id }))}>Retry</button>}
+        </div>;
+        const targetPiece = workspace.pieces.find(value => value.id === item.target.pieceId);
+        const stale = !!briefDirty || !!(targetPiece && dirtyByPiece[targetPiece.id]) ||
+          !!targetPiece && targetPiece.revisionId !== item.target.revisionId || !sameContext(item.context, proposalContext);
+        return <ProposalCard key={item.id} proposal={item} workspace={workspace} project={project} stale={stale} archived={thread.archived} api={api} session={session} />;
+      })}
+    </div>
+    {thread.archived ? <p>Restore this thread to send another message.</p> : <form className="chat-composer" onSubmit={event => { event.preventDefault(); send(); }}>
+      <details>
+        <summary>Context for this request</summary>
+        <p>Project: {project.name}<br />Piece: {target?.name ?? 'None selected'}</p>
+        <label className="check"><input type="checkbox" checked={includeBrief} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeBrief: checked })); }} /> Brief</label>
+        <label className="check"><input type="checkbox" checked={includeBrand} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeBrand: checked })); }} /> Brand</label>
+        <label className="check"><input type="checkbox" checked={includeHistory} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeHistory: checked })); }} /> Recent conversation and proposals</label>
+        <label className="check"><input type="checkbox" checked={includeReview} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeReview: checked })); }} /> Review state</label>
+        <label className="check"><input type="checkbox" checked={includeDrafts} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeDrafts: checked })); }} /> Include all drafts ({pieces.length})</label>
+        {project.sourceIds.map(id => {
+          const source = workspace.sources.find(item => item.id === id);
+          const sourceRevision = workspace.sourceRevisions.find(item => item.id === source?.revisionId);
+          return <label className="check" key={id}><input type="checkbox" checked={!excludedSources.includes(id)} onChange={event => {
+            const checked = event.target.checked;
+            navigation.updateContext(thread.id, ({ excludedSources: previous }) => ({
+              excludedSources: checked ? previous.filter(value => value !== id) : [...previous, id],
+            }));
+          }} />{sourceRevision?.title}</label>;
+        })}
+      </details>
+      {targeted && <p className="preserve">Selected passage: {selection.text}</p>}
+      {dirty && <p>Save your draft before requesting assistance on it.</p>}
+      <div className="chat-composer-options">
+        <label>Request type<select value={purpose} onChange={event => {
+          const value = event.target.value;
+          setPurpose(value === 'angles' || value === 'draft' || value === 'revise' ? value : 'chat');
+        }}><option value="chat">Discuss</option><option value="angles">Find angles</option><option value="draft">Draft</option><option value="revise" disabled={!target}>Revise</option></select></label>
+        {fullPage ? <label>Draft target<select value={targetId} onChange={event => setTargetId(event.target.value)}>
+          <option value="">Whole project</option>{pieces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select></label> : target && <small>Draft target: {target.name}</small>}
+        <label>Writing channel<select value={revision ? '' : channelOverride ?? ''} disabled={!!revision} onChange={event => setChannelOverride(event.target.value === 'x' ? 'x' : event.target.value === 'linkedin' ? 'linkedin' : null)}>
+          <option value="">{revision ? channel === 'x' ? 'X' : 'LinkedIn' : `Default · ${defaultChannel === 'x' ? 'X' : 'LinkedIn'}`}</option><option value="linkedin">LinkedIn</option><option value="x">X</option>
+        </select></label>
+      </div>
+      <label>Message<textarea value={prompt} onChange={event => navigation.editPrompt(thread.id, event.target.value)} rows={3} maxLength={48000} /></label>
+      <button className="primary" disabled={submitting || !prompt.trim() || dirty || purpose === 'revise' && !target}>Send request</button>
+      <p role="status">{notice}</p>
+    </form>}
+  </section>;
 }
