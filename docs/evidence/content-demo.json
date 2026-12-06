@@ -1,0 +1,44 @@
+{
+  "artifact": "docs/evidence/demo-first-session.gif",
+  "recordedAt": "2026-12-06T13:53:43Z",
+  "surface": "Electron editorial workspace at #/content, production bundles under Playwright",
+  "command": "xvfb-run -a node --import tsx artifacts/gif-capture/capture.mjs",
+  "harness": "scripts/electron-harness.ts runElectronSequence with tests/electron/foundation/main/bootstrap.cjs and a unique temporary device profile",
+  "result": "PASS",
+  "journey": [
+    "Empty device workspace at revision 0",
+    "Create project through the New project button",
+    "Capture a source with reference URL and tags, then Save source",
+    "Add to current project, then inspect the linked source in the project",
+    "Save the brief (audience, purpose, takeaway, angle, tone)",
+    "Add a LinkedIn post, write it and Save draft",
+    "Add an X thread with two ordered segments and Save draft",
+    "Check the seven review items and Save review for the LinkedIn post",
+    "Approve the exact saved LinkedIn revision",
+    "Review and approve the X thread revision separately",
+    "Ready to share lists both approvals and nothing unapproved",
+    "Preview project package shows the included approved pieces",
+    "Copy approved reports the copied count"
+  ],
+  "assertions": {
+    "clipboard": "Sample post. End your next planning session with one clear next action, written down before anyone leaves.\n\nSample first. Ask what the next action is.\n\nSample second. Write it down before the meeting ends.",
+    "privateReviewNotesInDelivery": false,
+    "workspaceRevision": 13,
+    "projectsOnDisk": 1,
+    "processExit": "clean for every phase, renderer errors none"
+  },
+  "frames": 13,
+  "gif": {
+    "width": 800,
+    "height": 573,
+    "durationSeconds": 31.3,
+    "bytes": 350855
+  },
+  "limitations": [
+    "Synthetic sample content only; no live work, credentials or account data appear in the recording",
+    "Device workspace only: no Supabase account, protected remembering or live AI",
+    "No native Save dialog, export bytes, publication record or learning entry is exercised in this recording",
+    "Playwright drives an inspector-enabled production bundle; this is not hardened-release evidence",
+    "Capture frames and the driving script remain under the ignored artifacts/ directory"
+  ]
+}
