@@ -1,0 +1,274 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Workspace } from '../../../src/shared/schemas/content';
+import { runElectronSequence } from '../../../scripts/electron-harness';
+
+export async function scenario(assisted = false, packaged = false) {
+  assert(!(assisted && packaged), 'The synthetic transport runs only against unpackaged test Main.');
+  const keys = ['OPENAI_API_KEY', 'CONTENT_SUPABASE_URL', 'CONTENT_SUPABASE_ANON_KEY', 'ELECTRON_RUN_AS_NODE'];
+  const previous = new Map(keys.map((key) => [key, process.env[key]]));
+  for (const key of keys) delete process.env[key];
+  if (assisted) process.env.OPENAI_API_KEY = 'synthetic-adaptation';
+  try {
+    return await runElectronSequence(
+      assisted ? 'E15-group-assisted' : 'E15-group-offline',
+      async (sequence) => {
+        let page = sequence.page;
+        page.setDefaultTimeout(15000);
+        const field = (name: string) =>
+          page
+            .getByLabel(name, { exact: true })
+            .or(
+              page.locator(
+                `xpath=//label[normalize-space(text()[1])=${JSON.stringify(name)}]/*[self::input or self::textarea or self::select]`,
+              ),
+            )
+            .filter({ visible: true });
+        const button = (name: string) => page.getByRole('button', { name, exact: true }).filter({ visible: true });
+        const read = () =>
+          page.evaluate(async () => {
+            const result = await window.desktop.content.readWorkspace();
+            if (!result.ok) throw new Error(result.error.code);
+            return result.value;
+          });
+        const saved = async (predicate: (workspace: Workspace) => boolean, description: string) => {
+          const deadline = Date.now() + 15000;
+          while (Date.now() < deadline) {
+            const workspace = await read();
+            if (predicate(workspace)) return workspace;
+            await new Promise((resolve) => setTimeout(resolve, 40));
+          }
+          assert.fail(`Save was not observed: ${description}`);
+        };
+        const studio = () => page.locator('.studio-layout:visible');
+        const section = (name: string) =>
+          studio()
+            .getByRole('navigation', { name: 'Project sections' })
+            .getByRole('button', { name, exact: true })
+            .click();
+        const sidebar = (name: string) =>
+          page.locator('.content-sidebar').getByRole('button', { name, exact: true }).click();
+        await page.evaluate(() => {
+          location.hash = '#/content';
+        });
+        await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor();
+
+        const verifyDevice = async () => {
+          const account = await page.evaluate(() => window.desktop.content.getAccount());
+          assert(account.ok && account.value.mode === 'device' && account.value.aiAvailable === assisted);
+          await page.setViewportSize({ width: 1280, height: 900 });
+          const prefs = await sequence.application.evaluate(({ BrowserWindow, app }) => {
+            const window = BrowserWindow.getAllWindows()[0]!;
+            const settings = Reflect.get(window.webContents, 'getLastWebPreferences').call(window.webContents);
+            return [
+              settings.sandbox,
+              settings.contextIsolation,
+              settings.webSecurity,
+              settings.nodeIntegration,
+              window.webContents.session.isPersistent(),
+              app.commandLine.hasSwitch('no-sandbox'),
+              app.commandLine.hasSwitch('disable-web-security'),
+            ];
+          });
+          assert.deepEqual(prefs, [true, true, true, false, false, false, false]);
+        };
+        const restart = async () => {
+          const pid = sequence.application.process().pid;
+          await sequence.restart();
+          assert.notEqual(sequence.application.process().pid, pid);
+          page = sequence.page;
+          page.setDefaultTimeout(15000);
+          await page.evaluate(() => {
+            location.hash = '#/content';
+          });
+          await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor();
+          await verifyDevice();
+          await sidebar('Repurpose');
+          await page.getByRole('button', { name: /Reminder study.*repurposing sets/ }).click();
+        };
+        await verifyDevice();
+        await field('Project name').fill('Reminder study');
+        await field('Project name').press('Enter');
+        await studio().getByRole('heading', { name: 'Reminder study', exact: true }).waitFor();
+        await sidebar('Sources');
+        await field('Source title').fill('Attendance report');
+        await field('Source text').fill('41 of 80 participants returned for a second session.');
+        await button('Save source').click();
+        await page.getByText('Source saved.', { exact: true }).waitFor();
+        await button('Add to current project').click();
+        await saved((w) => w.projects[0]?.sourceIds.length === 1, 'link source');
+        await sidebar('Projects');
+        await section('Write');
+        await field('New piece name').fill('First report');
+        await button('Add LinkedIn post').click();
+        const published = '  41 of 80 returned. We tested a reminder.  ';
+        const edited = '39 of 80 returned. New private draft.';
+        await field('LinkedIn draft').fill(published);
+        assert(await button('Repurpose this version').isDisabled());
+        await button('Save draft').click();
+        const before = await saved(
+          (w) => w.pieceRevisions.some((r) => r.body.segments[0] === published),
+          'published wording',
+        );
+        const parent = before.pieces[0]!;
+        await section('Delivery');
+        await field('Published revision').selectOption(parent.revisionId);
+        await field('Publication date').fill('2026-11-15');
+        await field('Publication URL').fill('https://example.com/report');
+        await field('Publication notes').fill('Private learning');
+        await button('Record publication').click();
+        await saved((w) => w.publications.length === 1, 'publication');
+        await section('Write');
+        await field('LinkedIn draft').fill(edited);
+        await button('Save draft').click();
+        await saved((w) => w.pieceRevisions.some((r) => r.body.segments[0] === edited), 'later draft');
+        await section('Delivery');
+        await studio().getByText('2026-11-15 · First report', { exact: true }).click();
+        await button('Repurpose this version').click();
+        assert.equal(await field('Original text').inputValue(), published);
+        const calls = () => sequence.application.evaluate(() => Reflect.get(globalThis, 'adaptationCalls')());
+        const beforePublication = (await read()).publications;
+        await field('Output name').fill('Study method');
+        if (assisted) await button('Generate draft').click();
+        else await field('X segment 1').fill('Method in two steps.');
+        await button('Add another output').click();
+        const extra = (n: number) => page.getByRole('group', { name: 'Output ' + n, exact: true });
+        await extra(2).getByLabel('Output name').fill('A second question');
+        if (assisted) {
+          await extra(2).getByLabel('Writing mode').selectOption('assisted');
+          await extra(2).getByRole('combobox', { name: 'Channel', exact: true }).selectOption('x');
+        } else await extra(2).getByLabel('LinkedIn draft').fill(published);
+        await button('Add another output').click();
+        await extra(3).getByLabel('Output name').fill('Set aside');
+        await extra(3).getByLabel('LinkedIn draft').fill('Unused wording.');
+        await button('Save 3 outputs').click();
+        const row = (n: number) => page.locator('.batch-row').nth(n - 1);
+        const keep = (n: number) => page.getByRole('checkbox', { name: 'Select output ' + n + ' for a draft' });
+        const open = (n: number) => row(n).locator('.batch-open').press('Enter');
+        const group = await saved((w) => w.repurposeBatches?.length === 1, 'group setup');
+        assert.equal(group.pieces.length, 1);
+        await row(3).waitFor();
+        for (const n of [1, 2, 3]) assert.equal(await keep(n).isChecked(), false);
+        if (assisted) {
+          assert.deepEqual(await calls(), []);
+          for (const n of [2, 1])
+            await page.getByRole('checkbox', { name: 'Generate output ' + n }).press('Space');
+          assert(await button('Generate 2 outputs').isDisabled());
+          await page.getByRole('checkbox', { name: /I reviewed the starting version/ }).press('Space');
+          await button('Generate 2 outputs').press('Enter');
+          await saved(
+            (w) =>
+              w.repurposeSets?.[0]?.attempts?.[0]?.status === 'running' &&
+              w.repurposeSets[1]?.attempts?.[0]?.status === 'queued',
+            'serial dispatch',
+          );
+          await open(3);
+          await field('LinkedIn draft').fill('Edited while generating.');
+          await button('Save wording').click();
+          await saved(
+            (w) => w.repurposeSets?.[2]?.value.body.segments[0] === 'Edited while generating.',
+            'sibling edit',
+          );
+          await sequence.application.evaluate(() => Reflect.get(globalThis, 'releaseAdaptationReview')());
+          await saved((w) => w.repurposeSets?.[1]?.attempts?.[0]?.status === 'ready', 'two suggestions');
+          assert.equal((await calls()).length, 4);
+          assert(!JSON.stringify(await calls()).includes(edited));
+          await open(1);
+        }
+        await page.setViewportSize({ width: 420, height: 850 });
+        const compare = page.getByLabel('Compare with');
+        await compare.press('Home');
+        await compare.press('ArrowDown');
+        await compare.press('Enter');
+        assert.equal(await compare.inputValue(), group.repurposeBatches![0]!.rowIds[1]);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        await button('Compare').press('Enter');
+        assert(
+          (await page.locator('.batch-readonly:visible').first().innerText()).includes(
+            assisted ? 'What would you test next?' : published.trim(),
+          ),
+        );
+        await button('Output').press('Enter');
+        const acceptedEdit = 'What else could we measure?';
+        const text = field('X segment 1');
+        await text.press('Control+a');
+        await page.keyboard.insertText(acceptedEdit);
+        await text.press('Home');
+        await text.press('Shift+ArrowRight');
+        await button('Compare').press('Enter');
+        await button('Output').press('Enter');
+        assert.equal(await text.inputValue(), acceptedEdit);
+        assert.deepEqual(
+          await text.evaluate(
+            (node) => node instanceof HTMLTextAreaElement && [node.selectionStart, node.selectionEnd],
+          ),
+          [0, 1],
+        );
+        await button('Save wording').press('Enter');
+        await saved((w) => w.repurposeSets?.[0]?.value.body.segments[0] === acceptedEdit, 'edited wording');
+        page.once('dialog', (dialog) => void dialog.accept());
+        await row(3).getByRole('button', { name: 'Dismiss' }).press('Enter');
+        await saved((w) => !!w.repurposeSets?.[2]?.dismissed, 'dismiss one');
+        await button('← All sets').press('Enter');
+        await page.getByRole('button', { name: /Study method.*2 of 3 open/ }).press('Enter');
+        await row(3).getByText('Dismissed', { exact: true }).waitFor();
+        for (const n of [1, 2]) {
+          assert.equal(await keep(n).isChecked(), false);
+          await keep(n).press('Space');
+          assert(await keep(n).evaluate((node) => node === document.activeElement));
+        }
+        if (!assisted) {
+          assert(await button('Create 2 drafts').isDisabled());
+          await page.getByRole('checkbox', { name: 'Keep this duplicate on purpose' }).press('Space');
+        }
+        const prior = await read();
+        await button('Create 2 drafts').press('Enter');
+        const accepted = await saved((w) => w.pieces.length === 3, 'atomic subset');
+        assert.equal(accepted.revision, prior.revision + 1);
+        assert.deepEqual(accepted.publications, beforePublication);
+        assert.equal(accepted.approvals.length, 0);
+        const rows = accepted.repurposeSets!;
+        assert(rows[0]?.receipt && rows[1]?.receipt && !rows[2]?.receipt);
+        assert.equal(rows[0].receipt.batchOperationId, rows[1].receipt.batchOperationId);
+        assert.equal(
+          accepted.pieceRevisions.find((r) => r.id === rows[0]?.receipt?.revisionId)?.body.segments[0],
+          acceptedEdit,
+        );
+        if (assisted)
+          assert.equal(rows[0].attempts?.[0]?.suggestion?.segments[0], 'Discard this late suggestion?');
+        await restart();
+        await page.getByRole('button', { name: /Study method.*Complete/ }).click();
+        await page.locator('.batch-accept').getByRole('button', { name: 'Open draft' }).first().waitFor();
+        assert.deepEqual((await read()).repurposeSets, rows);
+        if (assisted) assert.deepEqual(await calls(), []);
+        await page.locator('.batch-accept').getByRole('button', { name: 'Open draft' }).first().click();
+        assert.equal(await field('X segment 1').inputValue(), acceptedEdit);
+        return [
+          'Sandbox and isolation',
+          'Three outputs from an older publication',
+          'Narrow comparison with preserved edit',
+          assisted
+            ? 'Serial reviewed suggestions with a concurrent manual edit'
+            : 'Exact duplicate consent, offline',
+          'Keyboard subset creation, dismissal, independent receipts and restart',
+        ];
+      },
+      packaged ? path.resolve('out/content-linux-x64/content') : undefined,
+      {
+        ...(assisted ? { entry: 'tests/electron/features/content-repurpose-ai-main.cjs' } : {}),
+        timeoutMs: 150000,
+        chromiumSandbox: true,
+      },
+    );
+  } finally {
+    for (const [key, value] of previous)
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+  }
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const output = await scenario(process.argv.includes('--assisted'), process.argv.includes('--packaged'));
+  console.log(JSON.stringify(output));
+  process.exitCode = output.status === 'PASS' ? 0 : output.status === 'UNAVAILABLE' ? 2 : 1;
+}

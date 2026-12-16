@@ -1,0 +1,33 @@
+{
+  "provider": {
+    "version": "3.2.1",
+    "model": "deepseek-v4-1-flash-1017",
+    "exit": 0,
+    "outcome": "finished",
+    "error": null
+  },
+  "lifecycle": {
+    "version": "3.2.1",
+    "model": "deepseek-v4-1-flash-1017",
+    "exit": 0,
+    "outcome": "finished",
+    "error": null
+  },
+  "renderer": {
+    "version": "3.2.1",
+    "model": "deepseek-v4-1-flash-1017",
+    "exit": 2,
+    "outcome": "infrastructure_failure",
+    "error": {
+      "message": "Attempted to access streaming response content, without having called `read()`.",
+      "code": "backend_error"
+    }
+  },
+  "tests": {
+    "version": "3.2.1",
+    "model": "deepseek-v4-1-flash-1017",
+    "exit": 0,
+    "outcome": "finished",
+    "error": null
+  }
+}

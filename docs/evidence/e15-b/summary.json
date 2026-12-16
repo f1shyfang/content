@@ -1,0 +1,194 @@
+{
+  "scope": "E15-B1 and B2, one assisted output. Shared checkout after E15-A and E02, before the independent E15-C edits. Results describe the captured files and built application.",
+  "headAtIntegration": "01c7ff224a3fc9aa35053fafd560168fab3b2a92",
+  "environment": "Linux x64, Node 26.13.0, Electron 45.3.2, Xvfb, synthetic content",
+  "implementation": {
+    "workers": "vibe-results.json",
+    "vibe": "Four scoped headless workers wrote provider, lifecycle, renderer and test changes in separate copies. The renderer worker wrote four files before a backend streaming error. The other three completed.",
+    "astra": "Reviewed and integrated the diffs, completed the renderer, owned the contracts and generation, integrated E02 grounding, corrected clipped evidence and request limits, guarded ownership, stop, freshness, replay and capacity, updated SQL and added test and Electron coverage."
+  },
+  "snapshot": {
+    "patch": "artifacts/e15-b/e15-b-only.patch",
+    "patchSha256": "e199f9b501ee4247d0e274e5c24c207123f71fd0040e89bd866301c9fe0dcb1e",
+    "files": "artifacts/e15-b/installed.json",
+    "linuxAsarSha256": "5a17c56be5dfb263bae543f8092f445067f37da0fd7e2ea40c68c9430545fee8",
+    "packageReport": "artifacts/e15-b/runtime/package-96532a62-0894-46fa-a908-268583ae02f9/report.json",
+    "note": "The copied package and regression harnesses require chromiumSandbox. No changes to the packaged application. Linux ASAR integrity validation is unsupported."
+  },
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "Pre-edit generated files matched the A and E02 checkout",
+      "log": "artifacts/e15-b/real-baseline"
+    },
+    {
+      "status": "PASS",
+      "check": "Regenerated both stale aggregates and verified consistency",
+      "log": "artifacts/e15-b/real-generate"
+    },
+    {
+      "status": "PASS",
+      "check": "88 repurposing tests across six files",
+      "log": "artifacts/e15-b/real-focused"
+    },
+    {
+      "status": "PASS",
+      "check": "580 application tests, six preload tests and six generator tests",
+      "log": "artifacts/e15-b/real-suite"
+    },
+    {
+      "status": "PASS",
+      "check": "Repository lint",
+      "log": "artifacts/e15-b/real-lint"
+    },
+    {
+      "status": "PASS",
+      "check": "Tooling typecheck",
+      "log": "artifacts/e15-b/real-tooling"
+    },
+    {
+      "status": "PASS",
+      "check": "Strict checks of changed tests",
+      "log": "artifacts/e15-b/real-testtype"
+    },
+    {
+      "status": "PASS",
+      "check": "Production build, four program typechecks, 149 files and 1178 edges, ownership and bundle audit",
+      "log": "artifacts/e15-b/real-build"
+    },
+    {
+      "status": "PASS",
+      "check": "Disposable PostgreSQL compatibility and write guards, 15 checks",
+      "log": "artifacts/e15-b/real-sql"
+    },
+    {
+      "status": "PASS",
+      "check": "Sandboxed Electron, synthetic Responses endpoint",
+      "log": "artifacts/e15-b/real-ai"
+    },
+    {
+      "status": "PASS",
+      "check": "Sandboxed Electron, manual offline adaptation",
+      "log": "artifacts/e15-b/real-manual"
+    },
+    {
+      "status": "PASS",
+      "check": "Research and reuse regression on copied production bundle",
+      "log": "artifacts/e15-b/real-research"
+    },
+    {
+      "status": "PASS",
+      "check": "Web capture regression on copied production bundle",
+      "log": "artifacts/e15-b/real-web"
+    },
+    {
+      "status": "PASS",
+      "check": "Seven Linux package checks including hardened native launch, render and clean exit",
+      "log": "artifacts/e15-b/real-package"
+    },
+    {
+      "status": "PASS",
+      "check": "Seven forbidden edges or capabilities detected on the integrated source copy, including generated preload and type-only crossings",
+      "log": "artifacts/e15-b/real-negative"
+    },
+    {
+      "status": "PASS",
+      "check": "Isolated copy of the doctor with the exact config/dune-desktop profile path and Chromium sandbox required",
+      "log": "artifacts/e15-b/real-doctor-profile"
+    },
+    {
+      "status": "FAIL",
+      "check": "Stock verify-content doctor with tsx expects the profile root. Actual userData is config/dune-desktop under the profile. The initial invocation without tsx also failed module resolution. The repository helper was left unchanged.",
+      "log": "artifacts/e15-b/real-doctor-tsx"
+    }
+  ],
+  "electron": {
+    "ai": {
+      "report": "artifacts/E15-assisted-c1086200-e135-430c-bc5b-b00b92aad864/report.json",
+      "phases": 2,
+      "assertions": [
+        "Exact repeated source selection and inspectable support",
+        "Sandboxed production bundle with controlled Responses API",
+        "Exact older publication, narrow keyboard setup and consent reset",
+        "Stop, retry, discard a late review",
+        "Edit, compare and retain saved text",
+        "Explicit unapproved child, restart without provider replay"
+      ],
+      "buildHash": "7619ae8b3b685535f02ccda9f8cf547350ed431ae777a94c5fe561da5e92b0ae",
+      "completed": "2026-12-16T12:05:40.432Z"
+    },
+    "manual": {
+      "report": "artifacts/E15-offline-adaptation-306efac8-c348-4543-b656-48743076ec5b/report.json",
+      "phases": 3,
+      "assertions": [
+        "Follow two immediate parents and reopen the direct adaptation of a publication",
+        "Keyboard excerpt, dismissal and reopen",
+        "Narrow keyboard comparison and intentional duplicate confirmation",
+        "Device mode, AI disabled, sandbox active across three processes",
+        "Publication pins earlier wording",
+        "Both conversions and saved edits",
+        "Exact repeated source selection",
+        "Independent drafts, disk receipts and child to origin navigation"
+      ],
+      "buildHash": "7619ae8b3b685535f02ccda9f8cf547350ed431ae777a94c5fe561da5e92b0ae",
+      "completed": "2026-12-16T12:05:56.268Z"
+    },
+    "research": {
+      "report": "artifacts/e15-b/runtime/Content-Research-and-reuse-b2f9d166-feb7-4093-bbd2-39320f3978fb/report.json",
+      "phases": 2,
+      "assertions": [
+        "Second Unicode occurrence saved and converted",
+        "Explicit two-source Chat with controlled provider and exact citations",
+        "Private note and parent excluded",
+        "Restart with immutable evidence"
+      ],
+      "buildHash": "7619ae8b3b685535f02ccda9f8cf547350ed431ae777a94c5fe561da5e92b0ae",
+      "completed": "2026-12-16T12:06:30.490Z"
+    },
+    "web": {
+      "report": "artifacts/e15-b/runtime/Content-web-capture-18b364b4-3fb3-41a5-a0ef-533b69e70286/report.json",
+      "phases": 2,
+      "assertions": [
+        "Partial consent and exact repeated excerpt",
+        "Editable notes copy",
+        "Fixture HTML extraction",
+        "Explicit preview and project save",
+        "Review fidelity and suitability",
+        "Adopt and restore invalidate delivery",
+        "Manual selection without retrieval",
+        "Disk and full process restart"
+      ],
+      "buildHash": "7619ae8b3b685535f02ccda9f8cf547350ed431ae777a94c5fe561da5e92b0ae",
+      "completed": "2026-12-16T12:06:44.136Z"
+    }
+  },
+  "expectedFailure": "Before normal generation, generate:check detected the stale preload and desktop types. See artifacts/e15-b/real-stale.",
+  "cases": {
+    "RP01–RP05": "Historical publication, offline formatting and selection, clipped evidence and outbound exclusions, invalid starts, wrong format, unsupported claims and bounded correction.",
+    "RP06–RP08": "Single output only. Stop, retry, discard late results, retain edits, compare, explicitly accept and race saves with simulated clients. Siblings, subsets and overlapping batch acceptance belong to E15-C.",
+    "RP09–RP10": "Replay after lost acknowledgement, child edits, conflicting payloads and stale origin, source, brief and included brand checks.",
+    "RP11": "Independent unapproved draft and inherited manual workflow tests. Multi-child scenario outside B.",
+    "RP12": "Piece, revision, encoded request and workspace capacity, including E01 reservations.",
+    "RP13": "Local restart, account session and two-client doubles. Hosted sessions unavailable.",
+    "RP14": "Disposable PostgreSQL, old workspaces, combined records, stale writers and invalid mutations.",
+    "RP15": "420px keyboard flow, consent, saved wording and duplicate handling across assisted and offline checks. Multi-row status belongs to E15-C."
+  },
+  "unavailable": [
+    "Live provider accuracy and billing",
+    "Hosted migration and authenticated multi-device exercise",
+    "Protected account remembering and creator pilot"
+  ],
+  "rollout": "No deployment, publication or hosted migration. Keep account writes gated pending combined validator rollout.",
+  "rehearsal": {
+    "scope": "Earlier A plus Research rehearsal only. Separate from the seven integrated checks.",
+    "uninterruptedRun": "UNAVAILABLE",
+    "exit": 143,
+    "progress": "The serial runner reached fixture 24 of 25 before termination. Its first 23 assertions completed, inferred from the remaining parser fixture and sequential assertions. No aggregate report was emitted.",
+    "recovery": "PASS",
+    "detail": "Both remaining re-export fixtures were rerun individually with the original audit on copies of the interrupted tree. Each emitted ARCH-EXTERNAL-001 on the parser.",
+    "logs": [
+      "artifacts/e15-b/resume0.json",
+      "artifacts/e15-b/resume1.json"
+    ]
+  }
+}

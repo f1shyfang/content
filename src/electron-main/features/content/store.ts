@@ -22,6 +22,9 @@ import { activeChatProject, assistanceThread, captureDrafts, chatFolderForProjec
 import { currentContext, passageReviewValid, ready, same, validFormat } from "./editorial";
 import { answer, checkScope, ensureCalendar, latest, requirePiece, save, validCalendar } from "./calendar";
 import { validDetails, validZone } from "./calendar-time";
+import { acceptOutputs, createSet, replayAccept, replayCreate, replayRetry, replayStart, retryAttempt, saveOutput, startSet, stopAttempt, validRepurpose } from "./repurpose";
+import { createBatch, changeBatch, acceptBatch, replayBatchCreate, replayBatchAccept } from "./repurpose-batch";
+import { nextQueued, providerWideFailure, queueBatch, replayGenerateBatch, unfinished } from "./repurpose-queue";
 import { deliverApprovedText, saveRetainedOriginal } from "../../startup/delivery";
 import type { ContentServices } from "./services";
 import type { Account } from "./account-types";
@@ -82,6 +85,7 @@ function validReferences(w: Workspace): boolean {
     w.messages,
     w.deliveries,
     w.ideas ?? [], w.ideaRequests ?? [], w.ideaProposals ?? [], w.ideaMessages ?? [],
+    w.repurposeSets ?? [],
   ];
   if (
     collections.some(
@@ -104,7 +108,7 @@ function validReferences(w: Workspace): boolean {
   return (
     validCalendar(w) && validWebSources(w) && validImportedSources(w) &&
     validResearch(w) &&
-    validChat(w) &&
+    validChat(w) && validRepurpose(w) &&
     w.messages.every(message => {
       if (!message.citations) return true;
       const basis = w.requests.find(request => request.id === message.requestId && request.target.projectId === message.projectId);
@@ -187,11 +191,14 @@ export async function createStore(
     value: s.WebPreview; expires: number; watch: ReturnType<typeof setInterval> };
   const previews = new Map<string, PreviewEntry>();
   const controllers = new Map<string, AbortController>();
+  // One serial dispatcher per batch. A batch keeps generating one row at a time.
+  const batched = new Map<string, Promise<void>>();
   const importControllers = new Map<string, AbortController>();
   let audioCache: { sourceId: string; digest: string; audio: Uint8Array; mime: "audio/mp4" | "audio/mpeg" | "audio/wav"; sha256: string } | null = null;
   const ownedImports = new Map<string, string>();
   const unresolvedImports = new Map<string, string>();
   const ownedRequests = new Set<string>();
+  const ownedAttempts = new Set<string>();
   const exports = new Map<string, { selector: DeliveryInput | { sourceId: string }; status: s.ExportStatus }>();
   let exportActive = false;
   await services.initialize?.();
@@ -215,6 +222,7 @@ export async function createStore(
       ownedImports.clear();
       unresolvedImports.clear();
       ownedRequests.clear();
+      ownedAttempts.clear();
       exports.clear();
       state = empty();
       available = true;
@@ -315,6 +323,18 @@ export async function createStore(
     );
     return task;
   }
+  function reconcileAttempts() {
+    if (!ownedAttempts.size) return;
+    for (const id of ownedAttempts) {
+      const row = state.repurposeSets?.find(item => item.attempts?.at(-1)?.id === id);
+      const active = unfinished(row?.attempts?.at(-1));
+      if (!active) ownedAttempts.delete(id);
+      // A refreshed account snapshot may acknowledge another device's stop.
+      // Abort subsequent provider calls as soon as the owner observes that stop
+      // or a changed basis. Settlement still checks the winning version.
+      if (!active || (row && s.repurposeStale(state, row))) controllers.get(id)?.abort();
+    }
+  }
   async function commit(next: Workspace): Promise<Result<null>> {
     const scope = operationAccount ?? {
       epoch: accountEpoch,
@@ -338,10 +358,19 @@ export async function createStore(
       return fail("LIMIT_EXCEEDED");
     next = parsed.data;
     if (!validReferences(next)) return fail("INVALID_INPUT");
+    // Queued rows wait for the serial batch dispatcher, so both unresolved states
+    // need room for their eventual terminal record.
+    const active = next.repurposeSets?.filter(row => unfinished(row.attempts?.at(-1))).length ?? 0;
+    // Keep room for a timestamp, failure code and version increments, including
+    // when other edits consume the remaining capacity during the provider wait.
+    const queued = next.repurposeSets?.filter(row => row.attempts?.at(-1)?.status === "queued").length ?? 0;
+    const terminalReserve = active * 128 + queued;
+    if (active && (next.revision > Number.MAX_SAFE_INTEGER - active - queued ||
+        !isWire({ ok: true, value: normalized }, maxBytes - terminalReserve))) return fail("LIMIT_EXCEEDED");
     const imports = next.sources.flatMap(source => source.import ? [source.import] : []);
     if (imports.length) {
       const reserved = imports.reduce((total, imp) => total + (["uploading", "queued", "processing"].includes(imp.status) ? 512 * 1024 + (imp.status === "uploading" ? Math.ceil((imp.byteLength - Buffer.from(imp.base64, "base64").length) / 3) * 4 : 0) : 0), 128 * 1024);
-      if (Buffer.byteLength(JSON.stringify(next)) + reserved > maxBytes) return fail("LIMIT_EXCEEDED");
+      if (Buffer.byteLength(JSON.stringify(next)) + reserved + terminalReserve > maxBytes) return fail("LIMIT_EXCEEDED");
     }
     if (scope.mode === "account") {
       if (!services.webAccountEnabled && (next.collections || next.highlights ||
@@ -363,6 +392,7 @@ export async function createStore(
       return fail("FORBIDDEN");
     }
     state = next;
+    reconcileAttempts();
     for (const id of ownedRequests)
       if (![...state.requests, ...(state.ideaRequests ?? [])].some(request => request.id === id && (request.status === "pending" || request.status === "running")))
         ownedRequests.delete(id);
@@ -374,6 +404,7 @@ export async function createStore(
   type MutationInput = {
     expectedRevision: number;
   };
+  const canRepurpose = () => accountMode === "device" || services.repurposeAccountEnabled === true;
   function mutate<I extends MutationInput>(
     fn: (w: Workspace, i: I) => string | null,
     prior?: (
@@ -384,6 +415,7 @@ export async function createStore(
           id: string | null;
         }
       | undefined,
+    canWrite?: () => boolean,
   ) {
     return (i: I, c: CommandContext) =>
       enqueue(c, async () => {
@@ -391,6 +423,7 @@ export async function createStore(
         if ("expectedHeadId" in i && accountMode === "account" && !services.webAccountEnabled) return fail("FORBIDDEN");
         const existing = prior?.(state, i);
         if (existing) return ok({ revision: state.revision, id: existing.id });
+        if (canWrite && !canWrite()) return fail("FORBIDDEN");
         if (i.expectedRevision !== state.revision) return fail("CONFLICT");
         const next = structuredClone(state);
         const id = fn(next, i);
@@ -527,7 +560,13 @@ export async function createStore(
         return ok(job.status);
       }
       const scope = { epoch: accountEpoch, mode: accountMode };
-      const text = JSON.stringify({ pieces: selection.pieces.map(piece => ({ name: piece.name, channel: piece.body.channel, segments: piece.body.segments, revisionId: piece.revisionId })) }, null, 2);
+      // Adaptation names may refer to private sources. Export only the approved
+      // public body for these pieces, keeping the existing format for other pieces.
+      const adapted = new Set(state.repurposeSets?.map(set => set.receipt?.pieceId));
+      const text = JSON.stringify({ pieces: selection.pieces.map(piece =>
+        adapted.has(piece.pieceId) ? piece.body :
+          { name: piece.name, channel: piece.body.channel, segments: piece.body.segments, revisionId: piece.revisionId }
+      ) }, null, 2);
       exportActive = true;
       let fileSaved = false;
       void deliver("export", text, async write => {
@@ -769,6 +808,7 @@ export async function createStore(
           )
             return fail("STORE_UNAVAILABLE");
           state = candidate;
+          reconcileAttempts();
           available = true;
         } else if (!available) return fail("STORE_UNAVAILABLE");
         const snapshot = structuredClone(state);
@@ -1451,6 +1491,31 @@ export async function createStore(
       w.learnings.push(i.value);
       return i.value.publicationId;
     }),
+    startRepurposeGeneration: (i, c) => enqueue(c, () => beginGeneration(i)),
+    retryRepurposeOutput: (i, c) => enqueue(c, () => beginGeneration(i)),
+    createRepurposeBatch: mutate(createBatch, replayBatchCreate, canRepurpose),
+    changeRepurposeBatch: mutate(changeBatch, undefined, canRepurpose),
+    acceptRepurposeBatch: (i, c) => enqueue(c, async () => {
+      if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      if (!replayBatchAccept(state, i)) {
+        if (!canRepurpose()) return fail("FORBIDDEN");
+        if (i.expectedRevision !== state.revision) return fail("CONFLICT");
+        const next = structuredClone(state);
+        acceptBatch(next, i, createPiece);
+        const saved = await commit(next);
+        if (!saved.ok) return saved;
+      }
+      const mappings = i.rows.map(({ id: setId }) => {
+        const receipt = requireValue(state.repurposeSets?.find(row => row.id === setId)?.receipt ?? undefined);
+        return { setId, pieceId: receipt.pieceId, revisionId: receipt.revisionId };
+      });
+      return ok({ id: i.batchId, revision: state.revision, mappings });
+    }),
+    generateRepurposeBatch: (i, c) => enqueue(c, () => beginBatchGeneration(i)),
+    stopRepurposeGeneration: mutate(stopAttempt, undefined, canRepurpose),
+    createRepurposeSet: mutate(createSet, replayCreate, canRepurpose),
+    saveRepurposeOutput: mutate(saveOutput, undefined, canRepurpose),
+    acceptRepurposeOutputs: mutate((w, i) => acceptOutputs(w, i, createPiece), replayAccept, canRepurpose),
     createChatFolder: mutate((w, input) => {
       activeChatProject(w, input.projectId);
       const id = randomUUID();
@@ -1711,7 +1776,7 @@ export async function createStore(
       await services.retryAccount?.();
       const after = account();
       if (before.mode !== 'account' && after.mode === 'account') { syncAccount(); await load(); }
-      return ok(after.mode === "account" ? { ...after, webAccountEnabled: services.webAccountEnabled === true } : after);
+      return ok(after.mode === "account" ? { ...after, repurposeAccountEnabled: canRepurpose(), webAccountEnabled: services.webAccountEnabled === true } : after);
     }, true),
     getResume: (_i, c) => enqueue(c, () => {
       const cursor = resumeAccount?.getCursor() ?? null;
@@ -2100,6 +2165,279 @@ export async function createStore(
       controllers.delete(id);
     }
   }
+  async function beginGeneration(input: Parameters<ContentHandlers["startRepurposeGeneration" | "retryRepurposeOutput"]>[0]) {
+    if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+    const replay = "setId" in input ? replayRetry(state, input) : replayStart(state, input);
+    if (replay) return ok({ revision: state.revision, id: replay.id });
+    if (!canRepurpose()) return fail("FORBIDDEN");
+    if (input.expectedRevision !== state.revision) return fail("CONFLICT");
+    const next = structuredClone(state);
+    const { setId, attemptId } = "setId" in input
+      ? { setId: input.setId, attemptId: retryAttempt(next, input) } : startSet(next, input);
+    const saved = await commit(next);
+    if (!saved.ok) return saved;
+    ownedAttempts.add(attemptId);
+    if (accepting && operationAuthorized()) {
+      const set = requireValue(state.repurposeSets?.find(row => row.id === setId));
+      // A batch row always waits for its batch's serial dispatcher, which claims
+      // queued attempts only. Legacy single outputs start immediately.
+      if (set.batchId) launchBatch(set.batchId, epoch);
+      else void launchRepurpose(set, attemptId, epoch);
+    }
+    return ok({ revision: state.revision, id: setId });
+  }
+  // Commit the queued attempts first, then start the batch. A replayed generate
+  // returns its batch without dispatching anything, and nothing else starts work.
+  async function beginBatchGeneration(input: Parameters<ContentHandlers["generateRepurposeBatch"]>[0]) {
+    if (!canRepurpose()) return fail("FORBIDDEN");
+    if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+    const replay = replayGenerateBatch(state, input);
+    if (replay) {
+      const attempts = input.rows.map(({ id: setId }) => {
+        const row = requireValue(state.repurposeSets?.find(item => item.id === setId));
+        const attempt = requireValue(row.attempts?.find(item => item.batchOperationId === input.operationId));
+        return { setId, attemptId: attempt.id };
+      });
+      return ok({ revision: state.revision, id: replay.id, attempts });
+    }
+    if (input.expectedRevision !== state.revision) return fail("CONFLICT");
+    const next = structuredClone(state);
+    const queued = queueBatch(next, input);
+    const saved = await commit(next);
+    if (!saved.ok) return saved;
+    for (const item of queued) ownedAttempts.add(item.attemptId);
+    if (accepting && operationAuthorized()) launchBatch(input.batchId, epoch);
+    return ok({ revision: state.revision, id: input.batchId, attempts: queued });
+  }
+  type RepurposeOutcome = {
+    status: "ready" | "failed" | "stale" | "stopped";
+    failure: s.RepurposeAttempt["failure"];
+    suggestion: Body | null;
+    support?: s.RepurposeAttempt["support"];
+    explanation: string;
+  };
+  // A result is selectable only when it is the requested channel, passes the app
+  // format checks and carries a bounded explanation. Everything else is a safe,
+  // bounded failure beside the creator's preserved work.
+  function reviewedRepurpose(set: s.RepurposeSet, generated: { body: Body; explanation: string; support?: s.RepurposeAttempt["support"] }): RepurposeOutcome {
+    const rejected: RepurposeOutcome = { status: "failed", failure: "unavailable", suggestion: null, explanation: "" };
+    const parsed = s.body.safeParse(generated.body);
+    if (!parsed.success || typeof generated.explanation !== "string" || !generated.explanation.trim() || generated.explanation.length > 48000) return rejected;
+    if (parsed.data.channel !== set.value.body.channel) return rejected;
+    if (!validFormat(parsed.data)) return { status: "failed", failure: "limit", suggestion: null, explanation: "" };
+    return { status: "ready", failure: null, suggestion: parsed.data, explanation: generated.explanation, support: generated.support };
+  }
+  function failedRepurpose(error: unknown): RepurposeOutcome {
+    const code = error instanceof Error ? error.message : "";
+    if (code === "AI_STOPPED") return { status: "stopped", failure: null, suggestion: null, explanation: "" };
+    return {
+      status: "failed",
+      failure: code === "AI_TIMEOUT" ? "timeout"
+        : code === "AI_LIMIT_EXCEEDED" ? "limit"
+        : code === "AI_GROUNDING_UNCERTAIN" || code === "AI_INVALID_SELECTION" ? "grounding"
+        : "unavailable",
+      suggestion: null,
+      explanation: "",
+    };
+  }
+  // Serialize a completion against the active attempt, captured row version, basis,
+  // account and stop status. A stopped, superseded or wrong-account result cannot
+  // write anything.
+  async function settleRepurpose(setId: string, attemptId: string, runEpoch: number, outcome: RepurposeOutcome): Promise<void> {
+    await enqueue(internal, async () => {
+      if (epoch !== runEpoch || !ownedAttempts.has(attemptId)) return ok(null);
+      for (let pass = 0; pass < 2; pass++) {
+        if (pass > 0 && account().mode === "account") {
+          const loaded = await services.loadWorkspace();
+          if (!loaded.ok) return loaded;
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const candidate = loaded.value ?? empty();
+          if (!s.workspace.safeParse(candidate).success ||
+              !isWire({ ok: true, value: candidate }, maxBytes) ||
+              !validReferences(candidate)) return fail("STORE_UNAVAILABLE");
+          state = candidate;
+        }
+        const current = (state.repurposeSets ?? []).find(item => item.id === setId);
+        const open = current?.attempts?.find(item => item.id === attemptId);
+        if (!current || !open || open.status !== "running" || current.version !== open.version || current.receipt !== null)
+          return ok(null);
+        const next = structuredClone(state);
+        const set = requireValue((next.repurposeSets ?? []).find(item => item.id === setId));
+        const attempt = requireValue((set.attempts ?? []).find(item => item.id === attemptId));
+        const changedBasis = s.repurposeStale(next, set) !== "";
+        attempt.status = changedBasis ? "stale" : outcome.status;
+        attempt.failure = changedBasis ? null : outcome.failure;
+        attempt.suggestion = !changedBasis && outcome.suggestion ? structuredClone(outcome.suggestion) : null;
+        attempt.explanation = changedBasis ? "" : outcome.explanation;
+        attempt.finishedAt = now();
+        if (attempt.status === "ready" && attempt.suggestion && set.assistance) {
+          attempt.support = outcome.support ?? [];
+          // A first suggestion fills the blank editor; anything later waits beside
+          // the saved text until the creator chooses.
+          const blank = set.value.body.segments.every(segment => !segment.trim());
+          if (blank && set.assistance.candidateId === null) {
+            set.value.body = structuredClone(attempt.suggestion);
+            set.assistance.candidateId = attempt.id;
+          } else set.assistance.pendingId = attempt.id;
+        }
+        set.version += 1;
+        set.updatedAt = now();
+        let saved = await commit(next);
+        if (!saved.ok && saved.error.code === "LIMIT_EXCEEDED" && attempt.status === "ready") {
+          const fallback = structuredClone(state);
+          const row = requireValue(fallback.repurposeSets?.find(item => item.id === setId));
+          const failed = requireValue(row.attempts?.find(item => item.id === attemptId));
+          failed.status = "failed";
+          failed.failure = "limit";
+          failed.finishedAt = now();
+          row.version++;
+          row.updatedAt = failed.finishedAt;
+          saved = await commit(fallback);
+        }
+        if (saved.ok || saved.error.code !== "CONFLICT" || account().mode !== "account") return saved;
+      }
+      return fail("CONFLICT");
+    });
+  }
+  // Provider waits stay outside the owner queue and the ten-second IPC deadline.
+  async function launchRepurpose(set: s.RepurposeSet, attemptId: string, runEpoch: number): Promise<void> {
+    const setId = set.id;
+    const controller = new AbortController();
+    controllers.set(attemptId, controller);
+    try {
+      if (!services.generateRepurpose) throw new Error("AI_UNAVAILABLE");
+      const generated = await services.generateRepurpose(set, state, controller.signal);
+      await settleRepurpose(setId, attemptId, runEpoch, reviewedRepurpose(set, generated));
+    } catch (error) {
+      await settleRepurpose(setId, attemptId, runEpoch, failedRepurpose(error));
+    } finally {
+      controllers.delete(attemptId);
+    }
+  }
+  // E15-C batch dispatch. Only the acknowledged enqueue commit starts a batch, and
+  // only one driver runs per batch, so siblings generate serially.
+  function launchBatch(batchId: string, runEpoch: number): void {
+    const previous = batched.get(batchId);
+    // A new acknowledged retry may arrive as the previous driver exits.
+    const task = (previous ?? Promise.resolve()).then(() => drainBatch(batchId, runEpoch)).catch(() => {});
+    batched.set(batchId, task);
+    void task.finally(() => {
+      if (batched.get(batchId) === task) batched.delete(batchId);
+    });
+  }
+  type ClaimedRow = { setId: string; attemptId: string; stale: boolean; set: s.RepurposeSet; snapshot: Workspace };
+  // Each dispatch reloads and validates the current workspace, then claims one
+  // queued row by committing it running. Readback never calls this.
+  async function claimRow(batchId: string, runEpoch: number): Promise<Result<ClaimedRow | null>> {
+    return enqueue(internal, async () => {
+      if (epoch !== runEpoch) return fail("CONFLICT");
+      for (let pass = 0; pass < 2; pass++) {
+        if (pass > 0 && account().mode === "account") {
+          const loaded = await services.loadWorkspace();
+          if (!loaded.ok) return loaded;
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const candidate = loaded.value ?? empty();
+          if (!s.workspace.safeParse(candidate).success ||
+              !isWire({ ok: true, value: candidate }, maxBytes) ||
+              !validReferences(candidate)) return fail("STORE_UNAVAILABLE");
+          state = candidate;
+        }
+        if (!operationAuthorized()) return fail("FORBIDDEN");
+        const target = nextQueued(state, batchId, id => ownedAttempts.has(id));
+        if (!target) return ok(null);
+        const next = structuredClone(state);
+        const set = requireValue((next.repurposeSets ?? []).find(row => row.id === target.setId));
+        const attempt = requireValue((set.attempts ?? []).find(row => row.id === target.attemptId));
+        attempt.status = "running";
+        const saved = await commit(next);
+        if (!saved.ok) {
+          if (saved.error.code === "CONFLICT" && account().mode === "account") continue;
+          return saved;
+        }
+        const claimed = requireValue((state.repurposeSets ?? []).find(row => row.id === target.setId));
+        return ok({
+          setId: claimed.id,
+          attemptId: target.attemptId,
+          stale: s.repurposeStale(state, claimed) !== "",
+          set: structuredClone(claimed),
+          snapshot: structuredClone(state),
+        });
+      }
+      return fail("CONFLICT");
+    });
+  }
+  // The provider wait stays outside the owner queue and the IPC deadline. A row
+  // failure leaves its queued siblings untouched; a provider-wide outage ends them.
+  async function drainBatch(batchId: string, runEpoch: number): Promise<void> {
+    for (;;) {
+      if (!accepting || epoch !== runEpoch) return;
+      const claimed = await claimRow(batchId, runEpoch);
+      // An account change, shutdown or storage fault stops dispatching. The queued
+      // rows stay visible for an explicit resume.
+      if (!claimed.ok || !claimed.value) return;
+      const { setId, attemptId, stale, set, snapshot } = claimed.value;
+      if (stale) {
+        await settleRepurpose(setId, attemptId, runEpoch, { status: "stale", failure: null, suggestion: null, explanation: "" });
+        continue;
+      }
+      const controller = new AbortController();
+      controllers.set(attemptId, controller);
+      let outcome: RepurposeOutcome;
+      let outage = false;
+      try {
+        if (!services.generateRepurpose) throw new Error("AI_UNAVAILABLE");
+        const generated = await services.generateRepurpose(set, snapshot, controller.signal);
+        outcome = reviewedRepurpose(set, generated);
+      } catch (error) {
+        outcome = failedRepurpose(error);
+        outage = providerWideFailure(error);
+      } finally {
+        controllers.delete(attemptId);
+      }
+      await settleRepurpose(setId, attemptId, runEpoch, outcome);
+      if (outage) {
+        await haltBatch(batchId, runEpoch);
+        return;
+      }
+    }
+  }
+  // Provider-wide failure: terminate only the queued attempts this instance owns so
+  // the creator resumes explicitly. Saved text and previous candidates stay intact.
+  async function haltBatch(batchId: string, runEpoch: number): Promise<void> {
+    await enqueue(internal, async () => {
+      if (epoch !== runEpoch) return ok(null);
+      for (let pass = 0; pass < 2; pass++) {
+        if (pass > 0 && account().mode === "account") {
+          const loaded = await services.loadWorkspace();
+          if (!loaded.ok) return loaded;
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const candidate = loaded.value ?? empty();
+          if (!s.workspace.safeParse(candidate).success ||
+              !isWire({ ok: true, value: candidate }, maxBytes) ||
+              !validReferences(candidate)) return fail("STORE_UNAVAILABLE");
+          state = candidate;
+        }
+        const next = structuredClone(state);
+        let changed = false;
+        for (const row of next.repurposeSets ?? []) {
+          if (row.batchId !== batchId) continue;
+          const attempt = row.attempts?.at(-1);
+          if (!attempt || attempt.status !== "queued" || !ownedAttempts.has(attempt.id)) continue;
+          const at = now();
+          attempt.status = "failed";
+          attempt.failure = "unavailable";
+          attempt.finishedAt = at;
+          row.version += 1;
+          row.updatedAt = at;
+          changed = true;
+        }
+        if (!changed) return ok(null);
+        const saved = await commit(next);
+        if (saved.ok || saved.error.code !== "CONFLICT" || account().mode !== "account") return saved;
+      }
+      return fail("CONFLICT");
+    });
+  }
   if (available && account().mode === "device" && state.sources.some(source => source.import && ["queued", "processing"].includes(source.import.status))) {
     const next = structuredClone(state);
     for (const source of next.sources) if (source.import && ["queued", "processing"].includes(source.import.status)) {
@@ -2112,7 +2450,8 @@ export async function createStore(
   if (
     available &&
     account().mode === "device" &&
-    [...state.requests, ...(state.ideaRequests ?? [])].some((r) => r.status === "pending" || r.status === "running")
+    ([...state.requests, ...(state.ideaRequests ?? [])].some((r) => r.status === "pending" || r.status === "running") ||
+      (state.repurposeSets ?? []).some(set => (set.attempts ?? []).some(attempt => unfinished(attempt))))
   ) {
     const next = structuredClone(state);
     for (const r of [...next.requests, ...(next.ideaRequests ?? [])])
@@ -2120,6 +2459,16 @@ export async function createStore(
         r.status = "failed";
         r.error = "Assistance was interrupted";
       }
+    // A single device process leaves no live owner for an attempt it admitted, so
+    // an unresolved attempt, queued batch work included, is reported as interrupted
+    // rather than still pending or running.
+    for (const set of next.repurposeSets ?? [])
+      for (const attempt of set.attempts ?? [])
+        if (unfinished(attempt)) {
+          attempt.status = "interrupted";
+          set.version++;
+          set.updatedAt = attempt.finishedAt = now();
+        }
     const interrupted = await commit(next);
     if (!interrupted.ok) available = false;
   }
@@ -2135,7 +2484,19 @@ export async function createStore(
       audioCache = null;
       try {
         await tail;
-        if (scope.mode !== "account" || (ownedRequests.size === 0 && ownedImports.size === 0)) return;
+        if (scope.mode === "device" && ownedAttempts.size) {
+          const next = structuredClone(state);
+          for (const set of next.repurposeSets ?? []) {
+            const attempt = set.attempts?.at(-1);
+            if (attempt && unfinished(attempt) && ownedAttempts.has(attempt.id)) {
+              attempt.status = "interrupted";
+              set.version++;
+              set.updatedAt = attempt.finishedAt = now();
+            }
+          }
+          if (!(await commit(next)).ok) throw new Error("Interrupted adaptation could not be saved");
+        }
+        if (scope.mode !== "account" || (ownedRequests.size === 0 && ownedImports.size === 0 && ownedAttempts.size === 0)) return;
         operationAccount = scope;
         if (!operationAuthorized()) throw new Error("Account changed during shutdown");
         const loaded = await services.loadWorkspace();
@@ -2159,6 +2520,16 @@ export async function createStore(
           if (attempt) { attempt.status = "interrupted"; attempt.error = "interrupted"; }
           interrupted = true;
         }
+        // Only attempts this instance admitted are interrupted; another device may
+        // still own an attempt it cannot see here.
+        for (const set of next.repurposeSets ?? [])
+          for (const attempt of set.attempts ?? [])
+            if (ownedAttempts.has(attempt.id) && unfinished(attempt)) {
+              attempt.status = "interrupted";
+              set.version++;
+              set.updatedAt = attempt.finishedAt = now();
+              interrupted = true;
+            }
         if (interrupted && !(await commit(next)).ok)
           throw new Error("Interrupted assistance could not be saved during shutdown");
       } finally {

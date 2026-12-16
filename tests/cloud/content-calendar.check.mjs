@@ -104,7 +104,81 @@ try {
   assert.match(save(browser, 9), /\bt\b/);
   assert.deepEqual(JSON.parse(sql('select value from public.content_workspace;')), browser);
   assert.match(sql(`set role authenticated; set request.jwt.claim.sub='${other}'; select count(*) from public.content_workspace;`), /\b0\b/);
-  console.log(JSON.stringify({ status: 'PASS', checks: ['Browser selection metadata round trip', 'Research bounds, combined round trip and stale writes', 'Web capture round-trip and stale writer rejection', 'Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
+  const upgrade = readFileSync('docs/content-repurpose-cloud.sql', 'utf8');
+  const set = { id: webId, projectId: other, operationId: owner, creationDigest: 'a'.repeat(64),
+    origin: { kind: 'source', sourceId: webId, revisionId: webRevision, range: null },
+    context: { briefRevisionId: other, sourceRevisionIds: [webRevision] }, version: 1,
+    createdAt: savedAt, updatedAt: savedAt, dismissed: false, receipt: null,
+    value: { name: 'Adapted report', body: { channel: 'x', segments: ['One'] }, treatment: 'adapt', direction: '' } };
+  const manual = { ...browser, revision: 11, repurposeSets: [set] };
+  assert.throws(() => save(manual, 10), /Command failed/);
+  sql(upgrade);
+  sql(upgrade);
+  for (const repurposeSets of [null, {}, [{}], [set, set], [{ ...set, version: 0 }], [{ ...set, receipt: {} }], [{ ...set, dismissed: null }]]) {
+    assert.throws(() => save({ ...manual, repurposeSets }, 10), /Command failed/);
+  }
+  assert.match(save(manual, 10), /\bt\b/);
+  assert.deepEqual(JSON.parse(sql(asOwner("select value from public.content_workspace;")).trim().split('\n').at(-1)), manual);
+  assert.match(save({ ...browser, revision: 12 }, 11), /\bf\b/);
+  assert.match(save({ ...manual, revision: 12, repurposeSets: [] }, 11), /\bf\b/);
+  const closed = { ...set, version: 2, receipt: { operationId: other, pieceId: owner, revisionId: other, version: 1, duplicateIds: [] } };
+  assert.match(save({ ...manual, revision: 12, repurposeSets: [{ ...closed, value: { ...set.value, name: 'Rewritten' } }] }, 11), /\bf\b/);
+  assert.match(save({ ...manual, revision: 12, repurposeSets: [{ ...closed, projectId: owner }] }, 11), /\bf\b/);
+  assert.match(save({ ...manual, revision: 12, repurposeSets: [closed] }, 11), /\bt\b/);
+  assert.match(save({ ...manual, revision: 13 }, 12), /\bf\b/);
+  assert.match(save({ ...manual, revision: 13, repurposeSets: [closed] }, 12), /\bt\b/);
+  const running = { id: owner, operationId: webRevision, predecessorId: null, version: 1,
+    startedAt: savedAt, finishedAt: null, status: 'running', failure: null, suggestion: null, explanation: '' };
+  const assistance = { evidence: [{ sourceId: webId, revisionId: webRevision, range: null }],
+    includeBrief: false, brand: null, candidateId: null, pendingId: null };
+  const assisted = { ...set, id: other, operationId: webRevision, assistance, attempts: [running] };
+  const update = (row, revision) => save({ ...manual, revision, repurposeSets: [closed, row] }, revision - 1);
+  for (const invalid of [
+    { ...assisted, attempts: [null] },
+    { ...assisted, attempts: [{ ...running, status: 'ready' }] },
+    { ...assisted, assistance: { ...assistance, evidence: [] } },
+    { ...assisted, attempts: [{ ...running, suggestion: set.value.body }] },
+    { ...assisted, dismissed: true },
+  ]) assert.throws(() => update(invalid, 14), /Command failed/);
+  assert.match(update(assisted, 14), /\bt\b/);
+  const ready = { ...assisted, version: 2, assistance: { ...assistance, candidateId: running.id },
+    attempts: [{ ...running, status: 'ready', finishedAt: savedAt, suggestion: set.value.body, explanation: 'Question' }] };
+  assert.match(update({ ...ready, assistance: { ...ready.assistance, includeBrief: true } }, 15), /\bf\b/);
+  assert.match(update({ ...ready, value: { ...ready.value, direction: 'Changed' } }, 15), /\bf\b/);
+  assert.match(update(ready, 15), /\bt\b/);
+  assert.match(update({ ...ready, version: 3, attempts: [{ ...ready.attempts[0], explanation: 'Tampered' }] }, 16), /\bf\b/);
+  const retry = { ...running, id: webId, operationId: other, version: 3, predecessorId: running.id };
+  assert.match(update({ ...ready, version: 3, attempts: [...ready.attempts, retry] }, 16), /\bt\b/);
+  const stopped = { ...ready, version: 4, attempts: [...ready.attempts, { ...retry, status: 'stopped', finishedAt: savedAt }] };
+  assert.match(update(stopped, 17), /\bt\b/);
+  assert.match(update({ ...ready, version: 5 }, 18), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql(asOwner("select value->'repurposeSets' from public.content_workspace;")).trim().split('\n').at(-1)), [closed, stopped]);
+  const batchId = '00000000-0000-4000-8000-000000000005';
+  const rowId = '00000000-0000-4000-8000-000000000006';
+  const batch = { id: batchId, projectId: other, operationId: batchId, creationDigest: 'b'.repeat(64), version: 1,
+    rowIds: [rowId], evidence: assistance.evidence, includeBrief: false, brand: null };
+  const row = { ...set, id: rowId, batchId, mode: 'assisted', assistance, attempts: [] };
+  const grouped = { ...manual, revision: 18, repurposeBatches: [batch], repurposeSets: [closed, stopped, row] };
+  for (const repurposeBatches of [null, [], [batch, batch], [{ ...batch, rowIds: [rowId, rowId] }], [{ ...batch, projectId: owner }]]) {
+    assert.throws(() => save({ ...grouped, repurposeBatches }, 17), /Command failed/);
+  }
+  for (const bad of [{ ...row, mode: 'manual' }, { ...row, assistance: { ...assistance, includeBrief: true } },
+    { ...row, receipt: closed.receipt, version: 2 }]) {
+    assert.throws(() => save({ ...grouped, repurposeSets: [closed, stopped, bad] }, 17), /Command failed/);
+  }
+  assert.match(save(grouped, 17), /\bt\b/);
+  assert.match(save({ ...manual, revision: 19, repurposeSets: [closed, stopped] }, 18), /\bf\b/);
+  const advance = (next, revision) => save({ ...grouped, revision, repurposeSets: [closed, stopped, next] }, revision - 1);
+  const dispatch = { ...running, version: 2, batchOperationId: webId, batchDigest: '3'.repeat(64), batchVersion: 1, ordinal: 0 };
+  const queued = { ...row, version: 2, attempts: [{ ...dispatch, status: 'queued' }] };
+  assert.match(advance(queued, 19), /\bt\b/);
+  const active = { ...queued, attempts: [dispatch] };
+  assert.match(advance({ ...active, value: { ...row.value, name: 'Hidden edit' } }, 20), /\bf\b/);
+  assert.match(advance(active, 20), /\bt\b/);
+  assert.match(advance({ ...active, version: 3, attempts: [{ ...active.attempts[0], status: 'stopped', finishedAt: savedAt }] }, 21), /\bt\b/);
+  assert.match(advance(active, 22), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql(asOwner("select value->'repurposeBatches' from public.content_workspace;")).trim().split('\n').at(-1)), [batch]);
+  console.log(JSON.stringify({ status: 'PASS', checks: ['Batch membership, older writers, queue transitions and terminal protection', 'Assisted completion, retry, stop, frozen selection and terminal history', 'Manual sets survive upgrades, incompatible writers and receipt rollback', 'Browser selection metadata round trip', 'Research bounds, combined round trip and stale writes', 'Web capture round-trip and stale writer rejection', 'Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
 } finally {
   if (started) command('pg_ctl', ['-D', path.join(directory, 'data'), '-m', 'fast', '-w', 'stop']);
   rmSync(directory, { recursive: true, force: true });

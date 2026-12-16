@@ -145,3 +145,32 @@ See [Research and reuse](content-research.md) for account migration and recovery
 The [Chromium action](browser-capture.md) produces a compact, versioned plain-text capture. Content accepts it only through ordinary paste and explicit review. The existing `saveWebCapture` command adds a strict `material: { browserCapture: string }` alternative. Main validates the original envelope, normalizes the public address, computes a digest and one passage, and commits through the existing workspace owner. The receipt binds the supplied selection and reported metadata to the destination and library fields. Replay, account checks and revision checks follow the other web saves.
 
 A browser revision has `method` and `metadataOrigin` set to `browser`, selection coverage, nullable page title and reported `capturedAt`, and Main's separate `savedAt`. It has no retrieval or publisher verification claim. The extension has no access to Desktop, accounts or storage. Its package is admitted separately and cannot enter an Electron bundle.
+
+## E15-A manual adaptation
+
+Content exposes three named commands. `createRepurposeSet` pins a project, immutable piece, publication or linked source revision, optional half-open UTF-16 range and one manual output. `saveRepurposeOutput` edits or dismisses the observed version. `acceptRepurposeOutputs` accepts that single version with its exact duplicate revision IDs and returns the new piece ID. Each command includes the account epoch and workspace revision. Creation and acceptance also carry operation UUIDs.
+
+`readWorkspace` supplies the optional format-one `repurposeSets` array, including the first accepted revision, receipt and child mapping. Main resolves all references and commits through the existing Content owner. Device work requires no provider or account. The optional account flag `repurposeAccountEnabled` controls account writes after validator rollout. See [manual adaptation](e15-manual-adaptation.md) for limits and recovery.
+
+## E15-B · Single assisted adaptation
+
+`startRepurposeGeneration` commits one set and its first running attempt. It accepts a confirmed origin, a blank single-output definition, exact evidence selectors and independent brief and brand choices. `retryRepurposeOutput` requires a terminal predecessor, explicit confirmation, a fresh operation ID and the observed set version. Both acknowledge the set ID before the provider finishes. Read the workspace for attempt IDs, status, review history and receipt. Replaying the same operation never sends a second request.
+
+`stopRepurposeGeneration` names one active attempt and observed version. `saveRepurposeOutput` adds a `choose` action naming a ready suggestion. A pending comparison blocks acceptance. The working name and wording can change independently of the reviewed suggestion. The existing acceptance command creates one independent unapproved piece and records the first revision. All writes retain the account epoch, project and aggregate checks. Account writes share the E15 rollout guard.
+
+The provider receives only selected material resolved by Main. Reviews use the same clipped evidence. Stored support ranges are half-open UTF-16 offsets in the immutable evidence revisions. See [assisted adaptation](e15-assisted.md) for exclusions, recovery and verification.
+
+## E15-C multiple outputs
+
+A workspace can keep up to 250 repurposing sets. Each legacy single output counts once, as does each group in optional `repurposeBatches`. A group has one to four ordered IDs in `rowIds`. Each points to a `repurposeSets` record with the same project, immutable origin and captured context. Assisted rows also pin the group's evidence and opted-in brief and brand. The workspace permits at most 1,000 rows and 1,000 attempts, subject to the existing wire, byte, import reservation, piece and revision limits.
+
+| Named Content method | Main owner behavior |
+| --- | --- |
+| `createRepurposeBatch` | Save one to four definitions, shared evidence and opt-ins. Return the group ID. Saving setup never contacts a provider. |
+| `changeRepurposeBatch` | Append one output or reorder exactly the existing IDs. Advance the structural version without changing the saved wording or versions of the members. |
+| `generateRepurposeBatch` | Require confirmation and a nonempty selection of assisted IDs and versions in displayed order. Commit all queued attempts together. Return ordered `attempts` with `setId` and `attemptId`. Only the owner of the acknowledged commit may dispatch them. |
+| `acceptRepurposeBatch` | Validate the ordered selection, versions, exact duplicate IDs and capacity together. Commit all new drafts and receipts in one workspace revision. Return ordered `mappings` with `setId`, `pieceId` and the first `revisionId`. |
+
+Each method checks the account epoch and project. Changes require the current workspace revision. Existing groups require `expectedBatchVersion`, including on `saveRepurposeOutput`, `stopRepurposeGeneration` and `retryRepurposeOutput` for a member. The legacy acceptance command cannot accept a group member. Group creation, generation, retry and acceptance use operation UUIDs. Replaying the same acknowledged request returns its saved identity or mappings. A changed payload conflicts. A group operation records the original order and structural version, so later edits to a child or reordering the remaining outputs cannot alter a receipt.
+
+Generation runs one row at a time per group. The adapter allows up to four calls and 60 seconds per output. Reading a workspace never dispatches generation. A stop or row-specific failure leaves eligible siblings in the queue. A provider outage ends the remaining locally owned queue. A device restart records unfinished work as interrupted. Account clients can inspect unresolved work and stop it before explicitly retrying. Account writes use the existing compatibility flag and require the final E15 validator after the Research migration.

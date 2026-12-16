@@ -37,7 +37,7 @@ export interface ElectronSequence {
 export async function runElectron(name:string,scenario:(app:ElectronApplication,page:Page,profile:string)=>Promise<unknown>,executablePath?:string):Promise<Evidence>{
  return runElectronSequence(name,sequence=>scenario(sequence.application,sequence.page,sequence.profile),executablePath);
 }
-export async function runElectronSequence(name:string,scenario:(sequence:ElectronSequence)=>Promise<unknown>,executablePath?:string,options?:{entry?:string;timeoutMs?:number}):Promise<Evidence>{
+export async function runElectronSequence(name:string,scenario:(sequence:ElectronSequence)=>Promise<unknown>,executablePath?:string,options?:{entry?:string;timeoutMs?:number;chromiumSandbox?:true}):Promise<Evidence>{
  const timeoutMs=options?.timeoutMs??90000;
  if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>300000)throw new Error('Invalid scenario deadline');
  const id=randomUUID();const output=path.resolve('artifacts',`${name.replace(/[^a-zA-Z0-9-]/g,'-')}-${id}`);await mkdir(output,{recursive:true});
@@ -49,7 +49,7 @@ export async function runElectronSequence(name:string,scenario:(sequence:Electro
  let exitPromise:Promise<{code:number|null;signal:NodeJS.Signals|null}>|undefined;
  const env={...process.env,XDG_CONFIG_HOME:path.join(profile,'config'),XDG_CACHE_HOME:path.join(profile,'cache'),...(executablePath?{}:{DUNE_TEST_PROFILE:profile})};
  async function start():Promise<void>{
-  application=await _electron.launch({executablePath:executablePath??electron,args:executablePath?[]:[path.resolve(options?.entry??'tests/electron/foundation/main/bootstrap.cjs')],env,timeout:20000});
+  application=await _electron.launch({...(options?.chromiumSandbox ? { chromiumSandbox: true } : {}),executablePath:executablePath??electron,args:executablePath?[]:[path.resolve(options?.entry??'tests/electron/foundation/main/bootstrap.cjs')],env,timeout:20000});
   const child=application.process();
   child.stdout?.on('data',chunk=>stdout.push(String(chunk)));child.stderr?.on('data',chunk=>stderr.push(String(chunk)));
   exitPromise=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));

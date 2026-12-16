@@ -183,7 +183,105 @@ export const researchCollection = z.strictObject({ id, name: collectionName, sou
 export const webHighlight = z.strictObject({
   id, sourceId: id, sourceRevisionId: id, start: revision, end: revision, note: z.string().max(2000), createdAt: timestamp
 });
-export const workspace = z.strictObject({ collections: z.array(researchCollection).max(100).optional(), highlights: z.array(webHighlight).max(1000).optional(), schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
+// Legacy single outputs remain standalone. Batch membership references these same rows.
+const repurposeRange = z.strictObject({ segment: revision, start: revision, end: revision })
+  .refine(range => range.start < range.end);
+export const repurposeOrigin = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('piece'), pieceId: id, revisionId: id, range: z.nullable(repurposeRange) }),
+  z.strictObject({ kind: z.literal('publication'), publicationId: id, pieceId: id, revisionId: id, range: z.nullable(repurposeRange) }),
+  z.strictObject({ kind: z.literal('source'), sourceId: id, revisionId: id, range: z.nullable(repurposeRange) }),
+]);
+export const repurposeValue = z.strictObject({
+  name: z.string().max(500).refine(name => !!name.trim()), body,
+  treatment: z.enum(['adapt', 'angle', 'explain', 'followUp']), direction: z.string().max(2000),
+});
+const duplicateIds = z.array(id).max(1001).refine(ids => ids.every((current, index) =>
+  index === 0 || current > (ids[index - 1] ?? '')));
+const setVersion = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
+const repurposeEvidence = z.array(z.strictObject({
+  sourceId: id, revisionId: id, range: z.nullable(repurposeRange),
+})).min(1).max(100);
+export const repurposeAttempt = z.strictObject({
+  batchOperationId: z.optional(id), batchDigest: z.optional(digest), batchVersion: z.optional(setVersion), ordinal: z.optional(revision),
+  id, operationId: id, predecessorId: z.nullable(id), version: setVersion,
+  startedAt: timestamp, finishedAt: z.nullable(timestamp),
+  status: z.enum(['queued', 'running', 'stopped', 'failed', 'interrupted', 'stale', 'ready']),
+  failure: z.enum(['unavailable', 'timeout', 'grounding', 'limit']).nullable(),
+  suggestion: z.nullable(body), explanation: z.string().max(48000),
+  support: z.array(z.strictObject({
+    revisionId: id, start: z.number().int().nonnegative(), end: z.number().int().positive(),
+  })).max(1000).optional(),
+});
+export type RepurposeAttempt = z.infer<typeof repurposeAttempt>;
+export const startRepurposeGenerationInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, operationId: id,
+  origin: repurposeOrigin, value: repurposeValue, evidence: repurposeEvidence,
+  includeBrief: z.boolean(), includeBrand: z.boolean(), confirmed: z.literal(true),
+});
+export const stopRepurposeGenerationInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, expectedBatchVersion: z.optional(setVersion), attemptId: id,
+});
+export const retryRepurposeOutputInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, expectedBatchVersion: z.optional(setVersion),
+  attemptId: id, operationId: id, confirmed: z.literal(true),
+});
+const mode = z.enum(['manual', 'assisted']);
+const definition = z.strictObject({ mode, value: repurposeValue });
+const rowChoice = z.strictObject({ id, version: setVersion });
+export const createRepurposeBatchInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, operationId: id, origin: repurposeOrigin, evidence: z.union([repurposeEvidence, z.tuple([])]),
+  includeBrief: z.boolean(), includeBrand: z.boolean(), outputs: z.array(definition).min(1).max(4),
+});
+export const changeRepurposeBatchInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, action: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('add'), output: definition }),
+    z.strictObject({ kind: z.literal('order'), ids: z.array(id).min(1).max(4) }),
+  ]),
+});
+export const generateRepurposeBatchInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, operationId: id, confirmed: z.literal(true), rows: z.array(rowChoice).min(1).max(4),
+});
+export const acceptRepurposeBatchInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, operationId: id, rows: z.array(z.strictObject({ id, version: setVersion, duplicateIds: z.array(id).max(1004) })).min(1).max(4),
+});
+export const generateRepurposeBatchOutput = z.strictObject({
+  revision, id, attempts: z.array(z.strictObject({ setId: id, attemptId: id })).min(1).max(4),
+});
+export const acceptRepurposeBatchOutput = z.strictObject({
+  revision, id, mappings: z.array(z.strictObject({ setId: id, pieceId: id, revisionId: id })).min(1).max(4),
+});
+export const repurposeBatch = z.strictObject({
+  id, projectId: id, operationId: id, creationDigest: digest, version: setVersion, rowIds: z.array(id).min(1).max(4),
+  evidence: z.union([repurposeEvidence, z.tuple([])]), includeBrief: z.boolean(), brand: z.nullable(brand),
+});
+export type RepurposeBatch = z.infer<typeof repurposeBatch>;
+export const repurposeSet = z.strictObject({
+  batchId: z.optional(id), mode: z.optional(mode),
+  assistance: z.optional(z.strictObject({
+    evidence: repurposeEvidence, includeBrief: z.boolean(), brand: z.nullable(brand),
+    candidateId: z.nullable(id), pendingId: z.nullable(id),
+  })),
+  attempts: z.array(repurposeAttempt).max(1000).optional(),
+  id, projectId: id, operationId: id, creationDigest: digest, origin: repurposeOrigin, context,
+  version: setVersion, createdAt: timestamp, updatedAt: timestamp, value: repurposeValue, dismissed: z.boolean(),
+  receipt: z.strictObject({ batchOperationId: z.optional(id), batchDigest: z.optional(digest), batchVersion: z.optional(setVersion), ordinal: z.optional(revision), operationId: id, pieceId: id, revisionId: id, duplicateIds: z.array(id).max(1004), version: setVersion }).nullable(),
+});
+export const createRepurposeSetInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, operationId: id, origin: repurposeOrigin, value: repurposeValue,
+});
+export const saveRepurposeOutputInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, expectedBatchVersion: z.optional(setVersion), action: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('edit'), value: repurposeValue }),
+    z.strictObject({ kind: z.literal('dismiss') }),
+    z.strictObject({ kind: z.literal('choose'), attemptId: id, useSuggestion: z.boolean() }),
+  ]),
+});
+export const acceptRepurposeOutputsInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, operationId: id, duplicateIds });
+export type RepurposeOrigin = z.infer<typeof repurposeOrigin>;
+export type RepurposeValue = z.infer<typeof repurposeValue>;
+export type RepurposeSet = z.infer<typeof repurposeSet>;
+
+export const workspace = z.strictObject({ repurposeBatches: z.array(repurposeBatch).max(250).optional(), repurposeSets: z.array(repurposeSet).max(1000).optional(), collections: z.array(researchCollection).max(100).optional(), highlights: z.array(webHighlight).max(1000).optional(), schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
 export type Idea = z.infer<typeof idea>;
 export type IdeaValue = z.infer<typeof ideaValue>;
 export type IdeaDevelopment = z.infer<typeof ideaDevelopment>;
@@ -225,7 +323,7 @@ export const startAssistanceInput = z.strictObject({ expectedAccountEpoch: z.opt
 export const requestInput = z.strictObject({ expectedRevision: revision, requestId: id });
 export const applyProposalInput = z.strictObject({ expectedRevision: revision, proposalId: id, editedChange: z.nullable(change) });
 export const proposalInput = z.strictObject({ expectedRevision: revision, proposalId: id });
-export const accountOutput = z.strictObject({ webAccountEnabled: z.boolean().optional(), epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
+export const accountOutput = z.strictObject({ repurposeAccountEnabled: z.boolean().optional(), webAccountEnabled: z.boolean().optional(), epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
 export const signInInput = z.strictObject({ email: z.string().email().max(320), password: z.string().min(8).max(256), rememberDevice: z.boolean().optional() });
 export const emailInput = z.strictObject({ email: z.string().email().max(320) });
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
@@ -294,3 +392,93 @@ export const saveCalendarPreferencesInput = z.strictObject({ expectedRevision: r
 export const askCalendarInput = z.strictObject({ expectedRevision: revision, scope: calendarScope, pieceIds: z.array(id).max(100), prompt: z.string().min(1).max(4000) });
 export const applyCalendarProposalInput = z.strictObject({ expectedRevision: revision, conversationId: id, edits: z.array(calendarEdit).min(1).max(100).nullable() });
 export const dismissCalendarProposalInput = z.strictObject({ expectedRevision: revision, conversationId: id });
+
+function splitPair(text: string, offset: number): boolean {
+  const before = text.charCodeAt(offset - 1), after = text.charCodeAt(offset);
+  return before >= 0xd800 && before <= 0xdbff && after >= 0xdc00 && after <= 0xdfff;
+}
+
+// Resolve by immutable identity even when the parent has since changed or been unlinked.
+export function repurposeOriginal(w: Workspace, origin: RepurposeOrigin): Body | null {
+  let original: Body;
+  if (origin.kind === 'source') {
+    const source = w.sourceRevisions.find(r => r.id === origin.revisionId && r.sourceId === origin.sourceId);
+    if (!source) return null;
+    original = { channel: 'linkedin', segments: [source.text] };
+  } else {
+    const saved = w.pieceRevisions.find(r => r.id === origin.revisionId && r.pieceId === origin.pieceId);
+    if (!saved) return null;
+    original = saved.body;
+    if (origin.kind === 'publication') {
+      const published = w.publications.find(p => p.id === origin.publicationId && p.pieceId === origin.pieceId && p.revisionId === saved.id);
+      if (!published || published.body.channel !== original.channel ||
+          JSON.stringify(published.body.segments) !== JSON.stringify(original.segments)) return null;
+    }
+  }
+  if (!origin.range) return original.segments.some(text => text.trim()) ? original : null;
+  const { segment, start, end } = origin.range;
+  const text = original.segments[segment];
+  if (!text || start < 0 || start >= end || end > text.length || splitPair(text, start) || splitPair(text, end)) return null;
+  const excerpt = text.slice(start, end);
+  return excerpt.trim() ? { channel: original.channel, segments: [excerpt] } : null;
+}
+
+export function repurposeBodyKey(value: Body): string {
+  return JSON.stringify([value.channel, value.segments.map(text => text.replace(/\r\n?/g, '\n').trim())]);
+}
+
+export function repurposeDuplicates(w: Workspace, set: RepurposeSet, selected: RepurposeSet[] = [], history?: {
+  before: number; keys: ReadonlyMap<string, string>;
+}): string[] {
+  const key = repurposeBodyKey(set.value.body);
+  const heads = new Map(w.pieces.filter(p => p.projectId === set.projectId).map(p => [p.id, p.revisionId]));
+  const matches: string[] = [];
+  if (history) {
+    // Reconstruct project heads just before the child's first revision. Later
+    // edits or restores must not alter which duplicates were confirmed.
+    const seen = new Set<string>();
+    for (let i = history.before - 1; i >= 0; i--) {
+      const prior = w.pieceRevisions[i];
+      if (!prior || !heads.has(prior.pieceId) || seen.has(prior.pieceId)) continue;
+      seen.add(prior.pieceId);
+      if (history.keys.get(prior.id) === key) matches.push(prior.id);
+    }
+  } else {
+    for (const r of w.pieceRevisions) {
+      if (heads.get(r.pieceId) === r.id && repurposeBodyKey(r.body) === key) matches.push(r.id);
+    }
+  }
+  if (set.origin.kind !== 'source') {
+    const original = repurposeOriginal(w, set.origin);
+    if (original && repurposeBodyKey(original) === key) matches.push(set.origin.revisionId);
+  }
+  for (const sibling of selected) {
+    if (sibling.id !== set.id && repurposeBodyKey(sibling.value.body) === key) matches.push(sibling.id);
+  }
+  return [...new Set(matches)].sort();
+}
+
+export function repurposeStale(w: Workspace, set: RepurposeSet): string {
+  const project = w.projects.find(p => p.id === set.projectId);
+  if (!project || project.archived) return 'This project is unavailable or archived.';
+  const origin = set.origin;
+  if (origin.kind === 'piece' && !w.pieces.some(p => p.projectId === project.id && p.id === origin.pieceId && p.revisionId === origin.revisionId))
+    return 'The original draft changed.';
+  if (origin.kind === 'source' && (!project.sourceIds.includes(origin.sourceId) ||
+      !w.sources.some(s => s.id === origin.sourceId && s.revisionId === origin.revisionId)))
+    return 'The original source changed or was unlinked.';
+  if (project.briefRevisionId !== set.context.briefRevisionId) return 'The project brief changed.';
+  const includedBrand = set.assistance?.brand ?? w.repurposeBatches?.find(batch => batch.id === set.batchId)?.brand;
+  if (includedBrand && JSON.stringify(includedBrand) !== JSON.stringify(project.brand ?? w.brand))
+    return 'The included brand changed.';
+  const prior = set.context.sourceRevisionIds;
+  if (project.sourceIds.length !== prior.length) return 'The project source list changed.';
+  for (const [index, sourceId] of project.sourceIds.entries()) {
+    const current = w.sources.find(s => s.id === sourceId)?.revisionId;
+    if (!current || prior[index] !== current) {
+      const title = w.sourceRevisions.find(r => r.id === current)?.title;
+      return title ? 'Project source changed: ' + title : 'The project sources changed.';
+    }
+  }
+  return '';
+}

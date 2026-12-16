@@ -1,0 +1,29 @@
+{
+  "owner": {
+    "outcome": "finished",
+    "session_id": "37116a35-25b3-5e02-a216-02641cf8b498",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:25:47.666343Z",
+    "ended_at": "2026-12-16T10:31:34.113741Z",
+    "exit_code": 0,
+    "steps": 60
+  },
+  "renderer": {
+    "outcome": "finished",
+    "session_id": "f6a51058-1f59-b05a-906a-4202b05d0a39",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:25:48.194735Z",
+    "ended_at": "2026-12-16T10:35:17.025694Z",
+    "exit_code": 0,
+    "steps": 100
+  },
+  "tests": {
+    "outcome": "finished",
+    "session_id": "34a890ed-4d01-b880-71d8-4aa3d241e5b7",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:25:47.607732Z",
+    "ended_at": "2026-12-16T10:31:41.770079Z",
+    "exit_code": 0,
+    "steps": 45
+  }
+}

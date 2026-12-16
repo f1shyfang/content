@@ -1,0 +1,52 @@
+{
+  "batch ownership and acceptance": {
+    "outcome": "finished",
+    "session_id": "342a359d-1386-86a5-a78c-3b31a30145c0",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:47:01.959095Z",
+    "ended_at": "2026-12-16T10:54:43.269409Z",
+    "exit_code": 0,
+    "steps": 71,
+    "model": "deepseek-v4-1-flash-1017"
+  },
+  "generation queue": {
+    "outcome": "finished",
+    "session_id": "22e6c62f-fde5-35a4-e0bd-5348f08ea9dd",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:47:01.985275Z",
+    "ended_at": "2026-12-16T10:53:38.459857Z",
+    "exit_code": 0,
+    "steps": 62,
+    "model": "deepseek-v4-1-flash-1017"
+  },
+  "comparison and batch editor": {
+    "outcome": "finished",
+    "session_id": "11db4eae-e1a5-2b12-84fb-880449014129",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:47:01.958905Z",
+    "ended_at": "2026-12-16T10:56:16.399534Z",
+    "exit_code": 0,
+    "steps": 55,
+    "model": "deepseek-v4-1-flash-1017"
+  },
+  "initial test run, excluded": {
+    "outcome": "terminated",
+    "session_id": "389846e0-7bd8-1f51-df62-038f8ac32f28",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:47:01.958907Z",
+    "ended_at": "2026-12-16T10:51:05.410896Z",
+    "exit_code": 3,
+    "steps": 33,
+    "model": "deepseek-v4-1-flash-1017"
+  },
+  "replacement batch tests": {
+    "outcome": "finished",
+    "session_id": "9ea9c89b-490f-eefa-512a-c798506e67a8",
+    "vibe_version": "3.2.1",
+    "started_at": "2026-12-16T10:51:01.922120Z",
+    "ended_at": "2026-12-16T10:59:04.176755Z",
+    "exit_code": 0,
+    "steps": 63,
+    "model": "deepseek-v4-1-flash-1017"
+  }
+}
