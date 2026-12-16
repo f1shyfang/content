@@ -1,0 +1,22 @@
+{
+  "src/electron-main/features/content/handlers.ts": "d936808acbf306703f4301dd8a400badeac7b4c4bfad78df2eeebe6461829c56",
+  "src/electron-main/features/content/services.ts": "3bc059d70d5395d0fa93f51bc3f8852c1cb3b11f37171cb58a0cbfc01eb3e0cc",
+  "src/electron-main/features/content/store.ts": "5a044bd5cfab676cc790f69a0cda80df2f7b2f4bb5b829204b808ddb5c49dbcb",
+  "src/electron-main/features/content/writing-memory.ts": "47bbec11d0d7faf75f98296823aa1bbac209704de165bf5f02a627a5caf5228a",
+  "src/electron-main/features/content/writing-patterns.ts": "ab4135c0c191d53d344eb0ce47cc2749cbd5c04e86cecac33f38d9926a9469e1",
+  "src/electron-main/features/content/writing-analysis.ts": "deaa6969dcef74cdcb3c6ea00de1193bc1aace6da1febc457c3bfa3c33124e99",
+  "src/electron-renderer/features/content/writing-patterns.tsx": "d7d1b545c72255ca989a8d3a76ad7cea55a5f183e7f09df3a7afe9e13f977d69",
+  "src/electron-renderer/features/content/writing-patterns.css": "40ab9914dc75166f9d7b794ff4656863ddaf9fdd898f3055cc0f200cfaacacfe",
+  "src/electron-renderer/features/content/writing-memory.tsx": "660235f88e2a39bd9b47cabeda89661affd4196effa279fe6a5be01b76e2017e",
+  "src/shared/schemas/content.ts": "d051d882ca8751bc5e6947067a821506d74d97ff472bfa963379654fd4bdd115",
+  "src/shared/contracts/content/contract.ts": "a392e3853419005c33f65a727995f242b190e40d2066ccc48e77e102c2442512",
+  "docs/content-repurpose-cloud.sql": "3914a70aa42eddb43c7411783b64491fdb0199faf6bcc9bebca933dab285c6a1",
+  "docs/e16-pattern-discovery.md": "c9418480da6b9d08aa8c804b21b9c714c380ece1df9fe721b3f23cd0a3cb3e17",
+  "tests/cloud/content-calendar.check.mjs": "0687087e21d3d58f715829a7740dc14017b705f3a82e29134bd9a043398db587",
+  "tests/main/content/writing-patterns.test.ts": "9e6bd63dc5964376116946dc2eeb5f446490612ae4cff94e0c56a825be38ade7",
+  "tests/electron/features/content-patterns.check.ts": "9284f464363158d43b89718be3376a2a370e1a43fe3472219a4eb0de56727d96",
+  "tests/electron/features/content-writing-main.cjs": "6e2e89d3affabe1e88b4982b5c3a73a0aea9f82b706c2d680fa9d92e6aa0e91b",
+  "src/shared/types/desktop.generated.ts": "f94adc0b729acaacb0fa6685ba95bb0486d7917387b6f1bce8a171f3051bed14",
+  "src/electron-preload/generated/capabilities.generated.ts": "78a7f7df62064fbf35cb2d86d3fb2836c6ae33e6d1d94281922bc2dc1b21615e",
+  "package-lock.json": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719"
+}

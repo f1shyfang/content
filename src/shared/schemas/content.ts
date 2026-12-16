@@ -146,7 +146,79 @@ export const researchCitation = z.strictObject({ sourceRevisionId: id, passageId
 export type ResearchCitation = z.infer<typeof researchCitation>;
 export const message = z.strictObject({ citations: z.array(researchCitation).max(300).optional(), id, projectId: id, requestId: id, role: z.enum(['user', 'assistant']), text, createdAt: timestamp });
 export const target = z.strictObject({ projectId: id, pieceId: z.nullable(id), revisionId: z.nullable(id) });
-export const request = z.strictObject({ id, retryOf: z.nullable(id), threadId: z.optional(id), draftRevisionIds: z.array(id).max(100).optional(), target, context, sourceRevisionIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: text, channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable(), status: z.enum(['pending', 'running', 'completed', 'stopped', 'failed']), error: shortText, createdAt: timestamp });
+const writingVersion = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER);
+const writingRef = z.strictObject({ id, version: writingVersion });
+const writingRefs = z.array(writingRef).max(6);
+const writingCategory = z.enum(['opening', 'structure', 'language', 'formatting', 'ending', 'words']);
+const writingScope = z.enum(['linkedin', 'x', 'both']);
+const writingInstruction = z.string().min(1).max(240).refine(value =>
+  value === value.trim() && !/[\p{Cc}\p{Zl}\p{Zp}\p{Cs}]/u.test(value));
+const writingExample = z.strictObject({
+  pieceId: id, revisionId: id, proposalId: z.optional(id), beforeRevisionId: z.optional(id),
+  range: z.strictObject({ segment: revision, start: revision, end: revision }).optional(),
+});
+const patternIdentity = z.strictObject({ pieceId: id, revisionId: id, proposalId: z.nullable(id), approvalId: z.nullable(id) });
+const writingPreference = z.strictObject({
+  category: writingCategory, scope: writingScope, instruction: writingInstruction, id, projectId: id, version: writingVersion, active: z.boolean(),
+  origin: z.enum(['manual', 'edit', 'passage', 'pattern']), patternExamples: z.array(patternIdentity).min(2).max(10).optional(), example: z.optional(writingExample), createdAt: timestamp, updatedAt: timestamp,
+});
+const writingSetting = z.strictObject({ projectId: id, enabled: z.boolean(), version: writingVersion });
+const patternOption = z.strictObject({ pieceId: id, revisionId: id, proposalId: z.nullable(id), approvalId: z.nullable(id), name: shortText, createdAt: timestamp, before: z.array(text).max(100).nullable(), after: z.array(text).max(100) });
+const patternRange = z.strictObject({ side: z.enum(['before','after']), segment: revision, start: revision, end: revision });
+export const listWritingExamplesInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, channel });
+export const writingExamples = z.array(patternOption).max(2000);
+export const findWritingPatternsInput = z.strictObject({
+  expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, channel, confirmed: z.literal(true), analysisId: id,
+  examples: z.array(z.strictObject({ pieceId: id, revisionId: id, proposalId: z.nullable(id), approvalId: z.nullable(id), exclusions: z.array(patternRange).max(64) })).min(2).max(10),
+});
+const patternEvidence = z.strictObject({ pieceId: id, before: z.nullable(text), after: text });
+const patternFinding = z.strictObject({
+  category: writingCategory, instruction: writingInstruction, support: z.array(patternEvidence).min(2).max(10),
+  contrary: z.array(patternEvidence).max(10).nullable(),
+});
+const patternExcerpt = z.strictObject({ label: id, group: id, side: z.enum(['before','after']), text });
+export const writingPatterns = z.strictObject({
+  findings: z.array(patternFinding).max(5), excerpts: z.array(patternExcerpt).max(2000),
+  aiBlocked: z.enum(['limit','unsafe']).nullable(),
+});
+export const writingAnalysisInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, analysisId: id });
+export const startWritingAnalysisInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, analysisId: id, consent: z.literal(true) });
+export const writingAnalysis = z.discriminatedUnion('status', [
+  z.strictObject({ status: z.literal('pending') }),
+  z.strictObject({ status: z.literal('failed') }),
+  z.strictObject({ status: z.literal('ready'), findings: z.array(patternFinding).max(5) }),
+]);
+const patternSource = z.strictObject({ analysisId: id, kind: z.enum(['local','ai']), index: z.number().int().min(0).max(4) });
+export type PatternSource = z.infer<typeof patternSource>;
+export type PatternOption = z.infer<typeof patternOption>;
+export type PatternSelection = z.infer<typeof findWritingPatternsInput>;
+export type PatternFinding = z.infer<typeof patternFinding>;
+export type PatternExcerpt = z.infer<typeof patternExcerpt>;
+export type WritingPatterns = z.infer<typeof writingPatterns>;
+export type WritingAnalysis = z.infer<typeof writingAnalysis>;
+
+export const importWritingPreferenceInput = z.strictObject({ expectedAccountEpoch: revision, expectedRevision: revision, projectId: id, sourceProjectId: id, preference: writingRef, scope: writingScope });
+export const saveWritingPreferenceInput = z.strictObject({
+  pattern: z.optional(patternSource),
+  expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, category: writingCategory, scope: writingScope, instruction: writingInstruction, existing: z.nullable(writingRef), replace: z.optional(writingRef), example: z.optional(writingExample),
+});
+export const setWritingPreferenceStateInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, preference: writingRef, active: z.boolean(), replace: z.optional(writingRef) });
+export const setWritingMemoryEnabledInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, enabled: z.boolean(), settingsVersion: revision });
+export const forgetWritingPreferenceInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, preference: writingRef });
+export const clearWritingMemoryInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, expectedRevision: revision, settingsVersion: revision, count: z.number().int().min(0).max(30) });
+export const previewWritingMemoryInput = z.strictObject({ expectedAccountEpoch: revision, projectId: id, purpose: z.enum(['draft', 'revise']), channel, excluded: z.array(id).max(6) });
+export const writingPreview = z.strictObject({
+  settingsVersion: revision, enabled: z.boolean(), effective: z.array(writingPreference).max(6),
+  overridden: z.array(writingPreference).max(6), selected: writingRefs,
+});
+export const writingSelection = z.strictObject({ purpose: z.enum(['draft', 'revise']), channel, projectId: id, settingsVersion: revision, refs: writingRefs });
+export type WritingSelection = z.infer<typeof writingSelection>;
+export type WritingPreview = z.infer<typeof writingPreview>;
+export type WritingPreference = z.infer<typeof writingPreference>;
+export type WritingExample = z.infer<typeof writingExample>;
+export type WritingRef = z.infer<typeof writingRef>;
+
+export const request = z.strictObject({ writingRefs: z.optional(writingRefs), writingRevoked: z.literal(true).optional(), id, retryOf: z.nullable(id), threadId: z.optional(id), draftRevisionIds: z.array(id).max(100).optional(), target, context, sourceRevisionIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: text, channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable(), status: z.enum(['pending', 'running', 'completed', 'stopped', 'failed']), error: shortText, createdAt: timestamp });
 export const change = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('brief'), value: briefValue }),
   z.strictObject({ kind: z.literal('createPiece'), name: shortText, body }),
@@ -155,7 +227,7 @@ export const change = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('discussion'), text }),
   z.strictObject({ kind: z.literal('angles'), angles: z.array(z.strictObject({ angle: text, benefit: text, support: text, gaps: text })).min(1).max(5) })
 ]);
-export const proposal = z.strictObject({ id, requestId: id, target, context, change, appliedChange: z.optional(change), explanation: text, appliedId: z.nullable(id), status: z.enum(['open', 'applied', 'dismissed']), createdAt: timestamp });
+export const proposal = z.strictObject({ resultingRevisionId: z.optional(id), id, requestId: id, target, context, change, appliedChange: z.optional(change), explanation: text, appliedId: z.nullable(id), status: z.enum(['open', 'applied', 'dismissed']), createdAt: timestamp });
 export const deliveryRecord = z.strictObject({ id, pieceIds: z.array(id).max(100), revisionIds: z.array(id).max(100), method: z.enum(['copy', 'export']), createdAt: timestamp });
 export const ideaDevelopment = z.strictObject({ audience: shortText, angle: text, benefit: shortText, takeaway: shortText, preferredFormat: z.enum(['', 'linkedin', 'x']) });
 export const ideaValue = z.strictObject({ title: shortText, notes: text, development: ideaDevelopment, triage: z.enum(['captured', 'exploring', 'ready']), starred: z.boolean(), tags: z.array(z.string().min(1).max(100)).max(20) });
@@ -202,6 +274,7 @@ const repurposeEvidence = z.array(z.strictObject({
   sourceId: id, revisionId: id, range: z.nullable(repurposeRange),
 })).min(1).max(100);
 export const repurposeAttempt = z.strictObject({
+  writingRefs: z.optional(z.array(writingRef).min(1).max(6).refine(refs => new Set(refs.map(ref => ref.id)).size === refs.length)), writingRevoked: z.literal(true).optional(),
   batchOperationId: z.optional(id), batchDigest: z.optional(digest), batchVersion: z.optional(setVersion), ordinal: z.optional(revision),
   id, operationId: id, predecessorId: z.nullable(id), version: setVersion,
   startedAt: timestamp, finishedAt: z.nullable(timestamp),
@@ -214,6 +287,7 @@ export const repurposeAttempt = z.strictObject({
 });
 export type RepurposeAttempt = z.infer<typeof repurposeAttempt>;
 export const startRepurposeGenerationInput = z.strictObject({
+  writingSelection: z.optional(writingSelection),
   expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, operationId: id,
   origin: repurposeOrigin, value: repurposeValue, evidence: repurposeEvidence,
   includeBrief: z.boolean(), includeBrand: z.boolean(), confirmed: z.literal(true),
@@ -222,12 +296,13 @@ export const stopRepurposeGenerationInput = z.strictObject({
   expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, expectedBatchVersion: z.optional(setVersion), attemptId: id,
 });
 export const retryRepurposeOutputInput = z.strictObject({
+  writingSelection: z.optional(writingSelection),
   expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, expectedBatchVersion: z.optional(setVersion),
   attemptId: id, operationId: id, confirmed: z.literal(true),
 });
 const mode = z.enum(['manual', 'assisted']);
 const definition = z.strictObject({ mode, value: repurposeValue });
-const rowChoice = z.strictObject({ id, version: setVersion });
+const rowChoice = z.strictObject({ id, version: setVersion, writingSelection: z.optional(writingSelection) });
 export const createRepurposeBatchInput = z.strictObject({
   expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, operationId: id, origin: repurposeOrigin, evidence: z.union([repurposeEvidence, z.tuple([])]),
   includeBrief: z.boolean(), includeBrand: z.boolean(), outputs: z.array(definition).min(1).max(4),
@@ -242,7 +317,7 @@ export const generateRepurposeBatchInput = z.strictObject({
   expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, operationId: id, confirmed: z.literal(true), rows: z.array(rowChoice).min(1).max(4),
 });
 export const acceptRepurposeBatchInput = z.strictObject({
-  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, operationId: id, rows: z.array(z.strictObject({ id, version: setVersion, duplicateIds: z.array(id).max(1004) })).min(1).max(4),
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, batchId: id, expectedBatchVersion: setVersion, operationId: id, rows: z.array(z.strictObject({ id, version: setVersion, acknowledgeWritingChange: z.boolean().optional(), duplicateIds: z.array(id).max(1004) })).min(1).max(4),
 });
 export const generateRepurposeBatchOutput = z.strictObject({
   revision, id, attempts: z.array(z.strictObject({ setId: id, attemptId: id })).min(1).max(4),
@@ -276,12 +351,12 @@ export const saveRepurposeOutputInput = z.strictObject({
     z.strictObject({ kind: z.literal('choose'), attemptId: id, useSuggestion: z.boolean() }),
   ]),
 });
-export const acceptRepurposeOutputsInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, operationId: id, duplicateIds });
+export const acceptRepurposeOutputsInput = z.strictObject({ acknowledgeWritingChange: z.boolean().optional(), expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, setId: id, expectedVersion: setVersion, operationId: id, duplicateIds });
 export type RepurposeOrigin = z.infer<typeof repurposeOrigin>;
 export type RepurposeValue = z.infer<typeof repurposeValue>;
 export type RepurposeSet = z.infer<typeof repurposeSet>;
 
-export const workspace = z.strictObject({ repurposeBatches: z.array(repurposeBatch).max(250).optional(), repurposeSets: z.array(repurposeSet).max(1000).optional(), collections: z.array(researchCollection).max(100).optional(), highlights: z.array(webHighlight).max(1000).optional(), schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
+export const workspace = z.strictObject({ writingSettings: z.array(writingSetting).max(100).optional(), writingPreferences: z.array(writingPreference).max(300).optional(), repurposeBatches: z.array(repurposeBatch).max(250).optional(), repurposeSets: z.array(repurposeSet).max(1000).optional(), collections: z.array(researchCollection).max(100).optional(), highlights: z.array(webHighlight).max(1000).optional(), schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
 export type Idea = z.infer<typeof idea>;
 export type IdeaValue = z.infer<typeof ideaValue>;
 export type IdeaDevelopment = z.infer<typeof ideaDevelopment>;
@@ -319,11 +394,12 @@ export const deliveryOutput = z.strictObject({ pieces: z.array(z.strictObject({ 
 export const recordDeliveryInput = z.strictObject({ expectedRevision: revision, pieceIds: z.array(id).min(1).max(100), revisionIds: z.array(id).min(1).max(100), method: z.enum(['copy', 'export']) });
 export const recordPublicationInput = z.strictObject({ expectedRevision: revision, pieceId: id, revisionId: id, publishedAt: z.string().date(), reference, notes: text, plan: z.strictObject({ planId: id, expectedPlanVersionId: id }).nullable().optional() });
 export const saveLearningInput = z.strictObject({ expectedRevision: revision, value: learning });
-export const startAssistanceInput = z.strictObject({ expectedAccountEpoch: z.optional(revision), expectedRevision: revision, projectId: id, threadId: z.optional(id), includeDrafts: z.boolean().optional(), expectedPieceRevisionId: z.optional(id), pieceId: z.nullable(id), sourceIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: z.string().min(1).max(48000), channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable() });
+export const startAssistanceInput = z.strictObject({ writingSelection: z.optional(writingSelection), expectedAccountEpoch: z.optional(revision), expectedRevision: revision, projectId: id, threadId: z.optional(id), includeDrafts: z.boolean().optional(), expectedPieceRevisionId: z.optional(id), pieceId: z.nullable(id), sourceIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: z.string().min(1).max(48000), channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable() });
+export const retryAssistanceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: z.optional(revision), requestId: id, withoutMemory: z.boolean().optional() });
 export const requestInput = z.strictObject({ expectedRevision: revision, requestId: id });
-export const applyProposalInput = z.strictObject({ expectedRevision: revision, proposalId: id, editedChange: z.nullable(change) });
+export const applyProposalInput = z.strictObject({ expectedAccountEpoch: z.optional(revision), acknowledgeWritingChange: z.boolean().optional(), expectedRevision: revision, proposalId: id, editedChange: z.nullable(change) });
 export const proposalInput = z.strictObject({ expectedRevision: revision, proposalId: id });
-export const accountOutput = z.strictObject({ repurposeAccountEnabled: z.boolean().optional(), webAccountEnabled: z.boolean().optional(), epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
+export const accountOutput = z.strictObject({ writingAccountEnabled: z.boolean().optional(), repurposeAccountEnabled: z.boolean().optional(), webAccountEnabled: z.boolean().optional(), epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
 export const signInInput = z.strictObject({ email: z.string().email().max(320), password: z.string().min(8).max(256), rememberDevice: z.boolean().optional() });
 export const emailInput = z.strictObject({ email: z.string().email().max(320) });
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });

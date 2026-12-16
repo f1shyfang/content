@@ -3,6 +3,19 @@ import type { contract } from "../../../shared/contracts/content/contract";
 export type ContentHandlers = Handlers<typeof contract>;
 export function createHandlers(store: ContentHandlers): ContentHandlers {
   return {
+    listWritingExamples: store.listWritingExamples,
+    findWritingPatterns: store.findWritingPatterns,
+    startWritingAnalysis: store.startWritingAnalysis,
+    getWritingAnalysis: store.getWritingAnalysis,
+    discardWritingAnalysis: store.discardWritingAnalysis,
+
+    importWritingPreference: store.importWritingPreference,
+    saveWritingPreference: store.saveWritingPreference,
+    setWritingPreferenceState: store.setWritingPreferenceState,
+    setWritingMemoryEnabled: store.setWritingMemoryEnabled,
+    forgetWritingPreference: store.forgetWritingPreference,
+    clearWritingMemory: store.clearWritingMemory,
+    previewWritingMemory: store.previewWritingMemory,
     readWorkspace: store.readWorkspace,
     startWebPreview: store.startWebPreview,
     getWebPreview: store.getWebPreview,

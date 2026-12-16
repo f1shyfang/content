@@ -1,3 +1,6 @@
+import { createWritingAnalysis } from "./writing-analysis";
+import { detectPatterns, listWritingExamples, resolvePatterns } from "./writing-patterns";
+import * as memory from "./writing-memory";
 import { applyCapture, makePreview, replayCapture, validWebSources } from './web-material';
 import { selectedMaterial } from './research-material';
 import { validImportedSources } from './imported-snapshot';
@@ -108,7 +111,7 @@ function validReferences(w: Workspace): boolean {
   return (
     validCalendar(w) && validWebSources(w) && validImportedSources(w) &&
     validResearch(w) &&
-    validChat(w) && validRepurpose(w) &&
+    memory.validWritingMemory(w) && validChat(w) && validRepurpose(w) &&
     w.messages.every(message => {
       if (!message.citations) return true;
       const basis = w.requests.find(request => request.id === message.requestId && request.target.projectId === message.projectId);
@@ -204,6 +207,7 @@ export async function createStore(
   await services.initialize?.();
   const account = () => services.getAccount();
   const initialAccount = account();
+  const analysis = createWritingAnalysis();
   let accountEpoch = initialAccount.epoch;
   let accountMode = initialAccount.mode;
   let operationAccount: { epoch: number; mode: typeof accountMode } | undefined;
@@ -213,6 +217,7 @@ export async function createStore(
       accountEpoch = current.epoch;
       accountMode = current.mode;
       epoch++;
+      analysis.clear();
       for (const id of previews.keys()) releasePreview(id);
       for (const controller of controllers.values()) controller.abort();
       controllers.clear();
@@ -302,6 +307,7 @@ export async function createStore(
       } catch (e) {
         const code = e instanceof Error ? e.message : "";
         return fail(
+          code === "BUSY" ||
           code === "NOT_FOUND" ||
             code === "CONFLICT" ||
             code === "INVALID_INPUT" ||
@@ -324,15 +330,27 @@ export async function createStore(
     return task;
   }
   function reconcileAttempts() {
+    for (const request of state.requests) {
+      if (request.writingRefs?.length && (request.status !== "running" || !memory.writingCurrent(state, request)))
+        controllers.get(request.id)?.abort();
+    }
     if (!ownedAttempts.size) return;
     for (const id of ownedAttempts) {
       const row = state.repurposeSets?.find(item => item.attempts?.at(-1)?.id === id);
-      const active = unfinished(row?.attempts?.at(-1));
+      const open = row?.attempts?.at(-1);
+      const active = unfinished(open);
       if (!active) ownedAttempts.delete(id);
       // A refreshed account snapshot may acknowledge another device's stop.
-      // Abort subsequent provider calls as soon as the owner observes that stop
-      // or a changed basis. Settlement still checks the winning version.
-      if (!active || (row && s.repurposeStale(state, row))) controllers.get(id)?.abort();
+      // Abort subsequent provider calls as soon as the owner observes that stop,
+      // a changed basis or a changed writing selection. Settlement still checks the
+      // winning version, so a late result cannot write anything.
+      if (
+        !active ||
+        !row || !open ||
+        s.repurposeStale(state, row) !== "" ||
+        !memory.attemptWritingCurrent(state, row, open)
+      )
+        controllers.get(id)?.abort();
     }
   }
   async function commit(next: Workspace): Promise<Result<null>> {
@@ -391,6 +409,7 @@ export async function createStore(
       syncAccount();
       return fail("FORBIDDEN");
     }
+    analysis.clear();
     state = next;
     reconcileAttempts();
     for (const id of ownedRequests)
@@ -404,9 +423,10 @@ export async function createStore(
   type MutationInput = {
     expectedRevision: number;
   };
+  const canWriteMemory = () => accountMode === "device" || services.writingAccountEnabled === true;
   const canRepurpose = () => accountMode === "device" || services.repurposeAccountEnabled === true;
   function mutate<I extends MutationInput>(
-    fn: (w: Workspace, i: I) => string | null,
+    fn: (w: Workspace, i: I, context: CommandContext) => string | null,
     prior?: (
       w: Workspace,
       i: I,
@@ -426,7 +446,7 @@ export async function createStore(
         if (canWrite && !canWrite()) return fail("FORBIDDEN");
         if (i.expectedRevision !== state.revision) return fail("CONFLICT");
         const next = structuredClone(state);
-        const id = fn(next, i);
+        const id = fn(next, i, c);
         const result = await commit(next);
         return result.ok ? ok({ revision: state.revision, id }) : result;
       });
@@ -765,7 +785,76 @@ export async function createStore(
       return ok({ revision: state.revision, ...output });
     });
   }
+  type AnalysisKey = Pick<s.PatternSelection, "analysisId" | "projectId" | "expectedAccountEpoch">;
+  function reviewedSelection(key: AnalysisKey, context: CommandContext) {
+    const selection = analysis.selection(key, context);
+    if (selection.expectedRevision !== state.revision) throw new Error("CONFLICT");
+    return resolvePatterns(state, selection);
+  }
   const handlers: ContentHandlers = {
+    listWritingExamples: (input, context) => enqueue(context, () => {
+      if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      const options = listWritingExamples(state, input.projectId, input.channel);
+      if (!isWire({ ok: true, value: options }, maxBytes)) return fail("LIMIT_EXCEEDED");
+      return ok(options);
+    }),
+    findWritingPatterns: (input, context) => enqueue(context, () => {
+      if (input.expectedAccountEpoch !== accountEpoch || input.expectedRevision !== state.revision)
+        return fail("CONFLICT");
+      const examples = resolvePatterns(state, input);
+      return ok(analysis.prepare(input, context, examples, detectPatterns(examples)));
+    }),
+    startWritingAnalysis: (input, context) => enqueue(context, async () => {
+      if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      if (input.consent !== true) return fail("INVALID_INPUT");
+      if (!services.analyzeWriting) return fail("NOT_FOUND");
+      if (accountMode === "account") {
+        const loaded = await services.loadWorkspace();
+        if (!operationAuthorized() || !context.isAuthorized() || !accepting) return fail("FORBIDDEN");
+        if (!loaded.ok) return loaded;
+        const latest = loaded.value;
+        if (!latest || !s.workspace.safeParse(latest).success || !isWire({ok:true,value:latest}, maxBytes) ||
+            !validReferences(latest)) return fail("STORE_UNAVAILABLE");
+        if (latest.revision !== state.revision) return fail("CONFLICT");
+        const selection = analysis.selection(input, context);
+        if (!same(resolvePatterns(latest, selection), resolvePatterns(state, selection))) return fail("CONFLICT");
+      }
+      reviewedSelection(input, context);
+      return ok(analysis.start(input, context, services.analyzeWriting));
+    }),
+    getWritingAnalysis: (input, context) => enqueue(context, () => {
+      if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      reviewedSelection(input, context);
+      return ok(analysis.get(input, context));
+    }),
+    discardWritingAnalysis: (input, context) => enqueue(context, () => {
+      if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      analysis.discard(input, context);
+      return ok(null);
+    }),
+    saveWritingPreference: mutate<Parameters<typeof memory.saveWritingPreference>[1]>((w, input, context) => {
+      if (!input.pattern) return memory.saveWritingPreference(w, input);
+      if (input.existing || input.example) throw new Error("INVALID_INPUT");
+      const key = { projectId: input.projectId, expectedAccountEpoch: input.expectedAccountEpoch, analysisId: input.pattern.analysisId };
+      const examples = reviewedSelection(key, context);
+      const finding = analysis.finding(key, context, input.pattern);
+      const pointers = finding.support.map(({ pieceId }) => {
+        const { option } = requireValue(examples.find(item => item.option.pieceId === pieceId));
+        return { pieceId, revisionId: option.revisionId, approvalId: option.approvalId, proposalId: option.proposalId };
+      });
+      return memory.saveWritingPreference(w, input, pointers);
+    }, undefined, canWriteMemory),
+
+    importWritingPreference: mutate(memory.importWritingPreference, undefined, canWriteMemory),
+    setWritingPreferenceState: mutate(memory.setWritingPreferenceState, undefined, canWriteMemory),
+    setWritingMemoryEnabled: mutate(memory.setWritingMemoryEnabled, undefined, canWriteMemory),
+    forgetWritingPreference: mutate(memory.forgetWritingPreference, undefined, canWriteMemory),
+    clearWritingMemory: mutate(memory.clearWritingMemory, undefined, canWriteMemory),
+    previewWritingMemory: (input, context) => enqueue(context, () => {
+      if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      if (!canWriteMemory()) return fail("FORBIDDEN");
+      return ok(memory.previewWritingMemory(state, input));
+    }),
     startWebPreview: startPreview,
     getWebPreview: (i, c) => enqueue(c, () => {
       if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
@@ -807,6 +896,7 @@ export async function createStore(
             !validReferences(candidate)
           )
             return fail("STORE_UNAVAILABLE");
+          if (candidate.revision !== state.revision) analysis.clear();
           state = candidate;
           reconcileAttempts();
           available = true;
@@ -1573,11 +1663,14 @@ export async function createStore(
           )
             throw new Error("CONFLICT");
         }
+        if (input.writingSelection && !canWriteMemory()) throw new Error("CONFLICT");
+        const writingRefs = memory.admitWriting(w, input);
         const id = randomUUID();
         const threadId = assistanceThread(w, project.id, input.threadId);
         w.requests.push({
           id,
           retryOf: null,
+          ...(writingRefs.length ? { writingRefs } : {}),
           ...(threadId ? { threadId } : {}),
           ...(draftRevisionIds ? { draftRevisionIds } : {}),
           target: {
@@ -1630,7 +1723,21 @@ export async function createStore(
         const old = requireValue(
           w.requests.find((x) => x.id === input.requestId),
         );
-        conflict(old.status !== "failed" && old.status !== "stopped");
+        if (old.writingRefs?.length && input.expectedAccountEpoch === undefined) throw new Error("INVALID_INPUT");
+        if (!input.withoutMemory && old.writingRefs?.length && !canWriteMemory()) throw new Error("CONFLICT");
+        // A completed request repeats only as an explicit fresh request without
+        // memory; otherwise only a failure or a stop may be retried.
+        conflict(
+          old.status !== "failed" &&
+            old.status !== "stopped" &&
+            !(input.withoutMemory === true && old.status === "completed" && old.writingRefs?.length),
+        );
+        // The original selection is reused only while it is still current. Any
+        // change needs a fresh preview or an explicit without-memory retry, so a
+        // newly added or revoked preference never joins a retry silently.
+        const writingRefs =
+          input.withoutMemory === true ? [] : old.writingRefs ?? [];
+        if (writingRefs.length) conflict(!memory.writingCurrent(w, old));
         if (old.threadId) assistanceThread(w, old.target.projectId, old.threadId);
         const p = requireValue(
           w.projects.find((x) => x.id === old.target.projectId),
@@ -1644,7 +1751,7 @@ export async function createStore(
           : null;
         if (old.selection && piece?.revisionId !== old.target.revisionId) conflict(true);
         const id = randomUUID();
-        w.requests.push({
+        const copy: Request = {
           ...old,
           id,
           retryOf: old.id,
@@ -1664,7 +1771,11 @@ export async function createStore(
           status: "pending",
           error: "",
           createdAt: now(),
-        });
+        };
+        if (writingRefs.length) copy.writingRefs = writingRefs;
+        else delete copy.writingRefs;
+        delete copy.writingRevoked;
+        w.requests.push(copy);
         ownedRequests.add(id);
         return id;
       })(i, c);
@@ -1691,6 +1802,14 @@ export async function createStore(
         conflict((p?.revisionId ?? null) !== target.revisionId);
         const change: Change = i.editedChange ?? proposal.change;
         const request = requireValue(w.requests.find(item => item.id === proposal.requestId));
+        if (request.writingRefs?.length && i.expectedAccountEpoch === undefined) throw new Error("INVALID_INPUT");
+        // A saved proposal is never silently re-baselined onto changed
+        // preferences: applying one needs explicit acknowledgement first.
+        conflict(
+          !!request.writingRefs?.length &&
+            !memory.writingCurrent(w, request) &&
+            i.acknowledgeWritingChange !== true,
+        );
         if (request.threadId) assistanceThread(w, target.projectId, request.threadId);
         const selection = request.selection;
         if (
@@ -1703,6 +1822,9 @@ export async function createStore(
         )
           throw new Error("INVALID_INPUT");
         let id: string | null = null;
+        // The accepted edit names the exact revision it produced so a later
+        // memory example can point at it instead of comparing today's draft.
+        let resultingRevisionId: string | null = null;
         switch (change.kind) {
           case "brief":
             if (
@@ -1720,11 +1842,15 @@ export async function createStore(
             break;
           case "createPiece":
             id = createPiece(w, target.projectId, change.name, change.body);
+            resultingRevisionId = requireValue(
+              w.pieces.find((x) => x.id === id),
+            ).revisionId;
             break;
           case "piece":
             if (!p) throw new Error("INVALID_INPUT");
             pieceRevision(w, p.id, change.body);
             id = p.id;
+            resultingRevisionId = p.revisionId;
             break;
           case "replaceText": {
             if (!p) throw new Error("INVALID_INPUT");
@@ -1745,6 +1871,7 @@ export async function createStore(
               segment.slice(change.end);
             pieceRevision(w, p.id, { ...r.body, segments });
             id = p.id;
+            resultingRevisionId = p.revisionId;
             break;
           }
           case "discussion":
@@ -1754,6 +1881,7 @@ export async function createStore(
         proposal.status = "applied";
         proposal.appliedId = id;
         proposal.appliedChange = change;
+        if (resultingRevisionId && canWriteMemory()) proposal.resultingRevisionId = resultingRevisionId;
         return id;
       },
       (w, i) => {
@@ -1776,7 +1904,7 @@ export async function createStore(
       await services.retryAccount?.();
       const after = account();
       if (before.mode !== 'account' && after.mode === 'account') { syncAccount(); await load(); }
-      return ok(after.mode === "account" ? { ...after, repurposeAccountEnabled: canRepurpose(), webAccountEnabled: services.webAccountEnabled === true } : after);
+      return ok(after.mode === "account" ? { ...after, writingAccountEnabled: canWriteMemory(), repurposeAccountEnabled: canRepurpose(), webAccountEnabled: services.webAccountEnabled === true } : after);
     }, true),
     getResume: (_i, c) => enqueue(c, () => {
       const cursor = resumeAccount?.getCursor() ?? null;
@@ -1915,7 +2043,9 @@ export async function createStore(
           !validReferences(candidate)
         )
           return fail("STORE_UNAVAILABLE");
+        if (!operationAuthorized()) return fail("FORBIDDEN");
         state = candidate;
+        reconcileAttempts();
       }
       const request = state.requests.find((item) => item.id === id);
       if (
@@ -1933,6 +2063,56 @@ export async function createStore(
     });
     if (!result.ok && epoch === runEpoch && account().mode !== "signedOut")
       available = false;
+  }
+  // Re-checks the memory basis against the latest authorized workspace before
+  // every provider call. The queue is free while the provider waits; this only
+  // enqueues a short read and validation step, and a false result aborts the
+  // remaining calls so a revoked instruction is never dispatched again.
+  function dispatchGuard(runEpoch: number, current: () => boolean): () => Promise<boolean> {
+    return async () => {
+      const result = await enqueue(internal, async () => {
+        if (epoch !== runEpoch) return fail("CONFLICT");
+        if (account().mode === "account") {
+          const loaded = await services.loadWorkspace();
+          if (!loaded.ok) return fail("STORE_UNAVAILABLE");
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          const candidate = loaded.value ?? empty();
+          if (
+            !s.workspace.safeParse(candidate).success ||
+            !isWire({ ok: true, value: candidate }, maxBytes) ||
+            !validReferences(candidate)
+          )
+            return fail("STORE_UNAVAILABLE");
+          if (candidate.revision !== state.revision) analysis.clear();
+          state = candidate;
+          reconcileAttempts();
+        }
+        return current() ? ok(null) : fail("CONFLICT");
+      });
+      return result.ok;
+    };
+  }
+  function writingGuard(original: Request, runEpoch: number): () => Promise<boolean> {
+    return dispatchGuard(runEpoch, () => {
+      const request = state.requests.find(item => item.id === original.id);
+      return !!request && request.status === "running" && canWriteMemory() &&
+        same(request.writingRefs, original.writingRefs) && same(request.target, original.target) &&
+        request.channel === original.channel && request.purpose === original.purpose &&
+        memory.writingCurrent(state, request);
+    });
+  }
+  function repurposeGuard(original: s.RepurposeSet, attemptId: string, runEpoch: number) {
+    const sent = original.attempts?.at(-1);
+    if (!sent?.writingRefs?.length && accountMode === "device") return undefined;
+    return dispatchGuard(runEpoch, () => {
+      const row = state.repurposeSets?.find(item => item.id === original.id);
+      const open = row?.attempts?.at(-1);
+      return !!row && !!open && ownedAttempts.has(attemptId) && open.id === attemptId &&
+        open.status === "running" && row.version === original.version &&
+        row.projectId === original.projectId && row.value.body.channel === original.value.body.channel &&
+        (!open.writingRefs?.length || canWriteMemory()) && same(open.writingRefs ?? [], sent?.writingRefs ?? []) &&
+        !s.repurposeStale(state, row) && memory.attemptWritingCurrent(state, row, open);
+    });
   }
   async function launch(id: string, runEpoch: number): Promise<void> {
     const running = await enqueue(internal, async () => {
@@ -1974,6 +2154,9 @@ export async function createStore(
         running.value.request,
         running.value.snapshot,
         controller.signal,
+        running.value.request.writingRefs?.length
+          ? writingGuard(running.value.request, runEpoch)
+          : undefined,
       );
       const completed = await enqueue(internal, async () => {
         if (epoch !== runEpoch) return fail("CONFLICT");
@@ -1983,8 +2166,10 @@ export async function createStore(
         // saved in the same commit as the answer, so a citation never outlives its range.
         const citations = accountMode === "account" && !services.webAccountEnabled ? undefined : generated.citations;
         const next = structuredClone(state);
-        requireValue(next.requests.find((x) => x.id === id)).status =
-          "completed";
+        if (!memory.writingCurrent(next, request)) return fail("CONFLICT");
+        if (request.writingRefs?.length && (generated.change.kind === "piece" || generated.change.kind === "createPiece") &&
+            generated.change.body.channel !== request.channel) return fail("INVALID_INPUT");
+        requireValue(next.requests.find(x => x.id === id)).status = "completed";
         next.proposals.push({
           id: randomUUID(),
           requestId: id,
@@ -2022,6 +2207,8 @@ export async function createStore(
           "Assistance reached a usage or size limit. Wait and retry, or use less material.",
         AI_UNAVAILABLE: "Assistance is unavailable. Try again later.",
         AI_INVALID_SELECTION: "The selected text changed. Select it again.",
+        AI_WRITING_CHANGED:
+          "Writing preferences changed. Review and send again.",
         AI_GROUNDING_UNCERTAIN:
           "The suggestion could not be supported by the selected sources. Add supporting material or request a cautious rewrite.",
       };
@@ -2170,6 +2357,7 @@ export async function createStore(
     const replay = "setId" in input ? replayRetry(state, input) : replayStart(state, input);
     if (replay) return ok({ revision: state.revision, id: replay.id });
     if (!canRepurpose()) return fail("FORBIDDEN");
+    if (input.writingSelection && !canWriteMemory()) return fail("CONFLICT");
     if (input.expectedRevision !== state.revision) return fail("CONFLICT");
     const next = structuredClone(state);
     const { setId, attemptId } = "setId" in input
@@ -2191,6 +2379,7 @@ export async function createStore(
   async function beginBatchGeneration(input: Parameters<ContentHandlers["generateRepurposeBatch"]>[0]) {
     if (!canRepurpose()) return fail("FORBIDDEN");
     if (input.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+    if (input.rows.some(row => row.writingSelection) && !canWriteMemory()) return fail("CONFLICT");
     const replay = replayGenerateBatch(state, input);
     if (replay) {
       const attempts = input.rows.map(({ id: setId }) => {
@@ -2229,7 +2418,7 @@ export async function createStore(
   }
   function failedRepurpose(error: unknown): RepurposeOutcome {
     const code = error instanceof Error ? error.message : "";
-    if (code === "AI_STOPPED") return { status: "stopped", failure: null, suggestion: null, explanation: "" };
+    if (code === "AI_STOPPED" || code === "AI_WRITING_CHANGED") return { status: "stopped", failure: null, suggestion: null, explanation: "" };
     return {
       status: "failed",
       failure: code === "AI_TIMEOUT" ? "timeout"
@@ -2265,10 +2454,15 @@ export async function createStore(
         const set = requireValue((next.repurposeSets ?? []).find(item => item.id === setId));
         const attempt = requireValue((set.attempts ?? []).find(item => item.id === attemptId));
         const changedBasis = s.repurposeStale(next, set) !== "";
-        attempt.status = changedBasis ? "stale" : outcome.status;
-        attempt.failure = changedBasis ? null : outcome.failure;
-        attempt.suggestion = !changedBasis && outcome.suggestion ? structuredClone(outcome.suggestion) : null;
-        attempt.explanation = changedBasis ? "" : outcome.explanation;
+        // A late result written under revoked or changed instructions is never
+        // recorded as usable; the row is stopped and the change stays visible.
+        const changedWriting = !!attempt.writingRefs?.length && !memory.attemptWritingCurrent(next, set, attempt);
+        const invalid = changedBasis || changedWriting;
+        attempt.status = invalid ? "stale" : outcome.status;
+        attempt.failure = invalid ? null : outcome.failure;
+        attempt.suggestion = !invalid && outcome.suggestion ? structuredClone(outcome.suggestion) : null;
+        attempt.explanation = invalid ? "" : outcome.explanation;
+        if (changedWriting) attempt.writingRevoked = true;
         attempt.finishedAt = now();
         if (attempt.status === "ready" && attempt.suggestion && set.assistance) {
           attempt.support = outcome.support ?? [];
@@ -2305,8 +2499,13 @@ export async function createStore(
     const controller = new AbortController();
     controllers.set(attemptId, controller);
     try {
+      // Re-read the latest account immediately before the provider call. An
+      // authority change during the wait has already reset state and aborted this
+      // controller, so nothing is dispatched under the previous account.
+      syncAccount();
+      if (epoch !== runEpoch || controller.signal.aborted) return;
       if (!services.generateRepurpose) throw new Error("AI_UNAVAILABLE");
-      const generated = await services.generateRepurpose(set, state, controller.signal);
+      const generated = await services.generateRepurpose(set, state, controller.signal, repurposeGuard(set, attemptId, runEpoch));
       await settleRepurpose(setId, attemptId, runEpoch, reviewedRepurpose(set, generated));
     } catch (error) {
       await settleRepurpose(setId, attemptId, runEpoch, failedRepurpose(error));
@@ -2332,7 +2531,7 @@ export async function createStore(
     return enqueue(internal, async () => {
       if (epoch !== runEpoch) return fail("CONFLICT");
       for (let pass = 0; pass < 2; pass++) {
-        if (pass > 0 && account().mode === "account") {
+        if (account().mode === "account") {
           const loaded = await services.loadWorkspace();
           if (!loaded.ok) return loaded;
           if (!operationAuthorized()) return fail("FORBIDDEN");
@@ -2376,7 +2575,10 @@ export async function createStore(
       // rows stay visible for an explicit resume.
       if (!claimed.ok || !claimed.value) return;
       const { setId, attemptId, stale, set, snapshot } = claimed.value;
-      if (stale) {
+      const open = set.attempts?.find(item => item.id === attemptId);
+      // A changed basis or a changed writing selection settles without a provider
+      // call. Continue with unaffected siblings.
+      if (stale || !open || !memory.attemptWritingCurrent(snapshot, set, open)) {
         await settleRepurpose(setId, attemptId, runEpoch, { status: "stale", failure: null, suggestion: null, explanation: "" });
         continue;
       }
@@ -2386,7 +2588,7 @@ export async function createStore(
       let outage = false;
       try {
         if (!services.generateRepurpose) throw new Error("AI_UNAVAILABLE");
-        const generated = await services.generateRepurpose(set, snapshot, controller.signal);
+        const generated = await services.generateRepurpose(set, snapshot, controller.signal, repurposeGuard(set, attemptId, runEpoch));
         outcome = reviewedRepurpose(set, generated);
       } catch (error) {
         outcome = failedRepurpose(error);
@@ -2478,6 +2680,7 @@ export async function createStore(
       const scope = { epoch: accountEpoch, mode: accountMode };
       accepting = false;
       epoch++;
+      analysis.clear();
       for (const id of previews.keys()) releasePreview(id);
       for (const controller of controllers.values()) controller.abort();
       for (const controller of importControllers.values()) controller.abort();

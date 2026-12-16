@@ -1,0 +1,278 @@
+.writing-memory summary,
+.writing-memory-why summary,
+.writing-remember summary,
+.writing-memory-capture-panel summary {
+  cursor: pointer;
+}
+.chat-page-actions .writing-memory[open] {
+  flex-basis: 100%;
+}
+.writing-memory-body {
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pale);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.writing-memory-body label,
+.writing-memory-form label,
+.writing-memory-capture-panel label {
+  margin: 10px 0;
+}
+.writing-memory-lede,
+.writing-memory-help,
+.writing-memory-note,
+.writing-memory-meta {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 75ch;
+}
+.writing-memory-lede {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.writing-memory-note {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid #b07b3c;
+}
+.writing-memory-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+}
+.writing-memory-toolbar label {
+  margin: 0;
+  flex: 1;
+  min-width: 150px;
+}
+.writing-memory-preview-buttons {
+  align-items: center;
+}
+.writing-memory-preview-result {
+  margin: 12px 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.writing-memory-preview-result h3,
+.writing-memory-preview-result h4 {
+  margin: 0 0 8px;
+}
+.writing-memory-preview-result ol,
+.writing-memory-preview-result ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+.writing-memory-preview-result li {
+  margin: 8px 0;
+}
+.writing-memory-preview-result li p {
+  margin: 2px 0;
+}
+.writing-instruction {
+  margin: 4px 0;
+  color: var(--ink);
+  max-width: 75ch;
+}
+.writing-memory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.writing-memory-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.writing-memory-row {
+  padding: 12px;
+  margin: 10px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.writing-memory-row.paused {
+  background: #f4f6f7;
+  border-style: dashed;
+}
+.writing-memory-row .button-row {
+  margin-top: 8px;
+}
+.writing-memory-why {
+  margin: 8px 0;
+}
+.writing-memory-why p {
+  margin: 4px 0;
+}
+.writing-memory-form {
+  margin: 16px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.writing-memory-form > p:first-child {
+  margin-top: 0;
+}
+.writing-memory-exact {
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--pale);
+  border-left: 3px solid var(--accent);
+}
+.writing-memory-exact strong {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.writing-memory-exact p {
+  margin: 0;
+  color: var(--ink);
+}
+.writing-memory-exact p + p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #956334;
+}
+.writing-memory-capture {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.writing-memory-capture h3 {
+  margin-top: 0;
+}
+.writing-memory-capture p {
+  margin: 6px 0;
+  max-width: 75ch;
+}
+.writing-memory-choice {
+  margin: 14px 0;
+  padding: 12px;
+  background: #fdf6ec;
+  border: 1px solid #e2c9a4;
+  border-radius: 6px;
+}
+.writing-memory-choice p {
+  margin: 6px 0;
+}
+.writing-memory-capture-panel {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.writing-memory-capture-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.writing-memory-capture-tabs button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.writing-captured {
+  margin: 8px 0;
+  padding: 10px;
+  background: var(--pale);
+  border-left: 3px solid var(--accent);
+  max-width: 75ch;
+}
+.writing-memory-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  margin: 10px 0;
+}
+.writing-memory-pair > div {
+  min-width: 0;
+}
+.writing-example {
+  background: #f5f8fa;
+  padding: 10px;
+  border-radius: 4px;
+  max-width: 75ch;
+  color: var(--ink);
+}
+.writing-remember {
+  margin: 8px 0;
+}
+.writing-remember p[role='status'] {
+  margin: 4px 0 0;
+}
+.writing-remember .writing-memory-help p {
+  margin: 4px 0;
+}
+@media (max-width: 700px) {
+  .writing-memory-pair {
+    display: block;
+  }
+  .writing-memory-pair > div + div {
+    margin-top: 12px;
+  }
+  .writing-memory-toolbar,
+  .writing-memory-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writing-memory-preview-buttons,
+  .writing-memory-actions {
+    grid-auto-flow: row;
+  }
+  .writing-memory-body,
+  .writing-memory-form {
+    padding: 12px;
+  }
+}
+.repurpose-memory {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.repurpose-memory > label.check:first-child {
+  margin-top: 0;
+}
+.repurpose-retry-memory {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.writing-memory-form fieldset {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.writing-memory-import {
+  margin: 12px 0;
+}
+.writing-memory-import label.check small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.writing-memory-import label.check input[type='radio'] {
+  width: auto;
+  flex: none;
+}
+.writing-memory-import label.check span {
+  min-width: 0;
+  white-space: pre-wrap;
+}

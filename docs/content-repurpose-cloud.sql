@@ -14,6 +14,63 @@ begin
            then jsonb_array_length(p_value->'collections') > 100 else true end)
      or (p_value ? 'highlights' and case when jsonb_typeof(p_value->'highlights') = 'array'
            then jsonb_array_length(p_value->'highlights') > 1000 else true end)
+     or (case when p_value ? 'writingSettings' or p_value ? 'writingPreferences' then
+       case when jsonb_typeof(p_value->'writingSettings') is distinct from 'array'
+              or jsonb_typeof(coalesce(p_value->'writingPreferences','[]')) <> 'array' then true
+       else jsonb_array_length(p_value->'writingSettings') > 100
+         or jsonb_array_length(p_value->'writingPreferences') > 300
+         or exists (
+           select 1 from jsonb_array_elements(p_value->'writingSettings') s
+           where jsonb_typeof(s->'projectId') is distinct from 'string'
+              or jsonb_typeof(s->'enabled') is distinct from 'boolean'
+              or jsonb_typeof(s->'version') is distinct from 'number'
+              or (s->>'version') !~ '^[1-9][0-9]{0,15}$'
+              or s - array['projectId','enabled','version'] <> '{}'::jsonb
+              or not exists (select 1 from jsonb_array_elements(p_value->'projects') p where p->'id' = s->'projectId'))
+         or exists (select 1 from jsonb_array_elements(p_value->'writingSettings') s group by s->'projectId' having count(*) > 1)
+         or exists (
+           select 1 from jsonb_array_elements(p_value->'writingPreferences') pref
+           where not (pref ?& array['id','projectId','version','category','scope','active','instruction','origin','createdAt','updatedAt'])
+              or pref - array['id','projectId','version','category','scope','active','instruction','origin','createdAt','updatedAt','example','patternExamples'] <> '{}'::jsonb
+              or jsonb_typeof(pref->'id') is distinct from 'string'
+              or jsonb_typeof(pref->'version') is distinct from 'number'
+              or (pref->>'version') !~ '^[1-9][0-9]{0,15}$'
+              or jsonb_typeof(pref->'active') is distinct from 'boolean'
+              or jsonb_typeof(pref->'instruction') is distinct from 'string'
+              or char_length(btrim(pref->>'instruction')) not between 1 and 240
+              or (pref->>'instruction') ~ '[[:cntrl:]]'
+              or coalesce(pref->>'category','') not in ('opening','structure','language','formatting','ending','words')
+              or coalesce(pref->>'scope','') not in ('both','linkedin','x')
+              or coalesce(pref->>'origin','') not in ('manual','edit','passage','pattern')
+              or case when pref->>'origin' = 'pattern' then
+                   case when jsonb_typeof(pref->'patternExamples') is distinct from 'array' or pref ? 'example' then true
+                   else jsonb_array_length(pref->'patternExamples') not between 2 and 10
+                     or exists (select 1 from jsonb_array_elements(pref->'patternExamples') e
+                       where not (e ?& array['pieceId','revisionId','approvalId','proposalId'])
+                          or e - array['pieceId','revisionId','approvalId','proposalId'] <> '{}'::jsonb
+                          or jsonb_typeof(e->'pieceId') <> 'string' or jsonb_typeof(e->'revisionId') <> 'string'
+                          or not ((jsonb_typeof(e->'approvalId') = 'string' and e->'proposalId' = 'null')
+                               or (jsonb_typeof(e->'proposalId') = 'string' and e->'approvalId' = 'null'))
+                          or not exists (select 1 from jsonb_array_elements(p_value->'pieces') pc
+                            where pc->'id' = e->'pieceId' and pc->'projectId' = pref->'projectId')
+                          or not exists (select 1 from jsonb_array_elements(p_value->'pieceRevisions') r
+                            where r->'id' = e->'revisionId' and r->'pieceId' = e->'pieceId')
+                          or case when e->'approvalId' <> 'null' then not exists (
+                            select 1 from jsonb_array_elements(p_value->'approvals') a where a->'id' = e->'approvalId'
+                              and a->'pieceId' = e->'pieceId' and a->'revisionId' = e->'revisionId')
+                          else not exists (select 1 from jsonb_array_elements(p_value->'proposals') a
+                            where a->'id' = e->'proposalId' and a->>'status' = 'applied'
+                              and a->'appliedId' = e->'pieceId' and a->'resultingRevisionId' = e->'revisionId') end)
+                     or exists (select 1 from jsonb_array_elements(pref->'patternExamples') e group by e->'pieceId' having count(*) > 1)
+                   end
+                 else pref ? 'patternExamples' end
+              or not exists (select 1 from jsonb_array_elements(p_value->'writingSettings') s where s->'projectId' = pref->'projectId'))
+         or exists (select 1 from jsonb_array_elements(p_value->'writingPreferences') p group by p->'id' having count(*) > 1)
+         or exists (select 1 from jsonb_array_elements(p_value->'writingPreferences') p group by p->'projectId' having count(*) > 30)
+         or exists (select 1 from jsonb_array_elements(p_value->'writingPreferences') p where p->'active' = 'true'
+           group by p->'projectId',p->'category',p->'scope' having count(*) > 1)
+       end
+     else false end)
      or (case when p_value ? 'repurposeSets' then
        case when jsonb_typeof(p_value->'repurposeSets') <> 'array' then true
        else jsonb_array_length(p_value->'repurposeSets') > 1000
@@ -58,6 +115,25 @@ begin
                    select 1 from jsonb_array_elements(s->'attempts') with ordinality as a(item, pos)
                    where jsonb_typeof(item) is distinct from 'object'
                       or not (item ?& array['id','operationId','version','predecessorId','startedAt','finishedAt','status','failure','suggestion','explanation'])
+                      -- Memory is a bounded ordered list of identities. Historical IDs
+                      -- survive forgetting, but instruction bodies never belong here.
+                      or item - array['id','operationId','version','predecessorId','startedAt','finishedAt','status','failure','suggestion','explanation','support','batchOperationId','batchDigest','batchVersion','ordinal','writingRefs','writingRevoked'] <> '{}'::jsonb
+                      or (item ? 'writingRevoked' and (item->'writingRevoked' <> 'true'::jsonb
+                          or item->>'status' <> 'stale' or not (item ? 'writingRefs')))
+                      or case when item ? 'writingRefs' then
+                        case when jsonb_typeof(item->'writingRefs') <> 'array' then true else
+                          jsonb_array_length(item->'writingRefs') not between 1 and 6
+                          or exists (select 1 from jsonb_array_elements(item->'writingRefs') ref
+                            where jsonb_typeof(ref->'id') is distinct from 'string'
+                              or (ref->>'id') !~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+                              or jsonb_typeof(ref->'version') is distinct from 'number'
+                              or (ref->>'version') !~ '^[1-9][0-9]{0,15}$'
+                              or (ref->>'version')::numeric > 9007199254740991
+                              or ref - array['id','version'] <> '{}'::jsonb)
+                          or exists (select 1 from jsonb_array_elements(item->'writingRefs') ref
+                            group by ref->'id' having count(*) > 1)
+                        end
+                      else false end
                       or jsonb_typeof(item->'id') is distinct from 'string'
                       or jsonb_typeof(item->'status') is distinct from 'string'
                       or item->>'status' not in ('queued','running','stopped','interrupted','stale','failed','ready')
@@ -154,10 +230,12 @@ begin
                 where jsonb_typeof(p_value->names.name) is distinct from 'array')
      or not (
        ((select count(*) from jsonb_object_keys(p_value)) = (17 + (p_value ? 'calendar')::integer + (p_value ? 'chat')::integer
-           + (p_value ? 'collections')::integer + (p_value ? 'highlights')::integer + (p_value ? 'repurposeSets')::integer + (p_value ? 'repurposeBatches')::integer)
+           + (p_value ? 'collections')::integer + (p_value ? 'highlights')::integer + (p_value ? 'repurposeSets')::integer + (p_value ? 'repurposeBatches')::integer
+           + (p_value ? 'writingSettings')::integer + (p_value ? 'writingPreferences')::integer)
          and not (p_value ?| array['ideas','ideaRequests','ideaProposals','ideaMessages']))
        or ((select count(*) from jsonb_object_keys(p_value)) = (21 + (p_value ? 'calendar')::integer + (p_value ? 'chat')::integer
-           + (p_value ? 'collections')::integer + (p_value ? 'highlights')::integer + (p_value ? 'repurposeSets')::integer + (p_value ? 'repurposeBatches')::integer)
+           + (p_value ? 'collections')::integer + (p_value ? 'highlights')::integer + (p_value ? 'repurposeSets')::integer + (p_value ? 'repurposeBatches')::integer
+           + (p_value ? 'writingSettings')::integer + (p_value ? 'writingPreferences')::integer)
          and not exists (select 1 from unnest(array['ideas','ideaRequests','ideaProposals','ideaMessages']) as names(name)
                          where jsonb_typeof(p_value->names.name) is distinct from 'array'))
      ) then
@@ -180,6 +258,20 @@ begin
             )
           )
         )
+        -- Even a cleared project retains a version. A mixed-version writer must
+        -- preserve each project's records or advance its settings in the same CAS.
+        and not exists (
+          select 1 from jsonb_array_elements(value->'writingSettings') prior
+          where not exists (
+            select 1 from jsonb_array_elements(p_value->'writingSettings') incoming
+            where incoming->'projectId' = prior->'projectId' and (
+              (incoming->>'version')::bigint = (prior->>'version')::bigint + 1
+              or (incoming = prior and
+                (select jsonb_agg(p order by p->>'id') from jsonb_array_elements(content_workspace.value->'writingPreferences') p
+                  where p->'projectId' = prior->'projectId') is not distinct from
+                (select jsonb_agg(p order by p->>'id') from jsonb_array_elements(p_value->'writingPreferences') p
+                  where p->'projectId' = prior->'projectId'))
+            )))
         -- A pre-upgrade writer cannot drop a set or replace a terminal receipt.
         and (not (value ? 'repurposeSets') or (
           p_value ? 'repurposeSets' and not exists (
@@ -207,9 +299,9 @@ begin
                   and not exists (
                     select 1 from jsonb_array_elements(prior->'attempts') with ordinality as old(item, pos)
                     where case when old.item->>'status' in ('running','queued') then
-                      (old.item - array['status','finishedAt','failure','suggestion','explanation','support'])
+                      (old.item - array['status','finishedAt','failure','suggestion','explanation','support','writingRevoked'])
                         is distinct from ((incoming->'attempts'->(old.pos::integer - 1))
-                          - array['status','finishedAt','failure','suggestion','explanation','support'])
+                          - array['status','finishedAt','failure','suggestion','explanation','support','writingRevoked'])
                     else old.item is distinct from incoming->'attempts'->(old.pos::integer - 1) end
                   )
                 ))

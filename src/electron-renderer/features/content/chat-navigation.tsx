@@ -1,6 +1,6 @@
 import { createContext, useContext, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Workspace } from '../../../shared/schemas/content';
+import type { Workspace, WritingPreference } from '../../../shared/schemas/content';
 import type { ContentApi, Session } from './session';
 
 type Thread = NonNullable<Workspace['chat']>['threads'][number];
@@ -20,6 +20,10 @@ const defaultContext = {
   includeReview: true,
   includeDrafts: false,
   excludedSources: [] as string[],
+  memory: { writingExcluded: [] as WritingPreference['category'][], excludeMemory: false },
+  purpose: 'chat' as Workspace['requests'][number]['purpose'],
+  channelOverride: null as 'linkedin' | 'x' | null,
+  targetId: '',
 };
 type ContextChoices = typeof defaultContext & { researchSources?: string[] };
 

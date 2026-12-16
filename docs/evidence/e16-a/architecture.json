@@ -1,0 +1,34 @@
+{
+  "combined_build": "PASS",
+  "final_build": "PASS",
+  "production_checker": "PASS",
+  "completed": [
+    "PASS approved package excluded from every Electron target",
+    "PASS extra script",
+    "PASS missing popup",
+    "PASS linked script",
+    "PASS host permissions",
+    "PASS automatic clipboard access",
+    "PASS persistent storage",
+    "PASS Electron dependency",
+    "PASS remote assets",
+    "PASS inline code",
+    "PASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)"
+  ],
+  "mutations": {
+    "status": "PASS",
+    "expected_rejection": [
+      "ARCH-SHARED-001 tsconfig.shared.json -> src/electron-main/features/content/writing-memory.ts",
+      "ARCH-PROC-001 src/electron-main/features/content/writing-memory.ts -> src/electron-renderer/features/content/writing-memory.tsx",
+      "ARCH-OWNER-001 src/electron-main/features/content/writing-memory.ts -> src/electron-main/features/content/account.ts",
+      "ARCH-NETWORK-001 src/electron-main/features/content/writing-memory.ts -> fetch",
+      "ARCH-PROC-001 src/electron-preload/generated/capabilities.generated.ts -> src/electron-renderer/features/content/writing-memory.tsx",
+      "ARCH-PROC-001 src/electron-renderer/features/content/writing-context.tsx -> src/electron-main/features/content/writing-memory.ts",
+      "ARCH-STORAGE-001 src/electron-renderer/features/content/writing-context.tsx -> localStorage",
+      "ARCH-DEP-001 src/shared/schemas/content.ts -> src/electron-main/features/content/store.ts",
+      "ARCH-SHARED-001 src/shared/schemas/content.ts -> src/electron-main/features/content/store.ts",
+      "ARCH-OWNER-001 src/shared/schemas/content.ts -> src/electron-main/features/content/store.ts"
+    ]
+  },
+  "full_negative_suite": "UNAVAILABLE. The earlier baseline run was interrupted during executable-source fixtures with exit 143. The counts above cover the completed capture and general suites plus targeted attacks."
+}

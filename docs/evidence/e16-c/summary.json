@@ -1,0 +1,120 @@
+{
+  "scope": "E16-C1 and C2 on integrated E15-C, E16-A and E16-B. Isolated Linux x64 build. Synthetic fixtures only.",
+  "baseline": "01c7ff224a3fc9aa35053fafd560168fab3b2a92 plus shared work shown by the before hashes in changes.json",
+  "node": "26.13.0",
+  "electron": "45.3.2",
+  "asarSha256": "9318457e988ec61519f843a42d3786af41fc0ff6ae4b0b786f2e20862ea5102a",
+  "patchSha256": "434daeed22f94378f1970d8653f0b0fd5308063a1287b3b3beee7f32a816af84",
+  "passed": {
+    "generation": "Stale output detected for the new command, regenerated, checked in scratch and shared checkout",
+    "build": [
+      "PASS: 170 source files, 1432 edges; complete program membership audited",
+      "PASS: architecture policy, owner declarations and available bundle audited"
+    ],
+    "typechecks": "Shared, Main, Preload, Renderer and focused writing tests",
+    "lint": "eslint src",
+    "correctedDoctor": "PASS in an isolated copy with only the expected profile path corrected",
+    "negativeFixtures": [
+      "PASS 189 actual production-checker fixtures (all process pairs, erased edges, ambient/reference forms, config and API attacks)",
+      10
+    ],
+    "applicationTests": 746,
+    "preload": 6,
+    "generator": 6,
+    "account": {
+      "status": "PASS",
+      "tool": "Vitest 5.1.0, exhaustive external-schedule replay",
+      "node": "v26.13.0",
+      "sourceSha256": "7d68ac439d80794a64b6622c7ee232768df557a535d28188819b3f307ec1218c",
+      "lockSha256": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+      "checks": {
+        "NoRotatedTokenRollback": "PASS",
+        "NoAuthorityAfterSignOut": "PASS",
+        "DurableSignOut": "PASS",
+        "SingleRefresh": "PASS",
+        "NoOldAccountRestoration": "PASS",
+        "RotationPreservesCursorAndEpoch": "PASS"
+      },
+      "coverage": [
+        {
+          "scenario": "rotation-and-cursor",
+          "prefixes": 64,
+          "terminalSchedules": 35,
+          "maxDepth": 5
+        },
+        {
+          "scenario": "sign-out",
+          "prefixes": 2265,
+          "terminalSchedules": 1425,
+          "maxDepth": 7
+        },
+        {
+          "scenario": "single-flight",
+          "prefixes": 53,
+          "terminalSchedules": 22,
+          "maxDepth": 4
+        },
+        {
+          "scenario": "replacement-account",
+          "prefixes": 720,
+          "terminalSchedules": 219,
+          "maxDepth": 8
+        }
+      ],
+      "findings": []
+    },
+    "postgres": {
+      "status": "PASS",
+      "checks": [
+        "Distinct pattern pointers only",
+        "Independent paused copy, immutable attempt references and queued revocation",
+        "Writing preferences, versioning, clear and rollback",
+        "Batch membership, older writers, queue transitions and terminal protection",
+        "Assisted completion, retry, stop, frozen selection and terminal history",
+        "Manual sets survive upgrades, incompatible writers and receipt rollback",
+        "Browser selection metadata round trip",
+        "Research bounds, combined round trip and stale writes",
+        "Web capture round-trip and stale writer rejection",
+        "Old workspace accepted",
+        "Calendar, Chat and Ideas workspace formats accepted",
+        "Malformed chat rejected",
+        "Migration safely repeats",
+        "Stale save rejected",
+        "Second account cannot read owner workspace",
+        "Unknown fields and malformed calendar rejected without writes",
+        "Anonymous and identity-less calls rejected",
+        "Direct account writes denied",
+        "Private definer, empty search path, owner and revision checks preserved"
+      ]
+    },
+    "electron": "See electron.json",
+    "package": [
+      "PASS packaged executable source admission and byte provenance: 15 packaged files match classified current build",
+      "PASS production payload equivalence and excluded test hooks: identical app.asar SHA256 9318457e988ec61519f843a42d3786af41fc0ff6ae4b0b786f2e20862ea5102a; no source/test roots shipped",
+      "PASS automation-package: Executed real Electron assertions and verified clean process exit for every phase",
+      "PASS scratchpad-crud-restart: Executed real Electron assertions and verified clean process exit for every phase",
+      "PASS E01 document workflow: Executed real Electron assertions and verified clean process exit for every phase",
+      "PASS hardened fuse audit: {\"fuses\":{\"0\":48,\"1\":48,\"2\":48,\"3\":48,\"4\":48,\"5\":49,\"6\":48,\"7\":48,\"8\":49,\"version\":\"1\"},\"integrity\":\"Linux ASAR integrity validation unsupported; not claimed\"}",
+      "PASS native hardened launch/render/close: Native visible titled window, host screenshot and clean process exit without inspector"
+    ],
+    "endToEnd": [
+      "PASS foundation",
+      "PASS canonical resource and principal boundary (approved AC12)",
+      "PASS sender and lifecycle security",
+      "PASS process crash atomic replacement",
+      "PASS feature content",
+      "PASS feature scratchpad"
+    ],
+    "sharedCheckout": "All source and test bytes match the staged build. Application, Preload, generator, isolated PostgreSQL and generation consistency checks repeated successfully."
+  },
+  "failed": {
+    "stockDoctor": "The skill expects the outer temporary directory as userData. The real profile is config/dune-desktop below it. The E16-C scenario verifies that exact owned path on both launches."
+  },
+  "unavailable": [
+    "Full extended architecture negative suite on this integration",
+    "Live provider",
+    "Hosted migration, mixed-version rollout and rollback",
+    "Physical multi-device timing",
+    "Consented creator pilot"
+  ]
+}

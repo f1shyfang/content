@@ -14,6 +14,15 @@ import { EvidenceList, ReviewedSupport, OriginEvidence } from './repurpose-evide
 import type { ContentApi, Session } from './session';
 import type { TargetChannel, Treatment } from './repurpose-model';
 import {
+  AttemptMemory,
+  RepurposeMemoryControl,
+  RetryMemory,
+  emptyRetryMemory,
+  memoryContextKey,
+  wordingMemory,
+} from './writing-memory-repurpose';
+import type { RepurposeMemoryChoice, RetryMemoryState } from './writing-memory-repurpose';
+import {
   blankBody,
   bodyBlockers,
   bodySummary,
@@ -218,6 +227,28 @@ export function BatchPanel({
   const acceptOp = useRef<{ key: string; id: string } | null>(null);
   const generateOp = useRef<{ key: string; id: string } | null>(null);
   const retryOps = useRef<Record<string, string>>({});
+  const [memory, setMemory] = useState<Record<string, RepurposeMemoryChoice>>({});
+  const [memoryAck, setMemoryAck] = useState<Record<string, string>>({});
+  const [retryOpen, setRetryOpen] = useState<string | null>(null);
+  const [retryMemory, setRetryMemory] = useState<RetryMemoryState>(emptyRetryMemory);
+  const memoryKey = memoryContextKey(workspace, batch.projectId);
+  const memoryChoice = (id: string) => memory[id];
+  const memorySelection = (id: string) => memory[id]?.selection ?? null;
+  const memoryBlocked = (info: RowInfo) => memoryChoice(info.row.id)?.blocked ?? '';
+  const memoryNote = (info: RowInfo) => {
+    const choice = memoryChoice(info.row.id);
+    if (!choice?.optIn) return 'Off for this output.';
+    if (choice.selection) return 'Sends the reviewed writing memory selection.';
+    return choice.blocked;
+  };
+  const memoryUnderReview = (info: RowInfo) => {
+    const state = wordingMemory(workspace, info.row, batch.projectId);
+    return { ...state, key: info.row.id + '@' + info.row.version + ':' + (state.attempt?.id ?? '') };
+  };
+  const memoryAcknowledged = (info: RowInfo) => {
+    const state = memoryUnderReview(info);
+    return !state.changed || memoryAck[info.row.id] === state.key;
+  };
 
   useEffect(() => {
     setDrafts((current) => {
@@ -266,7 +297,8 @@ export function BatchPanel({
   const canAccept = (info: RowInfo) =>
     reviewedBatch.current === batch.version &&
     review[info.row.id] === info.row.version &&
-    blockReason(info, drafts[info.row.id], acknowledged(info)) === '';
+    blockReason(info, drafts[info.row.id], acknowledged(info)) === '' &&
+    memoryAcknowledged(info);
   const picked = infos.filter((info) => selected.includes(info.row.id));
   const assistedTargets = infos.filter(
     (info) =>
@@ -279,14 +311,20 @@ export function BatchPanel({
       !drafts[info.row.id]?.dirty,
   );
   const generating = infos.some((info) => info.active);
+  const memoryPending = assistedTargets.some((info) => memoryBlocked(info) !== '');
   const consent =
     assistedTargets.length > 0 &&
     assistedTargets.length === send.length &&
     !generating &&
     session.account?.aiAvailable
-      ? batch.version + ':' + consentKey(assistedTargets)
+      ? batch.version +
+        ':' +
+        consentKey(assistedTargets) +
+        ':' +
+        assistedTargets.map((info) => JSON.stringify(memorySelection(info.row.id)?.refs)).join('|')
       : '';
   useEffect(() => {
+    setRetryOpen(null);
     setSend((current) =>
       current.filter((id) =>
         rows.some((row) => row.id === id && !row.dismissed && !row.attempts?.length && !row.receipt),
@@ -530,17 +568,12 @@ export function BatchPanel({
     );
   };
 
-  const retryRow = (info: RowInfo) => {
+  const retryRow = (info: RowInfo, memoryRetry: RetryMemoryState) => {
     const terminal = info.terminal;
     const epoch = epochNow();
     if (generating || !session.account?.aiAvailable || !terminal || epoch === null || pending !== null) return;
-    if (
-      !window.confirm(
-        'Send this output and its saved evidence for up to four calls in 60 seconds? Provider usage may already have occurred, and the previous wording stays until you choose a replacement.',
-      )
-    )
-      return;
-    const key = batch.version + ':' + info.row.version + ':' + info.row.id + ':' + terminal.id;
+    if (memoryRetry.blocked) return;
+    const key = batch.version + ':' + info.row.version + ':' + info.row.id + ':' + terminal.id + ':' + JSON.stringify(memoryRetry.selection);
     const operationId = retryOps.current[key] ?? crypto.randomUUID();
     retryOps.current = { ...retryOps.current, [key]: operationId };
     const input = {
@@ -552,6 +585,7 @@ export function BatchPanel({
       expectedBatchVersion: batch.version,
       attemptId: terminal.id,
       operationId,
+      ...(memoryRetry.selection ? { writingSelection: memoryRetry.selection } : {}),
       confirmed: true as const,
     };
     write(
@@ -569,7 +603,12 @@ export function BatchPanel({
         retryOps.current = Object.fromEntries(
           Object.entries(retryOps.current).filter(([stored]) => stored !== key),
         );
-        setRowMessage(info.row.id, 'One new attempt queued.');
+        setRetryOpen(null);
+        setRetryMemory(emptyRetryMemory);
+        setRowMessage(
+          info.row.id,
+          memoryRetry.selection ? 'One new attempt queued with the reviewed selection.' : 'One new attempt queued without writing memory.',
+        );
       },
     );
   };
@@ -577,7 +616,7 @@ export function BatchPanel({
   const generate = () => {
     const epoch = epochNow();
     if (epoch === null || pending !== null) return;
-    if (assistedTargets.length === 0 || confirmed !== consent || !consent) return;
+    if (memoryPending || assistedTargets.length === 0 || confirmed !== consent || !consent) return;
     if (evidence.length === 0) {
       setNotice('Assisted generation needs at least one current source in this batch.');
       return;
@@ -593,7 +632,14 @@ export function BatchPanel({
       expectedBatchVersion: batch.version,
       operationId,
       confirmed: true as const,
-      rows: assistedTargets.map((info) => ({ id: info.row.id, version: info.row.version })),
+      rows: assistedTargets.map((info) => {
+        const selection = memorySelection(info.row.id);
+        return {
+          id: info.row.id,
+          version: info.row.version,
+          ...(selection ? { writingSelection: selection } : {}),
+        };
+      }),
     };
     write(
       'generate',
@@ -629,7 +675,16 @@ export function BatchPanel({
       batch.version +
       ':' +
       picked
-        .map((info) => info.row.id + ':' + info.row.version + ':' + duplicatesOf(info.row).join(','))
+        .map(
+          (info) =>
+            info.row.id +
+            ':' +
+            info.row.version +
+            ':' +
+            duplicatesOf(info.row).join(',') +
+            ':' +
+            (memoryUnderReview(info).changed ? memoryUnderReview(info).key : ''),
+        )
         .join('|');
     if (!acceptOp.current || acceptOp.current.key !== key) acceptOp.current = { key, id: crypto.randomUUID() };
     const operationId = acceptOp.current.id;
@@ -644,6 +699,7 @@ export function BatchPanel({
         id: info.row.id,
         version: info.row.version,
         duplicateIds: duplicatesOf(info.row),
+        ...(memoryUnderReview(info).changed ? { acknowledgeWritingChange: true } : {}),
       })),
     };
     write(
@@ -911,11 +967,12 @@ export function BatchPanel({
           </p>
           {assistedTargets.length > 0 && (
             <ol>
-              {assistedTargets.map(({ row }) => (
-                <li key={row.id}>
-                  <strong>{row.value.name}</strong> · {channelLabel(row.value.body)} ·{' '}
-                  {treatmentCopy[row.value.treatment].label}
-                  {row.value.direction && <p className="preserve">{row.value.direction}</p>}
+              {assistedTargets.map((info) => (
+                <li key={info.row.id}>
+                  <strong>{info.row.value.name}</strong> · {channelLabel(info.row.value.body)} ·{' '}
+                  {treatmentCopy[info.row.value.treatment].label}
+                  {info.row.value.direction && <p className="preserve">{info.row.value.direction}</p>}
+                  <p className="writing-memory-help">Writing memory: {memoryNote(info)}</p>
                 </li>
               ))}
             </ol>
@@ -930,12 +987,12 @@ export function BatchPanel({
               disabled={!consent || pending !== null}
               onChange={(event) => setConfirmed(event.target.checked && consent ? consent : null)}
             />{' '}
-            I reviewed the starting version, evidence and editorial context above.
+            I reviewed the starting version, evidence, editorial context and any writing memory selection above.
           </label>
           <div className="button-row">
             <button
               className="primary"
-              disabled={!consent || confirmed !== consent || evidence.length === 0 || pending !== null}
+              disabled={!consent || confirmed !== consent || evidence.length === 0 || pending !== null || memoryPending}
               onClick={generate}
             >
               Generate{' '}
@@ -946,9 +1003,11 @@ export function BatchPanel({
                   : assistedTargets.length + ' outputs'}
             </button>
             <span>
-              {dirty
-                ? 'Save edited rows before generating them.'
-                : 'Queued rows generate in order. Adding or generating a row never changes saved wording in other rows.'}
+              {memoryPending
+                ? 'Review the writing memory selection for each selected output, or turn it off for that output.'
+                : dirty
+                  ? 'Save edited rows before generating them.'
+                  : 'Queued rows generate in order. Adding or generating a row never changes saved wording in other rows.'}
             </span>
           </div>
         </section>
@@ -1031,6 +1090,21 @@ export function BatchPanel({
               <span className="batch-status" role="status" data-phase={info.phase}>
                 {phaseLabel(info)}
               </span>
+              {info.row.mode === 'assisted' &&
+                !info.row.attempts?.length &&
+                !info.row.dismissed &&
+                !info.row.receipt && (
+                  <RepurposeMemoryControl
+                    api={api}
+                    session={session}
+                    projectId={batch.projectId}
+                    channel={info.row.value.body.channel}
+                    contextKey={memoryKey}
+                    label={'output ' + (index + 1) + ' · ' + channelLabel(info.row.value.body)}
+                    disabled={pending !== null || generating || !session.account?.aiAvailable}
+                    onChange={(choice) => setMemory((current) => ({ ...current, [info.row.id]: choice }))}
+                  />
+                )}
               <div className="button-row batch-row-actions">
                 <button
                   disabled={index === 0 || pending !== null || completed || generating}
@@ -1074,7 +1148,11 @@ export function BatchPanel({
                 {(info.phase === 'failed' || (info.phase === 'editable' && info.terminal)) && (
                   <button
                     disabled={pending !== null || generating || !!draft?.dirty || !session.account?.aiAvailable}
-                    onClick={() => retryRow(info)}
+                    onClick={() => {
+                      setOpened(info.row.id);
+                      setRetryMemory(emptyRetryMemory);
+                      setRetryOpen(info.row.id);
+                    }}
                   >
                     Try again
                   </button>
@@ -1274,7 +1352,7 @@ export function BatchPanel({
                   {openInfo.phase === 'failed' && (
                     <div role="alert">
                       <p>
-                        {failureCopy(openInfo.terminal?.failure ?? null)} Retry for one new attempt, or edit the
+                        {openInfo.terminal?.writingRevoked ? 'Writing preferences changed. Review and send again.' : failureCopy(openInfo.terminal?.failure ?? null)} Retry for one new attempt, or edit the
                         wording yourself.
                       </p>
                       <div className="button-row">
@@ -1286,11 +1364,17 @@ export function BatchPanel({
                             !session.account?.aiAvailable ||
                             openInfo.terminal === undefined
                           }
-                          onClick={() => retryRow(openInfo)}
+                          onClick={() => {
+                            setRetryMemory(emptyRetryMemory);
+                            setRetryOpen(openInfo.row.id);
+                          }}
                         >
-                          Try again
+                          Review retry options
                         </button>
-                        <span>Retrying reuses the captured starting version and evidence.</span>
+                        <span>
+                          Retrying reuses the captured starting version and evidence. Choose the writing memory
+                          selection explicitly.
+                        </span>
                       </div>
                     </div>
                   )}
@@ -1374,6 +1458,7 @@ export function BatchPanel({
                           {item.finishedAt ? ' · finished ' + new Date(item.finishedAt).toLocaleString() : ''}
                           {item.failure ? ' · ' + failureCopy(item.failure) : ''}
                         </p>
+                        <AttemptMemory workspace={workspace} attempt={item} projectId={batch.projectId} />
                         {item.suggestion && (
                           <>
                             <ReadOnlyBody body={item.suggestion} />
@@ -1390,6 +1475,56 @@ export function BatchPanel({
               <p role="status">{rowNotice[openInfo.row.id] ?? ''}</p>
             </section>
           </div>
+          {retryOpen === openInfo.row.id && openInfo.terminal && (
+            <div className="content-panel" aria-label="Retry this output">
+              <h3>Retry this output</h3>
+              <p>
+                Send this output and its saved evidence again. This can use up to four calls in 60 seconds and reuse
+                the saved wording until you choose a replacement. Provider usage may already have occurred.
+              </p>
+              <RetryMemory
+                key={openInfo.terminal.id}
+                workspace={workspace}
+                api={api}
+                session={session}
+                projectId={batch.projectId}
+                channel={openInfo.row.value.body.channel}
+                contextKey={memoryKey}
+                attempt={openInfo.terminal}
+                label={'output ' + (infos.indexOf(openInfo) + 1) + ' · ' + channelLabel(openInfo.row.value.body)}
+                disabled={pending !== null || generating}
+                onChange={setRetryMemory}
+              />
+              <div className="button-row">
+                <button
+                  className="primary"
+                  disabled={
+                    pending !== null ||
+                    generating ||
+                    !!drafts[openInfo.row.id]?.dirty ||
+                    retryMemory.blocked !== ''
+                  }
+                  onClick={() => retryRow(openInfo, retryMemory)}
+                >
+                  Confirm retry
+                </button>
+                <button
+                  disabled={pending !== null}
+                  onClick={() => {
+                    setRetryOpen(null);
+                    setRetryMemory(emptyRetryMemory);
+                  }}
+                >
+                  Cancel
+                </button>
+                <span>
+                  {retryMemory.selection
+                    ? 'This retry sends the reviewed writing memory selection.'
+                    : 'This retry sends no writing preference.'}
+                </span>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -1411,11 +1546,18 @@ export function BatchPanel({
           </p>
         ))}
         {infos
-          .filter((info) => selected.includes(info.row.id) && !canAccept(info))
+          .filter(info => selected.includes(info.row.id) && blockReason(info, drafts[info.row.id], acknowledged(info)))
           .map((info) => (
             <p className="inline-note" key={info.row.id}>
               {info.row.value.name || 'Untitled output'}:{' '}
               {blockReason(info, drafts[info.row.id], acknowledged(info))}
+            </p>
+          ))}
+        {infos
+          .filter((info) => selected.includes(info.row.id) && !memoryAcknowledged(info))
+          .map((info) => (
+            <p className="inline-note" key={'memory-blocked-' + info.row.id}>
+              {info.row.value.name || 'Untitled output'}: confirm the changed writing preferences below.
             </p>
           ))}
         {picked.map((info) => {
@@ -1435,6 +1577,32 @@ export function BatchPanel({
                   onChange={(event) => setAck({ ...ack, [info.row.id]: event.target.checked ? key : '' })}
                 />{' '}
                 Keep this duplicate on purpose
+              </label>
+            </div>
+          );
+        })}
+        {picked.map((info) => {
+          const state = memoryUnderReview(info);
+          const attempt = state.attempt;
+          if (!state.changed || !attempt) return null;
+          return (
+            <div className="batch-duplicate" key={'memory-' + info.row.id}>
+              <p>
+                <strong>{drafts[info.row.id]?.name.trim() || info.row.value.name || 'Untitled output'}</strong> keeps
+                wording produced with writing preferences that changed after that attempt. The saved preferences are
+                unchanged and no other output is affected.
+              </p>
+              <AttemptMemory workspace={workspace} attempt={attempt} projectId={batch.projectId} />
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={memoryAck[info.row.id] === state.key}
+                  onChange={event => {
+                    const value = event.currentTarget.checked ? state.key : '';
+                    setMemoryAck(current => ({ ...current, [info.row.id]: value }));
+                  }}
+                />{' '}
+                Keep this wording and acknowledge the changed writing preferences
               </label>
             </div>
           );

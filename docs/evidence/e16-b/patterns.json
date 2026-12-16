@@ -1,0 +1,20 @@
+{
+  "name": "E16-B-patterns",
+  "runId": "99ad6c6e-9c63-4698-86d0-a4f335671eb7",
+  "startedAt": "2026-12-16T12:48:26.388Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [
+    "Sandbox and isolated context",
+    "Two verified proposal edits",
+    "Exclude and restore full and partial passages",
+    "Local scan without provider contact",
+    "Explicit preview and one controlled AI request",
+    "Dismiss and individual edited save",
+    "Restart without automatic analysis"
+  ],
+  "rendererErrors": [],
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase"
+}

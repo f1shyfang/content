@@ -19,6 +19,7 @@ import {
   validValue,
 } from './repurpose';
 import { currentContext, same } from './editorial';
+import { acceptNeedsWritingAck } from './writing-memory';
 
 // E15-C repurposing batches. A batch records one immutable origin, one shared
 // evidence and context opt-in set, and the ordered rows that share that basis.
@@ -372,6 +373,9 @@ export function acceptBatch(
     // replacement is waiting for the creator's decision.
     conflict(activeAttempt(row) !== undefined || (row.assistance?.pendingId ?? null) !== null);
     conflict(repurposeStale(w, row) !== '');
+    // Only a row whose selected suggestion was written under changed instructions
+    // needs the acknowledgement; typed rows and unaffected siblings do not.
+    conflict(acceptNeedsWritingAck(w, row) && choice.acknowledgeWritingChange !== true);
     if (!validValue(row.value)) throw new Error('INVALID_INPUT');
     // Exact duplicate matches, including the selected siblings, are computed in
     // Main and must be acknowledged as-is.

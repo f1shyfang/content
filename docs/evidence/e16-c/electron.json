@@ -1,0 +1,314 @@
+[
+  {
+    "name": "E16-C-reuse",
+    "startedAt": "2026-12-16T12:48:49.972Z",
+    "finishedAt": "2026-12-16T12:48:54.015Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Sandbox and isolation",
+      "Default-off assisted rows and keyboard preview",
+      "X revocation while LinkedIn and manual editing survive",
+      "Generation-only outbound context",
+      "Independent paused import and restart without replay"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 241427,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 241699,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E15-group-assisted",
+    "startedAt": "2026-12-16T12:48:54.486Z",
+    "finishedAt": "2026-12-16T12:48:58.949Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Sandbox and isolation",
+      "Three outputs from an older publication",
+      "Narrow comparison with preserved edit",
+      "Serial reviewed suggestions with a concurrent manual edit",
+      "Keyboard subset creation, dismissal, independent receipts and restart"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 241903,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 242241,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E15-group-offline",
+    "startedAt": "2026-12-16T12:49:02.755Z",
+    "finishedAt": "2026-12-16T12:49:06.298Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Sandbox and isolation",
+      "Three outputs from an older publication",
+      "Narrow comparison with preserved edit",
+      "Exact duplicate consent, offline",
+      "Keyboard subset creation, dismissal, independent receipts and restart"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 242684,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 242809,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E15-group-offline",
+    "startedAt": "2026-12-16T12:48:59.354Z",
+    "finishedAt": "2026-12-16T12:49:02.344Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "automation-package",
+    "assertions": [
+      "Sandbox and isolation",
+      "Three outputs from an older publication",
+      "Narrow comparison with preserved edit",
+      "Exact duplicate consent, offline",
+      "Keyboard subset creation, dismissal, independent receipts and restart"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "9318457e988ec61519f843a42d3786af41fc0ff6ae4b0b786f2e20862ea5102a",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 242393,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 242533,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E15 offline adaptation",
+    "startedAt": "2026-12-16T12:49:06.749Z",
+    "finishedAt": "2026-12-16T12:49:13.469Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Follow two immediate parents and reopen the direct adaptation of a publication",
+      "Keyboard excerpt, dismissal and reopen",
+      "Narrow keyboard comparison and intentional duplicate confirmation",
+      "Device mode, AI disabled, sandbox active across three processes",
+      "Publication pins earlier wording",
+      "Both conversions and saved edits",
+      "Exact repeated source selection",
+      "Independent drafts, disk receipts and child to origin navigation"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 242964,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 243089,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 243210,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E15-assisted",
+    "startedAt": "2026-12-16T12:49:13.917Z",
+    "finishedAt": "2026-12-16T12:49:18.160Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Exact repeated source selection and inspectable support",
+      "Sandboxed production bundle with controlled Responses API",
+      "Exact older publication, narrow keyboard setup and consent reset",
+      "Stop, retry, discard a late review",
+      "Edit, compare and retain saved text",
+      "Explicit unapproved child, restart without provider replay"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 243382,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 243579,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E16-A-writing",
+    "startedAt": "2026-12-16T12:49:18.611Z",
+    "finishedAt": "2026-12-16T12:49:23.953Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Keyboard edit, pause, resume, forget, clear and restart",
+      "Cross-view exclusions and prompt",
+      "Sandbox and isolated context",
+      "Edit capture with exact revision",
+      "Off until explicitly enabled after restart",
+      "New thread generation and review isolation",
+      "Fresh request without memory",
+      "Narrow viewport",
+      "Saved passage and exact revision comparison without provider contact"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 244050,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 244308,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 244552,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "E16-B-patterns",
+    "startedAt": "2026-12-16T12:49:24.430Z",
+    "finishedAt": "2026-12-16T12:49:30.174Z",
+    "os": "linux",
+    "arch": "x64",
+    "artifactProfile": "production-build",
+    "assertions": [
+      "Sandbox and isolated context",
+      "Two verified proposal edits",
+      "Exclude and restore full and partial passages",
+      "Local scan without provider contact",
+      "Explicit preview and one controlled AI request",
+      "Dismiss and individual edited save",
+      "Restart without automatic analysis"
+    ],
+    "rendererErrors": [],
+    "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+    "buildHash": "7ea3607a4282ca8040a1c9c30b3c61721255d8be6398a60f501510a8998353f4",
+    "status": "PASS",
+    "detail": "Executed real Electron assertions and verified clean process exit for every phase",
+    "processes": [
+      {
+        "pid": 244709,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "pid": 245313,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ]
+  }
+]

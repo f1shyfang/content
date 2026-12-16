@@ -1,0 +1,114 @@
+{
+  "baseline": "Combined E02 and E15 workspace before E16-A integration, including untracked files. Documentation outside the code patch.",
+  "sha256": "b4f34bc6ca00a198986343ff21a4a21137d2fa73b4fab44c12b9b85f8e259e94",
+  "files": {
+    ".github/workflows/verify.yml": {
+      "prior": "dc74662485a0850f814514d7b8cf8c5bd10e3d1bdb9eb57a55e14dc8bad7ad1a",
+      "tested": "bbdb6a6429e3b9b4f4f75e02903e77bee33ba523b7946d6a8aef1d6763338d25"
+    },
+    "docs/content-repurpose-cloud.sql": {
+      "prior": "cdb6c553e565a143783a9764bc926663182670106da89135410769b3b9f57a1a",
+      "tested": "adbf0af0fd24f15ca95b0f40b71ffc8b3d9e6c3846abe985b886315bc6cf34af"
+    },
+    "src/electron-main/features/content/handlers.ts": {
+      "prior": "00be98564006123e8a19103973e7b4748c6e132fe5f4f3930325c46adb88ca2b",
+      "tested": "f8a8ca5582b13ccf50be231d006c67d99bd90efb8216ed069bb0c9e9d31589ac"
+    },
+    "src/electron-main/features/content/services.ts": {
+      "prior": "d0665200eb5d512de0923d670fabd38835bac43a001aa71a809c915ddf0bfec1",
+      "tested": "738cc5fc3905f17f920dbe095a47d2942133937b974d298b35430b911834270f"
+    },
+    "src/electron-main/features/content/store.ts": {
+      "prior": "3b925bc14b7084fcfaa331d6863067e8714cc6510210d50f4aaf16c8ffd96361",
+      "tested": "7ebd2e879a0da75f9e9dde5366c48fee893c155a2f3ff3defd65511c6468ee44"
+    },
+    "src/electron-main/features/content/writing-memory.ts": {
+      "prior": null,
+      "tested": "371adf9ef925b9a71a933ff534f08c9757a4e9feab9254d3d7d2f76ff7f22720"
+    },
+    "src/electron-preload/generated/capabilities.generated.ts": {
+      "prior": "8e209a44a42ee0991faf77e18ca2d6d21a1531bad6e681e3e64145eb087bd3da",
+      "tested": "853d5d9e0157b9123cad89c34a43224bfd32c2185ac8b227c0bc470918529404"
+    },
+    "src/electron-renderer/features/content/chat-navigation.tsx": {
+      "prior": "f6bfef43629e9bde436719a4d77925adc19e4b3c3a762a050c12b209b4386666",
+      "tested": "ecb315b8c844510150b662fd3842bca8b4f6b84845670ceb2a4bd97a700eddea"
+    },
+    "src/electron-renderer/features/content/chat-page.tsx": {
+      "prior": "bdd9f5f7254148b7cb517089f52c6df83435c7a236a47c6b4f5b3934d3720723",
+      "tested": "ab2dd66b9202f36e4e123894b5015574906e867c134f5bf723d3afde5c8334ab"
+    },
+    "src/electron-renderer/features/content/chat.tsx": {
+      "prior": "5a11104380f02124a3d16bd0ecd1980584760ebbf4ec5e87e3039fc28d1b683a",
+      "tested": "12e66137b3f73ab4bb96bd52ad7d1df8c41f4694e1785a24f4ece12f69e52f3e"
+    },
+    "src/electron-renderer/features/content/library.tsx": {
+      "prior": "5023a5cfc4d6b4597a536061a0f3998a887d9add978a64bf9ffbe24b58f18603",
+      "tested": "c10f716636614e03509d0226ffb395f55b0f160d442e1fd1b65cd8fab769a623"
+    },
+    "src/electron-renderer/features/content/session.ts": {
+      "prior": "e55815b7d99a97b1ace50d95d553d85573ae98d2f58c739baa4e646b9ee0e836",
+      "tested": "410746f2e63116fc141a585b1020df4d670419377a375c7e042ba1cfb2bdc775"
+    },
+    "src/electron-renderer/features/content/studio.tsx": {
+      "prior": "d52451ffb0be4c31dc0fded9bc4495c87943c26175b43b5d410dafc6f3b05c5e",
+      "tested": "a7f8655cfa6eedb5b74cf659c9b635b564ab636f569468a670dc8b5d7fd4a7b0"
+    },
+    "src/electron-renderer/features/content/writing-context.css": {
+      "prior": null,
+      "tested": "b560404e8139fc2af381dbe8871dc50593f8953e5e1aa884cfbecf27c010d5c2"
+    },
+    "src/electron-renderer/features/content/writing-context.tsx": {
+      "prior": null,
+      "tested": "8795dccfe08e7a5e06666b2045e60b81ba28e2617bfebda613ec8be892305ffd"
+    },
+    "src/electron-renderer/features/content/writing-memory.css": {
+      "prior": null,
+      "tested": "1f31a0cd984655f9fb9fb32ba6006e40a808e9d82b8decb496bd11b4392bc513"
+    },
+    "src/electron-renderer/features/content/writing-memory.tsx": {
+      "prior": null,
+      "tested": "b06c7b0a0529d6e195613b839023484be66095d77e67fd7b6fb10d8fae9612a3"
+    },
+    "src/shared/contracts/content/contract.ts": {
+      "prior": "d8dfbf3e4b9f1ec9017f7061b2a115c66cf57c406fe0edd6d5e95c1f716272c5",
+      "tested": "fb61100131e8b46f2441bbad7ad9e771f2f4944bea25bda7cfcb6a1d572657dc"
+    },
+    "src/shared/schemas/content.ts": {
+      "prior": "d28692dde4c02317fc0e460c1de27c6d1c1f75b335308a9cceabf3c14f39bb34",
+      "tested": "03add57bf585e606914b302361c6c1eea5f697717d710bcb14c1a91d122d07ff"
+    },
+    "src/shared/types/desktop.generated.ts": {
+      "prior": "3c8bb4adc70cb45eff12ae76d44f78d4cc984231b7e8d52c857a99ddd673d781",
+      "tested": "d16543806cc2b1da6f9c5495f1cc4c510bbf23feaf8704f92ff9bf20a26b4a50"
+    },
+    "tests/cloud/content-calendar.check.mjs": {
+      "prior": "265f3f64fd8599bea7ff97c609b1bf3cdceb58dbe190a190f38df7c5ad42d530",
+      "tested": "765fde0a69e4d27105fe34298a1c83077b1e806af3f002517699b8ff9aacf403"
+    },
+    "tests/electron/features/content-writing-main.cjs": {
+      "prior": null,
+      "tested": "48fc7c043370c55daedea87fb7f85da273bad178f0088201bbd7207f29d50fe1"
+    },
+    "tests/electron/features/content-writing.check.ts": {
+      "prior": null,
+      "tested": "1619f4ba056cadf870d538535d7951994474a78c7cc879d64dce82b313debb1f"
+    },
+    "tests/main/content/grounding.test.ts": {
+      "prior": "5bd8436434fd83c5ce5bcb35e6717305de6df8da0c57f4e1eafa8b25e8292cdb",
+      "tested": "5157f906da02ca09388526a1ef9a3a24e97d11b32525b5ea45583b5f1cb51c59"
+    },
+    "tests/main/content/writing-lifecycle.test.ts": {
+      "prior": null,
+      "tested": "dd7c2e1fe60577c4d335cb7314f62b1ebcc9749401cd868c60eb80f24fbe07c2"
+    },
+    "tests/main/content/writing-memory.test.ts": {
+      "prior": null,
+      "tested": "5635f7e89c246c3d85fe63b0c537e3717094d7f8d63c3b5d2dc37a479eb16979"
+    },
+    "tests/shared/content/writing-contract.test.ts": {
+      "prior": null,
+      "tested": "0898883fedee5d8f0ff31f1c9647965400b679d6075be73a5c5aee5c6fe21130"
+    }
+  }
+}

@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { repurposeStale } from '../../../shared/schemas/content';
-import type { RepurposeAttempt, RepurposeSet, Workspace } from '../../../shared/schemas/content';
-import { generateDigest } from './repurpose';
+import type { RepurposeAttempt, RepurposeSet, Workspace, WritingRef } from '../../../shared/schemas/content';
+import { checkReplayedMemory, generateDigest } from './repurpose';
 import { requireBatch, usedOperation } from './repurpose-batch';
+import { admitAttemptWriting } from './writing-memory';
 import type { ContentHandlers } from './handlers';
 
 // E15-C batch queueing. A batch holds the shared basis and an ordered row list;
@@ -39,6 +40,9 @@ export function replayGenerateBatch(w: Workspace, input: GenerateBatchInput): { 
     for (const attempt of set.attempts ?? []) {
       if (attempt.batchOperationId !== input.operationId) continue;
       conflict(attempt.batchDigest !== digest || set.batchId !== input.batchId);
+      const choice = input.rows.find(row => row.id === set.id);
+      if (!choice) throw new Error('CONFLICT');
+      checkReplayedMemory(set, attempt, choice.writingSelection);
       replayed = true;
     }
   if (replayed) return { id: input.batchId };
@@ -59,6 +63,7 @@ function queuedAttempt(input: {
   batchDigest: string;
   batchVersion: number;
   ordinal: number;
+  writingRefs: WritingRef[];
 }): RepurposeAttempt {
   return {
     id: randomUUID(),
@@ -75,6 +80,7 @@ function queuedAttempt(input: {
     failure: null,
     suggestion: null,
     explanation: '',
+    ...(input.writingRefs.length ? { writingRefs: input.writingRefs } : {}),
   };
 }
 
@@ -109,6 +115,9 @@ export function queueBatch(w: Workspace, input: GenerateBatchInput): QueuedAttem
     conflict(set.version !== row.version);
     conflict(!!set.attempts?.length || !!set.assistance.pendingId);
     conflict(repurposeStale(w, set) !== '');
+    // Each row names its own reviewed selection for the row's destination channel.
+    // An omitted selection queues the row without memory.
+    const writingRefs = admitAttemptWriting(w, input.projectId, set.value.body.channel, row.writingSelection);
     const operationId = randomUUID();
     const attempt = queuedAttempt({
       version: set.version + 1,
@@ -118,6 +127,7 @@ export function queueBatch(w: Workspace, input: GenerateBatchInput): QueuedAttem
       batchDigest: digest,
       batchVersion: batch.version,
       ordinal: queued.length,
+      writingRefs,
     });
     (set.attempts ??= []).push(attempt);
     set.version = attempt.version;
@@ -161,6 +171,7 @@ export function providerWideFailure(error: unknown): boolean {
     code !== 'AI_STOPPED' &&
     code !== 'AI_TIMEOUT' &&
     code !== 'AI_GROUNDING_UNCERTAIN' &&
-    code !== 'AI_INVALID_SELECTION'
+    code !== 'AI_INVALID_SELECTION' &&
+    code !== 'AI_WRITING_CHANGED'
   );
 }

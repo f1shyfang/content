@@ -1,0 +1,26 @@
+.writing-memory {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.writing-memory p { margin: 4px 0; }
+.writing-memory small { display: block; color: #555; }
+.writing-memory-list {
+  margin: 6px 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.writing-memory-list label.check { margin: 0; }
+.writing-memory-overridden { margin-top: 6px; }
+.writing-memory-overridden ul { margin: 6px 0; padding-left: 18px; }
+.writing-memory-note { color: #555; }
+.writing-memory-used {
+  border-left: 3px solid var(--line);
+  padding: 4px 0 4px 10px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.writing-memory-used ul { margin: 4px 0; padding-left: 18px; }

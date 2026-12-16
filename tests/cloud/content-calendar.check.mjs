@@ -178,7 +178,61 @@ try {
   assert.match(advance({ ...active, version: 3, attempts: [{ ...active.attempts[0], status: 'stopped', finishedAt: savedAt }] }, 21), /\bt\b/);
   assert.match(advance(active, 22), /\bf\b/);
   assert.deepEqual(JSON.parse(sql(asOwner("select value->'repurposeBatches' from public.content_workspace;")).trim().split('\n').at(-1)), [batch]);
-  console.log(JSON.stringify({ status: 'PASS', checks: ['Batch membership, older writers, queue transitions and terminal protection', 'Assisted completion, retry, stop, frozen selection and terminal history', 'Manual sets survive upgrades, incompatible writers and receipt rollback', 'Browser selection metadata round trip', 'Research bounds, combined round trip and stale writes', 'Web capture round-trip and stale writer rejection', 'Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
+  const priorWorkspace = JSON.parse(sql('select value from public.content_workspace;'));
+  const version = priorWorkspace.revision;
+  const pref = { id: webRevision, projectId: other, category: 'opening', scope: 'x', active: true, origin: 'manual',
+    instruction: 'Start with the observation.', version: 1, createdAt: savedAt, updatedAt: savedAt };
+  const settings = { projectId: other, version: 1, enabled: false };
+  const remembered = { ...priorWorkspace, revision: version + 1, projects: [{ id: other }],
+    writingSettings: [settings], writingPreferences: [pref] };
+  for (const bad of [{ writingSettings: null }, { writingSettings: [] }, { writingSettings: [settings, settings] },
+    { writingPreferences: {} }, { writingPreferences: [pref, { ...pref, id: owner }] },
+    { writingPreferences: [{ ...pref, instruction: 'x'.repeat(241) }] }]) {
+    assert.throws(() => save({ ...remembered, ...bad }, version), /Command failed/);
+  }
+  assert.match(save(remembered, version), /\bt\b/);
+  assert.match(save(remembered, version), /\bf\b/);
+  assert.match(save({ ...priorWorkspace, revision: version + 2 }, version + 1), /\bf\b/);
+  const cleared = { ...remembered, revision: version + 2, writingPreferences: [], writingSettings: [{ ...settings, version: 2 }] };
+  assert.match(save(cleared, version + 1), /\bt\b/);
+  assert.match(save({ ...remembered, revision: version + 3 }, version + 2), /\bf\b/);
+  assert.match(save({ ...cleared, writingPreferences: [pref], revision: version + 3 }, version + 2), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql('select value from public.content_workspace;')), cleared);
+  const pointers = [owner, other].map(pieceId => ({pieceId, revisionId: pieceId, approvalId: pieceId, proposalId: null}));
+  const pattern = { ...cleared, revision: version + 3, writingSettings: [{...settings, version: 3}],
+    pieces: pointers.map(item => ({id: item.pieceId, projectId: other})),
+    pieceRevisions: pointers.map(item => ({id: item.revisionId, pieceId: item.pieceId})),
+    approvals: pointers.map(item => ({id: item.approvalId, pieceId: item.pieceId, revisionId: item.revisionId})) };
+  const withPattern = patternExamples => save({...pattern, writingPreferences: [{ ...pref, origin: 'pattern', patternExamples }]}, version + 2);
+  for (const invalid of [[], pointers.slice(1), [pointers[0], pointers[0]], [{ ...pointers[0], text: 'Private' }, pointers[1]],
+    [{ ...pointers[0], approvalId: other }, pointers[1]]]) assert.throws(() => withPattern(invalid), /Command failed/);
+  assert.match(withPattern(pointers), /\bt\b/);
+  // A destination import and an assisted retry share the same aggregate CAS.
+  const copy = { ...pref, projectId: owner, id: batchId, active: false, scope: 'linkedin' };
+  const imported = { ...pattern, revision: version + 4, projects: [{ id: other }, { id: owner }],
+    sources: [...remembered.sources, { id: rowId, revisionId: null, import: { status: 'uploading', base64: 'YWJj', byteLength: 4 } }],
+    writingSettings: [{ ...settings, enabled: true, version: 4 }, { ...settings, projectId: owner }],
+    writingPreferences: [{ ...pref, origin: 'pattern', patternExamples: pointers }, copy] };
+  assert.match(save(imported, version + 3), /\bt\b/);
+  const previous = imported.repurposeSets[2];
+  const ref = { id: pref.id, version: 1 };
+  const pending = { ...dispatch, id: rowId, operationId: owner, predecessorId: dispatch.id,
+    version: 4, writingRefs: [ref], status: 'queued' };
+  const nextRow = (attempt, revision, rowVersion) => ({ ...imported, revision,
+    repurposeSets: [...imported.repurposeSets.slice(0, 2), { ...previous, version: rowVersion,
+      attempts: [...previous.attempts, attempt] }] });
+  for (const writingRefs of [null, [], [ref, ref], [{ ...ref, version: 0 }], [{ ...ref, instruction: pref.instruction }]]) {
+    assert.throws(() => save(nextRow({ ...pending, writingRefs }, version + 5, 4), version + 4), /Command failed/);
+  }
+  assert.match(save(nextRow(pending, version + 5, 4), version + 4), /\bt\b/);
+  const revoked = { ...pending, status: 'stale', finishedAt: savedAt, writingRevoked: true };
+  assert.match(save(nextRow({ ...revoked, writingRefs: [{ ...ref, id: copy.id }] }, version + 6, 5), version + 5), /\bf\b/);
+  const forgotten = { ...nextRow(revoked, version + 6, 5), writingPreferences: [copy],
+    writingSettings: [{ ...settings, version: 5 }, imported.writingSettings[1]] };
+  assert.match(save(forgotten, version + 5), /\bt\b/);
+  assert.match(save({ ...imported, revision: version + 7 }, version + 6), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql('select value from public.content_workspace;')), forgotten);
+  console.log(JSON.stringify({ status: 'PASS', checks: ['Distinct pattern pointers only', 'Independent paused copy, immutable attempt references and queued revocation', 'Writing preferences, versioning, clear and rollback', 'Batch membership, older writers, queue transitions and terminal protection', 'Assisted completion, retry, stop, frozen selection and terminal history', 'Manual sets survive upgrades, incompatible writers and receipt rollback', 'Browser selection metadata round trip', 'Research bounds, combined round trip and stale writes', 'Web capture round-trip and stale writer rejection', 'Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
 } finally {
   if (started) command('pg_ctl', ['-D', path.join(directory, 'data'), '-m', 'fast', '-w', 'stop']);
   rmSync(directory, { recursive: true, force: true });
