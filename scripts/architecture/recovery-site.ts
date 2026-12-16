@@ -12,7 +12,7 @@ export function auditRecoverySite(cwd: string, add: Add): string[] {
  const entries = fs.readdirSync(directory).sort();
  if (JSON.stringify(entries) !== JSON.stringify(files)) reject('', 'unclassified or missing site file');
  const webEntries = fs.readdirSync(path.join(cwd, 'web'));
- if (webEntries.length !== 1 || webEntries[0] !== 'recovery') reject('', 'unclassified web root');
+ if (JSON.stringify(webEntries.sort()) !== JSON.stringify(['capture', 'recovery'])) reject('', 'unclassified web root');
  for (const file of files) {
   const absolute = path.join(directory, file);
   if (!fs.existsSync(absolute) || !fs.lstatSync(absolute).isFile() || fs.realpathSync(absolute) !== absolute) { reject(file, 'missing, non-file or symlink'); continue; }

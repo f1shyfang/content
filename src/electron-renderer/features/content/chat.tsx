@@ -50,7 +50,8 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
   const [purpose, setPurpose] = useState<'angles' | 'draft' | 'revise' | 'chat'>('chat');
   const [targetId, setTargetId] = useState('');
   const [channelOverride, setChannelOverride] = useState<'linkedin' | 'x' | null>(null);
-  const { excludedSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts } = navigation.contextFor(thread.id);
+  const { excludedSources, researchSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts } = navigation.contextFor(thread.id);
+  const selected = (id: string) => researchSources ? researchSources.includes(id) : !excludedSources.includes(id);
   const submitting = navigation.submitting.has(thread.id);
   const [notice, setNotice] = useState('');
   const history = useRef<HTMLDivElement>(null);
@@ -86,7 +87,8 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
       const result = await api.startAssistance({
         expectedRevision, projectId: project.id, threadId: thread.id, pieceId: target?.id ?? null,
         ...(target ? { expectedPieceRevisionId: target.revisionId } : {}),
-        sourceIds: project.sourceIds.filter(id => !excludedSources.includes(id)),
+        sourceIds: project.sourceIds.filter(selected),
+        ...(researchSources ? { expectedAccountEpoch: session.accountEpoch ?? -1, expectedRevision: workspace.revision } : {}),
         includeBrief, includeBrand, includeHistory, includeReview, includeDrafts, purpose, prompt, channel,
         selection: targeted ? selection : null,
       });
@@ -119,6 +121,17 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
       {transcript.map(({ kind, item }) => {
         if (kind === 'message') return <div className={`chat-message ${item.role}`} key={item.id}>
           <strong>{item.role === 'user' ? 'You' : 'Assistant'}</strong><p className="preserve">{item.text}</p>
+          {item.citations?.map(citation => {
+            const edition = workspace.sourceRevisions.find(source => source.id === citation.sourceRevisionId);
+            if (!edition) return null;
+            const { start, end } = citation;
+            return <details key={edition.id + ':' + start + ':' + end}>
+              <summary>{edition.title} · {new Date(edition.createdAt).toLocaleString()} · Open cited passage</summary>
+              <blockquote className="preserve">{edition.text.slice(start, end)}</blockquote>
+              <p>{edition.web?.finalUrl} · Revision {edition.id}</p>
+              <p className="preserve">{edition.text.slice(0, start)}<mark>{edition.text.slice(start, end)}</mark>{edition.text.slice(end)}</p>
+            </details>;
+          })}
         </div>;
         if (kind === 'request') return <div className="request-row" key={item.id}>
           <div role="status"><strong>{item.purpose}</strong> · {item.status}{item.error && <p>{item.error}</p>}</div>
@@ -132,7 +145,8 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
       })}
     </div>
     {thread.archived ? <p>Restore this thread to send another message.</p> : <form className="chat-composer" onSubmit={event => { event.preventDefault(); send(); }}>
-      <details>
+      {researchSources && <p role="status">Research · {project.sourceIds.filter(selected).length} selected. Review context before sending.</p>}
+      <details open={researchSources !== undefined}>
         <summary>Context for this request</summary>
         <p>Project: {project.name}<br />Piece: {target?.name ?? 'None selected'}</p>
         <label className="check"><input type="checkbox" checked={includeBrief} onChange={event => { const checked = event.target.checked; navigation.updateContext(thread.id, () => ({ includeBrief: checked })); }} /> Brief</label>
@@ -143,12 +157,21 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
         {project.sourceIds.map(id => {
           const source = workspace.sources.find(item => item.id === id);
           const sourceRevision = workspace.sourceRevisions.find(item => item.id === source?.revisionId);
-          return <label className="check" key={id}><input type="checkbox" checked={!excludedSources.includes(id)} onChange={event => {
+          return <div key={id}><label className="check"><input type="checkbox" checked={selected(id)} onChange={event => {
             const checked = event.target.checked;
-            navigation.updateContext(thread.id, ({ excludedSources: previous }) => ({
+            navigation.updateContext(thread.id, ({ excludedSources: previous, researchSources: included }) => included ? ({
+              researchSources: checked ? [...included, id] : included.filter(value => value !== id),
+            }) : ({
               excludedSources: checked ? previous.filter(value => value !== id) : [...previous, id],
             }));
-          }} />{sourceRevision?.title}</label>;
+          }} />{sourceRevision?.title}{sourceRevision?.web && <span> · {sourceRevision.web.method === 'browser' ? 'Browser selection' : sourceRevision.web.method === 'pasted' ? 'Pasted selection' : sourceRevision.web.coverage === 'partial' ? 'Partial extraction' : 'Extracted article'} {sourceRevision.web.method === 'retrieved' && sourceRevision.web.limitations}</span>}</label>
+            {selected(id) && sourceRevision && (researchSources || sourceRevision.web) && <details>
+              <summary>Review evidence · {new Date(sourceRevision.createdAt).toLocaleString()}</summary>
+              {sourceRevision.web && <p>{sourceRevision.web.method} · {sourceRevision.web.coverage} · {sourceRevision.web.byline}
+                {sourceRevision.web.method === 'retrieved' && sourceRevision.web.limitations}</p>}
+              <p className="preserve">{sourceRevision.text}</p>
+            </details>}
+          </div>;
         })}
       </details>
       {targeted && <p className="preserve">Selected passage: {selection.text}</p>}

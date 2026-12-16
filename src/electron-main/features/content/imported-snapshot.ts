@@ -42,7 +42,7 @@ export function validImportedSources(workspace: Workspace): boolean {
     if (!imported) continue;
     if (new Set(imported.passages.map(passage => passage.id)).size !== imported.passages.length || revision.text !== imported.passages.map(passage => passage.text).join('\n\n')) return false;
     if (source.import) continue;
-    const provenance = revision.provenance;
+    const provenance = revision.provenance ?? (revision.excerptOf ? { ...revision.excerptOf, excerpt: revision.text, selection: revision.excerptOf } : undefined);
     if (!provenance || provenance.sourceRevisionId === revision.id) return false;
     const original = revisions.get(provenance.sourceRevisionId);
     // Materialized evidence remains usable when its historical original is unavailable.

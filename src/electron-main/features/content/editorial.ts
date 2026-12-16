@@ -27,8 +27,8 @@ export function passageReviewValid(w: Workspace, context: Context, review: Works
   const selected = review.supportingPassages ?? [];
   const keys = selected.map(item => `${item.sourceRevisionId}:${item.passageId}`);
   if (new Set(keys).size !== keys.length) return false;
-  if (selected.some(item => !context.sourceRevisionIds.includes(item.sourceRevisionId) || !item.fidelity || !item.suitability || !w.sourceRevisions.some(rev => rev.id === item.sourceRevisionId && rev.imported?.passages.some(p => p.id === item.passageId)))) return false;
-  return context.sourceRevisionIds.every(id => !w.sourceRevisions.find(rev => rev.id === id)?.imported || selected.some(item => item.sourceRevisionId === id));
+  if (selected.some(item => !context.sourceRevisionIds.includes(item.sourceRevisionId) || !item.fidelity || !item.suitability || !w.sourceRevisions.some(rev => rev.id === item.sourceRevisionId && (rev.imported ?? rev.web)?.passages.some(p => p.id === item.passageId)))) return false;
+  return context.sourceRevisionIds.every(id => !w.sourceRevisions.some(rev => rev.id === id && (rev.imported || rev.web)) || selected.some(item => item.sourceRevisionId === id));
 }
 export function approved(w: Workspace, pieceId: string): boolean {
   const piece = w.pieces.find((p) => p.id === pieceId);

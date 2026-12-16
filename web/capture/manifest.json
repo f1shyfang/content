@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Capture selection for Content",
+  "version": "1.0.0",
+  "description": "Copy the text you selected on a public page, with its address, to paste into Content.",
+  "action": {
+    "default_title": "Capture selection for Content",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "incognito": "not_allowed",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

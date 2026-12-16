@@ -65,9 +65,9 @@ export function useSession(api: Api) {
     window.addEventListener('focus', focus);
     return () => { active.current = false; generation.current++; unsubscribe(); window.removeEventListener('focus', focus); };
   }, [api, changeEpoch, refresh]);
-  const mutate = useCallback((action: (expectedRevision: number) => Promise<Result<Mutation>>): Promise<Mutation | null> => {
-    let finish: (result: Mutation | null) => void = () => {};
-    const answer = new Promise<Mutation | null>(resolve => { finish = resolve; });
+  const mutate = useCallback(<T extends Mutation>(action: (expectedRevision: number) => Promise<Result<T>>): Promise<T | null> => {
+    let finish: (result: T | null) => void = () => {};
+    const answer = new Promise<T | null>(resolve => { finish = resolve; });
     const mutationEpoch = epoch.current;
     queue.current = queue.current.then(async () => {
       if (mutationEpoch === null || mutationEpoch !== epoch.current || uncertain.current) { finish(null); return; }

@@ -7,6 +7,7 @@ import type {
   Workspace,
 } from "../../../shared/schemas/content";
 import type { ContentApi, Session } from "./session";
+import { WebAttribution } from "./web-evidence";
 import { Library } from "./library";
 import { importedExcerptChoices, acknowledgeIdeaDraft, editCapture, availableSelections, ideaDraftConflicts, ideaLabel } from "./ideas-model";
 import type { CaptureDraft, IdeaDraft } from "./ideas-model";
@@ -712,7 +713,7 @@ export function Ideas({
               {excerptChoices.length > 1 && excerptChoices.length <= 300 && <label>Excerpt location<select value={excerptStart} onChange={event => setExcerptStart(event.target.value)}><option value="">Choose the intended passage</option>{excerptChoices.map(choice => <option key={choice.start} value={choice.start}>{choice.label}</option>)}</select></label>}
               {excerptChoices.length > 300 && <p>Choose a longer excerpt to identify the intended passage.</p>}
               <button
-                disabled={!sourceId || !sourceRevision || (!!sourceRevision.imported && !!excerpt && !chosenExcerpt) || excerptChoices.length > 300}
+                disabled={!sourceId || !sourceRevision || (!!excerpt && !chosenExcerpt) || excerptChoices.length > 300}
                 onClick={() => {
                   const revisionId = head(workspace, sourceId);
                   if (epoch !== null && revisionId) {
@@ -1347,6 +1348,10 @@ function IdeaSourceReference({
   const latest = workspace.sourceRevisions.find(
     (item) => item.id === head(workspace, reference.sourceId),
   );
+  const saved = workspace.sourceRevisions.find(item => item.id === reference.sourceRevisionId);
+  const [location, setLocation] = useState("");
+  const choices = importedExcerptChoices(latest, excerpt);
+  const chosen = choices.length === 1 ? choices[0] : choices.find(item => String(item.start) === location);
   const missing = missingReference(workspace, reference);
   const add = () => {
     if (!latest || session.accountEpoch === null) return;
@@ -1364,6 +1369,7 @@ function IdeaSourceReference({
           expectedIdeaVersion: idea.version,
           sourceId: reference.sourceId,
           sourceRevisionId: latest.id,
+          ...(chosen ? { selection: { start: chosen.start, end: chosen.end } } : {}),
           excerpt,
         }),
       )
@@ -1390,7 +1396,12 @@ function IdeaSourceReference({
         {new Date(reference.createdAt).toLocaleString()}
       </p>
       <strong>Saved source</strong>
-      <p className="preserve">{reference.sourceText}</p>
+      {saved?.web && <WebAttribution revision={saved} />}
+      <p className="preserve">{reference.selection && reference.excerpt ? <>
+        {reference.sourceText.slice(0, reference.selection.start)}
+        <mark>{reference.sourceText.slice(reference.selection.start, reference.selection.end)}</mark>
+        {reference.sourceText.slice(reference.selection.end)}
+      </> : reference.sourceText}</p>
       <strong>Excerpt</strong>
       <p className="preserve">{reference.excerpt || "Full source selected"}</p>
       {latest && latest.id !== reference.sourceRevisionId && (
@@ -1404,7 +1415,14 @@ function IdeaSourceReference({
               onChange={(event) => setExcerpt(event.target.value)}
             />
           </label>
-          <button onClick={add}>Add latest as another reference</button>
+          {choices.length > 1 && choices.length <= 300 && <label>New excerpt location
+            <select value={location} onChange={event => setLocation(event.target.value)}>
+              <option value="">Choose the occurrence</option>
+              {choices.map(item => <option key={item.start} value={item.start}>{item.label}</option>)}
+            </select>
+          </label>}
+          {choices.length > 300 && <p>Choose a longer excerpt to identify the intended passage.</p>}
+          <button disabled={choices.length > 300 || (choices.length > 1 && !chosen)} onClick={add}>Add latest as another reference</button>
           <p role="status">{notice}</p>
         </>
       )}

@@ -6,7 +6,7 @@ import { isWire } from '../../shared/contracts/wire';
 import type { ErrorCode, Result } from '../../shared/types/ipc';
 import type { WindowRegistry } from '../security/registry';
 
-export interface CommandContext { isAuthorized: () => boolean }
+export interface CommandContext { readonly windowId?: number; isAuthorized: () => boolean }
 export type Contract = {version: 1; commands: Record<string, {input: z.ZodType; output: z.ZodType}>; events: Record<string, z.ZodType>};
 export type Handlers<C extends Contract> = {[K in keyof C['commands']]: (input: z.infer<C['commands'][K]['input']>, context: CommandContext) => Result<z.infer<C['commands'][K]['output']>> | Promise<Result<z.infer<C['commands'][K]['output']>>>};
 const messages: Record<ErrorCode, string> = {
@@ -60,7 +60,7 @@ export function registerFeature<C extends Contract>(id: string, contract: C, han
       const task = Promise.resolve().then(async () => {
         if (!isAuthorized()) return failure('FORBIDDEN',requestId);
         try {
-          const raw: unknown = await handler(parsed.data,{isAuthorized});
+          const raw: unknown = await handler(parsed.data,{isAuthorized, windowId: event.sender.id});
           if (!isAuthorized()) return failure('FORBIDDEN',requestId);
           if (!isWire(raw, 4*1024*1024+1024)) return failure('INTERNAL',requestId);
           const envelope = z.discriminatedUnion('ok',[

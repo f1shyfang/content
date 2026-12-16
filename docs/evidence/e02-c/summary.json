@@ -1,0 +1,117 @@
+{
+  "startedAt": "2026-12-16T11:36:42.198Z",
+  "os": "linux",
+  "arch": "x64",
+  "electron": "45.3.2",
+  "baseCommit": "01c7ff224a3fc9aa35053fafd560168fab3b2a92",
+  "workingTree": "E02-A, B and C local changes",
+  "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+  "packagedAsarSha256": "c7506001ad343527b02bb25cd36dc1a9060727eae94b70bfdcdf280a73409dd8",
+  "extensionSha256": "af078d42f20792dab4b091740de0b88e1610b61700ab0ccc1efb763e33a85d87",
+  "evidenceRoot": "artifacts/e02-c",
+  "results": [
+    {
+      "check": "E02-13 Chromium action",
+      "status": "PASS",
+      "detail": {
+        "chromium": "Chrome/159.0.8154.6",
+        "cases": [
+          "empty",
+          "editable",
+          "editable region",
+          "overlapping form",
+          "nested frame",
+          "insecure",
+          "local",
+          "signed",
+          "oversize",
+          "file",
+          "internal",
+          "selection"
+        ],
+        "incognitoAccess": false,
+        "selection": "Synthetic HTTPS page intercepted in Chromium. The extension ran from the extracted ZIP on a private Xvfb display with a new profile. Native keyboard activation and explicit copy preceded desktop launch. Private access was checked through the manifest and Chromium API."
+      },
+      "evidence": [
+        "artifacts/e02-c/capture-4dd5e380-d8f2-4379-88f3-79b3be222c86/summary.json",
+        "artifacts/e02-c/capture-4dd5e380-d8f2-4379-88f3-79b3be222c86/popup.png"
+      ]
+    },
+    {
+      "check": "E02-13 packaged Electron",
+      "status": "PASS",
+      "detail": {
+        "profile": "automation-package",
+        "assertions": [
+          "browser research filter and attribution",
+          "sandbox and isolation",
+          "forgery rejected",
+          "empty manual fallback",
+          "native paste twice",
+          "keyboard cancel and focus",
+          "unchanged until confirmation",
+          "one project capture",
+          "disk and restart"
+        ],
+        "saveWebCaptureCalls": 1,
+        "rendererErrors": [],
+        "detail": "The actual X clipboard carried the selection. The malformed capture used a separate synthetic input. Device storage survived restart."
+      },
+      "evidence": [
+        "artifacts/e02-c/Browser-selection-handoff-a937ab0a-91b7-4d9e-8276-bd5ad592b35e/report.json",
+        "artifacts/e02-c/capture-4dd5e380-d8f2-4379-88f3-79b3be222c86/review.png",
+        "artifacts/e02-c/capture-4dd5e380-d8f2-4379-88f3-79b3be222c86/review.aria.txt",
+        "artifacts/e02-c/capture-4dd5e380-d8f2-4379-88f3-79b3be222c86/workspace.json"
+      ]
+    },
+    {
+      "check": "E02-14 build and architecture",
+      "status": "PASS",
+      "detail": "Generation, four independent process typechecks, tooling, focused test typecheck, lint, 138 source files, 1063 dependency edges, bundle and owner audit. The shared checkout matched the tested source tree.",
+      "evidence": [
+        "results/build.log",
+        "generated.log",
+        "results/lint.log",
+        "results/tooling.exit",
+        "results/testTypes2.exit"
+      ]
+    },
+    {
+      "check": "E02-14 tests",
+      "status": "PASS",
+      "detail": "492 unit tests, 6 Preload tests, 6 generator tests. Includes 21 browser tests. Local PostgreSQL round trip used a temporary database.",
+      "evidence": [
+        "unit.log",
+        "results/browser.log",
+        "cloud.log"
+      ]
+    },
+    {
+      "check": "E02-14 negative fixtures",
+      "status": "PASS",
+      "detail": "10 focused extension checks including exclusion from all three bundles. The earlier isolated run passed 189 process, dependency and configuration fixtures. The web recovery suite also passed.",
+      "evidence": [
+        "admission.log",
+        "general.log",
+        "recovery.log"
+      ]
+    },
+    {
+      "check": "E02-14 desktop regression",
+      "status": "PASS",
+      "detail": "Six Electron groups including manual capture, import, approvals, copy and export. Web and Research scenarios passed separately with controlled data. Seven Linux package checks passed including the native hardened launch. Linux ASAR integrity validation is unsupported.",
+      "evidence": [
+        "results/e2e.log",
+        "results/web.log",
+        "results/research.log",
+        "results/package.log"
+      ]
+    },
+    {
+      "check": "External release validation",
+      "status": "UNAVAILABLE",
+      "detail": "No live publisher access, hosted account rollout, browser store distribution or creator pilot. No screen reader session or manual private window. The test used a controlled publisher fixture and the automation package. The hardened executable was smoke-tested separately.",
+      "evidence": []
+    }
+  ]
+}

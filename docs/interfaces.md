@@ -114,3 +114,34 @@ Workspace format one accepts the optional `chat` object, per-project brand profi
 A start request selects a thread and optionally includes all saved project drafts. Main resolves and bounds the draft set to 100 revisions and 48 KiB of serialized draft context before saving the request. It checks the explicit edit target's revision. Retry preserves thread and context flags, reuses the originally included draft revisions, and rejects a changed selected-text target. Prior messages and proposals are scoped to the selected thread. Draft text guides writing, while selected source revisions ground factual claims. The existing background request lifecycle publishes replies after review.
 
 The [cloud validator change](content-chat-cloud.sql) accepts the optional Chat object alongside optional calendar and Ideas data. Apply it before enabling Chat writes on a hosted workspace and coordinate the client upgrade. Older clients use a strict workspace reader and cannot open a workspace after it has been saved with the new fields.
+
+## E02-A desktop capture
+
+The Content owner accepts five named operations. The public sender guard supplies the window identity. All five require the current account epoch. The existing queue serializes state transitions, while the services adapter performs retrieval outside the queue.
+
+* `startWebPreview` takes a preview UUID and either a normalized public HTTPS article URL or an original retrieved source ID and observed head. Main resolves refresh addresses. Repeating the same selector in the same window returns the retained status.
+* `getWebPreview` returns pending, a safe failure code, or a plain-text preview with metadata, passages, digest and expiry. `discardWebPreview` releases or aborts one preview. A window cannot use another window's preview. Two retrievals and eight previews can coexist per epoch. Completion starts ten minutes of retention. Reads never extend it.
+* `saveWebCapture` takes a capture UUID, workspace revision, title, tags, optional project and either a preview ID with digest, optional range and partial consent, or supplied text with a reference and optional attribution. Source, revision, project link and updated brief commit together.
+* `adoptWebUpdate` binds a refresh preview to the observed source head and workspace revision. Saved excerpts need a fresh range. A change in retrieval time alone produces no write. A changed edition appends a revision.
+
+Format one allows optional `sourceRevision.web` on research material. Pasted selections carry creator attribution. Retrieved material records the requested and final addresses, publisher metadata, retrieval and save times, extractor version, coverage and limitations. Passage offsets are half-open UTF-16 ranges. Excerpts retain the parent digest, original offsets and ordinals. Only retained text persists. Main verifies SHA-256, passage partitions, origins and receipt uniqueness on load and commit. The originating revision alone carries the submission receipt. Replay checks the immutable choices before revision or expiry checks. After uncertain delivery, read back the workspace and reconcile the capture ID before resubmitting.
+
+Captured text is immutable. Metadata edits and restores preserve capture facts. A separate editable notes copy has no capture status. Linked web revisions require current fidelity and suitability review for at least one supporting passage each. Existing review, proposal and publication rules continue to apply. See [operation and verification](e02-desktop.md).
+
+## E02-B Research and reuse
+
+Research reads the current library through the existing Content workspace snapshot. Queries, filters, selections, question evidence and Chat context choices are scoped to the renderer's current account epoch. Main owns the optional collections, highlights, excerpt provenance and assistant citations in the version-one aggregate. Old snapshots may omit these fields.
+
+- `saveResearchCollection` and `removeResearchCollection` change a named group of source identities. They leave project context and source history unchanged.
+- `saveWebHighlight` and `removeWebHighlight` operate on exact immutable source revisions. Main validates UTF-16 boundaries and derives text from the saved range. Editing changes only the private note.
+- `captureIdeaWithSource` saves a new thought and reference atomically. Existing `linkIdeaSource` accepts an observed source head in addition to the Idea version. Conversion retains a clipped copy and its lineage.
+- `addResearchToProject` takes the reviewed project, expected revision, account epoch and source selections with observed heads. It returns the project and linked source IDs. Reusing all links leaves the workspace revision unchanged. Any new links and brief context commit together. Sending a question remains a separate Chat action.
+- Main sends selected source text with limited coverage metadata. The reviewer refers to indexed evidence. Main resolves the accepted indexes back to immutable passages, validates request membership and saves citations with the answer. History remains readable after unlinking.
+
+See [Research and reuse](content-research.md) for account migration and recovery. The local database check does not enable hosted account writes.
+
+## E02 browser selections
+
+The [Chromium action](browser-capture.md) produces a compact, versioned plain-text capture. Content accepts it only through ordinary paste and explicit review. The existing `saveWebCapture` command adds a strict `material: { browserCapture: string }` alternative. Main validates the original envelope, normalizes the public address, computes a digest and one passage, and commits through the existing workspace owner. The receipt binds the supplied selection and reported metadata to the destination and library fields. Replay, account checks and revision checks follow the other web saves.
+
+A browser revision has `method` and `metadataOrigin` set to `browser`, selection coverage, nullable page title and reported `capturedAt`, and Main's separate `savedAt`. It has no retrieval or publisher verification claim. The extension has no access to Desktop, accounts or storage. Its package is admitted separately and cannot enter an Electron bundle.

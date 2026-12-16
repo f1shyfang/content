@@ -1,0 +1,37 @@
+"""Fixed bounds for the article extraction service.
+
+Every value here comes from the E02 retrieval boundary: an operator runs this
+service behind an HTTPS gateway, and both sides agree on the same finite work.
+"""
+
+RESULT_VERSION = 1
+EXTRACTOR_VERSION = "content-extractor/1"
+
+# Address policy.
+MAX_URL_CHARS = 2000
+DEFAULT_PORT = 443
+
+# Transport bounds.
+MAX_TRANSFERRED_BYTES = 2 * 1024 * 1024
+MAX_DECODED_BYTES = 2 * 1024 * 1024
+MAX_REDIRECTS = 3
+WORK_BUDGET_SECONDS = 20.0
+SOCKET_TIMEOUT_SECONDS = 10.0
+READ_CHUNK_BYTES = 64 * 1024
+
+# Extraction bounds.
+MAX_BLOCKS = 300
+MAX_TEXT_UNITS = 48000
+MAX_METADATA_CHARS = 500
+MAX_LIMITATIONS_CHARS = 2000
+MAX_JSON_LD_CHARS = 64 * 1024
+
+# Request admission.
+MAX_REQUEST_BYTES = 8 * 1024
+MAX_CONCURRENT_EXTRACTIONS = 4
+CONCURRENCY_WAIT_SECONDS = 0.25
+RATE_LIMIT_REQUESTS = 30
+RATE_LIMIT_WINDOW_SECONDS = 60.0
+RATE_LIMIT_REFILL_PER_SECOND = RATE_LIMIT_REQUESTS / RATE_LIMIT_WINDOW_SECONDS
+RATE_LIMIT_BURST = 10
+MAX_RATE_LIMIT_CLIENTS = 1024

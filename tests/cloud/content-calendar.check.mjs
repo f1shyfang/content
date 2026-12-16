@@ -71,7 +71,40 @@ try {
   assert.throws(() => save({ ...withChat, ideas: [], revision: 6 }, 5), /Command failed/);
   assert.match(save({ ...base, ...ideas, revision: 6 }, 5), /\bt\b/);
   assert.match(save({ ...base, revision: 7 }, 6), /\bt\b/);
-  console.log(JSON.stringify({ status: 'PASS', checks: ['Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
+  const webId = '00000000-0000-4000-8000-000000000003';
+  const webRevision = '00000000-0000-4000-8000-000000000004';
+  const savedAt = '2026-12-01T00:00:00Z';
+  const web = { captureId: webRevision, method: 'pasted', metadataOrigin: 'creator', coverage: 'selection', finalUrl: 'https://example.com/report',
+    title: null, byline: null, date: null, savedAt, digest: 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    passages: [{ id: webRevision, ordinal: 0, start: 0, end: 3 }], receipt: { submission: 'a'.repeat(64), projectId: null } };
+  const combined = { ...withChat, ...ideas, revision: 8, sources: [{ id: webId, revisionId: webRevision }],
+    sourceRevisions: [{ id: webRevision, sourceId: webId, kind: 'research', title: 'Report', tags: [], reference: web.finalUrl, text: 'abc', createdAt: savedAt, web }] };
+  assert.match(save(combined, 7), /\bt\b/);
+  assert.match(save({ ...base, revision: 8 }, 7), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql(asOwner("select value->'sourceRevisions' from public.content_workspace;")).trim().split('\n').at(-1)), combined.sourceRevisions);
+  const research = { ...combined, revision: 9, collections: [{ id: other, name: 'Reports', sourceIds: [webId] }],
+    highlights: [{ id: owner, sourceId: webId, sourceRevisionId: webRevision, start: 0, end: 1, note: 'Private', createdAt: savedAt }] };
+  assert.throws(() => save(research, 8), /Command failed/);
+  const researchMigration = readFileSync('docs/content-research-cloud.sql', 'utf8');
+  sql(researchMigration);
+  sql(researchMigration);
+  for (const invalid of [{ highlights: null }, { collections: {} }, { collections: Array(101).fill({}) },
+    { highlights: Array(1001).fill({}) }, { unexpected: [] }]) {
+    assert.throws(() => save({ ...research, ...invalid }, 8), /Command failed/);
+  }
+  assert.match(save(research, 8), /\bt\b/);
+  assert.match(save(research, 8), /\bf\b/);
+  assert.deepEqual(JSON.parse(sql('select value from public.content_workspace;')), research);
+  const browserId = '00000000-0000-4000-8000-000000000005';
+  const browserRevision = '00000000-0000-4000-8000-000000000006';
+  const browser = { ...research, revision: 10, sources: [...research.sources, { id: browserId, revisionId: browserRevision }],
+    sourceRevisions: [...research.sourceRevisions, { ...combined.sourceRevisions[0], id: browserRevision, sourceId: browserId,
+      web: { ...web, captureId: browserRevision, receipt: { submission: 'b'.repeat(64), projectId: null },
+        method: 'browser', metadataOrigin: 'browser', title: 'Reported title', capturedAt: '2026-11-30T12:00:00.000Z' } }] };
+  assert.match(save(browser, 9), /\bt\b/);
+  assert.deepEqual(JSON.parse(sql('select value from public.content_workspace;')), browser);
+  assert.match(sql(`set role authenticated; set request.jwt.claim.sub='${other}'; select count(*) from public.content_workspace;`), /\b0\b/);
+  console.log(JSON.stringify({ status: 'PASS', checks: ['Browser selection metadata round trip', 'Research bounds, combined round trip and stale writes', 'Web capture round-trip and stale writer rejection', 'Old workspace accepted', 'Calendar, Chat and Ideas workspace formats accepted', 'Malformed chat rejected', 'Migration safely repeats', 'Stale save rejected', 'Second account cannot read owner workspace', 'Unknown fields and malformed calendar rejected without writes', 'Anonymous and identity-less calls rejected', 'Direct account writes denied', 'Private definer, empty search path, owner and revision checks preserved'] }));
 } finally {
   if (started) command('pg_ctl', ['-D', path.join(directory, 'data'), '-m', 'fast', '-w', 'stop']);
   rmSync(directory, { recursive: true, force: true });

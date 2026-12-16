@@ -1,0 +1,68 @@
+{
+  "startedAt": "2026-12-16T11:35:31.325Z",
+  "os": "linux",
+  "arch": "x64",
+  "buildHash": "97abe4d7512866c1eacbf2b828ce83e51b3896251c4fd3196440c7ba78ee076f",
+  "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+  "baseCommit": "01c7ff224a3fc9aa35053fafd560168fab3b2a92",
+  "workingTree": "Local E02-A and E02-B changes on top of the base commit",
+  "electron": "45.3.2",
+  "packagedAsarSha256": "d415400cc0d885ac67a850c01eb57843252ecde65f2acb1f653676cac071d307",
+  "results": [
+    {
+      "check": "npm run generate:check, npm run lint and git diff --check",
+      "status": "PASS",
+      "detail": "Generated artifacts consistent. No added exemptions."
+    },
+    {
+      "check": "npm run build",
+      "status": "PASS",
+      "detail": "All four process programs compiled. Architecture membership, bundle policy and owner checks passed. Linux x64 package built."
+    },
+    {
+      "check": "npm test",
+      "status": "PASS",
+      "detail": "471 unit tests, 6 Preload security tests and 6 generator checks. Includes failed Idea reuse with reserved upload capacity and subsequent import completion."
+    },
+    {
+      "check": "Strict Research test compilation",
+      "status": "PASS",
+      "detail": "Checked the new TypeScript tests with tooling settings and the existing app declarations."
+    },
+    {
+      "check": "node tests/cloud/content-calendar.check.mjs",
+      "status": "PASS",
+      "detail": "Disposable local Postgres. Combined workspace, legacy compatibility, stale saves, bounded arrays and account isolation."
+    },
+    {
+      "check": "xvfb-run -a node --import tsx tests/electron/features/content-research.check.ts",
+      "status": "PASS",
+      "detail": "Keyboard selection of the second Unicode quote, collection changes, Idea conversion, cancelled link review, two-report comparison, private payload exclusions and exact citations. Synthetic provider. Two sandboxed processes, context isolation enabled, Node integration off and no renderer errors. Workspace matched disk and reopened unchanged."
+    },
+    {
+      "check": "xvfb-run -a node --import tsx tests/electron/features/content-web.check.ts",
+      "status": "PASS",
+      "detail": "Controlled article extraction, partial acceptance, review, update, restore, manual capture and full restart."
+    },
+    {
+      "check": "xvfb-run -a npm run test:e2e",
+      "status": "PASS",
+      "detail": "All 6 groups passed, including 9 existing Content scenarios."
+    },
+    {
+      "check": "xvfb-run -a npm run test:package",
+      "status": "PASS",
+      "detail": "All 7 Linux checks passed including packaged byte provenance, E01 import, fuses and hardened native launch. Linux ASAR integrity validation is unsupported."
+    },
+    {
+      "check": "node --import tsx tests/architecture/content-boundaries.check.ts",
+      "status": "PASS",
+      "detail": "25 Content negative fixtures passed on the isolated integration snapshot before the keyboard picker was added. The final combined checkout passed the production architecture gates."
+    },
+    {
+      "check": "Live acceptance",
+      "status": "UNAVAILABLE",
+      "detail": "Hosted validator rollout and rollback, live AI, public publisher retrieval and creator pilot were not exercised. No service was deployed."
+    }
+  ]
+}

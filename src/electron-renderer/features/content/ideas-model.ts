@@ -1,11 +1,11 @@
 import type { Idea, IdeaValue, Workspace } from '../../../shared/schemas/content';
 
 export function importedExcerptChoices(source: Workspace['sourceRevisions'][number] | undefined, excerpt: string): { start: number; end: number; label: string }[] {
-  if (!source?.imported || !excerpt.trim()) return [];
+  if (!source || !excerpt.trim()) return [];
   const choices: { start: number; end: number; label: string }[] = [];
   for (let start = source.text.indexOf(excerpt); start >= 0 && choices.length <= 300; start = source.text.indexOf(excerpt, start + 1)) {
     let offset = 0;
-    const passage = source.imported.passages.find(item => {
+    const passage = source.imported?.passages.find(item => {
       const after = offset + item.text.length;
       const found = after > start;
       offset = after + 2;

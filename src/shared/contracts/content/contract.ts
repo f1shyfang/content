@@ -2,6 +2,17 @@ import { defineContract } from '../ipc';
 import * as s from '../../schemas/content';
 export const contract = defineContract({ version: 1, commands: {
   readWorkspace: { input: s.readInput, output: s.workspace },
+  startWebPreview: { input: s.startWebPreviewInput, output: s.webPreview },
+  getWebPreview: { input: s.webPreviewInput, output: s.webPreview },
+  discardWebPreview: { input: s.webPreviewInput, output: s.readInput },
+  saveWebCapture: { input: s.saveWebCaptureInput, output: s.webSaved },
+  adoptWebUpdate: { input: s.adoptWebUpdateInput, output: s.webSaved },
+  saveResearchCollection: { input: s.saveResearchCollectionInput, output: s.mutationOutput },
+  removeResearchCollection: { input: s.removeResearchCollectionInput, output: s.mutationOutput },
+  saveWebHighlight: { input: s.saveWebHighlightInput, output: s.mutationOutput },
+  removeWebHighlight: { input: s.removeWebHighlightInput, output: s.mutationOutput },
+  captureIdeaWithSource: { input: s.captureIdeaWithSourceInput, output: s.mutationOutput },
+  addResearchToProject: { input: s.addResearchToProjectInput, output: s.researchProjectOutput },
   captureIdea: { input: s.captureIdeaInput, output: s.mutationOutput },
   saveIdea: { input: s.saveIdeaInput, output: s.mutationOutput },
   setIdeaArchived: { input: s.setIdeaArchivedInput, output: s.mutationOutput },

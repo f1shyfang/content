@@ -62,7 +62,15 @@ function staged(stages: { name: 'content_proposal' | 'content_grounding'; value:
   vi.stubGlobal('fetch', fetchMock);
   return { sent, fetchMock };
 }
-const generate = (input: Request = request, state: Workspace = workspace(), signal = new AbortController().signal) => createServices().generate(input, state, signal);
+const generate = async (input: Request = request, state: Workspace = workspace(), signal = new AbortController().signal) => {
+  const { citations, ...proposal } = await createServices().generate(input, state, signal);
+  for (const citation of citations ?? []) {
+    expect(input.sourceRevisionIds).toContain(citation.sourceRevisionId);
+    const revision = state.sourceRevisions.find(item => item.id === citation.sourceRevisionId);
+    expect(revision?.text.slice(citation.start, citation.end).trim()).toBeTruthy();
+  }
+  return proposal;
+};
 
 beforeEach(() => {
   vi.stubEnv('OPENAI_API_KEY', 'synthetic-review-key');
@@ -531,9 +539,10 @@ describe('Content grounding admission', () => {
     expect(payload.sources[0].sourceRevisionId).toBe(sourceId);
     const chunks: { index: number; text: string }[] = payload.sources[0].excerpts;
     expect(chunks.map(chunk => chunk.index)).toEqual([0, 1, 2]);
-    expect(chunks.map(chunk => chunk.text.length)).toEqual([4000, 4000, 'We tried one action.'.length]);
+    expect(chunks.map(chunk => chunk.text.length)).toEqual([3999, 4000, 'bWe tried one action.'.length]);
     expect(chunks.map(chunk => chunk.text).join('')).toBe(longSource);
-    expect(chunks[2]!.text).toBe('We tried one action.');
+    expect(chunks[2]!.text).toBe('bWe tried one action.');
+    expect(chunks[1]!.text.startsWith('😀')).toBe(true);
     expect(JSON.stringify(payload.sources)).not.toContain('Revenue increased 40%');
   });
 

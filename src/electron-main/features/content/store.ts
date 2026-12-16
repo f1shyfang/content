@@ -1,4 +1,9 @@
-import { selectImportedMaterial, validImportedSources } from './imported-snapshot';
+import { applyCapture, makePreview, replayCapture, validWebSources } from './web-material';
+import { selectedMaterial } from './research-material';
+import { validImportedSources } from './imported-snapshot';
+import { validMessageCitations } from './research-citations';
+import { addSelectionToProject, removeCollection, removeHighlight, saveCollection, saveHighlight, validResearch } from './research';
+import { ideaReference, newIdea, replayIdeaCapture } from './research-idea';
 import { createHash, randomUUID } from "node:crypto";
 import { isWire } from "../../../shared/contracts/wire";
 import * as s from "../../../shared/schemas/content";
@@ -97,8 +102,14 @@ function validReferences(w: Workspace): boolean {
       proposals.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId)) ||
       messages.some(x => !requests.some(r => r.id === x.requestId && r.ideaId === x.ideaId))) return false;
   return (
-    validCalendar(w) && validImportedSources(w) &&
+    validCalendar(w) && validWebSources(w) && validImportedSources(w) &&
+    validResearch(w) &&
     validChat(w) &&
+    w.messages.every(message => {
+      if (!message.citations) return true;
+      const basis = w.requests.find(request => request.id === message.requestId && request.target.projectId === message.projectId);
+      return basis?.status === "completed" && validMessageCitations(message, w.sourceRevisions.filter(r => basis.sourceRevisionIds.includes(r.id)));
+    }) &&
     w.sources.every((source) =>
       (source.revisionId === null && !!source.import) || w.sourceRevisions.some(
         (revision) =>
@@ -172,6 +183,9 @@ export async function createStore(
     pending = 0,
     tail = Promise.resolve(),
     epoch = 0;
+  type PreviewEntry = { context: CommandContext; selector: s.WebStart["selector"]; controller: AbortController;
+    value: s.WebPreview; expires: number; watch: ReturnType<typeof setInterval> };
+  const previews = new Map<string, PreviewEntry>();
   const controllers = new Map<string, AbortController>();
   const importControllers = new Map<string, AbortController>();
   let audioCache: { sourceId: string; digest: string; audio: Uint8Array; mime: "audio/mp4" | "audio/mpeg" | "audio/wav"; sha256: string } | null = null;
@@ -192,6 +206,7 @@ export async function createStore(
       accountEpoch = current.epoch;
       accountMode = current.mode;
       epoch++;
+      for (const id of previews.keys()) releasePreview(id);
       for (const controller of controllers.values()) controller.abort();
       controllers.clear();
       for (const controller of importControllers.values()) controller.abort();
@@ -329,6 +344,8 @@ export async function createStore(
       if (Buffer.byteLength(JSON.stringify(next)) + reserved > maxBytes) return fail("LIMIT_EXCEEDED");
     }
     if (scope.mode === "account") {
+      if (!services.webAccountEnabled && (next.collections || next.highlights ||
+          next.messages.some(message => message.citations) || next.sourceRevisions.some(r => r.excerptOf || r.web?.parent))) return fail("FORBIDDEN");
       const saved = await services.saveWorkspace(next, state.revision);
       if (!saved.ok) return saved;
     } else if (scope.mode === "device") {
@@ -371,6 +388,7 @@ export async function createStore(
     return (i: I, c: CommandContext) =>
       enqueue(c, async () => {
         if ("expectedAccountEpoch" in i && i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+        if ("expectedHeadId" in i && accountMode === "account" && !services.webAccountEnabled) return fail("FORBIDDEN");
         const existing = prior?.(state, i);
         if (existing) return ok({ revision: state.revision, id: existing.id });
         if (i.expectedRevision !== state.revision) return fail("CONFLICT");
@@ -590,7 +608,154 @@ export async function createStore(
     );
     return idea;
   }
+  function releasePreview(id: string) {
+    const entry = previews.get(id);
+    previews.delete(id);
+    entry?.controller.abort();
+    if (entry) clearInterval(entry.watch);
+  }
+  function prunePreviews() {
+    for (const [id, entry] of previews) {
+      if (!entry.context.isAuthorized()) releasePreview(id);
+      else if (Date.now() >= entry.expires) {
+        if (entry.value.status !== "pending") releasePreview(id);
+        else {
+          entry.controller.abort();
+          entry.value = { status: "failed", error: "timeout" };
+          entry.expires = Date.now() + 600000;
+        }
+      }
+    }
+  }
+  function previewFor(id: string, context: CommandContext) {
+    prunePreviews();
+    const entry = previews.get(id);
+    if (entry && entry.context.windowId !== context.windowId) throw new Error("NOT_FOUND");
+    return entry;
+  }
+  function startPreview(i: s.WebStart, c: CommandContext) {
+    return enqueue<s.WebPreview>(c, () => {
+      if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      const retained = previewFor(i.previewId, c);
+      if (retained) return same(retained.selector, i.selector) ? ok(retained.value) : fail("CONFLICT");
+      let url: string;
+      const selector = i.selector;
+      if ("url" in selector) url = selector.url;
+      else {
+        const source = state.sources.find(item => item.id === selector.sourceId);
+        if (!source || source.revisionId !== selector.expectedHead) return fail("CONFLICT");
+        const current = state.sourceRevisions.find(item => item.id === source.revisionId);
+        if (current?.web?.method !== "retrieved" || current.provenance || current.web.parent) return fail("INVALID_INPUT");
+        url = current.web.requestedUrl;
+      }
+      if (!s.publicAddress(url) || new URL(url).href !== url) return fail("INVALID_INPUT");
+      if (previews.size >= 8 || [...previews.values()].filter(x => x.value.status === "pending").length >= 2)
+        return fail("BUSY");
+      const controller = new AbortController();
+      const watch = setInterval(() => {
+        void enqueue(internal, () => { prunePreviews(); return ok(null); }, true, true);
+      }, 1000);
+      watch.unref();
+      const entry: PreviewEntry = { context: c, controller, selector, value: { status: "pending" }, expires: Date.now() + 31000, watch };
+      previews.set(i.previewId, entry);
+      // Yield before dispatch so an immediate cancellation can release the slot.
+      setTimeout(() => {
+        void enqueue(c, () => {
+          if (previews.get(i.previewId) === entry && entry.value.status === "pending" && i.expectedAccountEpoch === accountEpoch)
+            void retrieve(i.previewId, entry, url);
+          return ok(null);
+        });
+      }, 25);
+      return ok(entry.value);
+    });
+  }
+  async function retrieve(id: string, entry: PreviewEntry, url: string) {
+    let result: unknown;
+    try {
+      result = services.extractArticle ? await services.extractArticle(url, entry.controller.signal) : { error: "disabled" };
+    } catch { result = { error: "offline" }; }
+    await enqueue(internal, () => {
+      if (previews.get(id) !== entry || entry.value.status !== "pending") return ok(null);
+      if (!entry.context.isAuthorized()) { releasePreview(id); return ok(null); }
+      try { entry.value = makePreview(url, result); }
+      catch { entry.value = { status: "failed", error: "unreadable" }; }
+      entry.expires = entry.value.status === "ready" ? Date.parse(entry.value.expiresAt) : Date.now() + 600000;
+      return ok(null);
+    }, true, true);
+  }
+  function submitWeb(i: s.WebSubmission, c: CommandContext) {
+    return enqueue(c, async () => {
+      if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      const prior = replayCapture(state, i);
+      if (prior) return ok({ revision: state.revision, ...prior });
+      if (accountMode === "account" && !services.webAccountEnabled) return fail("FORBIDDEN");
+      if (i.expectedRevision !== state.revision) return fail("CONFLICT");
+      const choice = "material" in i ? i.material : i;
+      let preview: Extract<s.WebPreview, { status: "ready" }> | undefined;
+      if ("previewId" in choice) {
+        const entry = previewFor(choice.previewId, c);
+        if (!entry || entry.value.status !== "ready") return fail("NOT_FOUND");
+        if ("sourceId" in i && (!("sourceId" in entry.selector) || entry.selector.sourceId !== i.sourceId ||
+            entry.selector.expectedHead !== i.expectedHead)) return fail("CONFLICT");
+        preview = entry.value;
+      }
+      const next = structuredClone(state);
+      const output = applyCapture(next, i, preview);
+      if (output.unchanged) return ok({ revision: state.revision, ...output });
+      if ("projectId" in i && i.projectId) {
+        const project = requireValue(next.projects.find(item => item.id === i.projectId));
+        if (project.archived) return fail("CONFLICT");
+        if (project.sourceIds.length >= 100) return fail("LIMIT_EXCEEDED");
+        project.sourceIds.push(output.id);
+        brief(next, project.id, requireValue(next.briefs.find(item => item.id === project.briefRevisionId)).value);
+      }
+      const saved = await commit(next);
+      if (!saved.ok) {
+        if (accountMode === "account" && saved.error.code === "CONFLICT" && operationAuthorized()) {
+          const winner = await services.loadWorkspace();
+          if (!operationAuthorized()) return fail("FORBIDDEN");
+          if (!winner.ok || !winner.value || !s.workspace.safeParse(winner.value).success ||
+              !isWire({ ok: true, value: winner.value }, maxBytes) || !validReferences(winner.value)) return fail("STORE_UNAVAILABLE");
+          state = winner.value;
+          const receipt = replayCapture(state, i);
+          if (receipt) return ok({ revision: state.revision, ...receipt });
+        }
+        return saved;
+      }
+      if ("previewId" in choice) releasePreview(choice.previewId);
+      return ok({ revision: state.revision, ...output });
+    });
+  }
   const handlers: ContentHandlers = {
+    startWebPreview: startPreview,
+    getWebPreview: (i, c) => enqueue(c, () => {
+      if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      return ok(requireValue(previewFor(i.previewId, c)).value);
+    }),
+    discardWebPreview: (i, c) => enqueue(c, () => {
+      if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+      if (previewFor(i.previewId, c)) releasePreview(i.previewId);
+      return ok(null);
+    }),
+    saveWebCapture: submitWeb,
+    adoptWebUpdate: submitWeb,
+    saveResearchCollection: mutate((w, i) => saveCollection(w, i)),
+    removeResearchCollection: mutate((w, i) => removeCollection(w, i)),
+    saveWebHighlight: mutate((w, i) => saveHighlight(w, i, now())),
+    removeWebHighlight: mutate((w, i) => removeHighlight(w, i)),
+    addResearchToProject: (i, c) =>
+      enqueue(c, async () => {
+        if (i.expectedAccountEpoch !== accountEpoch) return fail("CONFLICT");
+        if (accountMode === "account" && !services.webAccountEnabled) return fail("FORBIDDEN");
+        if (i.expectedRevision !== state.revision) return fail("CONFLICT");
+        const next = structuredClone(state);
+        const result = addSelectionToProject(next, i, now());
+        if (!result.changed) return ok({ revision: state.revision, id: result.projectId, sourceIds: result.sourceIds });
+        const project = requireValue(next.projects.find((item) => item.id === result.projectId));
+        brief(next, project.id, requireValue(next.briefs.find((item) => item.id === project.briefRevisionId)).value);
+        const saved = await commit(next);
+        return saved.ok ? ok({ revision: state.revision, id: result.projectId, sourceIds: result.sourceIds }) : saved;
+      }),
     readWorkspace: (_i, c) =>
       enqueue(c, async () => {
         if (account().mode === "account") {
@@ -621,32 +786,7 @@ export async function createStore(
       (w, i) => {
         const at = now(),
           id = randomUUID();
-        ideaArrays(w).ideas.push({
-          id,
-          captureId: i.captureId,
-          captureTitle: i.title,
-          originalThought: i.text,
-          version: 0,
-          value: {
-            title: i.title,
-            notes: "",
-            development: {
-              audience: "",
-              angle: "",
-              benefit: "",
-              takeaway: "",
-              preferredFormat: "",
-            },
-            triage: "captured",
-            starred: false,
-            tags: [],
-          },
-          archived: false,
-          projectId: null,
-          sources: [],
-          createdAt: at,
-          updatedAt: at,
-        });
+        ideaArrays(w).ideas.push({ ...newIdea(i, at), id, sources: [] });
         return id;
       },
       (w, i) => {
@@ -658,6 +798,16 @@ export async function createStore(
         );
         return { id: existing.id };
       },
+    ),
+    captureIdeaWithSource: mutate(
+      (w, i) => {
+        const at = now(),
+          id = randomUUID();
+        const reference = ideaReference(w, i);
+        ideaArrays(w).ideas.push({ ...newIdea(i, at), id, sources: [{ ...reference, id: randomUUID(), createdAt: at }] });
+        return id;
+      },
+      replayIdeaCapture,
     ),
     saveIdea: mutate((w, i) => {
       const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
@@ -675,27 +825,10 @@ export async function createStore(
     }),
     linkIdeaSource: mutate((w, i) => {
       const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
-      const source = requireValue(w.sources.find((x) => x.id === i.sourceId));
-      const rev = requireValue(
-        w.sourceRevisions.find(
-          (x) => x.id === i.sourceRevisionId && x.sourceId === source.id,
-        ),
-      );
-      if (!rev.text.includes(i.excerpt)) throw new Error("INVALID_INPUT");
-      const imported = rev.imported ? selectImportedMaterial(rev, i.excerpt, i.selection) : undefined;
+      if (i.expectedHeadId && (idea.archived || idea.projectId)) throw new Error("CONFLICT");
+      const reference = ideaReference(w, i);
       const id = randomUUID();
-      idea.sources.push({
-        id,
-        sourceId: source.id,
-        sourceRevisionId: rev.id,
-        title: rev.title,
-        kind: rev.kind,
-        sourceText: rev.text,
-        reference: rev.reference,
-        excerpt: i.excerpt,
-        ...(imported ? { selection: imported.selection } : {}),
-        createdAt: now(),
-      });
+      idea.sources.push({ ...reference, id, createdAt: now() });
       touchIdea(idea);
       ideaArrays(w);
       return id;
@@ -742,7 +875,8 @@ export async function createStore(
           const sid = randomUUID(),
             rid = randomUUID();
           const original = requireValue(w.sourceRevisions.find(item => item.id === ref.sourceRevisionId));
-          const imported = original.imported ? selectImportedMaterial(original, ref.excerpt, ref.selection) : undefined;
+          // Only the selected passage crosses into the project snapshot.
+          const material = selectedMaterial(original, ref.excerpt, ref.selection);
           sourceIds.push(sid);
           sourceRevisionIds.push(rid);
           w.sources.push({ id: sid, revisionId: rid });
@@ -751,8 +885,9 @@ export async function createStore(
             sourceId: sid,
             title: ref.title,
             kind: ref.kind,
-            text: ref.excerpt || ref.sourceText,
-            ...(imported ? { imported: imported.imported } : {}),
+            text: material.text,
+            ...(material.imported ? { imported: material.imported } : {}),
+            ...(material.web ? { web: material.web } : {}),
             reference: ref.reference,
             tags: [],
             createdAt: at,
@@ -762,7 +897,7 @@ export async function createStore(
               sourceId: ref.sourceId,
               sourceRevisionId: ref.sourceRevisionId,
               excerpt: ref.excerpt,
-              ...(imported ? { selection: imported.selection } : {}),
+              selection: material.selection,
             },
           });
         }
@@ -978,10 +1113,14 @@ export async function createStore(
       const source = i.sourceId ? requireValue(w.sources.find((x) => x.id === id)) : undefined;
       const previous = source?.revisionId ? requireValue(w.sourceRevisions.find(x => x.id === source.revisionId)) : undefined;
       if ((source?.import && !previous?.imported) || (previous?.imported && previous.text !== i.text)) throw new Error("INVALID_INPUT");
+      if (previous?.excerptOf && (previous.text !== i.text || previous.reference !== i.reference || previous.kind !== i.kind)) throw new Error("INVALID_INPUT");
+      if (previous?.web && (previous.text !== i.text || i.kind !== "research" || previous.reference !== i.reference)) throw new Error("INVALID_INPUT");
       if (source) source.revisionId = rid;
       else w.sources.push({ id, revisionId: rid });
       w.sourceRevisions.push({
+        ...(previous?.web ? { web: { ...previous.web, receipt: undefined } } : {}),
         ...(previous?.imported ? { imported: previous.imported } : {}),
+        ...(previous?.excerptOf ? { excerptOf: previous.excerptOf } : {}),
         ...(previous?.provenance ? { provenance: previous.provenance } : {}),
         id: rid,
         sourceId: id,
@@ -1002,7 +1141,7 @@ export async function createStore(
         ),
       );
       const id = randomUUID();
-      w.sourceRevisions.push({ ...previous, id, createdAt: now() });
+      w.sourceRevisions.push({ ...previous, ...(previous.web ? { web: { ...previous.web, receipt: undefined } } : {}), id, createdAt: now() });
       source.revisionId = id;
       return id;
     }),
@@ -1050,6 +1189,7 @@ export async function createStore(
     correctImportPassage: mutate((w, i) => {
       const source = requireValue(w.sources.find(x => x.id === i.sourceId));
       const previous = requireValue(w.sourceRevisions.find(x => x.id === source.revisionId && x.sourceId === source.id));
+      if (previous.excerptOf) throw new Error("INVALID_INPUT");
       const imported = structuredClone(requireValue(previous.imported)); const passage = requireValue(imported.passages.find(x => x.id === i.passageId));
       passage.text = i.text; passage.speaker = i.speaker; passage.uncertain = i.uncertain;
       const id = randomUUID(); const text = imported.passages.map(x => x.text).join("\n\n");
@@ -1159,7 +1299,7 @@ export async function createStore(
       const context = currentContext(w, p.projectId);
       const selected = i.supportingPassages ?? [];
       const keys = selected.map(x => `${x.sourceRevisionId}:${x.passageId}`);
-      if (new Set(keys).size !== keys.length || selected.some(x => !context.sourceRevisionIds.includes(x.sourceRevisionId) || !w.sourceRevisions.some(r => r.id === x.sourceRevisionId && r.imported?.passages.some(passage => passage.id === x.passageId)))) throw new Error("INVALID_INPUT");
+      if (new Set(keys).size !== keys.length || selected.some(x => !context.sourceRevisionIds.includes(x.sourceRevisionId) || !w.sourceRevisions.some(r => r.id === x.sourceRevisionId && (r.imported ?? r.web)?.passages.some(passage => passage.id === x.passageId)))) throw new Error("INVALID_INPUT");
       const id = randomUUID();
       w.reviews.push({
         id,
@@ -1349,6 +1489,7 @@ export async function createStore(
           : null;
         conflict(input.expectedPieceRevisionId !== undefined && piece?.revisionId !== input.expectedPieceRevisionId);
         const draftRevisionIds = input.includeDrafts ? captureDrafts(w, project.id) : undefined;
+        if (new Set(input.sourceIds).size !== input.sourceIds.length) throw new Error("INVALID_INPUT");
         const sourceRevisionIds = input.sourceIds.map((id) => {
           if (!project.sourceIds.includes(id)) throw new Error("INVALID_INPUT");
           return requireValue(requireValue(w.sources.find((x) => x.id === id)).revisionId ?? undefined);
@@ -1570,7 +1711,7 @@ export async function createStore(
       await services.retryAccount?.();
       const after = account();
       if (before.mode !== 'account' && after.mode === 'account') { syncAccount(); await load(); }
-      return ok(after);
+      return ok(after.mode === "account" ? { ...after, webAccountEnabled: services.webAccountEnabled === true } : after);
     }, true),
     getResume: (_i, c) => enqueue(c, () => {
       const cursor = resumeAccount?.getCursor() ?? null;
@@ -1773,6 +1914,9 @@ export async function createStore(
         if (epoch !== runEpoch) return fail("CONFLICT");
         const request = state.requests.find((x) => x.id === id);
         if (!request || request.status !== "running") return fail("CONFLICT");
+        // Reviewer-accepted evidence is revalidated against the current revisions and
+        // saved in the same commit as the answer, so a citation never outlives its range.
+        const citations = accountMode === "account" && !services.webAccountEnabled ? undefined : generated.citations;
         const next = structuredClone(state);
         requireValue(next.requests.find((x) => x.id === id)).status =
           "completed";
@@ -1788,6 +1932,7 @@ export async function createStore(
           createdAt: now(),
         });
         next.messages.push({
+          ...(citations ? { citations } : {}),
           id: randomUUID(),
           projectId: request.target.projectId,
           requestId: id,
@@ -1984,6 +2129,7 @@ export async function createStore(
       const scope = { epoch: accountEpoch, mode: accountMode };
       accepting = false;
       epoch++;
+      for (const id of previews.keys()) releasePreview(id);
       for (const controller of controllers.values()) controller.abort();
       for (const controller of importControllers.values()) controller.abort();
       audioCache = null;

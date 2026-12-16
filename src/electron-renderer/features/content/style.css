@@ -6,3 +6,4 @@
 .ideas-filters label { flex-basis: 140px; min-width: 0; }
 .ideas-page .content-panel details { overflow-wrap: anywhere; margin: 1rem 0; }
 @media (max-width: 700px) { .ideas-filters label:first-child { flex-basis: 100%; } }
+.web-attribution { overflow-wrap: anywhere; user-select: text; }
