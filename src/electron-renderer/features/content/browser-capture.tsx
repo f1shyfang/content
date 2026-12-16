@@ -6,7 +6,7 @@ import { parseBrowserCapture, publicAddress } from '../../../shared/schemas/cont
 type Capture = NonNullable<ReturnType<typeof parseBrowserCapture>>;
 
 type BrowserCaptureSave = {
-  browserCapture: string;
+  browserCapture: Capture;
   title: string;
   tags: string[];
   projectId: string | null;
@@ -97,7 +97,7 @@ export function BrowserCapture({ projects, defaultProjectId, heads, onOpen, busy
     }
     setError('');
     setSeparate(false);
-    setCapture({ ...parsed, url: address });
+    setCapture(parsed);
     setTitle(parsed.title ?? '');
     setTags('');
     setProjectId(defaultProjectId ?? null);
@@ -131,14 +131,14 @@ export function BrowserCapture({ projects, defaultProjectId, heads, onOpen, busy
       return;
     }
     setError('');
-    onSave({ browserCapture: raw, title: libraryTitle, tags: selected, projectId });
+    onSave({ browserCapture: capture, title: libraryTitle, tags: selected, projectId });
   }
 
   const manual = <button type="button" disabled={blocked} className="text-button" onClick={onManual}>Enter a manual selection instead</button>;
   const cancelButton = <button type="button" disabled={blocked} className="text-button" onClick={cancel}>Cancel</button>;
   const capturedAt = capture ? reportedTime(capture.capturedAt) : null;
   const unavailable = projectId !== null && !projects.some(project => project.id === projectId);
-  const matches = capture ? heads.filter(item => item.web?.finalUrl === capture.url) : [];
+  const matches = capture ? heads.filter(item => item.web?.finalUrl === normalizedAddress(capture.url)) : [];
 
   if (!capture) return <section className="content-panel" aria-labelledby={`${headingBase}-paste`} onKeyDown={dismissWithEscape}>
     <h3 id={`${headingBase}-paste`}>Paste browser capture</h3>
@@ -160,7 +160,7 @@ export function BrowserCapture({ projects, defaultProjectId, heads, onOpen, busy
     <h3 id={reviewHeadingId}>Review browser selection</h3>
     <p className="inline-note">Content did not retrieve this page. Anyone can create a capture, so check the address and quote.</p>
     <div className="web-attribution">
-      <p>Address: <span>{capture.url}</span></p>
+      <p>Address: <span>{normalizedAddress(capture.url)}</span></p>
       <p>{capture.title ? `Page title: ${capture.title}` : 'Page title unknown'}</p>
       <p>{capturedAt ? `Browser capture time: ${capturedAt}` : 'The browser reported no capture time'}. Content records the save time when you save.</p>
       <p>Byline and publication date are unknown for a browser capture.</p>

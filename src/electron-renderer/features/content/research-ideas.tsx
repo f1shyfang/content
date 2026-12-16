@@ -3,6 +3,7 @@ import type { Session } from "./session";
 import type { ResearchApi, ResearchSelection, ResearchWorkspace } from "./research-contract";
 import type { ResearchEntry } from "./research-model";
 import { captureReceipt, checkRange, claimLabel, formatInstant } from "./research-model";
+import { isWholeIdeaSource } from "../../../shared/schemas/content";
 import { ideaLabel } from "./ideas-model";
 
 export function ResearchIdeaPicker({ workspace, api, session, entry, head, selection, onCancel, onSaved }: {
@@ -38,7 +39,9 @@ export function ResearchIdeaPicker({ workspace, api, session, entry, head, selec
   const idea = ideas.find(item => item.id === target);
   const linked = !!idea && idea.sources.some(source =>
     source.sourceId === entry.sourceId && source.sourceRevisionId === entry.revisionId &&
-    (selection ? source.selection?.start === selection.start && source.selection?.end === selection.end : !source.selection));
+    (!selection || (selection.start === 0 && selection.end === entry.text.length)
+      ? isWholeIdeaSource(source)
+      : source.selection?.start === selection.start && source.selection.end === selection.end));
   const epoch = session.accountEpoch;
   const excerpt = range?.ok ? range.quote : "";
 

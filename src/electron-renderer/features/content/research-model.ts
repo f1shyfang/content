@@ -263,6 +263,20 @@ export function collectionsOfSource(collections: ResearchCollection[], sourceId:
   return collections.filter(item => item.sourceIds.includes(sourceId));
 }
 
+export function researchEditIsCurrent(
+  original: ResearchCollection | ResearchHighlight,
+  workspace: Pick<ResearchWorkspace, "collections" | "highlights">,
+): boolean {
+  if ("sourceIds" in original) {
+    const current = workspace.collections?.find(item => item.id === original.id);
+    return current?.name === original.name && current.sourceIds.length === original.sourceIds.length &&
+      current.sourceIds.every((id, index) => id === original.sourceIds[index]);
+  }
+  const current = workspace.highlights?.find(item => item.id === original.id);
+  return current?.note === original.note && current.sourceRevisionId === original.sourceRevisionId &&
+    current.start === original.start && current.end === original.end;
+}
+
 export function highlightsFor(highlights: ResearchHighlight[], sourceId: string, revisionId: string): ResearchHighlight[] {
   return highlights
     .filter(item => item.sourceId === sourceId && item.sourceRevisionId === revisionId)

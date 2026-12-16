@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "./session";
-import type { ResearchApi, ResearchCollection, ResearchEvidenceItem, ResearchSelection, ResearchWorkspace } from "./research-contract";
+import type { ResearchApi, ResearchCollection, ResearchHighlight, ResearchEvidenceItem, ResearchSelection, ResearchWorkspace } from "./research-contract";
 import type { ResearchEntry, ResearchFilters, ResearchHit } from "./research-model";
 import {
   blankFilters,
@@ -21,6 +21,7 @@ import {
   normalizeCollectionName,
   normalizeMembership,
   researchEntries,
+  researchEditIsCurrent,
   searchEntries,
   segmentText,
   sourceHead,
@@ -67,7 +68,7 @@ type Props = {
   onChat: (projectId: string, threadId: string | null, sourceIds: string[]) => void;
 };
 
-type Editing = { collectionId: string | null; name: string; members: string[] };
+type Editing = { original: ResearchCollection | null; name: string; members: string[] };
 
 export function Research({ workspace, api, session, onWeb, onChat }: Props) {
   const [collectionId, setCollectionId] = useState("");
@@ -76,7 +77,7 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
   const [selected, setSelected] = useState<{ sourceId: string; revisionId: string } | null>(null);
   const [selection, setSelection] = useState<ResearchSelection | null>(null);
   const [note, setNote] = useState("");
-  const [noteTarget, setNoteTarget] = useState<{ highlightId: string; start: number; end: number } | null>(null);
+  const [noteTarget, setNoteTarget] = useState<ResearchHighlight | null>(null);
   const [editing, setEditing] = useState<Editing | null>(null);
   const [memberQuery, setMemberQuery] = useState("");
   const [basket, setBasket] = useState<ResearchEvidenceItem[]>([]);
@@ -99,6 +100,8 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
   const tags = useMemo(() => tagsOf(entries), [entries]);
   const collections = workspace.collections ?? [];
   const storedHighlights = workspace.highlights ?? [];
+  const staleNote = noteTarget !== null && !researchEditIsCurrent(noteTarget, workspace);
+  const staleCollection = !!editing?.original && !researchEditIsCurrent(editing.original, workspace);
   const projects = workspace.projects.filter(project => !project.archived).slice().sort((left, right) => left.name.localeCompare(right.name));
   const sourceChoices = useMemo(() => workspace.sources.map(source => ({
     id: source.id,
@@ -147,7 +150,7 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
     setNotice(range ? "Passage added to the question evidence." : "Source added to the question evidence.");
   };
   const saveHighlight = () => {
-    if (!revision || epoch === null || busy) return;
+    if (!revision || epoch === null || busy || staleNote) return;
     const range = noteTarget ?? selection;
     if (!range) { setNotice("Select a passage in the saved text first."); return; }
     const check = checkRange(revision.text, range.start, range.end);
@@ -155,10 +158,10 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
     if (note.length > NOTE_LIMIT) { setNotice(`Private notes are limited to ${NOTE_LIMIT} characters.`); return; }
     const target = noteTarget;
     setBusy(true); setNotice("Saving");
-    void session.mutate(expectedRevision => api.saveWebHighlight({
-      expectedRevision,
+    void session.mutate(() => api.saveWebHighlight({
+      expectedRevision: workspace.revision,
       expectedAccountEpoch: epoch,
-      highlightId: target ? target.highlightId : null,
+      highlightId: target?.id ?? null,
       sourceId: revision.sourceId,
       sourceRevisionId: revision.id,
       start: check.range.start,
@@ -174,16 +177,16 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
   const removeHighlight = (highlightId: string) => {
     if (epoch === null || busy || !window.confirm("Remove this highlight and its private note?")) return;
     setBusy(true);
-    void session.mutate(expectedRevision => api.removeWebHighlight({ expectedRevision, expectedAccountEpoch: epoch, highlightId })).then(result => {
+    void session.mutate(() => api.removeWebHighlight({ expectedRevision: workspace.revision, expectedAccountEpoch: epoch, highlightId })).then(result => {
       setBusy(false);
-      if (result) { setNotice("Highlight removed."); if (noteTarget?.highlightId === highlightId) { setNoteTarget(null); setNote(""); } }
+      if (result) { setNotice("Highlight removed."); if (noteTarget?.id === highlightId) { setNoteTarget(null); setNote(""); } }
       else setNotice("The removal was not acknowledged. Check the latest highlights.");
     });
   };
 
-  const startNewCollection = () => { setEditing({ collectionId: null, name: "", members: [] }); setMemberQuery(""); setNotice(""); };
+  const startNewCollection = () => { setEditing({ original: null, name: "", members: [] }); setMemberQuery(""); setNotice(""); };
   const startEditCollection = (collection: ResearchCollection) => {
-    setEditing({ collectionId: collection.id, name: collection.name, members: [...collection.sourceIds] });
+    setEditing({ original: collection, name: collection.name, members: [...collection.sourceIds] });
     setMemberQuery(""); setNotice("");
   };
   const toggleMember = (sourceId: string) => setEditing(previous => previous && ({
@@ -191,15 +194,15 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
     members: previous.members.includes(sourceId) ? previous.members.filter(id => id !== sourceId) : [...previous.members, sourceId],
   }));
   const saveCollection = () => {
-    if (!editing || epoch === null || busy) return;
-    const problem = collectionNameProblem(editing.name, collections, editing.collectionId);
+    if (!editing || epoch === null || busy || staleCollection) return;
+    const problem = collectionNameProblem(editing.name, collections, editing.original?.id ?? null);
     if (problem) { setNotice(problem); return; }
     const members = normalizeMembership(editing.members, id => workspace.sources.some(source => source.id === id));
     setBusy(true); setNotice("Saving");
-    void session.mutate(expectedRevision => api.saveResearchCollection({
-      expectedRevision,
+    void session.mutate(() => api.saveResearchCollection({
+      expectedRevision: workspace.revision,
       expectedAccountEpoch: epoch,
-      collectionId: editing.collectionId,
+      collectionId: editing.original?.id ?? null,
       name: normalizeCollectionName(editing.name),
       sourceIds: members,
     })).then(result => {
@@ -211,9 +214,9 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
   const removeCollection = (collection: ResearchCollection) => {
     if (epoch === null || busy || !window.confirm(`Remove the collection “${collection.name}”? Sources, project links and ideas stay.`)) return;
     setBusy(true);
-    void session.mutate(expectedRevision => api.removeResearchCollection({ expectedRevision, expectedAccountEpoch: epoch, collectionId: collection.id })).then(result => {
+    void session.mutate(() => api.removeResearchCollection({ expectedRevision: workspace.revision, expectedAccountEpoch: epoch, collectionId: collection.id })).then(result => {
       setBusy(false);
-      if (result) { if (editing?.collectionId === collection.id) setEditing(null); setNotice("Collection removed."); }
+      if (result) { if (editing?.original?.id === collection.id) setEditing(null); setNotice("Collection removed."); }
       else setNotice("The removal was not acknowledged. Check the latest collections.");
     });
   };
@@ -297,11 +300,12 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
           <div className="section-heading"><h2>Collections</h2>{!editing && <button type="button" disabled={readOnly} onClick={startNewCollection}>New collection</button>}</div>
           {collections.length === 0 && <p>Group sources to find related evidence later. Membership never changes approvals.</p>}
           <ul className="research-collection-list">{collections.map(collection => <li key={collection.id}>
-            <div><button onClick={() => setCollectionId(collection.id)}>{collection.name}</button><small>{collection.sourceIds.length} source{collection.sourceIds.length === 1 ? "" : "s"}{editing?.collectionId === collection.id ? " · editing" : ""}</small></div>
+            <div><button onClick={() => setCollectionId(collection.id)}>{collection.name}</button><small>{collection.sourceIds.length} source{collection.sourceIds.length === 1 ? "" : "s"}{editing?.original?.id === collection.id ? " · editing" : ""}</small></div>
             <div className="button-row"><button type="button" disabled={readOnly} onClick={() => startEditCollection(collection)}>Edit</button><button type="button" disabled={readOnly} onClick={() => removeCollection(collection)}>Remove</button></div>
           </li>)}</ul>
           {editing && <div className="research-collection-editor">
-            <h3>{editing.collectionId ? "Edit collection" : "New collection"}</h3>
+            <h3>{editing.original ? "Edit collection" : "New collection"}</h3>
+            {staleCollection && <p role="alert">This collection changed or was removed. Your draft is still here. Copy your changes before reopening the collection.</p>}
             <label>Name<input disabled={busy} maxLength={100} value={editing.name} onChange={event => setEditing(previous => previous && { ...previous, name: event.target.value })} /></label>
             <label>Find sources<input value={memberQuery} onChange={event => setMemberQuery(event.target.value)} placeholder="Filter the list" /></label>
             <fieldset><legend>Members</legend>
@@ -309,7 +313,7 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
                 <input type="checkbox" checked={editing.members.includes(source.id)} onChange={() => toggleMember(source.id)} /> {source.title}
               </label>)}
             </fieldset>
-            <div className="button-row"><button type="button" className="primary" disabled={busy} onClick={saveCollection}>Save collection</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
+            <div className="button-row"><button type="button" className="primary" disabled={busy || staleCollection} onClick={saveCollection}>Save collection</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div>
           </div>}
         </section>
       </div>
@@ -355,9 +359,10 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
             </div>
             <div className="research-highlight-form">
               <h3>{noteTarget ? "Edit private note" : "Keep a highlight"}</h3>
+              {staleNote && <p role="alert">This highlight changed or was removed. Copy your draft before reopening the note.</p>}
               <label>Private note, optional<input disabled={busy} maxLength={NOTE_LIMIT} value={note} onChange={event => setNote(event.target.value)} /></label>
               <div className="button-row">
-                <button type="button" className="primary" disabled={readOnly || busy || (!noteTarget && !chosen?.ok)} onClick={saveHighlight}>{noteTarget ? "Save note" : "Save highlight"}</button>
+                <button type="button" className="primary" disabled={readOnly || busy || staleNote || (!noteTarget && !chosen?.ok)} onClick={saveHighlight}>{noteTarget ? "Save note" : "Save highlight"}</button>
                 {noteTarget && <button type="button" onClick={() => { setNoteTarget(null); setNote(""); }}>Stop editing note</button>}
               </div>
             </div>
@@ -371,7 +376,7 @@ export function Research({ workspace, api, session, onWeb, onChat }: Props) {
                 <div className="button-row">
                   <button type="button" disabled={readOnly} onClick={() => setIdeaPicker({ selection: { start: highlight.start, end: highlight.end } })}>Add to idea</button>
                   <button type="button" onClick={() => addEvidence({ start: highlight.start, end: highlight.end })}>Add to question</button>
-                  <button type="button" disabled={readOnly} onClick={() => { setNoteTarget({ highlightId: highlight.id, start: highlight.start, end: highlight.end }); setNote(highlight.note); }}>Edit note</button>
+                  <button type="button" disabled={readOnly} onClick={() => { setNoteTarget(highlight); setNote(highlight.note); }}>Edit note</button>
                   <button type="button" disabled={readOnly} onClick={() => removeHighlight(highlight.id)}>Remove</button>
                 </div>
               </li>)}</ul>}

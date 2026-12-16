@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import type { BrowserCaptureEnvelope } from "../../../shared/schemas/content";
 import { parseBrowserCapture, extractorResponse, publicAddress, webMetadata, webPreview } from "../../../shared/schemas/content";
 import type { WebMetadata, WebPreview, WebSubmission, Workspace } from "../../../shared/schemas/content";
 
@@ -173,8 +174,8 @@ function readyMaterial(preview: Extract<WebPreview, { status: "ready" }>, digest
   return selection ? clipped(preview.text, preview.passages, selection) : { text: preview.text, digest: preview.digest, passages: preview.passages.map(passage => ({ ...passage })) };
 }
 
-function browserSelection(raw: string) {
-  const parsed = parseBrowserCapture(raw);
+function browserSelection(input: string | BrowserCaptureEnvelope) {
+  const parsed = parseBrowserCapture(typeof input === "string" ? input : JSON.stringify(input));
   if (!parsed) throw new Error("INVALID_INPUT");
   try { return { ...parsed, url: normalizedAddress(parsed.url) }; }
   catch { throw new Error("INVALID_INPUT"); }

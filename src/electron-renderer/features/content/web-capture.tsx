@@ -398,8 +398,13 @@ export function WebCapture({ workspace, api, session, projectId, current, onOpen
       onSave={({ browserCapture, projectId, title, tags }) => {
         if (epoch === null || blocked) return;
         const captureId = captureIdFor(JSON.stringify([browserCapture, projectId, title, tags]));
-        void commitCapture({ captureId, expectedAccountEpoch: epoch, expectedRevision: workspace.revision,
-          projectId, title, tags, material: { browserCapture } });
+        const input = { captureId, expectedAccountEpoch: epoch, expectedRevision: workspace.revision,
+          projectId, title, tags, material: { browserCapture } };
+        if (new TextEncoder().encode(JSON.stringify(input)).length > 128 * 1024) {
+          setNotice('The capture and library details exceed 128 KiB. Shorten the tags or title before saving.');
+          return;
+        }
+        void commitCapture(input);
       }} />}
     {mode !== 'browser' && preview?.purpose !== 'refresh' && <label>Save to<select disabled={blocked} value={destinationId ?? ''} onChange={event => chooseDestination(event.target.value || null)}>
       <option value="">Source library</option>

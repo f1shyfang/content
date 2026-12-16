@@ -236,7 +236,17 @@ try {
     await page.locator('.research-detail').getByText('Browser selection',{exact:true}).waitFor();
     await page.locator('.research-detail').getByText(/Browser reported/).waitFor();
     assert.deepEqual(await read(),saved);
-    return ['browser research filter and attribution', 'sandbox and isolation', 'forgery rejected', 'empty manual fallback', 'native paste twice', 'keyboard cancel and focus', 'unchanged until confirmation', 'one project capture', 'disk and restart'];
+    await button('Back to source library').click();
+    await open();
+    const escaped = '"'.repeat(34000);
+    await page.getByRole('textbox', {name:'Browser capture text', exact:true}).fill(JSON.stringify({
+      format:'content-selection/1', url:'https://example.org/escaped', title:'Escaped selection', text:escaped
+    }));
+    await button('Review capture').click();
+    await button('Save browser selection').click();
+    await page.locator('.source-row:visible').filter({hasText:'Escaped selection'}).waitFor();
+    assert.equal((await read()).sourceRevisions.at(-1).text, escaped);
+    return ['quote-heavy selection fits IPC', 'browser research filter and attribution', 'sandbox and isolation', 'forgery rejected', 'empty manual fallback', 'native paste twice', 'keyboard cancel and focus', 'unchanged until confirmation', 'one project capture', 'disk and restart'];
   },path.resolve('out/content-linux-x64/content'));
   proof.status = proof.electron.status;
   assert.equal(proof.electron.status,'PASS',proof.electron.detail);

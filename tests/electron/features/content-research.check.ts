@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { build } from 'vite';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runElectronSequence } from '../../../scripts/electron-harness';
@@ -9,7 +10,7 @@ export async function scenario() {
   try {
     for (const name of ['CONTENT_SUPABASE_URL', 'CONTENT_SUPABASE_ANON_KEY', 'ELECTRON_RUN_AS_NODE', 'CONTENT_EXTRACTOR_ENDPOINT']) delete process.env[name];
     process.env.OPENAI_API_KEY = 'synthetic-research';
-    return await runElectronSequence('Content Research and reuse', async seq => {
+    const result = await runElectronSequence('Content Research and reuse', async seq => {
       let page = seq.page;
       const start = async () => {
         page = seq.page;
@@ -122,11 +123,86 @@ export async function scenario() {
       assert.deepEqual(await read(), final);
       return ['Second Unicode occurrence saved and converted', 'Explicit two-source Chat with controlled provider and exact citations', 'Private note and parent excluded', 'Restart with immutable evidence'];
     }, undefined, { entry: 'tests/electron/features/content-research-main.cjs' });
+    if (result.status !== 'PASS') return result;
+    console.log(JSON.stringify(result));
+    delete process.env.OPENAI_API_KEY;
+    return await concurrentEdits();
   } finally {
     delete process.env.OPENAI_API_KEY;
     Object.assign(process.env, saved);
   }
 }
+async function concurrentEdits() {
+  const directory = await mkdtemp('artifacts/research-windows-');
+  try {
+    // Reuse the existing two-window fixture with production registration and transport.
+    await build({ configFile: false, logLevel: 'error', build: {
+      outDir: directory, emptyOutDir: false,
+      lib: { entry: 'tests/electron/features/scratchpad-fixtures/main/bootstrap.ts', formats: ['cjs'], fileName: () => 'bootstrap.cjs' },
+      rollupOptions: { external: ['electron', 'node:path', 'node:fs/promises', 'node:crypto'], output: { codeSplitting: false } },
+    } });
+    return await runElectronSequence('Content concurrent research edits', async seq => {
+      const first = seq.page;
+      if (seq.application.windows().length < 2) await seq.application.waitForEvent('window', { timeout: 10000 });
+      const second = seq.application.windows().find(page => page !== first);
+      assert(second);
+      const controls = (page: typeof first) => ({
+        button: (name: string) => page.getByRole('button', { name, exact: true }).filter({ visible: true }),
+        field: (name: string) => page.getByLabel(name, { exact: true }).filter({ visible: true }),
+      });
+      const a = controls(first), b = controls(second);
+      for (const page of [first, second]) {
+        page.setDefaultTimeout(10000);
+        await page.evaluate(() => { location.hash = '#/content'; });
+        await page.locator('.content-sidebar').getByRole('button', { name: 'Sources', exact: true }).click();
+      }
+      await a.field('Source title').fill('Study');
+      await a.field('Source text').fill('Saved research');
+      await a.button('Save source').click();
+      for (const page of [first, second]) {
+        await page.locator('.source-row:visible').filter({ hasText: 'Study' }).waitFor();
+        await controls(page).button('Research').click();
+        await page.locator('.research-hit:visible').click();
+      }
+      await a.button('New collection').click();
+      await a.field('Name').fill('Group');
+      await a.button('Save collection').click();
+      await a.button('Group').waitFor();
+      await a.field('Saved passage').press('Control+a');
+      await a.field('Private note, optional').fill('Original');
+      await a.button('Save highlight').click();
+      for (const page of [first, second]) {
+        await controls(page).button('Edit').click();
+        await controls(page).button('Edit note').click();
+      }
+      await a.field('Name').fill('Local name');
+      await a.field('Private note, optional').fill('Local note');
+      await b.field('Name').fill('Other name');
+      await b.button('Save collection').click();
+      await first.getByText(/This collection changed/).waitFor();
+      assert(await a.button('Save collection').isDisabled());
+      assert.equal(await a.field('Name').inputValue(), 'Local name');
+      await b.field('Private note, optional').fill('Other note');
+      await b.button('Save note').click();
+      await first.getByText(/This highlight changed/).waitFor();
+      assert(await a.button('Save note').isDisabled());
+      assert.equal(await a.field('Private note, optional').inputValue(), 'Local note');
+      const saved = await first.evaluate(() => window.desktop.content.readWorkspace());
+      assert(saved.ok);
+      assert.equal(saved.value.collections?.[0]?.name, 'Other name');
+      assert.equal(saved.value.highlights?.[0]?.note, 'Other note');
+      await a.button('Add whole revision to idea').click();
+      await a.field('Your thought').fill('Whole study');
+      await a.button('Save to idea').click();
+      await first.getByText('Idea saved with this passage.', { exact: true }).waitFor();
+      await a.button('Add whole revision to idea').click();
+      await first.locator('.research-picker select').selectOption({ index: 1 });
+      assert(await a.button('Save to idea').isDisabled());
+      return ['Both stale drafts retained and blocked', 'Unrelated changes allowed', 'Duplicate whole reference disabled'];
+    }, undefined, { entry: join(directory, 'bootstrap.cjs') });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = await scenario();
   console.log(JSON.stringify(result));

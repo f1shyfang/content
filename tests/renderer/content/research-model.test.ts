@@ -27,6 +27,7 @@ import {
   projectItems,
   referenceHost,
   researchEntries,
+  researchEditIsCurrent,
   searchEntries,
   segmentText,
   sourceHead,
@@ -268,5 +269,21 @@ describe('workspace research view', () => {
     const current = citedAnswers(cited, 'source-a', 'revision-b');
     expect(current.map(item => item.quote)).toEqual(['Intro']);
     expect(citedAnswers(cited, 'source-b', 'revision-b')).toEqual([]);
+  });
+});
+
+describe('research edit conflicts', () => {
+  const collection = { id: 'c', name: 'Reports', sourceIds: ['a'] };
+  const highlight = { id: 'h', sourceId: 'a', sourceRevisionId: 'r', start: 1, end: 4, note: 'Original', createdAt: '2026-10-01T00:00:00Z' };
+  it('allows unrelated updates but rejects renamed, changed or deleted collections', () => {
+    expect(researchEditIsCurrent(collection, { collections: [structuredClone(collection)] })).toBe(true);
+    expect(researchEditIsCurrent(collection, { collections: [{ ...collection, name: 'Other' }] })).toBe(false);
+    expect(researchEditIsCurrent(collection, { collections: [{ ...collection, sourceIds: ['a', 'b'] }] })).toBe(false);
+    expect(researchEditIsCurrent(collection, {})).toBe(false);
+  });
+  it('rejects a concurrent private note edit or removal', () => {
+    expect(researchEditIsCurrent(highlight, { highlights: [structuredClone(highlight)] })).toBe(true);
+    expect(researchEditIsCurrent(highlight, { highlights: [{ ...highlight, note: 'Remote' }] })).toBe(false);
+    expect(researchEditIsCurrent(highlight, { highlights: [] })).toBe(false);
   });
 });

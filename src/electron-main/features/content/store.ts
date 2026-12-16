@@ -827,6 +827,8 @@ export async function createStore(
       const idea = getIdea(w, i.ideaId, i.expectedIdeaVersion);
       if (i.expectedHeadId && (idea.archived || idea.projectId)) throw new Error("CONFLICT");
       const reference = ideaReference(w, i);
+      if (s.isWholeIdeaSource(reference) && idea.sources.some(existing =>
+        existing.sourceRevisionId === reference.sourceRevisionId && s.isWholeIdeaSource(existing))) throw new Error("CONFLICT");
       const id = randomUUID();
       idea.sources.push({ ...reference, id, createdAt: now() });
       touchIdea(idea);
@@ -876,7 +878,10 @@ export async function createStore(
             rid = randomUUID();
           const original = requireValue(w.sourceRevisions.find(item => item.id === ref.sourceRevisionId));
           // Only the selected passage crosses into the project snapshot.
-          const material = selectedMaterial(original, ref.excerpt, ref.selection);
+          // Legacy plain references stored only the quote. Its occurrence may be ambiguous.
+          const material = !ref.selection && !original.web && !original.imported
+            ? { text: ref.excerpt || ref.sourceText, selection: undefined, imported: undefined, web: undefined }
+            : selectedMaterial(original, ref.excerpt, ref.selection);
           sourceIds.push(sid);
           sourceRevisionIds.push(rid);
           w.sources.push({ id: sid, revisionId: rid });
@@ -897,7 +902,7 @@ export async function createStore(
               sourceId: ref.sourceId,
               sourceRevisionId: ref.sourceRevisionId,
               excerpt: ref.excerpt,
-              selection: material.selection,
+              ...(material.selection ? { selection: material.selection } : {}),
             },
           });
         }

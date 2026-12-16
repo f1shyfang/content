@@ -340,3 +340,44 @@ it("rejects oversized Idea reuse atomically while an admitted import can still c
     });
   } finally { await store.dispose(); }
 });
+
+it("converts a legacy plain quote without inventing which occurrence was selected", async () => {
+  const f = fixture([]);
+  const w = workspace();
+  const sourceId = randomUUID(), sourceRevisionId = randomUUID(), referenceId = randomUUID(), ideaId = randomUUID();
+  const text = "repeat repeat";
+  w.sources.push({ id: sourceId, revisionId: sourceRevisionId });
+  w.sourceRevisions.push({ id: sourceRevisionId, sourceId, title: "Report", kind: "notes", reference: "", text, tags: [], createdAt: at });
+  w.ideas = [{
+    ...newIdea({ expectedRevision: 0, expectedAccountEpoch: 0, captureId: randomUUID(), title: "", text: "Thought" }, at),
+    id: ideaId, sources: [{ id: referenceId, sourceId, sourceRevisionId, sourceText: text, excerpt: "repeat",
+      title: "Report", kind: "notes", reference: "", createdAt: at }],
+  }];
+  w.ideaMessages = []; w.ideaRequests = []; w.ideaProposals = [];
+  await f.handle.replace(JSON.stringify(w));
+  const store = await createStore(f.handle, () => {}, f.services);
+  try {
+    value(await store.convertIdea({ expectedRevision: 0, expectedAccountEpoch: 0, ideaId, expectedIdeaVersion: 0,
+      name: "Project", sourceSelections: [{ referenceId, observedHeadRevisionId: sourceRevisionId }], fields: [] }, allowed));
+    const copy = value(await store.readWorkspace(null, allowed)).sourceRevisions.at(-1);
+    expect(copy).toMatchObject({ text: "repeat", provenance: { sourceRevisionId, referenceId, excerpt: "repeat" } });
+    expect(copy?.provenance).not.toHaveProperty("selection");
+  } finally { await store.dispose(); }
+});
+
+it("rejects duplicate whole-revision references while allowing a different passage", async () => {
+  const f = fixture([]);
+  const store = await createStore(f.handle, () => {}, f.services);
+  try {
+    const { saved, preview } = await captured(store);
+    const base = { sourceId: saved.id, sourceRevisionId: saved.revisionId, expectedHeadId: saved.revisionId, expectedAccountEpoch: 0 };
+    const created = value(await store.captureIdeaWithSource({ ...base, expectedRevision: saved.revision, captureId: randomUUID(),
+      text: "Thought", title: "", excerpt: "" }, allowed));
+    const link = { ...base, expectedRevision: created.revision, ideaId: created.id!, expectedIdeaVersion: 0 };
+    for (const excerpt of ["", preview.text]) {
+      expect(await store.linkIdeaSource({ ...link, excerpt }, allowed)).toMatchObject({ ok: false, error: { code: "CONFLICT" } });
+    }
+    value(await store.linkIdeaSource({ ...link, excerpt: blocks[0]! }, allowed));
+    expect(value(await store.readWorkspace(null, allowed)).ideas?.[0]?.sources).toHaveLength(2);
+  } finally { await store.dispose(); }
+});

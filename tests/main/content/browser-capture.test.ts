@@ -8,6 +8,7 @@ import type { ContentServices } from '../../../src/electron-main/features/conten
 vi.mock('../../../src/electron-main/startup/delivery', () => ({
   deliverApprovedText: async () => true,
 }));
+import { parseBrowserCapture } from "../../../src/shared/schemas/content";
 import { validWebSources } from '../../../src/electron-main/features/content/web-material';
 import { providerSource } from '../../../src/electron-main/features/content/research-citations';
 import { createStore } from '../../../src/electron-main/features/content/store';
@@ -212,6 +213,10 @@ describe('browser selection capture', () => {
     const replay = await reopened.saveWebCapture(capture(captureId, raw, { expectedRevision: 0 }), fixture.ctx);
     expect(code(replay)).toBe('OK');
     expect(value(replay)).toMatchObject({ id: first.id, revisionId: first.revisionId, unchanged: false });
+    const structured = await reopened.saveWebCapture({
+      ...capture(captureId, raw), material: { browserCapture: parseBrowserCapture(raw)! },
+    }, fixture.ctx);
+    expect(structured).toEqual(replay);
     const afterReplay = value(await reopened.readWorkspace(null, fixture.ctx));
     expect(afterReplay.revision).toBe(1);
     expect(afterReplay.sourceRevisions).toHaveLength(1);

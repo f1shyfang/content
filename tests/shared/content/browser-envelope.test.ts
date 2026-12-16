@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseBrowserCapture } from '../../../src/shared/schemas/content';
+import { parseBrowserCapture, saveWebCaptureInput } from '../../../src/shared/schemas/content';
+import { isWire } from "../../../src/shared/contracts/wire";
 
 // Browser capture uses a versioned plain-text envelope. It is untrusted input: anyone
 // can construct it, so the parser accepts exactly the documented shape and nothing else.
@@ -143,4 +144,17 @@ describe('browser capture envelope', () => {
     const spaced = '  41 of 80 participants returned.\n\n“Why did the others leave?” 漢字 🙂  ';
     expect(parsed(envelope({ text: spaced })).text).toBe(spaced);
   });
+});
+
+it('sends a quote-heavy capture once within the IPC limit and keeps the clipboard size bound', () => {
+  const raw = envelope({ text: '"'.repeat(34000), title, capturedAt });
+  const input = { expectedRevision: 0, expectedAccountEpoch: 0, projectId: null, tags: [], title,
+    captureId: 'af161920-9b44-4ef8-86d7-0f31f98f9c7d', material: { browserCapture: parsed(raw) } };
+  expect(isWire({ ...input, material: { browserCapture: raw } })).toBe(false);
+  expect(isWire(input)).toBe(true);
+  expect(saveWebCaptureInput.safeParse(input).success).toBe(true);
+  for (const patch of [{ text: '漢'.repeat(33000) }, { extra: true }, { format: 'unknown' }]) {
+    const browserCapture = { ...input.material.browserCapture, ...patch };
+    expect(saveWebCaptureInput.safeParse({ ...input, material: { browserCapture } }).success).toBe(false);
+  }
 });

@@ -46,4 +46,3 @@ export function selectedMaterial(revision: Revision, excerpt: string, selection?
   }
   return selectedRange(revision, range);
 }
-
