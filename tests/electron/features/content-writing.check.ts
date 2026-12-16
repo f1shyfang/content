@@ -84,15 +84,42 @@ const result = await runElectronSequence('E16-A-writing', async sequence => {
   await field(instruction).press('Space');
   await button('Open full chat').click();
   await composer().getByText('Writing memory · 1', { exact: true }).waitFor();
-  await button('Send request').click();
+  await toggle().click();
+  await field('Exclude for this request').waitFor();
+  // Make the follow-up edits in the same turn, before the IPC reply can arrive.
+  const followUp = 'Write this one without memory.';
+  await composer().evaluate((form, prompt) => {
+    const send = form.querySelector<HTMLButtonElement>('button.primary');
+    const message = form.querySelector('textarea');
+    const exclude = form.querySelector<HTMLInputElement>('details.writing-memory input[type=checkbox]');
+    const setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+    if (!send || send.disabled || !message || !exclude || !setValue) throw new Error('Composer unavailable');
+    send.click();
+    setValue.call(message, prompt);
+    message.dispatchEvent(new Event('input', { bubbles: true }));
+    exclude.click();
+    if (!exclude.checked) throw new Error('Follow-up exclusion unavailable');
+  }, followUp);
   await button('Try without memory').first().waitFor();
-  const calls: { writingMemory?: string[] }[] = await sequence.application.evaluate(() => Reflect.get(globalThis, 'writingCalls')());
-  assert.deepEqual(calls[0]?.writingMemory, [instruction]);
-  assert(!JSON.stringify(calls[1]).includes(instruction));
-  await button('Try without memory').first().click();
+  assert.equal(await field('Message').inputValue(), followUp);
+  assert(await field('Exclude for this request').isChecked());
+  await button('Send request').click();
   await page.waitForFunction(async () => {
     const snapshot = await window.desktop.content.readWorkspace();
     return snapshot.ok && snapshot.value.requests.length === 3 && snapshot.value.requests.at(-1)?.status === 'completed';
+  });
+  assert.equal((await read()).requests.at(-1)?.writingRefs?.length ?? 0, 0);
+  await composer().getByText('Writing memory · 1', { exact: true }).waitFor();
+  const calls: { prompt?: string; writingMemory?: string[] }[] = await sequence.application.evaluate(() => Reflect.get(globalThis, 'writingCalls')());
+  assert.deepEqual(calls[0]?.writingMemory, [instruction]);
+  assert(!JSON.stringify(calls[1]).includes(instruction));
+  const followUpCall = calls.find(call => call.prompt === followUp);
+  assert(followUpCall);
+  assert.equal(followUpCall.writingMemory, undefined);
+  await button('Try without memory').first().click();
+  await page.waitForFunction(async () => {
+    const snapshot = await window.desktop.content.readWorkspace();
+    return snapshot.ok && snapshot.value.requests.length === 4 && snapshot.value.requests.at(-1)?.status === 'completed';
   });
   assert.equal((await read()).requests.at(-1)?.writingRefs?.length ?? 0, 0);
   await page.setViewportSize({ width: 420, height: 850 });

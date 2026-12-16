@@ -53,11 +53,12 @@ export function Chat(props: ChatProps) {
 function ChatConversation({ workspace, project, piece, selection = null, dirtyByPiece, briefDirty, api, session, fullPage, thread }: ChatProps & { thread: NonNullable<Workspace['chat']>['threads'][number] }) {
   const navigation = useChatNavigation();
   const prompt = navigation.prompts[thread.id] ?? '';
-  const { purpose, channelOverride, targetId, excludeMemory } = navigation.contextFor(thread.id);
+  const { purpose, channelOverride, targetId, memory } = navigation.contextFor(thread.id);
   const setPurpose = (value: AssistanceRequest['purpose']) => navigation.updateContext(thread.id, () => ({ purpose: value }));
   const setTargetId = (value: string) => navigation.updateContext(thread.id, () => ({ targetId: value }));
   const setChannelOverride = (value: 'linkedin' | 'x' | null) => navigation.updateContext(thread.id, () => ({ channelOverride: value }));
-  const { excludedSources, researchSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts, writingExcluded } = navigation.contextFor(thread.id);
+  const { excludedSources, researchSources, includeBrief, includeBrand, includeHistory, includeReview, includeDrafts } = navigation.contextFor(thread.id);
+  const { writingExcluded, excludeMemory } = memory;
   const selected = (id: string) => researchSources ? researchSources.includes(id) : !excludedSources.includes(id);
   const submitting = navigation.submitting.has(thread.id);
   const [notice, setNotice] = useState('');
@@ -133,7 +134,11 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
     }).then(result => {
       if (result) {
         navigation.clearSentPrompt(thread.id, prompt);
-        navigation.updateContext(thread.id, () => ({ includeDrafts: false, writingExcluded: [], excludeMemory: false }));
+        // A follow-up may already have its own choices when this send is acknowledged.
+        navigation.updateContext(thread.id, current => ({
+          includeDrafts: false,
+          memory: current.memory === memory ? { writingExcluded: [], excludeMemory: false } : current.memory,
+        }));
         setNotice('Request sent.');
       } else {
         setNotice(tooLarge && includeDrafts
@@ -215,11 +220,13 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
         })}
       </details>
       {permitted && !researchSources && <WritingMemoryControl excludeAll={excludeMemory}
-        onExcludeAll={value => navigation.updateContext(thread.id, () => ({ excludeMemory: value }))} purpose={memoryPurpose} preview={memoryPreview} state={writingMemory.state}
+        onExcludeAll={value => navigation.updateContext(thread.id, current => ({ memory: { ...current.memory, excludeMemory: value } }))} purpose={memoryPurpose} preview={memoryPreview} state={writingMemory.state}
         stale={memoryStale || reviewAgain} channelAmbiguous={channelAmbiguous} onRefresh={writingMemory.refresh}
-        onToggle={category => navigation.updateContext(thread.id, ({ writingExcluded: previous }) => ({
-          writingExcluded: previous.includes(category) ? previous.filter(value => value !== category) : [...previous, category].slice(-6),
-        }))} />}
+        onToggle={category => navigation.updateContext(thread.id, current => {
+          const previous = current.memory.writingExcluded;
+          const next = previous.includes(category) ? previous.filter(value => value !== category) : [...previous, category];
+          return { memory: { ...current.memory, writingExcluded: next } };
+        })} />}
       {targeted && <p className="preserve">Selected passage: {selection.text}</p>}
       {dirty && <p>Save your draft before requesting assistance on it.</p>}
       <div className="chat-composer-options">

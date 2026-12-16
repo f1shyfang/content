@@ -1154,6 +1154,30 @@ describe("Pattern safeguards", () => {
     await store.dispose();
   });
 
+  it("WM09 removes multiline single quotations from both preview and provider excerpts", async () => {
+    const f = fixture();
+    f.useAnalyze(async () => ({ findings: [] }));
+    const store = await createStore(f.handle, () => {}, f.services);
+    try {
+      const projectId = await project(store);
+      await approve(store, projectId, "Curly", ["‘Private opening\nPrivate continuation’\nWhat's next?"]);
+      await approve(store, projectId, "Straight", ["'Private opening\r\nIt's private too.'\nWhat's next?"]);
+      await approve(store, projectId, "Unclosed", ["What's next?\n‘Private opening\nPrivate continuation"]);
+      const key = { expectedAccountEpoch: 0, projectId, analysisId: randomUUID() };
+      const result = value(await store.findWritingPatterns({
+        ...key, expectedRevision: (await snap(store)).revision, confirmed: true,
+        channel: "linkedin", examples: (await examples(store, projectId)).map(identify),
+      }, first));
+      expect(result.excerpts.map(item => item.text.trim())).toEqual(Array(3).fill("What's next?"));
+      expect(f.analyzed).toHaveLength(0);
+      value(await store.startWritingAnalysis({ ...key, consent: true }, first));
+      await settleAnalysis(store, projectId, key.analysisId);
+      expect(f.analyzed).toEqual([result.excerpts]);
+    } finally {
+      await store.dispose();
+    }
+  });
+
   it("WM09 rejects duplicate pieces and excludes links and quotations before any preview", async () => {
     const f = fixture();
     const store = await createStore(f.handle, () => {}, f.services);

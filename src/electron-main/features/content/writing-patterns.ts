@@ -169,7 +169,9 @@ function passagesOf(option: PatternOption, exclusions: Exclusion[]): Passage[] {
       const ranges = (cuts.get(`${side}|${segment}`) ?? []).sort((a,b) => a.start - b.start);
       if (ranges.some((range, i) => range.start < (ranges[i-1]?.end ?? 0))) throw new Error('INVALID_INPUT');
       // Mask before clipping so excluding a quote mark cannot expose its contents.
-      for (const match of text.matchAll(/(?:\b[a-z]{1,32}:\/\/|www\.)\S+|[^\s@]{1,100}@[^\s@]+|\b[\w-]{1,63}(?:\.[\w-]{1,63}){0,12}\.[a-z]{2,}(?:[/?#]\S*)?|^[ \t]*>.*$|["“«][^"”»]*(?:["”»]|$)|(?<![\p{L}\p{N}])['‘][\s\S]*?(?:['’](?![\p{L}\p{N}])|$)/gimu)) {
+      // The blockquote alternative uses multiline anchors. Only the end of the
+      // entire segment (no next character) may terminate an unclosed quotation.
+      for (const match of text.matchAll(/(?:\b[a-z]{1,32}:\/\/|www\.)\S+|[^\s@]{1,100}@[^\s@]+|\b[\w-]{1,63}(?:\.[\w-]{1,63}){0,12}\.[a-z]{2,}(?:[/?#]\S*)?|^[ \t]*>.*$|["“«][^"”»]*(?:["”»]|(?![\s\S]))|(?<![\p{L}\p{N}])['‘][\s\S]*?(?:['’](?![\p{L}\p{N}])|(?![\s\S]))/gimu)) {
         ranges.push({ start: match.index, end: match.index + match[0].length });
       }
       let cursor = 0;
