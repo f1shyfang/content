@@ -448,9 +448,16 @@ export function repurposeDuplicates(w: Workspace, set: RepurposeSet, selected: R
       if (heads.get(r.pieceId) === r.id && repurposeBodyKey(r.body) === key) matches.push(r.id);
     }
   }
-  if (set.origin.kind !== 'source') {
+  // Earlier receipts never recorded source matches. Preserve their original
+  // acknowledgement list during history validation only, never on a new save.
+  if (!history || set.origin.kind !== 'source' || set.receipt?.duplicateIds.includes(set.origin.revisionId)) {
     const original = repurposeOriginal(w, set.origin);
-    if (original && repurposeBodyKey(original) === key) matches.push(set.origin.revisionId);
+    // A source has no channel. Compare its exact selection as a single segment
+    // in the destination channel, retaining segment boundaries for threads.
+    if (original) {
+      const channel = set.origin.kind === 'source' ? set.value.body.channel : original.channel;
+      if (repurposeBodyKey({ channel, segments: original.segments }) === key) matches.push(set.origin.revisionId);
+    }
   }
   for (const sibling of selected) {
     if (sibling.id !== set.id && repurposeBodyKey(sibling.value.body) === key) matches.push(sibling.id);

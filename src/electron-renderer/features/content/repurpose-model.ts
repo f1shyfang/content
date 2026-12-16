@@ -249,10 +249,15 @@ export function adaptationsFor(workspace: Workspace, origin: RepurposeOrigin): R
   const key = originKey(origin);
   return sets(workspace).filter((item) => originKey(item.origin) === key);
 }
-export function duplicateLabels(workspace: Workspace, ids: string[]): string[] {
+export function duplicateLabels(
+  workspace: Pick<Workspace, 'repurposeSets' | 'sourceRevisions' | 'pieces' | 'pieceRevisions'>,
+  ids: string[],
+): string[] {
   return ids.map((id) => {
     const sibling = workspace.repurposeSets?.find((row) => row.id === id);
     if (sibling) return 'Output “' + sibling.value.name + '”';
+    const source = workspace.sourceRevisions.find((item) => item.id === id);
+    if (source) return `Source “${source.title}” · revision ${id.slice(0, 8)}`;
     const revision = workspace.pieceRevisions.find((item) => item.id === id);
     const owner = workspace.pieces.find((item) => item.id === revision?.pieceId);
     return owner ? `“${owner.name}” · revision ${id.slice(0, 8)}` : 'A piece in this project';

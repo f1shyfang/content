@@ -3,6 +3,7 @@ import {
   bodyBlockers,
   bodyWarnings,
   convertBody,
+  duplicateLabels,
   savedOffset,
   selectedPassages,
   sourceParent,
@@ -98,4 +99,14 @@ it('maps textarea offsets to exact stored CRLF, transcript and Idea snapshot pas
   });
   expect(sourceParent({ ...revision, excerptOf: parent }, range)?.offsets).toEqual({ start: 410, end: 415 });
   expect(sourceParent(revision, range)?.offsets).toBeNull();
+});
+
+it('labels duplicate source revisions with the source title and version', () => {
+  const id = crypto.randomUUID();
+  const source = {
+    id, sourceId: crypto.randomUUID(), title: 'Study results', kind: 'research' as const,
+    text: 'The study ran for six weeks.', reference: '', tags: [], createdAt: '2026-12-01T00:00:00Z',
+  };
+  expect(duplicateLabels({ sourceRevisions: [source], pieces: [], pieceRevisions: [] }, [id]))
+    .toEqual([`Source “Study results” · revision ${id.slice(0, 8)}`]);
 });

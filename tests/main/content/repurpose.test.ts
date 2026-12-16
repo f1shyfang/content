@@ -1378,6 +1378,44 @@ describe('E15-A repurpose sets: manual adaptation, one output', () => {
     await w.store.dispose();
   });
 
+  it('checks a whole source copied to X and still opens receipts from before source checks', async () => {
+    const w = await work();
+    const common = { expectedAccountEpoch: 0, projectId: w.projectId };
+    const created = value(await w.store.createRepurposeSet({
+      ...common,
+      expectedRevision: (await snap(w.store)).revision,
+      operationId: randomUUID(),
+      origin: fromSource(w.sourceId, w.sourceRevisionId),
+      value: draft('Report copy', thread(w.sourceText.replaceAll('\n', '\r\n'))),
+    }, allowed));
+    const state = await snap(w.store);
+    const row = sets(state)[0]!;
+    expect(s.repurposeDuplicates(state, row)).toEqual([w.sourceRevisionId]);
+    const split = { ...row, value: draft('Thread', thread(...w.sourceText.split('\n'))) };
+    expect(s.repurposeDuplicates(state, split)).toEqual([]);
+    const accept = {
+      ...common,
+      expectedRevision: created.revision,
+      operationId: randomUUID(),
+      setId: created.id!,
+      expectedVersion: row.version,
+      duplicateIds: [],
+    };
+    expect(code(await w.store.acceptRepurposeOutputs(accept, allowed))).toBe('CONFLICT');
+    value(await w.store.acceptRepurposeOutputs({ ...accept, duplicateIds: [w.sourceRevisionId] }, allowed));
+    const legacy = await snap(w.store);
+    await w.store.dispose();
+    // A pre-fix single-output receipt did not include the source revision ID.
+    sets(legacy)[0]!.receipt!.duplicateIds = [];
+    w.f.setRaw(JSON.stringify(legacy));
+    const reopened = await createStore(w.f.freshHandle(), () => {}, w.f.services);
+    try {
+      expect(await snap(reopened)).toEqual(legacy);
+    } finally {
+      await reopened.dispose();
+    }
+  });
+
   it('reads legacy workspaces and fails closed on an invalid repurpose graph', async () => {
     const w = await work();
     let state = await snap(w.store);

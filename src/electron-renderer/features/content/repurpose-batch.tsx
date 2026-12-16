@@ -413,12 +413,11 @@ export function BatchPanel({
   const dismissRow = (info: RowInfo) => {
     const epoch = epochNow();
     if (epoch === null || pending !== null || info.row.receipt || info.row.dismissed) return;
-    if (
-      !window.confirm(
-        'Dismiss this output? It stays in the batch for inspection and can no longer be edited or accepted.',
-      )
-    )
-      return;
+    const draft = drafts[info.row.id];
+    const message = draft?.dirty
+      ? `Discard unsaved changes to “${draft.name.trim() || info.row.value.name}” and dismiss this output? Only the last saved version will remain for inspection. Cancel to keep editing.`
+      : 'Dismiss this output? It stays in the batch for inspection and can no longer be edited or accepted.';
+    if (!window.confirm(message)) return;
     const input = {
       expectedRevision: workspace.revision,
       expectedAccountEpoch: epoch,

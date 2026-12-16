@@ -1353,6 +1353,45 @@ describe('E15-C repurpose batches: several outputs on one basis', () => {
     }
   });
 
+  it('requires the selected source revision for a verbatim excerpt before accepting any sibling', async () => {
+    const w = await work();
+    const excerpt = 'The team tested a reminder.';
+    const range = { segment: 0, start: 0, end: excerpt.length };
+    const origin = fromSource(w.sourceId, w.sourceRevisionId, range);
+    const input = createInput(w, origin, [
+      manual('Quote', linkedin('  ' + excerpt + '\r\n')),
+      manual('Question', thread('What next?')),
+    ], { evidence: [{ sourceId: w.sourceId, revisionId: w.sourceRevisionId, range }] });
+    const batchId = value(await api(w.store).createRepurposeBatch(input, allowed)).id!;
+    const before = await snap(w.store);
+    const [quote, question] = batchRows(before, batchId);
+    const accept = (duplicateIds: string[]) => api(w.store).acceptRepurposeBatch({
+      expectedAccountEpoch: 0,
+      expectedRevision: before.revision,
+      projectId: w.projectId,
+      batchId,
+      expectedBatchVersion: findBatch(before, batchId)!.version,
+      operationId: randomUUID(),
+      rows: [
+        { id: quote!.id, version: quote!.version, duplicateIds },
+        { id: question!.id, version: question!.version, duplicateIds: [] },
+      ],
+    }, allowed);
+    expectRefused(await accept([]), 'missing source acknowledgement', ['CONFLICT']);
+    expectRefused(await accept([w.sourceId]), 'source ID instead of revision', ['CONFLICT']);
+    expect(await snap(w.store)).toEqual(before);
+    value(await accept([w.sourceRevisionId]));
+    await w.store.dispose();
+    const reopened = await w.d.open();
+    try {
+      const restored = await snap(reopened);
+      expect(batchRows(restored, batchId)[0]?.receipt?.duplicateIds).toEqual([w.sourceRevisionId]);
+      expect(restored.pieces).toHaveLength(before.pieces.length + 2);
+    } finally {
+      await reopened.dispose();
+    }
+  });
+
   it('requires exact duplicate acknowledgements for the selected subset, including siblings', async () => {
     const w = await work();
     const created = value(

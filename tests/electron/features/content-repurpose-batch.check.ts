@@ -207,9 +207,22 @@ export async function scenario(assisted = false, packaged = false) {
         );
         await button('Save wording').press('Enter');
         await saved((w) => w.repurposeSets?.[0]?.value.body.segments[0] === acceptedEdit, 'edited wording');
+        await open(3);
+        const unsaved = 'Keep this unsaved wording until I confirm.';
+        await field('LinkedIn draft').fill(unsaved);
+        const beforeDismiss = await read();
+        const cancel = page.waitForEvent('dialog').then(async (dialog) => {
+          await dialog.dismiss();
+          return dialog.message();
+        });
+        await row(3).getByRole('button', { name: 'Dismiss' }).press('Enter');
+        assert.match(await cancel, /discard unsaved changes/i);
+        assert.equal(await field('LinkedIn draft').inputValue(), unsaved);
+        assert.deepEqual(await read(), beforeDismiss);
         page.once('dialog', (dialog) => void dialog.accept());
         await row(3).getByRole('button', { name: 'Dismiss' }).press('Enter');
-        await saved((w) => !!w.repurposeSets?.[2]?.dismissed, 'dismiss one');
+        const dismissed = await saved((w) => !!w.repurposeSets?.[2]?.dismissed, 'dismiss one');
+        assert.deepEqual(dismissed.repurposeSets?.[2]?.value, beforeDismiss.repurposeSets?.[2]?.value);
         await button('← All sets').press('Enter');
         await page.getByRole('button', { name: /Study method.*2 of 3 open/ }).press('Enter');
         await row(3).getByText('Dismissed', { exact: true }).waitFor();
