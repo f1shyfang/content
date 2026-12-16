@@ -58,13 +58,12 @@ const evidence = await runElectronSequence('Content visible manual workflow', as
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 1, 'source link');
   await sidebar('Projects');
   await section('Sources');
-  const linkedSource = studio().getByRole('checkbox', { name: 'Sample interview notes', exact: true });
-  await linkedSource.click();
+  const linkedSource = (checked: boolean) => studio().getByRole('checkbox', { name: 'Sample interview notes', exact: true, checked });
+  await linkedSource(true).click();
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 0, 'project checkbox unlink');
-  assert.equal(await linkedSource.isChecked(), false);
-  await linkedSource.click();
+  await linkedSource(false).click();
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 1, 'project checkbox relink');
-  assert.equal(await linkedSource.isChecked(), true);
+  await linkedSource(true).waitFor();
   await studio().getByText('Inspect source', { exact: true }).click();
   assert(await studio().getByText('Sample evidence: The team asked for clearer next actions. No measured results are available.', { exact: true }).isVisible());
   await section('Brief');
