@@ -21,7 +21,7 @@ const defaultContext = {
   includeDrafts: false,
   excludedSources: [] as string[],
 };
-type ContextChoices = typeof defaultContext;
+type ContextChoices = typeof defaultContext & { researchSources?: string[] };
 
 type Navigation = {
   threadsFor: (workspace: Workspace, projectId: string) => Thread[];

@@ -48,7 +48,98 @@ export const importAttempt = z.strictObject({ id, status: importStatus, error: i
 export const sourceImport = z.strictObject({ filename: z.string().min(1).max(255), format: importFormat, byteLength: z.number().int().positive().max(1048576), base64: z.string().max(1398104), sha256: z.string().max(64), retained: z.boolean(), destinationProjectId: z.nullable(id), title: z.string().min(1).max(500), status: importStatus, stage: importStage, error: importError, runId: id, candidateRevisionId: z.nullable(id), durationSeconds: z.number().finite().positive().max(60).nullable(), attempts: z.array(importAttempt).min(1).max(20) });
 export const source = z.strictObject({ id, revisionId: z.nullable(id), import: z.optional(sourceImport) });
 export const ideaSelection = z.strictObject({ start: revision, end: revision }).refine(value => value.end > value.start);
-export const sourceRevision = z.strictObject({ id, sourceId: id, title: shortText, kind: sourceKind, text, reference, tags: z.array(shortText).max(20), createdAt: timestamp, imported: z.optional(importedRevision), provenance: z.strictObject({ ideaId: id, referenceId: id, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) }).optional() });
+// Web capture. No browser URL API in the ES-only schema program.
+export function publicAddress(value: string): boolean {
+  if (value.length > 2000 || /[\s\\#]|%(?![a-f\d]{2})/i.test(value)) return false;
+  const host = /^https:\/\/([^:/?@]+)(?::443)?(?:[/?]|$)/i.exec(value)?.[1]?.toLowerCase();
+  if (!host || host.length > 253 || !host.includes('.') || !/[a-z]$/i.test(host) ||
+      /(?:^|\.)(localhost|local|internal|home|lan|corp|test|invalid|onion|arpa|private|intranet|example|localdomain)$/.test(host) ||
+      !host.split('.').every(label => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/.test(label))) return false;
+  try {
+    decodeURIComponent(value);
+    return (value.split('?').slice(1).join('?')).split(/[&;]/).every(pair =>
+      !/(token|secret|passw|signature|credential|authorization|session|api[_-]?key|^key$|^pwd$|^sas$|^expires$|^key-pair-id$|_key$|_sig$|^sig$|^auth$|^code$|^jwt$|^x-amz-|^x-goog-|^policy$)/i.test(decodeURIComponent(pair.split('=')[0] ?? '')));
+  } catch { return false; }
+}
+const webAddress = z.string().refine(publicAddress);
+const digest = z.string().regex(/^[a-f0-9]{64}$/);
+const webPassage = z.strictObject({ id, ordinal: revision, start: revision, end: revision });
+const capturedText = z.string().max(48000).refine(value => !!value.trim());
+const savedParent = z.strictObject({ sourceId: id, sourceRevisionId: id, start: revision, end: revision, parentDigest: digest });
+// The clipboard format is compact JSON. Round-tripping the original input
+// rejects duplicate keys and ambiguous escape spellings. No page is contacted.
+const browserInstant = z.string().datetime({ precision: 3 });
+const browserTitle = z.string().max(500).refine(value => !!value.trim() && !/[\p{Cs}\p{Cc}]/u.test(value));
+const browserEnvelope = z.strictObject({
+  format: z.literal('content-selection/1'),
+  url: z.string().refine(value => publicAddress(value) && !/[\p{Cs}\p{Cc}]/u.test(value)),
+  title: z.optional(browserTitle),
+  text: z.string().max(48000).refine(value => !!value.trim() && !value.includes('\0') && !/\p{Cs}/u.test(value)),
+  capturedAt: z.optional(browserInstant)
+}).refine(value => fitsBrowserEnvelope(JSON.stringify(value)));
+export type BrowserCaptureEnvelope = z.infer<typeof browserEnvelope>;
+function fitsBrowserEnvelope(raw: string): boolean {
+  if (raw.length > 96 * 1024) return false;
+  let bytes = 0;
+  for (const character of raw) {
+    const code = character.codePointAt(0) ?? 0;
+    bytes += code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;
+    if (bytes > 96 * 1024) return false;
+  }
+  return true;
+}
+export function parseBrowserCapture(raw: string): Readonly<BrowserCaptureEnvelope> | null {
+  if (!fitsBrowserEnvelope(raw)) return null;
+  try {
+    const input: unknown = JSON.parse(raw);
+    const result = browserEnvelope.safeParse(input);
+    return result.success && JSON.stringify(input) === raw ? result.data : null;
+  } catch { return null; }
+}
+export const webMetadata = z.discriminatedUnion('method', [
+  z.strictObject({
+    parent: z.optional(savedParent), captureId: id, savedAt: timestamp, digest, passages: z.array(webPassage).length(1),
+    receipt: z.strictObject({ submission: digest, projectId: z.nullable(id) }).optional(),
+    method: z.literal('browser'), metadataOrigin: z.literal('browser'), coverage: z.literal('selection'),
+    finalUrl: webAddress, title: z.nullable(browserTitle), capturedAt: z.nullable(browserInstant),
+    byline: z.null(), date: z.null()
+  }),
+  z.strictObject({ parent: z.optional(savedParent), captureId: id, savedAt: timestamp, digest, passages: z.array(webPassage).min(1).max(300),
+  receipt: z.strictObject({ submission: digest, projectId: z.nullable(id) }).optional(), title: z.nullable(shortText), byline: z.nullable(shortText), date: z.nullable(shortText), method: z.literal('pasted'), metadataOrigin: z.literal('creator'), finalUrl: webAddress, coverage: z.literal('selection') }),
+  z.strictObject({ parent: z.optional(savedParent), captureId: id, savedAt: timestamp, digest, passages: z.array(webPassage).min(1).max(300),
+  receipt: z.strictObject({ submission: digest, projectId: z.nullable(id) }).optional(), title: z.nullable(shortText), byline: z.nullable(shortText), date: z.nullable(shortText), finalUrl: webAddress, retrievedAt: timestamp, extractorVersion: z.string().min(1).max(100),
+  coverage: z.enum(['extracted','partial']), limitations: z.string().max(2000), method: z.literal('retrieved'), metadataOrigin: z.literal('publisher'), requestedUrl: webAddress,
+    selection: z.strictObject({ start: revision, end: revision, parentDigest: digest }).nullable() })
+]);
+export const webFailure = z.enum(['restricted','denied','unsupported','unreadable','limit','timeout','busy','offline','disabled']);
+export const extractorResponse = z.union([
+  z.strictObject({ version: z.literal(1), title: z.nullable(shortText), byline: z.nullable(shortText), date: z.nullable(shortText), finalUrl: webAddress, retrievedAt: timestamp, extractorVersion: z.string().min(1).max(100),
+  coverage: z.enum(['extracted','partial']), limitations: z.string().max(2000), blocks: z.array(z.string().max(48000).refine(value => !!value.trim() && value.trim() === value && !value.includes('\r'))).min(1).max(300) }),
+  z.strictObject({ error: webFailure })
+]);
+const previewKey = { expectedAccountEpoch: revision, previewId: id };
+const observedHead = { sourceId: id, expectedHead: id };
+export const webPreviewInput = z.strictObject(previewKey);
+export const startWebPreviewInput = z.strictObject({ expectedAccountEpoch: revision, previewId: id, selector: z.union([z.strictObject({ url: webAddress }), z.strictObject(observedHead)]) });
+export const webPreview = z.discriminatedUnion('status', [
+  z.strictObject({ status: z.literal('pending') }),
+  z.strictObject({ status: z.literal('failed'), error: webFailure }),
+  z.strictObject({ status: z.literal('ready'), requestedUrl: webAddress, title: z.nullable(shortText), byline: z.nullable(shortText), date: z.nullable(shortText), finalUrl: webAddress, retrievedAt: timestamp, extractorVersion: z.string().min(1).max(100),
+  coverage: z.enum(['extracted','partial']), limitations: z.string().max(2000), text: capturedText, digest, passages: z.array(webPassage).min(1).max(300), expiresAt: timestamp })
+]);
+const choice = { previewId: id, digest, selection: z.nullable(ideaSelection), acceptPartial: z.boolean() };
+export const saveWebCaptureInput = z.strictObject({ expectedAccountEpoch: revision, expectedRevision: revision, captureId: id, projectId: z.nullable(id), title: z.string().max(500).refine(value => !!value.trim()), tags: z.array(shortText).max(20),
+  material: z.union([z.strictObject(choice), z.strictObject({ browserCapture: z.union([
+    z.string().refine(raw => parseBrowserCapture(raw) !== null),
+    browserEnvelope,
+  ]) }), z.strictObject({ url: webAddress, text: capturedText, byline: z.nullable(shortText), date: z.nullable(shortText) })]) });
+export const adoptWebUpdateInput = z.strictObject({ expectedAccountEpoch: revision, expectedRevision: revision, captureId: id, sourceId: id, expectedHead: id, previewId: id, digest, selection: z.nullable(ideaSelection), acceptPartial: z.boolean() });
+export const webSaved = z.strictObject({ revision, id, revisionId: id, unchanged: z.boolean() });
+export type WebPreview = z.infer<typeof webPreview>;
+export type WebMetadata = z.infer<typeof webMetadata>;
+export type WebStart = z.infer<typeof startWebPreviewInput>;
+export type WebSubmission = z.infer<typeof saveWebCaptureInput> | z.infer<typeof adoptWebUpdateInput>;
+export const sourceRevision = z.strictObject({ excerptOf: z.strictObject({ sourceId: id, sourceRevisionId: id, start: revision, end: revision }).optional(), id, sourceId: id, title: shortText, kind: sourceKind, text, reference, tags: z.array(shortText).max(20), createdAt: timestamp, imported: z.optional(importedRevision), web: z.optional(webMetadata), provenance: z.strictObject({ ideaId: id, referenceId: id, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) }).optional() });
 export const briefRevision = z.strictObject({ id, projectId: id, value: briefValue, sourceRevisionIds: z.array(id).max(100), createdAt: timestamp });
 export const piece = z.strictObject({ id, projectId: id, name: shortText, revisionId: id });
 export const pieceRevision = z.strictObject({ id, pieceId: id, body, context, createdAt: timestamp });
@@ -59,7 +150,9 @@ export const review = z.strictObject({ id, pieceId: id, revisionId: id, context,
 export const approval = z.strictObject({ id, pieceId: id, revisionId: id, context, reviewId: id, approvedBy: shortText, createdAt: timestamp });
 export const publication = z.strictObject({ id, pieceId: id, revisionId: id, body, publishedAt: z.string().date(), reference, notes: text, recordedAt: timestamp });
 export const learning = z.strictObject({ publicationId: id, audienceQuestions: text, observations: text, results: text, interpretation: text, lesson: text, nextExperiment: text });
-export const message = z.strictObject({ id, projectId: id, requestId: id, role: z.enum(['user', 'assistant']), text, createdAt: timestamp });
+export const researchCitation = z.strictObject({ sourceRevisionId: id, passageId: z.nullable(id), start: revision, end: revision });
+export type ResearchCitation = z.infer<typeof researchCitation>;
+export const message = z.strictObject({ citations: z.array(researchCitation).max(300).optional(), id, projectId: id, requestId: id, role: z.enum(['user', 'assistant']), text, createdAt: timestamp });
 export const target = z.strictObject({ projectId: id, pieceId: z.nullable(id), revisionId: z.nullable(id) });
 export const request = z.strictObject({ id, retryOf: z.nullable(id), threadId: z.optional(id), draftRevisionIds: z.array(id).max(100).optional(), target, context, sourceRevisionIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: text, channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable(), status: z.enum(['pending', 'running', 'completed', 'stopped', 'failed']), error: shortText, createdAt: timestamp });
 export const change = z.discriminatedUnion('kind', [
@@ -75,6 +168,11 @@ export const deliveryRecord = z.strictObject({ id, pieceIds: z.array(id).max(100
 export const ideaDevelopment = z.strictObject({ audience: shortText, angle: text, benefit: shortText, takeaway: shortText, preferredFormat: z.enum(['', 'linkedin', 'x']) });
 export const ideaValue = z.strictObject({ title: shortText, notes: text, development: ideaDevelopment, triage: z.enum(['captured', 'exploring', 'ready']), starred: z.boolean(), tags: z.array(z.string().min(1).max(100)).max(20) });
 export const ideaSource = z.strictObject({ id, sourceId: id, sourceRevisionId: id, title: shortText, kind: sourceKind, sourceText: text, reference, excerpt: text, selection: z.optional(ideaSelection), createdAt: timestamp });
+export function isWholeIdeaSource(source: Pick<IdeaSource, 'sourceText' | 'excerpt' | 'selection'>): boolean {
+  return source.selection
+    ? source.selection.start === 0 && source.selection.end === source.sourceText.length
+    : !source.excerpt || source.excerpt === source.sourceText;
+}
 export const idea = z.strictObject({ id, captureId: id, captureTitle: shortText, originalThought: z.string().min(1).max(48000).refine(value => value.trim().length > 0), version: revision, value: ideaValue, archived: z.boolean(), projectId: z.nullable(id), sources: z.array(ideaSource).max(100), createdAt: timestamp, updatedAt: timestamp });
 export const ideaSourceHead = z.strictObject({ sourceId: id, revisionId: z.nullable(id) });
 export const ideaRequest = z.strictObject({ id, retryOf: z.nullable(id), ideaId: id, ideaVersion: revision, sourceReferenceIds: z.array(id).max(100), sourceHeads: z.array(ideaSourceHead).max(100), includeHistory: z.boolean(), purpose: z.enum(['angles', 'chat']), prompt: z.string().min(1).max(48000), status: z.enum(['pending', 'running', 'completed', 'stopped', 'failed']), error: shortText, createdAt: timestamp });
@@ -93,7 +191,12 @@ export const chatWorkspace = z.strictObject({ folders: z.array(chatFolder).max(5
 export const createChatFolderInput = z.strictObject({ expectedRevision: revision, projectId: id, name: chatName, channel: z.nullable(channel) });
 export const updateChatThreadInput = z.strictObject({ expectedRevision: revision, threadId: id, name: z.optional(chatName), folderId: z.optional(z.nullable(id)), archived: z.boolean().optional() }).refine(value => value.name !== undefined || value.folderId !== undefined || value.archived !== undefined);
 export const createChatThreadInput = z.strictObject({ expectedRevision: revision, projectId: id, folderId: z.nullable(id), name: chatName });
-export const workspace = z.strictObject({ schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
+const collectionName = z.string().min(1).max(100).refine(value => !!value.trim());
+export const researchCollection = z.strictObject({ id, name: collectionName, sourceIds: z.array(id).max(500) });
+export const webHighlight = z.strictObject({
+  id, sourceId: id, sourceRevisionId: id, start: revision, end: revision, note: z.string().max(2000), createdAt: timestamp
+});
+export const workspace = z.strictObject({ collections: z.array(researchCollection).max(100).optional(), highlights: z.array(webHighlight).max(1000).optional(), schemaVersion: z.literal(1), revision, brand, calendar: z.optional(calendar), chat: z.optional(chatWorkspace), projects: z.array(project).max(100), sources: z.array(source).max(500), sourceRevisions: z.array(sourceRevision).max(2000), briefs: z.array(briefRevision).max(2000), pieces: z.array(piece).max(1000), pieceRevisions: z.array(pieceRevision).max(4000), reviews: z.array(review).max(1000), approvals: z.array(approval).max(4000), publications: z.array(publication).max(2000), learnings: z.array(learning).max(2000), requests: z.array(request).max(1000), proposals: z.array(proposal).max(1000), messages: z.array(message).max(4000), deliveries: z.array(deliveryRecord).max(4000), ideas: z.array(idea).max(500).optional(), ideaRequests: z.array(ideaRequest).max(1000).optional(), ideaProposals: z.array(ideaProposal).max(1000).optional(), ideaMessages: z.array(ideaMessage).max(4000).optional() }).refine(value => [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items === undefined) || [value.ideas, value.ideaRequests, value.ideaProposals, value.ideaMessages].every(items => items !== undefined));
 export type Idea = z.infer<typeof idea>;
 export type IdeaValue = z.infer<typeof ideaValue>;
 export type IdeaDevelopment = z.infer<typeof ideaDevelopment>;
@@ -131,11 +234,11 @@ export const deliveryOutput = z.strictObject({ pieces: z.array(z.strictObject({ 
 export const recordDeliveryInput = z.strictObject({ expectedRevision: revision, pieceIds: z.array(id).min(1).max(100), revisionIds: z.array(id).min(1).max(100), method: z.enum(['copy', 'export']) });
 export const recordPublicationInput = z.strictObject({ expectedRevision: revision, pieceId: id, revisionId: id, publishedAt: z.string().date(), reference, notes: text, plan: z.strictObject({ planId: id, expectedPlanVersionId: id }).nullable().optional() });
 export const saveLearningInput = z.strictObject({ expectedRevision: revision, value: learning });
-export const startAssistanceInput = z.strictObject({ expectedRevision: revision, projectId: id, threadId: z.optional(id), includeDrafts: z.boolean().optional(), expectedPieceRevisionId: z.optional(id), pieceId: z.nullable(id), sourceIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: z.string().min(1).max(48000), channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable() });
+export const startAssistanceInput = z.strictObject({ expectedAccountEpoch: z.optional(revision), expectedRevision: revision, projectId: id, threadId: z.optional(id), includeDrafts: z.boolean().optional(), expectedPieceRevisionId: z.optional(id), pieceId: z.nullable(id), sourceIds: z.array(id).max(100), includeBrief: z.boolean(), includeBrand: z.boolean(), includeHistory: z.boolean().optional(), includeReview: z.boolean().optional(), purpose: z.enum(['angles', 'draft', 'revise', 'chat']), prompt: z.string().min(1).max(48000), channel, selection: z.strictObject({ segment: revision, start: revision, end: revision, text }).nullable() });
 export const requestInput = z.strictObject({ expectedRevision: revision, requestId: id });
 export const applyProposalInput = z.strictObject({ expectedRevision: revision, proposalId: id, editedChange: z.nullable(change) });
 export const proposalInput = z.strictObject({ expectedRevision: revision, proposalId: id });
-export const accountOutput = z.strictObject({ epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
+export const accountOutput = z.strictObject({ webAccountEnabled: z.boolean().optional(), epoch: revision, configured: z.boolean(), mode: z.enum(['device', 'signedOut', 'account']), email: z.string().max(320), aiAvailable: z.boolean(), secureStorage: z.boolean().optional(), remembered: z.boolean().optional(), sessionState: z.enum(['active', 'signedOut', 'restoring', 'offline', 'reauthRequired', 'forgetFailed', 'device']).optional() });
 export const signInInput = z.strictObject({ email: z.string().email().max(320), password: z.string().min(8).max(256), rememberDevice: z.boolean().optional() });
 export const emailInput = z.strictObject({ email: z.string().email().max(320) });
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
@@ -157,7 +260,25 @@ export const saveResumeInput = z.strictObject({ accountEpoch: revision, cursor: 
 export const captureIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, captureId: id, text: z.string().min(1).max(48000).refine(value => value.trim().length > 0), title: shortText });
 export const saveIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, value: ideaValue });
 export const setIdeaArchivedInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, archived: z.boolean() });
-export const linkIdeaSourceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) });
+export const saveResearchCollectionInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, collectionId: z.nullable(id), name: collectionName, sourceIds: z.array(id).max(500)
+});
+export const removeResearchCollectionInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, collectionId: id });
+export const saveWebHighlightInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, highlightId: z.nullable(id), sourceId: id,
+  sourceRevisionId: id, start: revision, end: revision, note: z.string().max(2000)
+});
+export const removeWebHighlightInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, highlightId: id });
+export const captureIdeaWithSourceInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, captureId: id, text: z.string().min(1).max(48000).refine(value => !!value.trim()),
+  title: shortText, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection), expectedHeadId: id
+});
+export const researchItem = z.strictObject({ sourceId: id, sourceRevisionId: id, expectedHeadId: id, selection: z.nullable(ideaSelection) });
+export const addResearchToProjectInput = z.strictObject({
+  expectedRevision: revision, expectedAccountEpoch: revision, projectId: id, items: z.array(researchItem).min(1).max(100)
+});
+export const researchProjectOutput = z.strictObject({ revision, id, sourceIds: z.array(id).min(1).max(100) });
+export const linkIdeaSourceInput = z.strictObject({ expectedHeadId: z.optional(id), expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, sourceId: id, sourceRevisionId: id, excerpt: text, selection: z.optional(ideaSelection) });
 export const removeIdeaSourceInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, referenceId: id });
 export const ideaConversionField = z.enum(['audience', 'angle', 'benefit', 'takeaway', 'preferredFormat']);
 export const convertIdeaInput = z.strictObject({ expectedRevision: revision, expectedAccountEpoch: revision, ideaId: id, expectedIdeaVersion: revision, name: z.string().min(1).max(500).refine(value => value.trim().length > 0), sourceSelections: z.array(z.strictObject({ referenceId: id, observedHeadRevisionId: z.nullable(id) })).max(100), fields: z.array(ideaConversionField).max(5) });

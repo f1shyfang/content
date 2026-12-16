@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #25384b;
+  background: #f7f9fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 380px; background: #f7f9fb; }
+.popup { padding: 18px; }
+.eyebrow { margin: 0 0 6px; color: #41647a; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+h1 { margin: 0 0 14px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #41647a; }
+p { margin: 0 0 10px; line-height: 1.45; }
+.status { padding: 10px 12px; border-radius: 6px; background: #eef3f7; color: #38546b; font-size: 13px; }
+.status[data-tone="done"] { background: #e9f2e9; color: #2f5133; }
+.status[data-tone="error"] { background: #fbeeed; color: #8f2f29; }
+.card, .problem { padding: 14px; margin-top: 12px; border: 1px solid #dbe3ea; border-radius: 8px; background: #fff; }
+.facts { margin: 0 0 14px; font-size: 12px; }
+dt { color: #506478; font-weight: 700; margin-top: 8px; }
+dt:first-child { margin-top: 0; }
+dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.address { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: #274f6b; user-select: text; }
+.label { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #506478; }
+.preview { max-height: 180px; overflow: auto; padding: 10px; border: 1px solid #c9d6e0; border-radius: 6px; background: #f5f8fa; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.preview:focus-visible { outline: 3px solid #276b9c; outline-offset: 2px; }
+.warning { margin: 12px 0 0; font-size: 12px; color: #76451e; }
+.row { display: flex; gap: 8px; margin-top: 12px; }
+button { font: inherit; font-size: 13px; padding: 9px 13px; border: 1px solid #385f7c; border-radius: 5px; background: #385f7c; color: #fff; cursor: pointer; }
+button:hover:not(:disabled) { background: #2c4d66; }
+button:disabled { opacity: .6; cursor: default; }
+button.plain { border-color: #c8d4de; background: #fff; color: #25384b; }
+button.plain:hover:not(:disabled) { border-color: #385f7c; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #276b9c; outline-offset: 2px; }
+.instruction { margin: 12px 0 0; padding: 10px 12px; border-radius: 6px; background: #eef3f7; font-size: 12px; color: #38546b; }
+.fallback { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dbe3ea; }
+textarea { width: 100%; padding: 9px; border: 1px solid #c9d6e0; border-radius: 6px; background: #fff; color: #25384b; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; line-height: 1.4; resize: vertical; }
+.problem { border-color: #e8cfcc; }
+.hint { margin: 0; font-size: 11px; color: #506478; }
+[hidden] { display: none !important; }

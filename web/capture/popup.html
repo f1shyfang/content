@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture selection for Content</title>
+  <link rel="stylesheet" href="./popup.css">
+  <script type="module" src="./popup.js"></script>
+</head>
+<body>
+  <main class="popup" aria-labelledby="heading">
+    <header class="head">
+      <p class="eyebrow">CONTENT</p>
+      <h1 id="heading">Capture selection for Content</h1>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Reading the page selection…</p>
+
+    <section id="capture" class="card" aria-labelledby="capture-heading" hidden>
+      <h2 id="capture-heading">Selected text</h2>
+      <dl class="facts">
+        <dt>Page address</dt>
+        <dd id="address" class="address"></dd>
+        <dt>Page title</dt>
+        <dd id="page-title"></dd>
+        <dt>Selection</dt>
+        <dd id="size"></dd>
+      </dl>
+      <p id="preview-label" class="label">Preview</p>
+      <div id="preview" class="preview" role="region" aria-labelledby="preview-label" tabindex="0"></div>
+      <p id="warning" class="warning">Copying replaces your system clipboard, and your clipboard history may keep the text. Only copy public material you may use. Check the address for private information.</p>
+      <div class="row">
+        <button id="copy" aria-describedby="warning" type="button">Copy capture</button>
+        <button id="read-again" type="button" class="plain">Read page again</button>
+      </div>
+      <p id="instruction" class="instruction" hidden>Copied. In Content, choose <strong>Paste browser capture</strong> and paste. Confirm the destination there.</p>
+      <section id="fallback" class="fallback" aria-labelledby="fallback-heading" hidden>
+        <h2 id="fallback-heading">Copy it yourself</h2>
+        <p>Copying was blocked. Select the text below and copy it, then paste it in Content.</p>
+        <textarea id="envelope" rows="6" readonly aria-label="Capture text"></textarea>
+      </section>
+    </section>
+
+    <section id="problem" class="problem" role="alert" aria-labelledby="problem-heading" hidden>
+      <h2 id="problem-heading">Nothing captured</h2>
+      <p id="problem-text"></p>
+      <p class="hint">Select the text you may use on a public page, then open this menu again. If capture keeps failing, paste the passage into Content manually.</p>
+    </section>
+  </main>
+</body>
+</html>

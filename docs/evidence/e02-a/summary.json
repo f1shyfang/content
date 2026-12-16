@@ -1,0 +1,86 @@
+{
+  "startedAt": "2026-12-16T10:49:27.640Z",
+  "os": "linux",
+  "arch": "x64",
+  "buildHash": "e8cb6edee0353fd2efe20ae8152b4c4346f8d05ae106050db1867c64b1c566b2",
+  "lockHash": "e1874ed4f1f346efe133ce6abdd01bc43e88aedbdfad453451d935cf75548719",
+  "baseCommit": "01c7ff224a3fc9aa35053fafd560168fab3b2a92",
+  "workingTree": "Local E02-A changes on top of base commit",
+  "electron": "45.3.2",
+  "packagedAsarSha256": "5a4b415db83d523d1a38cfa865cccbd8b526b61865d4d3601957f23309e1e7bd",
+  "results": [
+    {
+      "check": "Production build",
+      "status": "PASS",
+      "details": "Generation, strict process programs, 119 source files, 895 edges, Forge package and bundle audit.",
+      "localEvidence": "artifacts/e02-run/build2.log"
+    },
+    {
+      "check": "Content capability boundaries",
+      "status": "PASS",
+      "details": "25 focused negative fixtures. The full repository-wide negative sweep was not run.",
+      "localEvidence": "artifacts/content-boundaries.json"
+    },
+    {
+      "check": "Unit, Preload and generator suites",
+      "status": "PASS",
+      "details": "403 unit, 6 Preload and 6 generator checks. Two workers, default timeouts. An earlier high-load run timed out in the Scratchpad quota fixture.",
+      "localEvidence": "artifacts/e02-run/test5.log"
+    },
+    {
+      "check": "Source quality",
+      "status": "PASS",
+      "details": "Lint, generated-file consistency, strict compilation of both web test files and git diff --check.",
+      "localEvidence": "artifacts/e02-run"
+    },
+    {
+      "check": "Extractor",
+      "status": "PASS",
+      "details": "75 Python unittest cases with controlled HTML, DNS and connections. Includes a disposable worker test.",
+      "localEvidence": "artifacts/e02-run/python5.log"
+    },
+    {
+      "check": "Workspace compatibility",
+      "status": "PASS",
+      "details": "11 isolated Postgres assertions including round-trip and stale writer rejection. No hosted changes.",
+      "localEvidence": "artifacts/e02-run/cloud.log"
+    },
+    {
+      "check": "Sandboxed Electron device journey",
+      "status": "PASS",
+      "details": [
+        "Partial consent and exact repeated excerpt",
+        "Editable notes copy",
+        "Fixture HTML extraction",
+        "Explicit preview and project save",
+        "Review fidelity and suitability",
+        "Adopt and restore invalidate delivery",
+        "Manual selection without retrieval",
+        "Disk and full process restart"
+      ],
+      "localEvidence": "artifacts/Content-web-capture-6466bfdf-3e51-453f-b22f-ef9e7342dad0/report.json"
+    },
+    {
+      "check": "Linux package",
+      "status": "PASS",
+      "details": "All seven checks, including payload provenance, hardened fuses and native launch/render/close.",
+      "localEvidence": "artifacts/e02-run/package2.log"
+    },
+    {
+      "check": "Existing Electron suite",
+      "status": "PASS",
+      "details": "All six groups passed with default deadlines. Three earlier runs combining the additional capture journey in the Content group timed out. One of those runs recorded a Calendar application exit. The separate capture journey is a required CI step.",
+      "localEvidence": "artifacts/e2e-e25cab26-0ff8-4342-939d-c31c656f71de"
+    },
+    {
+      "check": "Live retrieval",
+      "status": "UNAVAILABLE",
+      "details": "No approved operator, terms, access model, verified independent egress policy or configured live endpoint. Desktop used a controlled service response."
+    },
+    {
+      "check": "Hosted account rollout",
+      "status": "UNAVAILABLE",
+      "details": "Requires validation on the hosted workspace service and a compatible reader rollback test. Account capture disabled by default."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { auditCaptureExtension } from './capture-extension';
 import fs from 'node:fs';
 import path from 'node:path';
 import { builtinModules } from 'node:module';
@@ -150,6 +151,7 @@ function literalInput(node:ts.Expression|undefined):string[]|undefined {
 /** Inventory executable roots without evaluating untrusted configs during source admission. */
 export function auditExecutableSources(cwd:string,add:Add):string[] {
  const closure=new Set([...auditHtml(cwd,'index.html',add), ...auditRecoverySite(cwd,add)]);
+ for(const file of Object.keys(auditCaptureExtension(cwd,add)))closure.add(path.join(cwd,'web/capture',file));
  try{const manifest=JSON.parse(fs.readFileSync(path.join(cwd,'package.json'),'utf8'));if(manifest.main!=='.vite/build/bootstrap.cjs'||manifest.config?.forge!=='./forge.config.cjs')diagnostic(add,'ARCH-CONFIG-001','package.json','package entrypoint/artifact mapping differs from protected bootstrap');}catch{diagnostic(add,'ARCH-CONFIG-001','package.json','missing or invalid package entrypoint mapping');}
  for(const target of ['main','preload','renderer'] as const){
   const file=`vite.${target}.config.ts`;const absolute=path.join(cwd,file);

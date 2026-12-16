@@ -96,6 +96,30 @@ describe('content provider adapters', () => {
     expect(x.properties.channel.enum).toEqual(['x']);
     expect(x.properties.segments.items.maxLength).toBe(280);
   });
+  it('keeps capture addresses, receipts and unrelated material out of generation and review', async () => {
+    process.env.OPENAI_API_KEY = 'test-key';
+    const workspace = structuredClone(state);
+    const revision = workspace.sourceRevisions[0]!;
+    revision.kind = 'research';
+    revision.reference = 'https://example.com/story?ref=private-query';
+    revision.web = {
+      method: 'pasted', metadataOrigin: 'creator', captureId: uuid, savedAt: revision.createdAt,
+      title: null, byline: null, date: null, finalUrl: revision.reference, coverage: 'selection',
+      receipt: { projectId: null, submission: 'b'.repeat(64) }, digest: 'a'.repeat(64),
+      passages: [{ id: uuid, ordinal: 0, start: 0, end: revision.text.length }],
+    };
+    const provider = reviewedFetch({ change: { kind: 'discussion', text: 'Consider the source.' }, explanation: 'Discuss it.' }, ['change.text', 'explanation']);
+    vi.stubGlobal('fetch', provider);
+    await createServices().generate(request, workspace, new AbortController().signal);
+    expect(provider).toHaveBeenCalledTimes(2);
+    for (const [, options] of provider.mock.calls) {
+      expect(options.body).toContain('Creator supplied');
+      expect(options.body).toContain('selected');
+      expect(options.body).not.toContain('private-query');
+      expect(options.body).not.toContain('b'.repeat(64));
+      expect(options.body).not.toContain('secret unselected');
+    }
+  });
   it('rejects a multi-segment response mislabeled as LinkedIn', async () => {
     process.env.OPENAI_API_KEY = 'test-key';
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ change: { kind: 'createPiece', name: 'Thread', body: { channel: 'linkedin', segments: ['First', 'Second'] } }, explanation: '' }) }] }] })));
@@ -184,4 +208,39 @@ describe('content provider adapters', () => {
     await expect(createServices().generate(selected, withPiece, new AbortController().signal)).rejects.toThrow('AI_UNAVAILABLE');
   });
 
+});
+
+describe('isolated article endpoint', () => {
+  it('sends only the address to the configured service and rejects redirects', async () => {
+    process.env.CONTENT_EXTRACTOR_ENDPOINT = 'https://capture.example.org/extract';
+    process.env.OPENAI_API_KEY = 'never-forward';
+    const fetcher = vi.fn(async (_url: string, _init: RequestInit) => json({ error: 'denied' }, 422));
+    vi.stubGlobal('fetch', fetcher);
+    const service = createServices();
+    process.env.CONTENT_EXTRACTOR_ENDPOINT = 'https://changed.example.org/extract';
+    const url = 'https://example.com/Report?a=1&b=2';
+    expect(await service.extractArticle!(url, new AbortController().signal)).toEqual({ error: 'denied' });
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith('https://capture.example.org/extract', {
+      method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: expect.any(AbortSignal),
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url })
+    });
+    fetcher.mockResolvedValueOnce(new Response('x'.repeat(384 * 1024 + 1)));
+    expect(await service.extractArticle!(url, new AbortController().signal)).toEqual({ error: 'limit' });
+    await service.dispose();
+  });
+  it('makes no request for missing configuration or restricted links', async () => {
+    const fetcher = vi.fn();
+    vi.stubGlobal('fetch', fetcher);
+    delete process.env.CONTENT_EXTRACTOR_ENDPOINT;
+    const disabled = createServices();
+    expect(await disabled.extractArticle!('https://example.com/', new AbortController().signal)).toEqual({ error: 'disabled' });
+    process.env.CONTENT_EXTRACTOR_ENDPOINT = 'https://capture.example.org/extract';
+    const service = createServices();
+    for (const url of ['http://example.com/', 'https://user@example.com/', 'https://localhost/', 'https://127.1/', 'https://[::1]/', 'https://service.internal/', 'https://example.com:444/', 'https://example.com/?%74oken=abc', 'https://example.com/?X-Amz-Signature=private']) {
+      expect(await service.extractArticle!(url, new AbortController().signal)).toEqual({ error: 'restricted' });
+    }
+    expect(fetcher).not.toHaveBeenCalled();
+    await disabled.dispose();
+    await service.dispose();
+  });
 });

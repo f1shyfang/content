@@ -16,6 +16,13 @@ export function currentApproval(workspace: Workspace, piece: Workspace['pieces']
     return workspace.approvals.some(approval => {
       if (approval.pieceId !== piece.id || approval.revisionId !== piece.revisionId || !sameContext(approval.context, current)) return false;
       const review = latestReview?.id === approval.reviewId ? latestReview : undefined;
+      const selected = review?.supportingPassages ?? [];
+      for (const id of current.sourceRevisionIds) {
+        const revision = workspace.sourceRevisions.find(item => item.id === id);
+        const evidence = revision?.imported ?? revision?.web;
+        if (evidence && !selected.some(item => item.sourceRevisionId === id && item.fidelity && item.suitability &&
+          evidence.passages.some(passage => passage.id === item.passageId))) return false;
+      }
       return !!review && review.pieceId === piece.id && review.revisionId === piece.revisionId && sameContext(review.context, current) && Object.values(review.checks).every(Boolean) && !review.questions.some(item => item.blocking && !item.resolved);
     });
 }
