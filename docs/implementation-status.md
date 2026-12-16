@@ -1,5 +1,7 @@
 # Implementation status
 
+E15-C [multiple outputs](e15-multiple-outputs.md) is integrated with E15-A, E15-B and E02. Creators can plan up to four outputs, confirm assisted requests, compare wording and create selected drafts in one save. The [verification matrix](e15-c-verification.md) and [gate record](evidence/e15-c/summary.json) cover 603 application tests, 16 isolated PostgreSQL checks, five sandboxed Electron workflows and seven Linux package checks. Account writes remain gated. Hosted upgrade and rollback, a live provider and the creator pilot are UNAVAILABLE.
+
 E02-C [browser capture](browser-capture.md) is implemented locally. The audited Chromium extension copied a synthetic selection with Content closed. Packaged sandboxed Electron reviewed it, cancelled without writing, saved once to a project and reopened it with browser attribution in Research. [Verification evidence](evidence/e02-c/summary.json) records the tested builds and scope. Distribution and hosted account rollout remain open.
 
 E02-B Research and reuse is implemented locally on top of E02-A. [Sources → Research](content-research.md) supports local search, collections, historical highlights, private notes, Idea references and reviewed project reuse. Questions use a separate Chat send. Saved answers can reopen the exact reviewed evidence. The [verification record](evidence/e02-b/summary.json) covers 471 unit tests, six Preload tests, six generator checks, the production build, 25 isolated Content boundary fixtures, both standalone Electron journeys, all six existing Electron groups, seven Linux package checks and local PostgreSQL. Hosted account rollout and rollback, live AI, publisher retrieval and creator pilot acceptance remain UNAVAILABLE.
@@ -77,3 +79,11 @@ Current amendment verification: generation consistency, independent process/shar
 All 38 production source files and the dependency lockfile match the original remediation source manifest. The original 189 architecture fixture names/diagnostics remain intact. Earlier real CRUD/restart, two-window/conflict/draft, timeout/closed-sender, second-process, crash-recovery, scaffold, package/fuse and hardened native-launch results remain applicable to the unchanged production payload. [Original results](evidence/remediation/commands.json), [current source hashes](evidence/source-manifest.json).
 
 Historical E2E/doctor exit1 and absent-hosted-protection findings remain preserved under docs/evidence/remediation. New runs and approved contract changes are recorded separately; no historical failed result was rewritten as PASS. No commit, push, hosted mutation, deployment or release was performed. Hosted CI execution, signing/notarization, Windows/macOS and universal power-loss durability are not claimed. No pending implementation or acceptance work remains for this amended local Linux foundation scope.
+
+## E15-A manual adaptation
+
+The [manual workflow](e15-manual-adaptation.md) covers A1 through A3 with one output per set. The [verification record](evidence/e15-a/summary.md) covers the offline restart workflow, owner and account checks, and validator compatibility. Account writes default to disabled pending a compatible hosted rollout. Assisted generation and multiple outputs remain outside this change.
+
+## E15-B · Assisted adaptation
+
+One assisted output is available alongside manual writing. See [scope and recovery](e15-assisted.md) and [verification evidence](evidence/e15-b/summary.json). Hosted validation, live model behavior and the creator pilot remain unverified. Keep account writes gated pending the combined validator rollout. Batch work belongs to E15-C.

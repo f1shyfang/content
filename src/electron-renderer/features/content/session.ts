@@ -7,6 +7,7 @@ import { acceptsSnapshot, nextEpoch } from './model';
 type Api = Desktop['content'];
 type Mutation = { revision: number; id: string | null };
 export function useSession(api: Api) {
+  const adaptationDirty = useRef(false);
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [status, setStatus] = useState('Loading workspace');
   const [accountEpoch, setAccountEpoch] = useState<number | null>(null);
@@ -17,7 +18,7 @@ export function useSession(api: Api) {
   const changeEpoch = useCallback((incoming: number) => {
     const next = nextEpoch(epoch.current, incoming);
     if (next !== epoch.current) {
-      epoch.current = next; generation.current++; revision.current = 0; uncertain.current = true;
+      adaptationDirty.current = false; epoch.current = next; generation.current++; revision.current = 0; uncertain.current = true;
       if (active.current) { setWorkspace(null); setAccount(null); setAccountEpoch(next); }
     }
   }, []);
@@ -88,7 +89,7 @@ export function useSession(api: Api) {
     return answer;
   }, [refresh]);
   const clearPrivateView = useCallback(() => { generation.current++; revision.current = 0; uncertain.current = true; setWorkspace(null); }, []);
-  return { workspace, status, refresh, mutate, accountEpoch, account, clearPrivateView };
+  return { adaptationDirty, workspace, status, refresh, mutate, accountEpoch, account, clearPrivateView };
 }
 export type Session = ReturnType<typeof useSession>;
 export type ContentApi = Api;
