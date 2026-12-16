@@ -397,7 +397,9 @@ export function rowPhase(workspace: Workspace, set: RepurposeSet): RowPhase {
   if (pendingAttempt(set)) return 'pending';
   if (!set.assistance) return 'editable';
   const latest = latestAttempt(set);
-  if (latest?.status === 'stale' || repurposeStale(workspace, set)) return 'stale';
+  if (repurposeStale(workspace, set)) return 'stale';
+  if (latest?.writingRevoked) return 'stopped';
+  if (latest?.status === 'stale') return 'stale';
   if (latest?.status === 'failed') return 'failed';
   if (latest?.status === 'stopped') return 'stopped';
   if (latest?.status === 'interrupted') return 'interrupted';

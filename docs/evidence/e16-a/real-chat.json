@@ -1,0 +1,18 @@
+{
+  "name": "Content project chat",
+  "runId": "453a6d51-2b99-4aa9-903c-0fec855a1258",
+  "startedAt": "2026-12-16T12:27:30.187Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [
+    "Project, folder and thread creation through visible controls",
+    "Shared sidebar and full-page conversation",
+    "Unsent text stays reachable after creating a thread",
+    "Reviewed reply appears in the sidebar after switching views",
+    "Thread rename, move, archive and restore",
+    "Full process restart restores history"
+  ],
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase"
+}

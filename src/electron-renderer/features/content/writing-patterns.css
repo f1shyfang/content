@@ -1,0 +1,213 @@
+.writing-patterns summary {
+  cursor: pointer;
+}
+.writing-patterns-body {
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.writing-patterns-body h3 {
+  margin-top: 0;
+}
+.writing-patterns-lede,
+.writing-patterns-note,
+.writing-pattern-meta {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 75ch;
+}
+.writing-patterns-lede {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.writing-patterns-note {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-left: 3px solid #b07b3c;
+}
+.writing-patterns-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+}
+.writing-patterns-toolbar label {
+  margin: 0;
+  flex: 1;
+  min-width: 150px;
+}
+.writing-patterns-examples {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.writing-patterns-examples legend {
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.writing-patterns-examples ul,
+.writing-patterns-list,
+.writing-patterns-exclusions ul,
+.writing-patterns-excerpts ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.writing-patterns-examples > ul > li {
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.writing-patterns-examples > ul > li.selected {
+  background: var(--pale);
+  border-color: var(--accent);
+}
+.writing-pattern-group {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.writing-patterns-examples > ul > li p {
+  margin: 4px 0;
+}
+.writing-patterns-capture {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.writing-patterns-capture label {
+  margin: 8px 0;
+  display: block;
+}
+.writing-patterns-capture textarea,
+.writing-patterns-examples textarea {
+  font: inherit;
+  width: 100%;
+  resize: vertical;
+}
+.writing-patterns-exclusions {
+  margin: 10px 0 0;
+  padding: 10px;
+  background: #fdf6ec;
+  border: 1px solid #e2c9a4;
+  border-radius: 6px;
+}
+.writing-patterns-exclusions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.writing-patterns-exclusions .writing-example {
+  flex: 1;
+  min-width: 140px;
+  margin: 0;
+}
+.writing-patterns-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+.writing-patterns-actions .check {
+  flex: 1;
+  min-width: 220px;
+}
+.writing-patterns-result {
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.writing-patterns-result h4 {
+  margin: 0 0 8px;
+}
+.writing-patterns-list {
+  margin: 0 0 14px;
+}
+.writing-pattern-finding {
+  padding: 12px;
+  margin: 10px 0;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.writing-pattern-finding > p {
+  margin: 4px 0;
+}
+.writing-pattern-finding .button-row {
+  margin: 8px 0 4px;
+}
+.writing-pattern-evidence {
+  margin: 8px 0;
+}
+.writing-pattern-evidence > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.writing-pattern-evidence li {
+  padding: 8px;
+  margin: 8px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.writing-pattern-evidence p {
+  margin: 4px 0;
+  max-width: 75ch;
+}
+.writing-patterns-excerpts {
+  margin: 10px 0;
+}
+.writing-patterns-excerpts ol li {
+  padding: 8px;
+  margin: 8px 0;
+  background: var(--pale);
+  border-left: 3px solid var(--accent);
+}
+.writing-patterns-excerpts p {
+  margin: 4px 0;
+  max-width: 75ch;
+}
+.writing-patterns-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.writing-patterns-pending p {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .writing-patterns-body {
+    padding: 12px;
+  }
+  .writing-patterns-toolbar,
+  .writing-patterns-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writing-patterns-exclusions li {
+    display: block;
+  }
+  .writing-patterns-exclusions .writing-example {
+    margin: 6px 0;
+  }
+}

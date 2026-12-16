@@ -1,0 +1,118 @@
+{
+  ".github/workflows/verify.yml": {
+    "before": "e6d116d478c87e910fedd3019a4341daf84ad50228b95b8a293b1de05fe2842b",
+    "tested": "59bd3443799b8ed1b30cde19891a3f6d79bc78590a470831184dc2cf5c050d28"
+  },
+  "docs/content-repurpose-cloud.sql": {
+    "before": "3914a70aa42eddb43c7411783b64491fdb0199faf6bcc9bebca933dab285c6a1",
+    "tested": "a075d4ab7fb30719d11227250b82f12e05188ca908ececc5bca11d76589bef38"
+  },
+  "docs/e16-writing-reuse.md": {
+    "before": null,
+    "tested": "615c2f89c8a3b014eff40cc1125fbd34cfc55ec8da80bca06148c4103d5e87a6"
+  },
+  "docs/interfaces.md": {
+    "before": "a9f96269b142a4165c5bee593e3e5dfc7cef7e452c5bc369c9bd0a8ce9d1b73d",
+    "tested": "372c2ea32e2f6e8d023e6997b370acce238c6e9e7ae5c2aedc423a701f42213a"
+  },
+  "src/electron-main/features/content/handlers.ts": {
+    "before": "d936808acbf306703f4301dd8a400badeac7b4c4bfad78df2eeebe6461829c56",
+    "tested": "5bcb7bcc6ff2414492234275215927b603b3c69d68315e91608fcb5c8ff0b208"
+  },
+  "src/electron-main/features/content/repurpose-batch.ts": {
+    "before": "d97d9b3328d031572520c85cbf77546ec224a241198c8e5143ee3858f112d6cb",
+    "tested": "f35e9110aa04fa01afa92a0880884d1179ee21a1ee310b5abfd4c8eeac5e5a42"
+  },
+  "src/electron-main/features/content/repurpose-queue.ts": {
+    "before": "398c216b5a222552b378170ddbae8d6a53978815fb3fff7d8d74db6aa4d7a9d8",
+    "tested": "33abbc7bb2184eda8c900c0deec5f84398b67936e837152f6076014e5cb71b35"
+  },
+  "src/electron-main/features/content/repurpose.ts": {
+    "before": "1a5ae37d55da498ae806e99adfb86971dd5993cdec4ada36d9f16b3ea8f536fd",
+    "tested": "c125f0f91a303476f745c42cae4b700e38ed24285b1f3169017f230d412b8a97"
+  },
+  "src/electron-main/features/content/services.ts": {
+    "before": "3bc059d70d5395d0fa93f51bc3f8852c1cb3b11f37171cb58a0cbfc01eb3e0cc",
+    "tested": "6e57806971c370ecf9a74ff432e67feda5c4eb5d9a0efd66161eb0ce82583dfc"
+  },
+  "src/electron-main/features/content/store.ts": {
+    "before": "5a044bd5cfab676cc790f69a0cda80df2f7b2f4bb5b829204b808ddb5c49dbcb",
+    "tested": "837a59d774e6df30672388aff9803a27787f14ff75a81b32c32d4db67093d682"
+  },
+  "src/electron-main/features/content/writing-memory.ts": {
+    "before": "47bbec11d0d7faf75f98296823aa1bbac209704de165bf5f02a627a5caf5228a",
+    "tested": "5dc9bb97ea95d12d1613f8471c6424dd1e9f480d1f06db54df3d660fb40d97e0"
+  },
+  "src/electron-renderer/features/content/repurpose-batch.tsx": {
+    "before": "54a4d561d68ecbf83e506a4a3acf15cfc1c5314e124035b6bfec47269d52b55b",
+    "tested": "cf91cb82a863b3c062d11ffeb0ac52b69612f142900edba8508d236078ddc893"
+  },
+  "src/electron-renderer/features/content/repurpose-model.ts": {
+    "before": "3d5ea0dbaa96ff62723b6dcea35f4662c454463c94d3e9d44922b53d3ca1fbe8",
+    "tested": "3cb710587258806289810a9f1bddd335f5d74e5411cc383aa0ad84300c3c8315"
+  },
+  "src/electron-renderer/features/content/repurpose.tsx": {
+    "before": "67d5860e19be95ed8ec5200f5d03ca45c4bf55ade102da2d80070a38c1f910cb",
+    "tested": "343225ff446d4b03f623da8490a37312b88a68059807fce9edb39ee4f36e17fc"
+  },
+  "src/electron-renderer/features/content/writing-context.tsx": {
+    "before": "8795dccfe08e7a5e06666b2045e60b81ba28e2617bfebda613ec8be892305ffd",
+    "tested": "0ce3fb001f8bfce4ba87fb7b1e701888b11694c459e19145200dbf1745ce4c4f"
+  },
+  "src/electron-renderer/features/content/writing-memory-import.tsx": {
+    "before": null,
+    "tested": "0587b4565c5d0798303f9c2fddc8131b1e64c108ba15f1e974f204a78dca25e2"
+  },
+  "src/electron-renderer/features/content/writing-memory-repurpose.tsx": {
+    "before": null,
+    "tested": "d024e10b01ef40ef2c4c409e01ee4b91d29f7f2c6ebea2dfd7b2b8cb2779d544"
+  },
+  "src/electron-renderer/features/content/writing-memory.css": {
+    "before": "1f31a0cd984655f9fb9fb32ba6006e40a808e9d82b8decb496bd11b4392bc513",
+    "tested": "239b956f2f0f6ee6d2515286eecd4df57fef832a302b846093deb087399e9d0c"
+  },
+  "src/electron-renderer/features/content/writing-memory.tsx": {
+    "before": "660235f88e2a39bd9b47cabeda89661affd4196effa279fe6a5be01b76e2017e",
+    "tested": "f1eb3bbe49d91f9f6517779c77c5f9da1dcbdfe4f570fbf5fb22118c8a481c30"
+  },
+  "src/shared/contracts/content/contract.ts": {
+    "before": "a392e3853419005c33f65a727995f242b190e40d2066ccc48e77e102c2442512",
+    "tested": "9e8f07153ec236f5f949aaee1a8b6eb3fef917aa43e6bed4c56d047de9c4c833"
+  },
+  "src/shared/schemas/content.ts": {
+    "before": "d051d882ca8751bc5e6947067a821506d74d97ff472bfa963379654fd4bdd115",
+    "tested": "da165245dc58a66cf8cbbca9462759be665bd27da8c51de987846faeb45d3060"
+  },
+  "tests/cloud/content-calendar.check.mjs": {
+    "before": "0687087e21d3d58f715829a7740dc14017b705f3a82e29134bd9a043398db587",
+    "tested": "49b8ae94b2815340df28317e451406eef26397703f9d886972cc3055a2d08f3b"
+  },
+  "tests/electron/features/content-repurpose-batch.check.ts": {
+    "before": "1160bd391d39145ef7d9e95cdf1baa0b6e2b179a078a936e6ef1336676a4b9c3",
+    "tested": "47bec6630accc8065c11f7f47fc5d6cfe8b07502e9340501cb53bf37860be644"
+  },
+  "tests/main/content/repurpose-writing-payload.test.ts": {
+    "before": null,
+    "tested": "b6587f7ef201326737b0f37b54f3745a229093074216766fd8ed67a25f02fe0d"
+  },
+  "tests/main/content/repurpose-writing.test.ts": {
+    "before": null,
+    "tested": "c47426db2560fb1df073094fef4950c28a8e203708cabb9d8d8a2ccee7b0a3c7"
+  },
+  "tests/main/content/writing-import.test.ts": {
+    "before": null,
+    "tested": "0f3796550dd3b85942cc971d0eb72e324de0361d3991a7c65fb5dc1d62d3ffa5"
+  },
+  "tests/shared/content/writing-reuse.test.ts": {
+    "before": null,
+    "tested": "fa77f454b431564c32ad7a35e9672a2da9f637f09ac7a0b2e7f80054bdc132cd"
+  },
+  "src/electron-preload/generated/capabilities.generated.ts": {
+    "before": "78a7f7df62064fbf35cb2d86d3fb2836c6ae33e6d1d94281922bc2dc1b21615e",
+    "tested": "8a7b13883e22097b6478cc1fb4e9d98d00b82ec03cbe475f3ee5adee6568da4c"
+  },
+  "src/shared/types/desktop.generated.ts": {
+    "before": "f94adc0b729acaacb0fa6685ba95bb0486d7917387b6f1bce8a171f3051bed14",
+    "tested": "d5725c38da09a4fbda89f014e75b31dc0f3016ac01459353ac0ef71b9504147c"
+  }
+}

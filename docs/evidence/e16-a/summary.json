@@ -1,0 +1,52 @@
+{
+  "scope": "E16-A including A5, Linux x64, synthetic data",
+  "source": "See changes.json for both the original and tested hashes. The checkout build preceded the missing-example recovery and separate activation shortcut. The final isolated rebuild uses the same integrated sources as the checkout after those fixes.",
+  "runtime": {
+    "electron": "45.3.2",
+    "node": "26.13.0"
+  },
+  "checkout": {
+    "real-build": "PASS",
+    "real-writing": "PASS",
+    "real-chat": "PASS",
+    "package": "PASS",
+    "recovery-tests": "PASS"
+  },
+  "final": {
+    "recovery-build": "PASS",
+    "final-writing": "PASS",
+    "final-chat": "PASS",
+    "final-package": "PASS",
+    "doctor-corrected": "PASS"
+  },
+  "automated": {
+    "application": 684,
+    "preload": 6,
+    "generator": 6,
+    "postgres": 17,
+    "accountProperties": 6,
+    "accountSchedules": 1701,
+    "captureNegative": 10,
+    "generalNegative": 189,
+    "targetedMutations": 7
+  },
+  "firstFailure": "The same-brand two-project X fixture expected A on generation and received undefined before implementation. One failed and 87 passed.",
+  "compatibility": "PASS: old format accepted with identical data, strict earlier reader rejects the extended format even with empty collections.",
+  "stockDoctor": {
+    "status": "FAIL",
+    "detail": "The stock script expects the temporary directory itself. Electron uses config/dune-desktop below that owned directory. The separate corrected copy changed only that expected path."
+  },
+  "notVerified": [
+    "Hosted validator upgrade and rollback",
+    "Live AI",
+    "Physical multi-device timing",
+    "Creator pilot",
+    "Full negative architecture command beyond the completed subsets"
+  ],
+  "packageSha256": {
+    "content": "33bff316090ed6233b6e21d6b3d8eed25b9634cbd38d63372deb84c016e23fe4",
+    "resources/app.asar": "f6900c20b50b216488453bfa5b32bc40777e3c79e57c04b75dc9de9aa977d7be"
+  },
+  "finalBuildAudit": "PASS, 160 source files and 1,313 edges. All four process typechecks, renderer and preload packaging, source and bundle audits completed.",
+  "checks": "Generation and consistency, diff whitespace, lint, strict writing test types, Vitest, Preload, generator and local PostgreSQL all passed."
+}

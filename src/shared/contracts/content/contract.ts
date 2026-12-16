@@ -1,6 +1,19 @@
 import { defineContract } from '../ipc';
 import * as s from '../../schemas/content';
 export const contract = defineContract({ version: 1, commands: {
+  listWritingExamples: { input: s.listWritingExamplesInput, output: s.writingExamples },
+  findWritingPatterns: { input: s.findWritingPatternsInput, output: s.writingPatterns },
+  startWritingAnalysis: { input: s.startWritingAnalysisInput, output: s.writingAnalysis },
+  getWritingAnalysis: { input: s.writingAnalysisInput, output: s.writingAnalysis },
+  discardWritingAnalysis: { input: s.writingAnalysisInput, output: s.readInput },
+
+  importWritingPreference: { input: s.importWritingPreferenceInput, output: s.mutationOutput },
+  saveWritingPreference: { input: s.saveWritingPreferenceInput, output: s.mutationOutput },
+  setWritingPreferenceState: { input: s.setWritingPreferenceStateInput, output: s.mutationOutput },
+  setWritingMemoryEnabled: { input: s.setWritingMemoryEnabledInput, output: s.mutationOutput },
+  forgetWritingPreference: { input: s.forgetWritingPreferenceInput, output: s.mutationOutput },
+  clearWritingMemory: { input: s.clearWritingMemoryInput, output: s.mutationOutput },
+  previewWritingMemory: { input: s.previewWritingMemoryInput, output: s.writingPreview },
   readWorkspace: { input: s.readInput, output: s.workspace },
   startWebPreview: { input: s.startWebPreviewInput, output: s.webPreview },
   getWebPreview: { input: s.webPreviewInput, output: s.webPreview },
@@ -79,7 +92,7 @@ export const contract = defineContract({ version: 1, commands: {
   updateChatThread: { input: s.updateChatThreadInput, output: s.mutationOutput },
   startAssistance: { input: s.startAssistanceInput, output: s.mutationOutput },
   stopAssistance: { input: s.requestInput, output: s.mutationOutput },
-  retryAssistance: { input: s.requestInput, output: s.mutationOutput },
+  retryAssistance: { input: s.retryAssistanceInput, output: s.mutationOutput },
   applyProposal: { input: s.applyProposalInput, output: s.mutationOutput },
   dismissProposal: { input: s.proposalInput, output: s.mutationOutput },
   getResume: { input: s.readInput, output: s.getResumeOutput },

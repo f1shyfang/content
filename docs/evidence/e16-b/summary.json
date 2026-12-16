@@ -1,0 +1,47 @@
+{
+  "build": "Content 0.1.0 · 2026-12-16 · working tree based on 01c7ff2 with E16-A and E16-B",
+  "environment": "Linux x64 under WSL, Xvfb, Electron 45.3.2, Node 26.13.0, npm 11.20.0",
+  "PASS": {
+    "npm run generate:check": "Two generated aggregates verified",
+    "npm run build": "Source boundaries, four TypeScript projects, packaged bundles and architecture audit",
+    "npm run lint": "Clean",
+    "npm test": {
+      "application": 713,
+      "preload": 6,
+      "generator": 6
+    },
+    "tests/main/content/writing-patterns.test.ts": "29 cases included in application total",
+    "strict TypeScript check for both B test files": "Clean",
+    "node tests/cloud/content-calendar.check.mjs": "18 disposable PostgreSQL checks",
+    "sandboxed desktop": [
+      "content-patterns.check.ts",
+      "content-writing.check.ts"
+    ],
+    "npm run test:e2e": [
+      "foundation",
+      "canonical resource and principal boundary (approved AC12)",
+      "sender and lifecycle security",
+      "process crash atomic replacement",
+      "feature content",
+      "feature scratchpad"
+    ],
+    "npm run test:package": [
+      "packaged executable source admission and byte provenance",
+      "production payload equivalence and excluded test hooks",
+      "automation-package",
+      "scratchpad-crud-restart",
+      "E01 document workflow",
+      "hardened fuse audit",
+      "native hardened launch/render/close"
+    ],
+    "isolated architecture mutations": "7 rejected as expected"
+  },
+  "UNAVAILABLE": [
+    "Full negative architecture suite on B",
+    "Live AI quality",
+    "Hosted migration, reader compatibility and rollback",
+    "Physical multi-device checks",
+    "Creator pilot",
+    "Linux ASAR integrity validation"
+  ]
+}

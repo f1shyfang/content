@@ -59,6 +59,8 @@ import {
   withRange,
 } from './repurpose-model';
 import type { RepurposeValue, SelectionRange, TargetChannel, Treatment } from './repurpose-model';
+import { RepurposeMemoryControl, RetryMemory, AttemptMemory, emptyMemoryChoice, emptyRetryMemory, memoryContextKey, wordingMemory } from './writing-memory-repurpose';
+import type { RepurposeMemoryChoice, RetryMemoryState } from './writing-memory-repurpose';
 import './repurpose.css';
 
 export type RepurposeRequest = {
@@ -658,6 +660,7 @@ function Setup({
   const [includeBrief, setIncludeBrief] = useState(false);
   const [includeBrand, setIncludeBrand] = useState(false);
   const [consent, setConsent] = useState('');
+  const [memory, setMemory] = useState<RepurposeMemoryChoice>(emptyMemoryChoice);
   const [notice, setNotice] = useState('');
   const operation = useRef<string | null>(null);
   const original = origin ? repurposeOriginal(workspace, withRange(origin, null)) : null;
@@ -715,12 +718,14 @@ function Setup({
     evidence,
     includeBrief,
     includeBrand,
+    memory.selection,
     workspace.revision,
   ]);
   const assistedReady =
     ready &&
     !!session.account?.aiAvailable &&
     consent === consentKey &&
+    !memory.blocked &&
     !evidenceProblem(workspace, projectId, evidence);
   const manualReady = ready && !bodyBlockers(body).length;
   const choose = (key: string) => {
@@ -903,6 +908,7 @@ function Setup({
       evidence: structuredClone(evidence),
       includeBrief,
       includeBrand,
+      ...(memory.selection ? { writingSelection: memory.selection } : {}),
       confirmed: true as const,
     };
     if (!isWire(generate ? assistedInput : input)) {
@@ -1080,6 +1086,20 @@ function Setup({
                       }}
                       onEvidence={(next) => {
                         setEvidence(next);
+                        setConsent('');
+                      }}
+                    />
+                    <RepurposeMemoryControl
+                      key={target}
+                      api={api}
+                      session={session}
+                      projectId={projectId}
+                      channel={target}
+                      contextKey={memoryContextKey(workspace, projectId)}
+                      label="this output"
+                      disabled={pending || awaitingRead || accountReadOnly(session)}
+                      onChange={(choice) => {
+                        setMemory(choice);
                         setConsent('');
                       }}
                     />
@@ -1272,14 +1292,19 @@ function SetPanel({
     setNotice('Saved output confirmed.');
   }, [set.version, baseVersion, set.value]);
   const [retryConfirmation, setRetryConfirmation] = useState('');
+  const [retryMemory, setRetryMemory] = useState<RetryMemoryState>(emptyRetryMemory);
+  const [memoryAck, setMemoryAck] = useState(false);
   const [dismissing, setDismissing] = useState(false);
   const [confirmed, setConfirmed] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [preview, setPreview] = useState<'origin' | 'current'>('origin');
   const operation = useRef<{ key: string; id: string } | null>(null);
+  const memoryUnderReview = wordingMemory(workspace, set, projectId);
+  const changedWording = memoryUnderReview.changed ? memoryUnderReview.attempt : null;
   useEffect(() => {
     setConfirmed(null);
-  }, [duplicatesKey]);
+    setMemoryAck(false);
+  }, [duplicatesKey, changedWording?.id]);
   useEffect(() => {
     if (dirty || set.version === baseVersion) return;
     setName(set.value.name);
@@ -1314,6 +1339,7 @@ function SetPanel({
   const conflict = dirty && set.version !== baseVersion;
   const value: RepurposeValue = { name: name.trim(), body, treatment, direction };
   const acknowledged = duplicates.length === 0 || confirmed === duplicatesKey;
+  const memoryAcknowledged = !memoryUnderReview.changed || memoryAck;
   const canAccept =
     !pending &&
     baseVersion === set.version &&
@@ -1322,6 +1348,7 @@ function SetPanel({
     !dirty &&
     !conflict &&
     acknowledged &&
+    memoryAcknowledged &&
     name.trim().length > 0 &&
     bodyBlockers(body).length === 0;
   const save = () => {
@@ -1407,9 +1434,9 @@ function SetPanel({
   const retry = () => {
     const epoch = session.accountEpoch;
     if (epoch === null || !session.account?.aiAvailable || !latest || dirty || !mayRetry(phase) || stale || pending) return;
-    if (retryConfirmation !== latest.id) return;
+    if (retryConfirmation !== latest.id || retryMemory.blocked) return;
     setRetryConfirmation('');
-    const key = `${set.id}:${latest.id}`;
+    const key = `${set.id}:${latest.id}:${JSON.stringify(retryMemory.selection)}`;
     if (!retryOperation.current || retryOperation.current.key !== key)
       retryOperation.current = { key, id: crypto.randomUUID() };
     const operationId = retryOperation.current.id;
@@ -1424,6 +1451,7 @@ function SetPanel({
           expectedVersion: set.version,
           attemptId: latest.id,
           operationId,
+          ...(retryMemory.selection ? { writingSelection: retryMemory.selection } : {}),
           confirmed: true,
         }),
       )
@@ -1431,7 +1459,12 @@ function SetPanel({
         setPending(false);
         if (result) {
           retryOperation.current = null;
-          setNotice('Retry started. Your saved text stays until you choose a reviewed suggestion.');
+          setRetryMemory(emptyRetryMemory);
+          setNotice(
+            retryMemory.selection
+              ? 'Retry started with the reviewed selection. Your saved text stays until you choose a reviewed suggestion.'
+              : 'Retry started without writing memory. Your saved text stays until you choose a reviewed suggestion.',
+          );
         } else
           setNotice(
             'The retry was not acknowledged. Review the workspace status before trying again; no second request was sent.',
@@ -1477,7 +1510,7 @@ function SetPanel({
   const accept = () => {
     const epoch = session.accountEpoch;
     if (epoch === null || !canAccept) return;
-    const key = `${set.id}:${duplicatesKey}`;
+    const key = `${set.id}:${duplicatesKey}:${memoryUnderReview.changed ? memoryUnderReview.attempt?.id ?? '' : ''}`;
     if (!operation.current || operation.current.key !== key) operation.current = { key, id: crypto.randomUUID() };
     const operationId = operation.current.id;
     setPending(true);
@@ -1491,6 +1524,7 @@ function SetPanel({
           expectedVersion: set.version,
           operationId,
           duplicateIds: [...duplicates],
+          ...(memoryUnderReview.changed ? { acknowledgeWritingChange: true } : {}),
         }),
       )
       .then((result) => {
@@ -1581,6 +1615,7 @@ function SetPanel({
               <PreviewBody body={replacement.suggestion} />
               <p className="inline-note">{replacement.explanation}</p>
               <ReviewedSupport workspace={workspace} attempt={replacement} />
+              <AttemptMemory workspace={workspace} attempt={replacement} projectId={projectId} />
             </section>
           </div>
           {dirty && (
@@ -1610,6 +1645,7 @@ function SetPanel({
           <h3>Reviewed suggestion</h3>
           <p>{candidate.explanation}</p>
           <ReviewedSupport workspace={workspace} attempt={candidate} />
+          <AttemptMemory workspace={workspace} attempt={candidate} projectId={projectId} />
           {editedSinceReview && (
             <p role="status">
               Edited since the automated check. The original suggestion is kept below and the review does not cover
@@ -1634,7 +1670,7 @@ function SetPanel({
         <div className="content-panel repurpose-state" role={phase === 'failed' ? 'alert' : 'status'}>
           <h3>{rowPhaseCopy[phase]}</h3>
           <p>
-            {latest.status === 'failed' && latest.failure
+            {latest.writingRevoked ? 'Writing preferences changed. Review and send again.' : latest.status === 'failed' && latest.failure
               ? attemptFailureCopy[latest.failure]
               : phase === 'stopped'
                 ? 'You stopped this request. A late result cannot return.'
@@ -1661,16 +1697,46 @@ function SetPanel({
         (retryConfirmation === latest.id ? (
           <div className="content-panel">
             <p>
-              Send the same writing and selected evidence again? This can use up to four more provider calls. Your
-              saved text and earlier suggestions stay available.
+              Send this output and its selected evidence again? This can use up to four more provider calls within 60
+              seconds. Your saved text and earlier suggestions stay available.
             </p>
-            <button disabled={pending || dirty} onClick={retry}>
+            <RetryMemory
+              workspace={workspace}
+              api={api}
+              session={session}
+              projectId={projectId}
+              channel={set.value.body.channel}
+              contextKey={memoryContextKey(workspace, projectId)}
+              attempt={latest}
+              label="this output"
+              disabled={pending || dirty}
+              onChange={setRetryMemory}
+            />
+            <button disabled={pending || dirty || retryMemory.blocked !== ''} onClick={retry}>
               Confirm retry
             </button>
-            <button onClick={() => setRetryConfirmation('')}>Cancel</button>
+            <button
+              onClick={() => {
+                setRetryConfirmation('');
+                setRetryMemory(emptyRetryMemory);
+              }}
+            >
+              Cancel
+            </button>
+            <p className="writing-memory-help">
+              {retryMemory.selection
+                ? 'This retry sends the reviewed writing memory selection.'
+                : 'This retry sends no writing preference.'}
+            </p>
           </div>
         ) : (
-          <button disabled={pending || dirty} onClick={() => setRetryConfirmation(latest.id)}>
+          <button
+            disabled={pending || dirty}
+            onClick={() => {
+              setRetryMemory(emptyRetryMemory);
+              setRetryConfirmation(latest.id);
+            }}
+          >
             Try again
           </button>
         ))}
@@ -1870,6 +1936,28 @@ function SetPanel({
                   </label>
                 </div>
               )}
+              {!dirty && changedWording && (
+                <div className="content-panel">
+                  <h3>Writing preferences changed</h3>
+                  <p>
+                    This wording came from a reviewed suggestion produced with writing preferences that have changed
+                    since. The saved preferences are unchanged, and no sibling output is affected.
+                  </p>
+                  <AttemptMemory
+                    workspace={workspace}
+                    attempt={changedWording}
+                    projectId={projectId}
+                  />
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={memoryAck}
+                      onChange={(event) => setMemoryAck(event.target.checked)}
+                    />{' '}
+                    Keep this wording and acknowledge the changed writing preferences
+                  </label>
+                </div>
+              )}
               <div className="button-row">
                 <button disabled={!dirty || !!stale || !name.trim() || !!bodyBlockers(body).length} onClick={save}>
                   Save output
@@ -1915,6 +2003,7 @@ function SetPanel({
                     {attempt.finishedAt ? ` · finished ${new Date(attempt.finishedAt).toLocaleString()}` : ''}
                   </p>
                   {attempt.failure && <p>{attemptFailureCopy[attempt.failure]}</p>}
+                  <AttemptMemory workspace={workspace} attempt={attempt} projectId={projectId} />
                   {attempt.explanation && <p className="inline-note">{attempt.explanation}</p>}
                   <ReviewedSupport workspace={workspace} attempt={attempt} />
                   {attempt.suggestion && (

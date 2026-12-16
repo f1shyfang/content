@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { Workspace } from '../../../src/shared/schemas/content';
 import { runElectronSequence } from '../../../scripts/electron-harness';
 
-export async function scenario(assisted = false, packaged = false) {
+export async function scenario(assisted = false, packaged = false, memory = false) {
   assert(!(assisted && packaged), 'The synthetic transport runs only against unpackaged test Main.');
   const keys = ['OPENAI_API_KEY', 'CONTENT_SUPABASE_URL', 'CONTENT_SUPABASE_ANON_KEY', 'ELECTRON_RUN_AS_NODE'];
   const previous = new Map(keys.map((key) => [key, process.env[key]]));
@@ -12,7 +12,7 @@ export async function scenario(assisted = false, packaged = false) {
   if (assisted) process.env.OPENAI_API_KEY = 'synthetic-adaptation';
   try {
     return await runElectronSequence(
-      assisted ? 'E15-group-assisted' : 'E15-group-offline',
+      memory ? 'E16-C-reuse' : assisted ? 'E15-group-assisted' : 'E15-group-offline',
       async (sequence) => {
         let page = sequence.page;
         page.setDefaultTimeout(15000);
@@ -57,6 +57,10 @@ export async function scenario(assisted = false, packaged = false) {
         const verifyDevice = async () => {
           const account = await page.evaluate(() => window.desktop.content.getAccount());
           assert(account.ok && account.value.mode === 'device' && account.value.aiAvailable === assisted);
+          if (memory && process.platform === 'linux') {
+            const userData = await sequence.application.evaluate(({ app }) => app.getPath('userData'));
+            assert.equal(userData, path.join(sequence.profile, 'config', 'dune-desktop'));
+          }
           await page.setViewportSize({ width: 1280, height: 900 });
           const prefs = await sequence.application.evaluate(({ BrowserWindow, app }) => {
             const window = BrowserWindow.getAllWindows()[0]!;
@@ -91,6 +95,27 @@ export async function scenario(assisted = false, packaged = false) {
         await field('Project name').fill('Reminder study');
         await field('Project name').press('Enter');
         await studio().getByRole('heading', { name: 'Reminder study', exact: true }).waitFor();
+        const instructions = { x: 'Open with the method.', linkedin: 'Start with a short question.' };
+        if (memory) {
+          await page.evaluate(async choices => {
+            const api = window.desktop.content;
+            const snapshot = await api.readWorkspace();
+            const account = await api.getAccount();
+            if (!snapshot.ok || !account.ok) throw new Error('Device session required');
+            const projectId = snapshot.value.projects[0]!.id;
+            const expectedAccountEpoch = account.value.epoch;
+            let expectedRevision = snapshot.value.revision;
+            for (const scope of ['x', 'linkedin'] as const) {
+              const result = await api.saveWritingPreference({ projectId, expectedAccountEpoch, expectedRevision,
+                scope, category: 'opening', instruction: choices[scope], existing: null });
+              if (!result.ok) throw new Error(result.error.code);
+              expectedRevision = result.value.revision;
+            }
+            const enabled = await api.setWritingMemoryEnabled({ projectId, expectedAccountEpoch, expectedRevision,
+              enabled: true, settingsVersion: 2 });
+            if (!enabled.ok) throw new Error(enabled.error.code);
+          }, instructions);
+        }
         await sidebar('Sources');
         await field('Source title').fill('Attendance report');
         await field('Source text').fill('41 of 80 participants returned for a second session.');
@@ -137,7 +162,7 @@ export async function scenario(assisted = false, packaged = false) {
         await extra(2).getByLabel('Output name').fill('A second question');
         if (assisted) {
           await extra(2).getByLabel('Writing mode').selectOption('assisted');
-          await extra(2).getByRole('combobox', { name: 'Channel', exact: true }).selectOption('x');
+          await extra(2).getByRole('combobox', { name: 'Channel', exact: true }).selectOption(memory ? 'linkedin' : 'x');
         } else await extra(2).getByLabel('LinkedIn draft').fill(published);
         await button('Add another output').click();
         await extra(3).getByLabel('Output name').fill('Set aside');
@@ -154,6 +179,37 @@ export async function scenario(assisted = false, packaged = false) {
           assert.deepEqual(await calls(), []);
           for (const n of [2, 1])
             await page.getByRole('checkbox', { name: 'Generate output ' + n }).press('Space');
+          if (memory) {
+            await page.setViewportSize({ width: 420, height: 850 });
+            const controls = page.getByRole('checkbox', { name: /Use writing memory/i });
+            assert.equal(await controls.count(), 2);
+            for (const [index, instruction] of Object.values(instructions).entries()) {
+              const control = controls.nth(index);
+              assert.equal(await control.isChecked(), false);
+              await control.press('Space');
+              await page.getByText(instruction, { exact: false }).first().waitFor();
+              await page.getByRole('checkbox', { name: /I reviewed these exact instructions/ }).nth(index).press('Space');
+            }
+            const reviewed = page.getByRole('checkbox', { name: /I reviewed these exact instructions/ });
+            await page.evaluate(async () => {
+              const api = window.desktop.content;
+              const snapshot = await api.readWorkspace();
+              const account = await api.getAccount();
+              if (!snapshot.ok || !account.ok) throw new Error('Device session required');
+              const { id, version, projectId, scope, category } = snapshot.value.writingPreferences!.find(item => item.scope === 'x')!;
+              const edit = await api.saveWritingPreference({ projectId, existing: { id, version }, scope, category,
+                instruction: 'Describe the method first.', expectedRevision: snapshot.value.revision,
+                expectedAccountEpoch: account.value.epoch });
+              if (!edit.ok) throw new Error(edit.error.code);
+            });
+            instructions.x = 'Describe the method first.';
+            await page.getByText(instructions.x, { exact: true }).waitFor();
+            await reviewed.nth(1).waitFor();
+            assert.equal(await reviewed.nth(0).isChecked(), false);
+            assert.equal(await reviewed.nth(1).isChecked(), true);
+            await reviewed.nth(0).press('Space');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          }
           assert(await button('Generate 2 outputs').isDisabled());
           await page.getByRole('checkbox', { name: /I reviewed the starting version/ }).press('Space');
           await button('Generate 2 outputs').press('Enter');
@@ -164,16 +220,80 @@ export async function scenario(assisted = false, packaged = false) {
             'serial dispatch',
           );
           await open(3);
+          if (memory) await button('Output').press('Enter');
           await field('LinkedIn draft').fill('Edited while generating.');
           await button('Save wording').click();
           await saved(
             (w) => w.repurposeSets?.[2]?.value.body.segments[0] === 'Edited while generating.',
             'sibling edit',
           );
+          if (memory) {
+            const deadline = Date.now() + 10000;
+            while ((await calls()).length < 2 && Date.now() < deadline)
+              await new Promise(resolve => setTimeout(resolve, 40));
+            const first = await calls();
+            assert.equal(first.length, 2);
+            assert(JSON.stringify(first[0]).includes(instructions.x));
+            assert(!JSON.stringify(first).includes(instructions.linkedin));
+            assert(!JSON.stringify(first[1]).includes(instructions.x));
+            await page.evaluate(async () => {
+              const api = window.desktop.content;
+              const snapshot = await api.readWorkspace();
+              const account = await api.getAccount();
+              if (!snapshot.ok || !account.ok) throw new Error('Device session required');
+              const { id, version, projectId } = snapshot.value.writingPreferences!.find(item => item.scope === 'x')!;
+              const pause = await api.setWritingPreferenceState({ projectId, preference: { id, version }, active: false,
+                expectedRevision: snapshot.value.revision, expectedAccountEpoch: account.value.epoch });
+              if (!pause.ok) throw new Error(pause.error.code);
+            });
+          }
           await sequence.application.evaluate(() => Reflect.get(globalThis, 'releaseAdaptationReview')());
           await saved((w) => w.repurposeSets?.[1]?.attempts?.[0]?.status === 'ready', 'two suggestions');
           assert.equal((await calls()).length, 4);
           assert(!JSON.stringify(await calls()).includes(edited));
+          if (memory) {
+            const final = await read();
+            const rows = final.repurposeSets!;
+            assert.equal(rows[0]?.attempts?.[0]?.status, 'stale');
+            assert.equal(rows[1]?.attempts?.[0]?.status, 'ready');
+            assert.equal(rows[2]?.value.body.segments[0], 'Edited while generating.');
+            assert(!rows[2]?.attempts);
+            const outbound = await calls();
+            assert(JSON.stringify(outbound[2]).includes(instructions.linkedin));
+            assert(!JSON.stringify(outbound.slice(2)).includes(instructions.x));
+            for (const instruction of Object.values(instructions)) {
+              assert(!JSON.stringify(outbound[3]).includes(instruction));
+              assert(!JSON.stringify(rows).includes(instruction));
+            }
+            await sidebar('Chat');
+            await page.getByText('Create project', { exact: true }).click();
+            await field('Project name').fill('New independent brand');
+            await button('New project').click();
+            await saved(w => w.projects.length === 2, 'destination');
+            await page.locator('.writing-memory > summary').press('Enter');
+            await button('Import preference').press('Enter');
+            await field('Source project').selectOption({ label: 'Reminder study' });
+            await page.getByRole('radio', { name: /Start with a short question/ }).press('Space');
+            await page.getByRole('combobox', { name: /Scope in New independent brand/ }).selectOption('both');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            await button('Import preference').press('Enter');
+            const copied = await saved(w => w.writingPreferences?.length === 3, 'paused copy');
+            const destination = copied.projects.find(project => project.name === 'New independent brand')!;
+            const copy = copied.writingPreferences!.find(item => item.projectId === destination.id)!;
+            assert.equal(copy.active, false);
+            assert.equal(copy.scope, 'both');
+            assert.equal(copy.example, undefined);
+            assert.equal(copy.patternExamples, undefined);
+            assert(!JSON.stringify(copy).includes('Reminder study'));
+            assert.equal(copied.writingSettings?.find(item => item.projectId === destination.id)?.enabled, false);
+            await restart();
+            assert.deepEqual((await read()).writingPreferences, copied.writingPreferences);
+            assert.deepEqual((await read()).repurposeSets, rows);
+            assert.deepEqual(await calls(), []);
+            return ['Sandbox and isolation', 'Default-off assisted rows and keyboard preview',
+              'X revocation while LinkedIn and manual editing survive', 'Generation-only outbound context',
+              'Independent paused import and restart without replay'];
+          }
           await open(1);
         }
         await page.setViewportSize({ width: 420, height: 850 });
@@ -281,7 +401,7 @@ export async function scenario(assisted = false, packaged = false) {
   }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const output = await scenario(process.argv.includes('--assisted'), process.argv.includes('--packaged'));
+  const output = await scenario(process.argv.includes('--assisted') || process.argv.includes('--memory'), process.argv.includes('--packaged'), process.argv.includes('--memory'));
   console.log(JSON.stringify(output));
   process.exitCode = output.status === 'PASS' ? 0 : output.status === 'UNAVAILABLE' ? 2 : 1;
 }

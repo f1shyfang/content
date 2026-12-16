@@ -3,6 +3,7 @@ import type { Workspace } from '../../../shared/schemas/content';
 import type { ContentApi, Session } from './session';
 import { Chat } from './chat';
 import { ProjectBrand } from './project-brand';
+import { WritingMemory } from './writing-memory';
 import { FolderForm, ThreadForm, useChatNavigation } from './chat-navigation';
 import './chat.css';
 
@@ -82,6 +83,7 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
         <div className="chat-page-actions">
           <button type="button" onClick={() => onOpenProject(project.id)}>Open in Projects</button>
           <ProjectBrand key={project.id} project={project} workspaceBrand={workspace.brand} api={api} session={session} />
+          <WritingMemory key={`memory-${project.id}`} workspace={workspace} project={project} api={api} session={session} />
           {(storedThread || legacyThread) && <details key={thread.id}>
             <summary>Manage thread</summary>
             <ThreadForm {...controls} thread={thread} />

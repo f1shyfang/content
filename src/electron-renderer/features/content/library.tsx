@@ -20,7 +20,7 @@ export function Library({ workspace, api, session, projectId, onSaved, openedSou
     const threadId = thread ?? navigation.threadFor(workspace, project).id;
     navigation.select(project, threadId);
     navigation.updateContext(threadId, () => ({
-      researchSources: sourceIds, excludedSources: [], includeBrief: false, includeBrand: false,
+      researchSources: sourceIds, purpose: 'chat', writingExcluded: [], excludeMemory: true, excludedSources: [], includeBrief: false, includeBrand: false,
       includeHistory: false, includeReview: false, includeDrafts: false,
     }));
     navigation.openFullChat(project);

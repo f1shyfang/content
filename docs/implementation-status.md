@@ -87,3 +87,21 @@ The [manual workflow](e15-manual-adaptation.md) covers A1 through A3 with one ou
 ## E15-B · Assisted adaptation
 
 One assisted output is available alongside manual writing. See [scope and recovery](e15-assisted.md) and [verification evidence](evidence/e15-b/summary.json). Hosted validation, live model behavior and the creator pilot remain unverified. Keep account writes gated pending the combined validator rollout. Batch work belongs to E15-C.
+
+## E16-A writing preferences
+
+[Project writing preferences](e16-writing-preferences.md) are integrated with E02 and E15 through E15-C. Saving and enabling are separate. Both Chat views support preview, one-request exclusions, reviewed edit capture, historical labels and a fresh request without memory. Device management is available offline. Account use remains gated pending a compatible hosted validator and readers.
+
+[Verification evidence](evidence/e16-a/summary.json) and the [acceptance matrix](evidence/e16-a/review.md) cover the integrated A build. The final rebuild passed 684 application tests, six preload checks, six generator checks, 17 disposable PostgreSQL checks, source and bundle audits, sandboxed writing and Chat workflows, and seven Linux package checks. The stock doctor failed its exact profile-path assertion. A separate copy with the corrected path passed. The full negative architecture command was interrupted. Ten capture cases, 189 general cases and seven targeted mutations passed separately. Hosted upgrade and rollback, live AI, physical multi-device behavior and creator pilot evidence remain unavailable.
+
+## E16-B pattern discovery
+
+[Find patterns](e16-pattern-discovery.md) is integrated with E16-A. The creator selects two to ten pieces in one project and channel, excludes passages, compares locally and reviews each finding before saving. Sending excerpts for AI interpretation requires separate consent. The account rollout guard remains in place.
+
+[Verification](evidence/e16-b/summary.json) and [review findings](evidence/e16-b/review.md) cover WM09–11. The combined build passed 713 application tests including 29 pattern tests, six preload tests, six generator checks, 18 disposable PostgreSQL checks, both sandboxed writing journeys, six end-to-end groups and seven Linux package checks. Hosted compatibility, live AI quality and participant evaluation remain unverified.
+
+## E16-C repurposing and preference imports
+
+[Repurpose and import](e16-writing-reuse.md) integrates E15-C with the E16-A resolver and E16-B pattern records. Memory starts off per assisted output. Attempts retain only reviewed version references. Revocation stops affected unfinished rows. A creator can retry one row while preserving siblings and accepted drafts. A destination project can import one reviewed instruction as an independent paused preference.
+
+[Verification](evidence/e16-c/summary.json), [Electron observations](evidence/e16-c/electron.json) and [independent review](evidence/e16-c/review.md) cover the combined build. The shared checkout passed 746 application tests, six preload checks, six generator checks and 19 isolated PostgreSQL checks. The matching isolated build passed the boundary and bundle audits, 199 capture and general fixtures, eight sandboxed journeys and seven Linux package checks. The stock doctor failed its expected profile path. Checking the exact owned Linux subdirectory passed. Full extended negative coverage, hosted migration and rollback, live AI and the creator pilot remain unavailable. Account rollout stays gated.

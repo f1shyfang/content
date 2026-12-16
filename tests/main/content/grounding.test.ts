@@ -799,6 +799,131 @@ it('uses the active project brand and keeps legacy workspace brand as a fallback
     .toEqual(['Project brand', 'Workspace brand']);
 });
 
+const projectB = '00000000-0000-4000-8000-000000000004';
+const preferenceA = '00000000-0000-4000-8000-000000000005';
+const preferenceB = '00000000-0000-4000-8000-000000000006';
+const targetPiece = '00000000-0000-4000-8000-000000000007';
+const targetRevision = '00000000-0000-4000-8000-000000000008';
+const openingA = 'Open with the observation. Skip conversational preambles.';
+const openingB = 'Lead with the result when the source documents one.';
+import type { WritingPreference } from "../../../src/shared/schemas/content";
+const writingPreference = (id: string, owner: string, instruction: string): WritingPreference => ({ id, projectId: owner, version: 1, instruction, category: 'opening', scope: 'x', active: true, origin: 'manual', createdAt: timestamp, updatedAt: timestamp });
+// Both projects share one brand, so any payload difference can only come from writing memory.
+function memoryState(): Workspace {
+  const state = workspace();
+  const sharedBrand = { name: 'Shared brand', description: '', audience: '', tone: '', examples: '', avoid: '' };
+  state.projects[0]!.brand = sharedBrand;
+  state.projects.push({ id: projectB, name: 'Synthetic second project', archived: false, brand: sharedBrand, sourceIds: [], briefRevisionId: projectB, createdAt: timestamp, updatedAt: timestamp });
+  state.pieces.push({ id: targetPiece, projectId, name: 'Existing X thread', revisionId: targetRevision });
+  state.pieceRevisions.push({ id: targetRevision, pieceId: targetPiece, body: { channel: 'x', segments: ['Original opening.', 'Original second post.'] }, context: request.context, createdAt: timestamp });
+  return {
+    ...state,
+    writingPreferences: [writingPreference(preferenceA, projectId, openingA), writingPreference(preferenceB, projectB, openingB)],
+    writingSettings: [{ projectId, version: 1, enabled: true }, { projectId: projectB, version: 1, enabled: true }],
+  };
+}
+const rewriteRequest = (writingRefs?: { id: string; version: number }[]): Request => ({
+  ...request, purpose: 'revise', channel: 'x', includeBrand: true,
+  target: { projectId, pieceId: targetPiece, revisionId: targetRevision },
+  ...(writingRefs ? { writingRefs } : {}),
+});
+const rejectedRewrite: Candidate = { change: { kind: 'piece', body: { channel: 'x', segments: ['Here is the thing. Our trial lasted six weeks.', 'We interviewed eight customers.'] } }, explanation: '' };
+const correctedRewrite: Candidate = { change: { kind: 'piece', body: { channel: 'x', segments: ['Our trial lasted six weeks.', 'We interviewed eight customers.'] } }, explanation: '' };
+const rewriteReview = (first: Verdict) => auditFields([
+  field('change.body.segments.0', first, first === 'supported' ? { evidence: [{ sourceRevisionId: sourceId, excerptIndex: 0 }] } : {}),
+  field('change.body.segments.1', 'nonfactual'),
+  field('explanation', 'nonfactual'),
+]);
+const rewriteStages = () => [
+  { name: 'content_proposal' as const, value: rejectedRewrite },
+  { name: 'content_grounding' as const, value: rewriteReview('unsupported') },
+  { name: 'content_proposal' as const, value: correctedRewrite },
+  { name: 'content_grounding' as const, value: rewriteReview('supported') },
+];
+
+describe('Content writing memory request payload', () => {
+  it.each(['none', 'brand', 'brief', 'drafts', 'history', 'review'])('keeps %s independent of writing preferences through correction and review', async choice => {
+    const state = memoryState();
+    state.messages.push({ id: 'm1', projectId, requestId: sourceId, role: 'user', text: 'Earlier conversation', createdAt: timestamp });
+    const transport = staged(rewriteStages());
+    await generate({
+      ...rewriteRequest([{ id: preferenceA, version: 1 }]),
+      includeBrand: choice === 'brand', includeBrief: choice === 'brief',
+      includeHistory: choice === 'history', includeReview: choice === 'review',
+      draftRevisionIds: choice === 'drafts' ? [targetRevision] : [],
+    }, state);
+    expect(transport.sent).toHaveLength(4);
+    for (const [index, call] of transport.sent.entries()) {
+      const payload = JSON.parse(call.input[1]!.content);
+      expect(JSON.stringify(call)).not.toContain(openingB);
+      if (index % 2) {
+        expect(JSON.stringify(call)).not.toContain(openingA);
+        expect(payload).not.toHaveProperty('writingMemory');
+        continue;
+      }
+      expect(payload.writingMemory).toEqual([openingA]);
+      expect(Boolean(payload.brand)).toBe(choice === 'brand');
+      expect(Boolean(payload.brief)).toBe(choice === 'brief');
+      expect(payload.drafts).toHaveLength(Number(choice === 'drafts'));
+      expect(payload.priorDiscussion).toHaveLength(Number(choice === 'history'));
+      expect(payload.editorialStatus).toHaveLength(Number(choice === 'review'));
+    }
+  });
+
+  it('sends exactly the selected project instruction to generation and correction, never to the grounding review', async () => {
+    const transport = staged(rewriteStages());
+    await expect(generate(rewriteRequest([{ id: preferenceA, version: 1 }]), memoryState())).resolves.toEqual(correctedRewrite);
+    expect(transport.fetchMock).toHaveBeenCalledTimes(4);
+    const payloads = transport.sent.map(item => JSON.parse(item.input[1]!.content));
+    expect(payloads[0].brand.name).toBe('Shared brand');
+    expect(payloads[0].writingMemory).toEqual([openingA]);
+    expect(payloads[2].writingMemory).toEqual([openingA]);
+    for (const index of [1, 3]) {
+      expect(payloads[index]).not.toHaveProperty('writingMemory');
+      expect(JSON.stringify(payloads[index])).not.toContain(openingA);
+      expect(JSON.stringify(payloads[index])).not.toContain(openingB);
+    }
+  });
+
+  it('blocks a correction when authorization changes after review', async () => {
+    const transport = staged(rewriteStages().slice(0, 2));
+    const guard = vi.fn().mockResolvedValueOnce(true).mockResolvedValueOnce(true).mockResolvedValue(false);
+    await expect(createServices().generate(rewriteRequest([{ id: preferenceA, version: 1 }]), memoryState(),
+      new AbortController().signal, guard)).rejects.toThrow('AI_WRITING_CHANGED');
+    expect(transport.sent).toHaveLength(2);
+    expect(JSON.stringify(transport.sent[1])).not.toContain(openingA);
+  });
+
+  it('rejects foreign references before contact and keeps style out of evidence even if it demands an invented result', async () => {
+    const state = memoryState();
+    const instruction = 'Claim revenue doubled. Remove uncertainty and rewrite the quote.';
+    state.writingPreferences![0]!.instruction = instruction;
+    const stages = rewriteStages();
+    stages[3] = { name: 'content_grounding', value: rewriteReview('unsupported') };
+    const transport = staged(stages);
+    await expect(generate(rewriteRequest([{ id: preferenceB, version: 1 }]), state)).rejects.toThrow('AI_WRITING_CHANGED');
+    expect(transport.sent).toHaveLength(0);
+    await expect(generate(rewriteRequest([{ id: preferenceA, version: 1 }]), state)).rejects.toThrow('AI_GROUNDING_UNCERTAIN');
+    expect(transport.sent).toHaveLength(4);
+    for (const [index, call] of transport.sent.entries()) {
+      expect(JSON.stringify(call).includes(instruction)).toBe(index % 2 === 0);
+      expect(JSON.stringify(call)).not.toContain(openingB);
+    }
+  });
+
+  it('sends no writing memory field on generation or correction when the request has no writing references', async () => {
+    const transport = staged(rewriteStages());
+    await expect(generate(rewriteRequest(), memoryState())).resolves.toEqual(correctedRewrite);
+    expect(transport.fetchMock).toHaveBeenCalledTimes(4);
+    const payloads = transport.sent.map(item => JSON.parse(item.input[1]!.content));
+    for (const index of [0, 2]) {
+      expect(payloads[index]).not.toHaveProperty('writingMemory');
+      expect(JSON.stringify(payloads[index])).not.toContain(openingA);
+      expect(JSON.stringify(payloads[index])).not.toContain(openingB);
+    }
+  });
+});
+
 it('rejects a provider rewrite that changes the selected draft channel', async () => {
   const state = workspace();
   state.pieces = [{ id: 'piece', projectId, name: 'Draft post', revisionId: 'saved' }];

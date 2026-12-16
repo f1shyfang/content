@@ -32,8 +32,11 @@ jobs:
       - run: xvfb-run -a node --import tsx tests/electron/features/content-research.check.ts
       - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose.check.ts
       - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose-ai.check.ts
+      - run: xvfb-run -a node --import tsx tests/electron/features/content-writing.check.ts
+      - run: xvfb-run -a node --import tsx tests/electron/features/content-patterns.check.ts
       - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose-batch.check.ts
       - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose-batch.check.ts --assisted
+      - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose-batch.check.ts --memory
       - run: xvfb-run -a node --import tsx tests/electron/features/content-repurpose-batch.check.ts --packaged
       - run: xvfb-run -a npm run test:package
       - uses: actions/upload-artifact@v4

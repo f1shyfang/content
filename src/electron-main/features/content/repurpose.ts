@@ -16,6 +16,7 @@ import type {
   Workspace,
 } from '../../../shared/schemas/content';
 import { currentContext, same, validFormat } from './editorial';
+import { acceptNeedsWritingAck, admitAttemptWriting } from './writing-memory';
 
 // E15 repurposing sets. A set records one immutable origin, one pinned evidence
 // selection and exactly one output. E15-A saves a manual output; E15-B asks the
@@ -291,6 +292,8 @@ function validAttempt(w: Workspace, set: RepurposeSet, batch: RepurposeBatch | u
     graph.attempts.add(attempt.id);
     // Queued work is active: it owns its row exactly like a running attempt.
     if (attempt.status === 'queued' && !batch) return false;
+    // A revoked selection can never still be in flight.
+    if (attempt.writingRevoked && (attempt.status !== 'stale' || !attempt.writingRefs?.length)) return false;
     if (attempt.status !== 'ready' && attempt.support !== undefined) return false;
     for (const { revisionId, start, end } of attempt.support ?? []) {
       const item = set.assistance.evidence.find((entry) => entry.revisionId === revisionId);
@@ -652,6 +655,16 @@ export function createSet(w: Workspace, input: CreateSetInput): string {
   return set.id;
 }
 
+// A replay returns the original receipt even after preferences have changed.
+// Compare the reviewed identities, never resolve the request against new defaults.
+export function checkReplayedMemory(
+  set: RepurposeSet, attempt: Attempt | undefined, selection: StartInput['writingSelection'],
+) {
+  conflict(!!selection && (selection.projectId !== set.projectId ||
+    selection.channel !== set.value.body.channel || selection.purpose !== 'draft'));
+  conflict(!same(attempt?.writingRefs ?? [], selection?.refs ?? []));
+}
+
 // E15-B assisted start. One set, one output, one attempt, committed together, so a
 // replay can never enqueue a second job.
 export function replayStart(w: Workspace, input: StartInput): { id: string } | undefined {
@@ -666,6 +679,7 @@ export function replayStart(w: Workspace, input: StartInput): { id: string } | u
     return undefined;
   }
   if (!input.confirmed || !same(input.value.body.segments, [''])) throw new Error('INVALID_INPUT');
+  checkReplayedMemory(set, set.attempts?.[0], input.writingSelection);
   const value = structuredClone(input.value);
   conflict(
     set.projectId !== input.projectId ||
@@ -704,6 +718,9 @@ export function startSet(w: Workspace, input: StartInput): { setId: string; atte
   if (!validOrigin(w, input.projectId, input.origin)) throw new Error('INVALID_INPUT');
   const context = currentContext(w, input.projectId);
   if (!pinnedEvidence(w, input.projectId, context, input.origin, input.evidence)) throw new Error('INVALID_INPUT');
+  // The destination channel decides which writing preferences apply, so the
+  // selection is admitted against this row's own output channel.
+  const writingRefs = admitAttemptWriting(w, input.projectId, value.body.channel, input.writingSelection);
   const at = now();
   const attemptId = randomUUID();
   const set: RepurposeSet = {
@@ -745,6 +762,7 @@ export function startSet(w: Workspace, input: StartInput): { setId: string; atte
         failure: null,
         suggestion: null,
         explanation: '',
+        ...(writingRefs.length ? { writingRefs } : {}),
       },
     ],
   };
@@ -831,7 +849,9 @@ export function replayRetry(w: Workspace, input: RetryInput): { id: string } | u
     (attempt) => attempt.operationId === input.operationId || attempt.batchOperationId === input.operationId,
   );
   if (!prior) return undefined;
-  if (set?.batchId)
+  if (!set) throw new Error('NOT_FOUND');
+  checkReplayedMemory(set, prior, input.writingSelection);
+  if (set.batchId)
     conflict(prior.batchOperationId !== input.operationId || prior.batchDigest !== retryDigest(input));
   conflict(prior.predecessorId !== input.attemptId || prior.version !== input.expectedVersion + 1);
   return { id: set!.id };
@@ -862,6 +882,9 @@ export function retryAttempt(w: Workspace, input: RetryInput): string {
   )
     throw new Error('CONFLICT');
   if (attempts.length >= maxAttempts || totalAttempts(w) >= maxAttempts) throw new Error('LIMIT_EXCEEDED');
+  // A retry never inherits the predecessor's instructions. It sends the binding
+  // preview it was given, or nothing at all when the creator chose to try without.
+  const writingRefs = admitAttemptWriting(w, input.projectId, set.value.body.channel, input.writingSelection);
   const id = randomUUID();
   const version = set.version + 1;
   const at = now();
@@ -885,6 +908,7 @@ export function retryAttempt(w: Workspace, input: RetryInput): string {
     failure: null,
     suggestion: null,
     explanation: '',
+    ...(writingRefs.length ? { writingRefs } : {}),
   });
   set.version = version;
   set.updatedAt = at;
@@ -949,6 +973,9 @@ export function acceptOutputs(
   conflict(activeAttempt(set) !== undefined || (set.assistance?.pendingId ?? null) !== null);
   if (!ascending(input.duplicateIds)) throw new Error('INVALID_INPUT');
   conflict(repurposeStale(w, set) !== '');
+  // Accepting the selected suggestion after its instructions changed needs an
+  // explicit acknowledgement; the saved preference is never silently applied.
+  conflict(acceptNeedsWritingAck(w, set) && input.acknowledgeWritingChange !== true);
   if (!validValue(set.value)) throw new Error('INVALID_INPUT');
   // Exact duplicate matches are computed in Main and must be acknowledged as-is.
   conflict(!same(input.duplicateIds, repurposeDuplicates(w, set)));

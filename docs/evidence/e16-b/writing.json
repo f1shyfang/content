@@ -1,0 +1,22 @@
+{
+  "name": "E16-A-writing",
+  "runId": "f25c4feb-2ea9-4977-9245-401917c24736",
+  "startedAt": "2026-12-16T12:47:45.270Z",
+  "os": "linux",
+  "arch": "x64",
+  "artifactProfile": "production-build",
+  "assertions": [
+    "Keyboard edit, pause, resume, forget, clear and restart",
+    "Cross-view exclusions and prompt",
+    "Sandbox and isolated context",
+    "Edit capture with exact revision",
+    "Off until explicitly enabled after restart",
+    "New thread generation and review isolation",
+    "Fresh request without memory",
+    "Narrow viewport",
+    "Saved passage and exact revision comparison without provider contact"
+  ],
+  "rendererErrors": [],
+  "status": "PASS",
+  "detail": "Executed real Electron assertions and verified clean process exit for every phase"
+}

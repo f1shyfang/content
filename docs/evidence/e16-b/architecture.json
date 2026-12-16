@@ -1,0 +1,18 @@
+{
+  "sourceAndBundle": [
+    "PASS: 164 source files, 1362 edges; complete program membership audited",
+    "PASS: architecture policy, owner declarations and available bundle audited"
+  ],
+  "isolatedRejections": [
+    "ARCH-PROC-001 src/electron-main/features/content/form-probe.ts -> src/electron-renderer/features/content/writing-patterns.tsx",
+    "ARCH-NETWORK-001 src/electron-main/features/content/network-probe.ts -> fetch",
+    "ARCH-OWNER-001 src/electron-main/features/content/owner-probe.ts -> node:fs",
+    "ARCH-OWNER-001 src/electron-main/features/content/owner-probe.ts -> writeFile",
+    "ARCH-PROC-001 src/electron-preload/type-probe.ts -> src/electron-main/features/content/writing-patterns.ts",
+    "ARCH-PROC-001 src/electron-renderer/features/content/analysis-probe.ts -> src/electron-main/features/content/writing-patterns.ts",
+    "ARCH-STORAGE-001 src/electron-renderer/features/content/storage-probe.ts -> localStorage",
+    "ARCH-DEP-001 src/shared/schemas/leak-probe.ts -> src/electron-main/features/content/writing-patterns.ts",
+    "ARCH-SHARED-001 src/shared/schemas/leak-probe.ts -> src/electron-main/features/content/writing-patterns.ts",
+    "ARCH-OWNER-001 src/electron-main/features/content/owner-probe.ts -> fs"
+  ]
+}

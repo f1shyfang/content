@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Distinct pattern pointers only",
+    "Writing preferences, versioning, clear and rollback",
+    "Batch membership, older writers, queue transitions and terminal protection",
+    "Assisted completion, retry, stop, frozen selection and terminal history",
+    "Manual sets survive upgrades, incompatible writers and receipt rollback",
+    "Browser selection metadata round trip",
+    "Research bounds, combined round trip and stale writes",
+    "Web capture round-trip and stale writer rejection",
+    "Old workspace accepted",
+    "Calendar, Chat and Ideas workspace formats accepted",
+    "Malformed chat rejected",
+    "Migration safely repeats",
+    "Stale save rejected",
+    "Second account cannot read owner workspace",
+    "Unknown fields and malformed calendar rejected without writes",
+    "Anonymous and identity-less calls rejected",
+    "Direct account writes denied",
+    "Private definer, empty search path, owner and revision checks preserved"
+  ]
+}

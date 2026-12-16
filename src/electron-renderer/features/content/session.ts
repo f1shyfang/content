@@ -66,7 +66,7 @@ export function useSession(api: Api) {
     window.addEventListener('focus', focus);
     return () => { active.current = false; generation.current++; unsubscribe(); window.removeEventListener('focus', focus); };
   }, [api, changeEpoch, refresh]);
-  const mutate = useCallback(<T extends Mutation>(action: (expectedRevision: number) => Promise<Result<T>>): Promise<T | null> => {
+  const mutate = useCallback(<T extends Mutation>(action: (expectedRevision: number) => Promise<Result<T>>, checking?: string): Promise<T | null> => {
     let finish: (result: T | null) => void = () => {};
     const answer = new Promise<T | null>(resolve => { finish = resolve; });
     const mutationEpoch = epoch.current;
@@ -78,13 +78,17 @@ export function useSession(api: Api) {
         if (mutationEpoch !== epoch.current || !active.current) { finish(null); return; }
         if (!result.ok) {
           const unknown = ['TIMEOUT', 'UNAVAILABLE', 'INTERNAL', 'STORE_UNAVAILABLE'].includes(result.error.code);
-          if (unknown || result.error.code === 'CONFLICT') { uncertain.current = true; await refresh(); }
+          if (unknown || result.error.code === 'CONFLICT') {
+            uncertain.current = true;
+            if (unknown && checking) setStatus(checking);
+            await refresh();
+          }
           setStatus(result.error.code === 'CONFLICT' ? 'Conflict. Your draft is retained; review and save again.' : `Unable to save: ${result.error.message}`);
           finish(null); return;
         }
         revision.current = Math.max(revision.current, result.value.revision);
         await refresh(); finish(result.value);
-      } catch { uncertain.current = true; await refresh(); if (active.current) setStatus('Save outcome unknown. Your draft is retained; review the latest workspace before trying again.'); finish(null); }
+      } catch { uncertain.current = true; if (checking) setStatus(checking); await refresh(); if (active.current) setStatus('Save outcome unknown. Your draft is retained; review the latest workspace before trying again.'); finish(null); }
     });
     return answer;
   }, [refresh]);
