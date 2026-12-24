@@ -86,8 +86,12 @@
 }
 .content-sidebar .nav:last-child { margin-top: 24px; }
 .content-sidebar .nav:hover { background: #ebebed; }
-.content-sidebar .nav.active { background: #dedfe2; font-weight: 650; }
-.content-sidebar .nav:focus-visible, .content-app .content-page :focus-visible {
+.content-sidebar .nav.active {
+  background: #dedfe2;
+  font-weight: 650;
+  box-shadow: inset 3px 0 var(--ink);
+}
+.content-sidebar .nav:focus-visible {
   outline: 2px solid #232529;
   outline-offset: 2px;
 }
@@ -126,6 +130,7 @@
 
 /* Page controls stop at the embedded calendar conversation. */
 @scope (.content-page) to (.calendar-chat) {
+  :scope.content-page :focus-visible { outline: 2px solid #232529; outline-offset: 2px; }
   :scope * { min-width: 0; }
   :scope :is(button, label, span, strong) { overflow-wrap: anywhere; }
   :scope :is(button, input, select, textarea, audio) { max-width: 100%; }
@@ -222,7 +227,7 @@
   .content-columns .content-toolbar, .ideas-list .content-toolbar,
   .content-columns > .content-panel, .idea-detail > .content-panel:first-child,
   .editor-grid > *, .context-panel > h3 { margin-top: 0; }
-  :scope .source-row { flex-direction: column; align-items: start; gap: 0; }
+  :scope button.source-row { flex-direction: column; align-items: start; gap: 0; }
   :scope button:is(.source-row, .project-row)[aria-current=true] {
     background: var(--pale);
     box-shadow: inset 3px 0 var(--ink);
