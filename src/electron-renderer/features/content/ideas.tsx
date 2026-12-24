@@ -133,6 +133,8 @@ export function Ideas({
     draft.base !== idea.version
       ? idea.value
       : draft?.value;
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (idea) detailHeading.current?.focus(); }, [idea?.id]);
   const choose = (item: Idea | null) => {
     window.scrollTo(0, 0);
     selectIdea(item?.id ?? null);
@@ -368,9 +370,9 @@ export function Ideas({
           </div>
         )}
       </section>
-      {!idea ? (
-        <>
-          <div className="content-toolbar ideas-filters">
+      <div className="ideas-layout">
+        <div className="ideas-list">
+          {!idea && <div className="content-toolbar ideas-filters">
             <label>
               Search ideas
               <input
@@ -444,20 +446,21 @@ export function Ideas({
             >
               Clear filters
             </button>
-          </div>
+          </div>}
           <div className="project-list">
             {matching.map((item) => (
               <button
                 className="project-row"
+                aria-current={item.id === idea?.id ? "true" : undefined}
                 key={item.id}
-                onClick={() => choose(item)}
+                onClick={() => item.id === idea?.id ? detailHeading.current?.focus() : choose(item)}
               >
                 <span>
                   <strong>
                     {item.value.starred ? "★ " : ""}
                     {ideaLabel(item)}
                   </strong>
-                  <small>{item.originalThought.slice(0, 140)}</small>
+                  {!idea && <small>{item.originalThought.slice(0, 140)}</small>}
                   <small>
                     {triageLabels[item.value.triage]} · {item.sources.length}{" "}
                     sources ·{" "}
@@ -504,13 +507,11 @@ export function Ideas({
               )}
             </div>
           )}
-        </>
-      ) : (
-        value &&
-        draft && (
-          <>
+        </div>
+        {idea && value && draft && (
+          <div className="idea-detail">
             <section className="content-panel">
-              <h2>Original thought</h2>
+              <h2 ref={detailHeading} tabIndex={-1}>Original thought</h2>
               <p className="preserve">{idea.originalThought}</p>
               <label>
                 Title
@@ -917,9 +918,9 @@ export function Ideas({
               selected={chatSources}
               setSelected={setChatSources}
             />
-          </>
-        )
-      )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
