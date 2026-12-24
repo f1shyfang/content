@@ -265,7 +265,7 @@
   .chat-panel .chat-dock h3 { margin-bottom: 16px; }
   .chat-panel .chat-suggestions { margin-top: 12px; }
 }
-@media (max-width: 899px) {
+@media (max-width: 779px) {
   .chat-page[data-history=open] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 32%) minmax(0, 1fr);

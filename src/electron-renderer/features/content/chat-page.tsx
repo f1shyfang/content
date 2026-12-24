@@ -25,7 +25,7 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
   const [creating, setCreating] = useState(false);
   const navigation = useChatNavigation();
   const projects = workspace.projects.filter(item => !item.archived);
-  const [collapsed, setCollapsed] = useState(() => projects.length > 0 && window.innerWidth < 900);
+  const [collapsed, setCollapsed] = useState(() => projects.length > 0 && window.innerWidth <= 700);
   const [query, setQuery] = useState('');
   const results = searchHistory(workspace, navigation.threadsFor, query, showArchived);
   const searching = !!query.trim();
@@ -33,7 +33,7 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
   const finishCreation = () => {
     setCreating(false);
     setQuery('');
-    if (window.innerWidth < 900) setCollapsed(true);
+    if (window.innerWidth <= 700) setCollapsed(true);
   };
   const project = projects.find(item => item.id === projectId) ?? projects[0];
   const thread = project ? navigation.threadFor(workspace, project.id) : null;
@@ -46,7 +46,7 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
       onSelect(item.projectId);
       navigation.select(item.projectId, item.id);
       setCreating(false);
-      if (window.innerWidth < 900) setCollapsed(true);
+      if (window.innerWidth <= 700) setCollapsed(true);
     }}>
     {item.name}{item.archived && <small>Archived</small>}
   </button>;
@@ -110,12 +110,15 @@ export function ChatPage({ workspace, api, session, projectId, onSelect, onOpenP
           <div className="chat-title"><h2 title={thread.name}>{thread.name}</h2><small title={project.name}>{project.name}</small></div>
           <button type="button" onClick={() => onOpenProject(project.id)}>Open in Projects</button>
           <ProjectBrand key={project.id} project={project} workspaceBrand={workspace.brand} api={api} session={session} />
-          {(storedThread || legacyThread) && <details key={thread.id}>
+          {(storedThread || legacyThread) && <details key={`manage-${thread.id}`}>
             <summary>Manage thread</summary>
             <ThreadForm {...controls} thread={thread} />
-            <button type="button" onClick={() => void session.mutate(expectedRevision => api.updateChatThread({
-              expectedRevision, threadId: thread.id, archived: !thread.archived,
-            }))}>{thread.archived ? 'Restore thread' : 'Archive thread'}</button>
+            <button type="button" onClick={() => {
+              navigation.select(project.id, thread.id);
+              void session.mutate(expectedRevision => api.updateChatThread({
+                expectedRevision, threadId: thread.id, archived: !thread.archived,
+              }));
+            }}>{thread.archived ? 'Restore thread' : 'Archive thread'}</button>
           </details>}
         </div>
         <Chat fullPage workspace={workspace} project={project} api={api} session={session}

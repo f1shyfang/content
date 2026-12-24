@@ -7,7 +7,7 @@ import { sameContext } from './model';
 import { ThreadPicker, useChatNavigation } from './chat-navigation';
 type Project = Workspace['projects'][number]; type Piece = Workspace['pieces'][number];
 const briefLabels = { audience:'Audience', purpose:'Purpose', takeaway:'Main takeaway', angle:'Angle', tone:'Tone', supportingMaterial:'Supporting material', desiredAction:'Desired action', excerpt:'Source excerpt', interpretation:'Interpretation', payoff:'Audience payoff' };
-function ProposalCard({ proposal, workspace, project, stale, archived, api, session }: { archived: boolean; proposal: Proposal; workspace: Workspace; project: Project; stale: boolean; api: ContentApi; session: Session }) {
+function ProposalCard({ proposal, reply, workspace, project, stale, archived, api, session }: { reply: string | undefined; archived: boolean; proposal: Proposal; workspace: Workspace; project: Project; stale: boolean; api: ContentApi; session: Session }) {
  const [draft, setEdited] = useState<Change>(proposal.change); const [editingRequested, setEditing] = useState(false); const [notice, setNotice] = useState('');
  const edited = proposal.status === 'applied' ? proposal.appliedChange ?? proposal.change : draft; const canManage = proposal.status === 'open' && !archived; const editing = canManage && editingRequested;
  const targetPiece = workspace.pieces.find(value => value.id === proposal.target.pieceId);
@@ -18,7 +18,8 @@ function ProposalCard({ proposal, workspace, project, stale, archived, api, sess
  const dismiss = () => { void session.mutate(expectedRevision => api.dismissProposal({ expectedRevision, proposalId:proposal.id })).then(result => { if (!result) setNotice('The proposal could not be dismissed.'); }); };
  const bodyEditor = (body: Body, update: (body: Body) => void) => <><label>Channel<select disabled={!editing} value={body.channel} onChange={event => { const channel = event.target.value === 'x' ? 'x' : 'linkedin'; update({ channel, segments:channel === 'linkedin' ? [body.segments.join('\n\n')] : body.segments }); }}><option value="linkedin">LinkedIn</option><option value="x">X thread</option></select></label>{body.segments.map((segment, index) => <label key={index}>{body.channel === 'x' ? `Segment ${index + 1}` : 'Post text'}<textarea readOnly={!editing} value={segment} onChange={event => update({ ...body, segments:body.segments.map((item, i) => i === index ? event.target.value : item) })} /></label>)}{editing && body.channel === 'x' && <button onClick={() => update({ ...body, segments:[...body.segments, ''] })}>Add segment</button>}</>;
  const briefEditor = (value: BriefValue, update: (value: BriefValue) => void) => <>{(['audience','purpose','takeaway','angle','tone','supportingMaterial','desiredAction','excerpt','interpretation','payoff'] as const).map(field => <label key={field}>{briefLabels[field]}<textarea readOnly={!editing} value={value[field]} onChange={event => update({ ...value, [field]:event.target.value })} /></label>)}</>;
- return <div className="proposal"><strong>Proposal for {targetPiece?.name ?? project.name}</strong><p>{proposal.status}{stale ? ' · Context or target has changed' : ''}</p><p>{proposal.explanation}</p>
+ return <div className="proposal"><strong>Proposal for {targetPiece?.name ?? project.name}</strong><p>{proposal.status}{stale ? ' · Context or target has changed' : ''}</p>
+  {proposal.explanation && proposal.explanation !== reply && <p>{proposal.explanation}</p>}
   {edited.kind === 'replaceText' && <><strong>Before</strong><p className="preserve">{edited.before}</p><label>After<textarea readOnly={!editing} value={edited.after} onChange={event => setEdited({ ...edited, after:event.target.value })} /></label></>}
   {edited.kind === 'brief' && <><h3>Before · saved brief</h3>{originalBrief ? <dl>{(['audience','purpose','takeaway','angle','tone','supportingMaterial','desiredAction','excerpt','interpretation','payoff'] as const).map(field => <div key={field}><dt>{briefLabels[field]}</dt><dd className="preserve">{originalBrief.value[field] || 'Not set'}</dd></div>)}</dl> : <p>The original brief is unavailable.</p>}<h3>After · proposed brief</h3>{briefEditor(edited.value, value => setEdited({ kind:'brief', value }))}</>}
   {edited.kind === 'createPiece' && <><label>Piece name<input readOnly={!editing} value={edited.name} onChange={event => setEdited({ ...edited, name:event.target.value })} /></label>{bodyEditor(edited.body, body => setEdited({ ...edited, body }))}</>}
@@ -77,12 +78,15 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
     (item.threadId ?? project.id) === thread.id);
   const requestIds = new Set(requests.map(item => item.id));
   const messages = workspace.messages.filter(item => item.projectId === project.id && requestIds.has(item.requestId));
+  const replies = new Map(messages.filter(item => item.role === 'assistant').map(item => [item.requestId, item]));
   const proposals = workspace.proposals.filter(item => item.target.projectId === project.id && requestIds.has(item.requestId));
   const transcript = [
-    ...messages.map(item => ({ kind: 'message' as const, item })),
-    ...requests.filter(item => item.status !== 'completed').map(item => ({ kind: 'request' as const, item })),
-    ...proposals.filter(item => item.change.kind !== 'discussion').map(item => ({ kind: 'proposal' as const, item })),
-  ].sort((left, right) => left.item.createdAt.localeCompare(right.item.createdAt));
+    ...messages.map(item => ({ kind: 'message' as const, item, time: item.createdAt })),
+    ...requests.filter(item => item.status !== 'completed').map(item => ({ kind: 'request' as const, item, time: item.createdAt })),
+    ...proposals.filter(item => item.change.kind !== 'discussion').map(item => ({
+      kind: 'proposal' as const, item, time: replies.get(item.requestId)?.createdAt ?? item.createdAt,
+    })),
+  ].sort((left, right) => left.time.localeCompare(right.time));
   const empty = !transcript.length && !thread.archived;
   const blocked = submitting || thread.archived || !prompt.trim() || (purpose === 'revise' && !target) || dirty;
 
@@ -142,7 +146,7 @@ function ChatConversation({ workspace, project, piece, selection = null, dirtyBy
         const targetPiece = workspace.pieces.find(value => value.id === item.target.pieceId);
         const stale = !!briefDirty || !!(targetPiece && dirtyByPiece[targetPiece.id]) ||
           !!targetPiece && targetPiece.revisionId !== item.target.revisionId || !sameContext(item.context, proposalContext);
-        return <ProposalCard key={item.id} proposal={item} workspace={workspace} project={project} stale={stale} archived={thread.archived} api={api} session={session} />;
+        return <ProposalCard key={item.id} proposal={item} reply={replies.get(item.requestId)?.text} workspace={workspace} project={project} stale={stale} archived={thread.archived} api={api} session={session} />;
       })}
     </Transcript>
     <div className="chat-dock">

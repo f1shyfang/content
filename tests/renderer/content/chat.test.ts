@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Workspace } from '../../../src/shared/schemas/content';
-import { projectThreads, searchHistory } from '../../../src/electron-renderer/features/content/chat-navigation';
+import { projectThreads, searchHistory, selectedThread } from '../../../src/electron-renderer/features/content/chat-navigation';
 import { nearBottom } from '../../../src/electron-renderer/features/content/chat-transcript';
 import { sendKey } from '../../../src/electron-renderer/features/content/chat';
 
@@ -30,6 +30,16 @@ function workspace(): Workspace {
 }
 
 describe('chat history', () => {
+  it('keeps the original thread after rename and honors explicit selection after archive', () => {
+    const original = { id: 'project', projectId: 'project', folderId: null, name: 'Renamed', archived: false };
+    const other = { ...original, id: 'other', name: 'Previous conversation' };
+    const threads = [other, original];
+    expect(selectedThread(threads, 'project')).toBe(original);
+    original.archived = true;
+    expect(selectedThread(threads, 'project')).toBe(other);
+    expect(selectedThread(threads, 'project', original.id)).toBe(original);
+  });
+
   it('finds legacy messages before migration', () => {
     const results = searchHistory(workspace(), projectThreads, '  Memorable ', false);
     expect(results[0]?.threads).toMatchObject([{ id: 'project', name: 'Previous conversation' }]);

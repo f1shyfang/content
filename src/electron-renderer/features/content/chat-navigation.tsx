@@ -38,6 +38,12 @@ export function projectThreads(workspace: Workspace, projectId: string, keepImpl
   return [{ id: projectId, projectId, folderId: null, name: previous ? 'Previous conversation' : 'Conversation', archived: false }, ...threads];
 }
 
+export function selectedThread(threads: Thread[], projectId: string, selectedId?: string) {
+  return threads.find(thread => thread.id === selectedId) ??
+    threads.find(thread => thread.id === projectId && !thread.archived) ??
+    threads.find(thread => !thread.archived) ?? threads[0]!;
+}
+
 const defaultContext = {
   purpose: 'chat' as Workspace['requests'][number]['purpose'],
   targetId: '',
@@ -84,12 +90,7 @@ export function ChatNavigationProvider({ children, openFullChat }: { children: R
     projectThreads(workspace, projectId, !!prompts[projectId] || !!contexts[projectId] || selected[projectId] === projectId);
   return <ChatNavigation.Provider value={{
     threadsFor,
-    threadFor: (workspace, projectId) => {
-      const threads = threadsFor(workspace, projectId);
-      return threads.find(thread => thread.id === selected[projectId]) ??
-        threads.find(thread => thread.name === 'Previous conversation' && !thread.archived) ??
-        threads.find(thread => !thread.archived) ?? threads[0]!;
-    },
+    threadFor: (workspace, projectId) => selectedThread(threadsFor(workspace, projectId), projectId, selected[projectId]),
     select: (projectId, threadId) => setSelected(previous => ({ ...previous, [projectId]: threadId })),
     openFullChat,
     prompts,
