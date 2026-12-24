@@ -168,8 +168,8 @@ export async function scenario() {
     await button('Ask calendar').click();
     await saved(value => (value.calendar?.conversations.length ?? 0) === 1, 'scoped calendar answer');
     const answer = page.locator('.calendar-conversation').filter({ hasText: 'Which planned posts need review?' });
-    assert(await answer.getByText(/Calendar X/).isVisible());
-    assert(await answer.getByText(/Calendar acceptance project/).first().isVisible());
+    await answer.getByText(/Calendar X/).waitFor();
+    await answer.getByText(/Calendar acceptance project/).first().waitFor();
     await page.locator('fieldset').filter({ has: page.getByText('Pieces for a move (optional)', { exact: true }) }).getByLabel('Calendar X').check();
     await field('Question or request').fill('Move to 2026-11-19');
     await button('Ask calendar').click();
