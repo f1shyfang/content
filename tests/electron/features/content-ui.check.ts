@@ -61,10 +61,11 @@ const evidence = await runElectronSequence('Content visible manual workflow', as
   const linkedSource = studio().getByRole('checkbox', { name: 'Sample interview notes', exact: true });
   await linkedSource.click();
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 0, 'project checkbox unlink');
-  assert.equal(await linkedSource.isChecked(), false);
+  // Main can confirm the save before the renderer applies the new workspace.
+  await linkedSource.and(page.locator('input:not(:checked)')).waitFor();
   await linkedSource.click();
   await saved(workspace => workspace.projects.find(project => project.id === projectId)?.sourceIds.length === 1, 'project checkbox relink');
-  assert.equal(await linkedSource.isChecked(), true);
+  await linkedSource.and(page.locator('input:checked')).waitFor();
   await studio().getByText('Inspect source', { exact: true }).click();
   assert(await studio().getByText('Sample evidence: The team asked for clearer next actions. No measured results are available.', { exact: true }).isVisible());
   await section('Brief');

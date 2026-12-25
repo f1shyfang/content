@@ -128,7 +128,10 @@ export async function scenario(live = false, executablePath?: string) {
       assert.equal(await passageFields.nth(1).inputValue(), unsaved);
       await page.locator('.import-inspector:visible').getByRole('button', { name: 'Save correction', exact: true }).nth(1).click();
       await wait(w => w.sourceRevisions.some(r => r.text.includes('First correction.') && r.text.endsWith(unsaved)));
-      assert((await page.locator('textarea[readonly]').filter({ visible: true }).inputValue()).endsWith(unsaved));
+      const preview = page.locator('textarea[readonly]').filter({ visible: true });
+      await page.waitForFunction(suffix => Array.from(document.querySelectorAll<HTMLTextAreaElement>('textarea[readonly]'))
+        .some(field => field.getClientRects().length > 0 && field.value.endsWith(suffix)), unsaved);
+      assert((await preview.inputValue()).endsWith(unsaved));
       checks.push('Saving and searching one passage preserve another unsaved passage draft');
       const reviewPieceId = await page.evaluate(async projectId => {
         const api: Desktop['content'] = Reflect.get(Reflect.get(window, 'desktop'), 'content'); const w = await api.readWorkspace(); if (!w.ok) throw new Error('read');
