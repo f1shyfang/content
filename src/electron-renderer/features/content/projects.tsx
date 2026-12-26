@@ -1,19 +1,21 @@
 import { useState } from 'react';
 import type { Workspace } from '../../../shared/schemas/content';
 import type { ContentApi, Session } from './session';
-import { projectNextAction } from './overview';
+import { ProjectRow } from './project-row';
+import type { Suggestion } from './overview';
 
 type Props = {
   workspace: Workspace;
   api: ContentApi;
   session: Session;
   openProject: (id: string) => void;
+  follow: (id: string, suggestion: Suggestion) => void;
   proposedDate: string | null;
   cancelDate: () => void;
   captureIdea: () => void;
 };
 
-export function Projects({ workspace, api, session, openProject, proposedDate, cancelDate, captureIdea }: Props) {
+export function Projects({ workspace, api, session, openProject, follow, proposedDate, cancelDate, captureIdea }: Props) {
   const [query, setQuery] = useState('');
   const [archived, setArchived] = useState(false);
   const [name, setName] = useState('');
@@ -59,13 +61,7 @@ export function Projects({ workspace, api, session, openProject, proposedDate, c
       </label>
     </div>
     <div className="project-list">
-      {projects.map(item => {
-        const { status, action } = projectNextAction(workspace, item);
-        return <button className="project-row" key={item.id} onClick={() => openProject(item.id)}>
-          <span><strong>{item.name}</strong><small>{status} · Updated {new Date(item.updatedAt).toLocaleDateString()}</small></span>
-          <span>{action} ↗</span>
-        </button>;
-      })}
+      {projects.map(item => <ProjectRow key={item.id} workspace={workspace} project={item} openProject={openProject} follow={follow} />)}
     </div>
     {!projects.length && <div className="content-empty">
       {search ? <>

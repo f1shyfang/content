@@ -114,10 +114,19 @@ export async function audit(cwd=process.cwd(),options:{cruiser?:boolean;apis?:bo
   if(declaredOwners.has(actual)&&local!==actual&&local!==path.posix.join(path.posix.dirname(actual),'index.ts')&&local!=='src/electron-main/generated/features.generated.ts'&&!local.startsWith('tests/'))add('ARCH-OWNER-001',local,actual,'feature Main entrypoint','Instantiate the owner once through generated composition');
   if(actual.includes('/persistence/')&&!local.startsWith('tests/')&&!local.includes('/persistence/')&&!(local==='src/electron-main/generated/features.generated.ts'||actual.endsWith('/persistence/public.ts')||(local==='src/electron-main/startup/delivery.ts'&&actual==='src/electron-main/persistence/export.ts')))add('ARCH-OWNER-001',local,actual,'generated Main composition');
  }
+ // Keep tests outside the production programs. Tests of the same process share
+ // their own compiler and declaration graph, with the owning root's options.
+ const testPrograms=new Map<Root,ts.Program>();
+ for(const root of roots){
+  const rootNames=tests.filter(file=>testRoot(relative(file))===root);
+  if(rootNames.length)testPrograms.set(root,ts.createProgram({rootNames,options:configs.get(root)!.options}));
+ }
  for(const absolute of [...sources,...tests]){
   const file=relative(absolute);const root=auditRoot(file)??testRoot(file);
   if(!root){add('ARCH-CLASS-001',file,'unclassified production source');continue;}
-  const owningProgram=programs.get(root)!;const program=owningProgram.getSourceFile(absolute)?owningProgram:ts.createProgram({rootNames:[absolute],options:configs.get(root)!.options});const source=program.getSourceFile(absolute);
+  const owningProgram=programs.get(root)!;
+  const program=testRoot(file)?testPrograms.get(root)!:owningProgram;
+  const source=program.getSourceFile(absolute);
   if(!source){add('ARCH-CLASS-001',file,'source outside the owning TypeScript program','classified TypeScript process sources','Use a .ts/.tsx file in its declared process program');continue;}
   for(const ref of source.referencedFiles)edge(absolute,ref.fileName,root,true);
   for(const ref of source.typeReferenceDirectives){const result=ts.resolveTypeReferenceDirective(ref.fileName,absolute,configs.get(root)!.options,ts.sys).resolvedTypeReferenceDirective;if(result?.resolvedFileName)edge(absolute,path.relative(path.dirname(absolute),result.resolvedFileName),root,true);else add('ARCH-UNRESOLVED-001',file,ref.fileName);}

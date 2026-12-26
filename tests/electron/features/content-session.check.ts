@@ -126,7 +126,13 @@ try {
     const ready = await sequence.page.evaluate(id => window.desktop.content.getDelivery({ projectId: id, pieceId: null }), ids.projectId);
     assert(ready.ok && ready.value.pieces.length === 1);
     passed('Remembered account creation, project creation, exact approval and section persistence use the production bridge');
-    const resourceDirectory = path.join(sequence.profile, 'resources', 'content');
+    const accountBefore = await account();
+    assert(accountBefore.ok);
+    assert.equal(ready.value.revision, before.revision);
+    assert.equal(ready.value.accountEpoch, accountBefore.value.epoch);
+    const userData = await sequence.application.evaluate(({ app }) => app.getPath('userData'));
+    assert(userData === sequence.profile || userData.startsWith(sequence.profile + path.sep));
+    const resourceDirectory = path.join(userData, 'resources', 'content');
     for (const name of await readdir(resourceDirectory)) {
       const bytes = await readFile(path.join(resourceDirectory, name), 'utf8');
       assert(!bytes.includes('fixture-refresh:') && !bytes.includes('fixture-access:') && !bytes.includes('synthetic-session-password'), 'Durable resources must not contain plaintext credentials');
@@ -139,7 +145,11 @@ try {
     const cursor = await sequence.page.evaluate(() => window.desktop.content.getResume());
     assert(cursor.ok && cursor.value.cursor?.projectId === ids.projectId && cursor.value.cursor.section === 'Delivery');
     const reopened = await sequence.page.evaluate(id => window.desktop.content.getDelivery({ projectId: id, pieceId: null }), ids.projectId);
-    assert.deepEqual(reopened, ready);
+    assert(reopened.ok);
+    assert.equal(reopened.value.revision, before.revision);
+    assert.equal(reopened.value.accountEpoch, cursor.value.accountEpoch);
+    assert.deepEqual(reopened.value.pieces, ready.value.pieces);
+    assert.deepEqual(reopened.value.excluded, ready.value.excluded);
     passed('A fresh Electron process restores the same account, project, section and exact approved revision');
     const beforeReadFailure: Fixture = JSON.parse(await readFile(fixtureFile, 'utf8'));
     await update({ readFailures: 1 });

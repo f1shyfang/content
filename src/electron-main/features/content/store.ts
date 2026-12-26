@@ -428,15 +428,43 @@ export async function createStore(
     });
     return id;
   };
-  type DeliveryInput = {
-    projectId: string | null;
-    pieceId: string | null;
-  };
-  function selectDelivery(i: DeliveryInput) {
-    if (i.pieceId) requireValue(state.pieces.find((p) => p.id === i.pieceId));
+  // Called only within the owner queue. Never install a response from an old session.
+  async function refreshWorkspace(c: CommandContext, validate?: (candidate: Workspace) => void): Promise<Result<null>> {
+    if (accountMode !== "account") {
+      if (!available) return fail("STORE_UNAVAILABLE");
+      validate?.(state);
+      return ok(null);
+    }
+    const result = await services.loadWorkspace();
+    if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+    if (!result.ok) return result;
+    const candidate = result.value ?? empty();
+    if (!s.workspace.safeParse(candidate).success ||
+        !isWire({ ok: true, value: candidate }, maxBytes) ||
+        !validReferences(candidate)) return fail("STORE_UNAVAILABLE");
+    validate?.(candidate);
+    state = candidate;
+    available = true;
+    return ok(null);
+  }
+  // Leave headroom inside the 10s IPC deadline. A user dialog gets a fresh
+  // validation window only once the user has chosen a destination.
+  const deliveryDeadline = () => performance.now() + 9000;
+  function deliveryAuthorized(scope: ReturnType<typeof account>, c: CommandContext) {
+    return operationAuthorized() && c.isAuthorized() &&
+      scope.epoch === accountEpoch && scope.mode === accountMode;
+  }
+  type DeliveryInput = s.CopyInput;
+  function checkPreview({ projectId, expectation }: DeliveryInput, workspace = state) {
+    if (expectation) conflict(expectation.projectId !== projectId ||
+      expectation.expectedRevision !== workspace.revision ||
+      expectation.expectedAccountEpoch !== accountEpoch);
+  }
+  function selectDelivery(i: DeliveryInput, workspace = state) {
+    if (i.pieceId) requireValue(workspace.pieces.find((p) => p.id === i.pieceId));
     if (i.projectId)
-      requireValue(state.projects.find((p) => p.id === i.projectId));
-    const selected = state.pieces.filter((p) =>
+      requireValue(workspace.projects.find((p) => p.id === i.projectId));
+    const selected = workspace.pieces.filter((p) =>
       i.pieceId ? p.id === i.pieceId : p.projectId === i.projectId,
     );
     if (selected.length > 100) throw new Error("LIMIT_EXCEEDED");
@@ -453,7 +481,7 @@ export async function createStore(
       reason: string;
     }[] = [];
     for (const p of selected) {
-      if (!ready(state, p.id)) {
+      if (!ready(workspace, p.id)) {
         excluded.push({
           pieceId: p.id,
           name: p.name,
@@ -462,7 +490,7 @@ export async function createStore(
         continue;
       }
       const r = requireValue(
-        state.pieceRevisions.find(
+        workspace.pieceRevisions.find(
           (x) => x.id === p.revisionId && x.pieceId === p.id,
         ),
       );
@@ -476,46 +504,86 @@ export async function createStore(
     }
     return { pieces, excluded };
   }
+  async function validateDelivery(i: DeliveryInput, c: CommandContext, deadline: number,
+    selection: ReturnType<typeof selectDelivery>): Promise<Result<null>> {
+    if (performance.now() >= deadline) return fail("TIMEOUT");
+    const refreshed = await refreshWorkspace(c, candidate => {
+      checkPreview(i, candidate);
+      // A conflict must not silently retarget even a repeated individual action.
+      conflict(!same(selection, selectDelivery(i, candidate)));
+    });
+    if (!refreshed.ok) return refreshed;
+    if (performance.now() >= deadline) return fail("TIMEOUT");
+    return ok(null);
+  }
   function deliverSelection(i: DeliveryInput, c: CommandContext) {
-    return enqueue(c, async () => {
+    const scope = account(), deadline = deliveryDeadline();
+    return enqueue<s.CopyReceipt>(c, async () => {
+      if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+      checkPreview(i);
       const selection = selectDelivery(i);
-      if (selection.pieces.length === 0)
-        return ok({ cancelled: false, count: 0, excluded: selection.excluded });
+      const checked = await validateDelivery(i, c, deadline, selection);
+      if (!checked.ok) return checked;
+      if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+      const { pieces, excluded } = selection;
+      if (!pieces.length) return ok({ outcome: "empty", cancelled: false, count: 0, excluded });
+      let delivered: boolean;
+      try {
+        delivered = await deliver("copy", pieces.map(piece => piece.text).join("\n\n"));
+      } catch {
+        // An adapter exception cannot tell us whether the clipboard already changed.
+        return fail(operationAuthorized() && c.isAuthorized() ? "INTERNAL" : "FORBIDDEN");
+      }
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      const delivered = await deliver("copy", selection.pieces.map((piece) => piece.text).join("\n\n"));
+      if (!delivered) return ok({ outcome: "cancelled", cancelled: true, count: 0, excluded });
+
+      // The clipboard has acknowledged the write. A receipt failure cannot undo it.
+      let recorded = false;
+      try {
+        const next = structuredClone(state);
+        next.deliveries.push({ id: randomUUID(), pieceIds: pieces.map(p => p.pieceId), revisionIds: pieces.map(p => p.revisionId), method: "copy", createdAt: now() });
+        recorded = (await commit(next)).ok;
+      } catch {
+        // A lost storage response leaves the receipt uncertain.
+      }
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      if (!delivered) return ok({ cancelled: true, count: 0, excluded: selection.excluded });
-      const next = structuredClone(state);
-      next.deliveries.push({ id: randomUUID(), pieceIds: selection.pieces.map(p => p.pieceId), revisionIds: selection.pieces.map(p => p.revisionId), method: "copy", createdAt: now() });
-      const saved = await commit(next);
-      return saved.ok ? ok({ cancelled: false, count: selection.pieces.length, excluded: selection.excluded }) : saved;
+      return ok({ outcome: recorded ? "copied" : "historyUnconfirmed", cancelled: false, count: pieces.length, excluded });
     });
   }
   function startExport(i: DeliveryInput & { exportId: string }, c: CommandContext) {
-    return enqueue(c, () => {
-      const selector = { projectId: i.projectId, pieceId: i.pieceId };
+    const scope = account(), deadline = deliveryDeadline();
+    return enqueue(c, async () => {
+      if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+      const selector = { projectId: i.projectId, pieceId: i.pieceId, expectation: i.expectation };
       const prior = exports.get(i.exportId);
       if (prior) return same(prior.selector, selector) ? ok(prior.status) : fail("CONFLICT");
+      checkPreview(selector);
       if (exportActive) return fail("BUSY");
+      const selection = selectDelivery(selector);
+      const checked = await validateDelivery(selector, c, deadline, selection);
+      if (!checked.ok) return checked;
+      if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
       if (exports.size >= 32) {
         const oldest = exports.keys().next().value;
         if (oldest !== undefined) exports.delete(oldest);
       }
-      const selection = selectDelivery(selector);
       const job: { selector: DeliveryInput; status: s.ExportStatus } = { selector, status: { status: "pending" } };
       exports.set(i.exportId, job);
       if (!selection.pieces.length) {
         job.status = { status: "completed", receipt: { cancelled: false, count: 0, excluded: selection.excluded } };
         return ok(job.status);
       }
-      const scope = { epoch: accountEpoch, mode: accountMode };
       const text = JSON.stringify({ pieces: selection.pieces.map(piece => ({ name: piece.name, channel: piece.body.channel, segments: piece.body.segments, revisionId: piece.revisionId })) }, null, 2);
       exportActive = true;
       let fileSaved = false;
       void deliver("export", text, async write => {
+        const writeDeadline = deliveryDeadline();
         const result = await enqueue(c, async () => {
-          if (accountEpoch !== scope.epoch || accountMode !== scope.mode || !operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-          if (!same(selection, selectDelivery(selector))) return fail("CONFLICT");
+          if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+          const validation = await validateDelivery(selector, c, writeDeadline, selection);
+          if (!validation.ok) return validation.error.code === "UNAVAILABLE" || validation.error.code === "TIMEOUT"
+            ? fail("STORE_UNAVAILABLE") : validation;
+          if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
           await write();
           fileSaved = true;
           if (!operationAuthorized()) return fail("FORBIDDEN");
@@ -593,19 +661,8 @@ export async function createStore(
   const handlers: ContentHandlers = {
     readWorkspace: (_i, c) =>
       enqueue(c, async () => {
-        if (account().mode === "account") {
-          const result = await services.loadWorkspace();
-          if (!result.ok) return result;
-          const candidate = result.value ?? empty();
-          if (
-            !s.workspace.safeParse(candidate).success ||
-            !isWire({ ok: true, value: candidate }, maxBytes) ||
-            !validReferences(candidate)
-          )
-            return fail("STORE_UNAVAILABLE");
-          state = candidate;
-          available = true;
-        } else if (!available) return fail("STORE_UNAVAILABLE");
+        const refreshed = await refreshWorkspace(c);
+        if (!refreshed.ok) return refreshed;
         const snapshot = structuredClone(state);
         for (const source of snapshot.sources) {
           const imp = source.import;
@@ -1210,7 +1267,16 @@ export async function createStore(
       });
       return id;
     }),
-    getDelivery: (i, c) => enqueue(c, () => ok(selectDelivery(i))),
+    getDelivery: (i, c) => {
+      const scope = account();
+      return enqueue(c, async () => {
+        if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+        const refreshed = await refreshWorkspace(c);
+        if (!refreshed.ok) return refreshed;
+        if (!deliveryAuthorized(scope, c)) return fail("FORBIDDEN");
+        return ok({ ...selectDelivery(i), revision: state.revision, accountEpoch });
+      }, false, true);
+    },
     copyDelivery: (i, c) => deliverSelection(i, c),
     exportDelivery: startExport,
     getExportStatus: (i, c) => enqueue(c, () => {

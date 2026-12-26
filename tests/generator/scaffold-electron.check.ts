@@ -15,7 +15,7 @@ try{
  const baseline=new Map<string,Buffer>();for(const file of ['src/electron-renderer/App.tsx','src/electron-main/startup/bootstrap.ts','src/electron-preload/bridge.ts','package.json','forge.config.cjs'])baseline.set(file,await fs.readFile(path.join(root,file)));
  await createFeature('unknown-reference',{root});await createFeature('zeta-reference',{root});await generate(root,true);
  for(const [file,contents]of baseline)assert.equal(Buffer.compare(contents,await fs.readFile(path.join(root,file))),0,`${file}: hand-maintained root changed`);
- const run=(name:string,args:string[])=>{const result=spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout:180000,env:process.env});fs.writeFile(path.join(output,`${name}.log`),`${result.stdout}\n${result.stderr}`).catch(()=>{});assert.equal(result.status,0,`${name}: ${result.stdout}\n${result.stderr}`);};
+ const run=(name:string,args:string[])=>{const result=spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout:name==='forge-package'?600000:180000,env:process.env});fs.writeFile(path.join(output,`${name}.log`),`${result.stdout}\n${result.stderr}`).catch(()=>{});assert.ifError(result.error);assert.equal(result.status,0,`${name}: ${result.stdout}\n${result.stderr}`);};
  for(const config of ['shared','main','preload','renderer'])run(`typecheck-${config}`,[path.resolve('node_modules/typescript/bin/tsc'),'-p',`tsconfig.${config}.json`]);
  run('arch-boundaries',['--import','tsx','scripts/arch-boundaries.ts']);
  run('arch-check',['--import','tsx','scripts/arch-check.ts']);

@@ -74,7 +74,14 @@ try {
     assert.match(await sequence.page.getByRole('navigation', { name: 'Project sections' }).getByRole('button', { name: 'Delivery', exact: true }).getAttribute('class') ?? '', /selected/);
     const restored = await getAccount(); assert(restored.ok && restored.value.mode === 'account' && restored.value.remembered);
     assert.deepEqual(await read(), before);
-    assert.deepEqual(await sequence.page.evaluate(id => window.desktop.content.getDelivery({ projectId: id, pieceId: null }), ids.projectId), delivery);
+    const reopened = await sequence.page.evaluate(id => window.desktop.content.getDelivery({ projectId: id, pieceId: null }), ids.projectId);
+    assert(reopened.ok);
+    assert.equal(delivery.value.revision, before.revision);
+    assert.equal(delivery.value.accountEpoch, signedIn.value.epoch);
+    assert.equal(reopened.value.revision, before.revision);
+    assert.equal(reopened.value.accountEpoch, restored.value.epoch);
+    assert.deepEqual(reopened.value.pieces, delivery.value.pieces);
+    assert.deepEqual(reopened.value.excluded, delivery.value.excluded);
     passed('A fresh process refreshes real saved credentials and visibly reopens the same project and Delivery section');
     const destination = path.join(temporary, 'approved.json');
     await sequence.application.evaluate(({ dialog }, filePath) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath }); }, destination);

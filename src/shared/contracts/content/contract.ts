@@ -41,7 +41,7 @@ export const contract = defineContract({ version: 1, commands: {
   saveReview: { input: s.saveReviewInput, output: s.mutationOutput },
   approvePiece: { input: s.pieceInput, output: s.mutationOutput },
   getDelivery: { input: s.deliveryInput, output: s.deliveryOutput },
-  copyDelivery: { input: s.deliveryInput, output: s.deliveryReceipt },
+  copyDelivery: { input: s.copyInput, output: s.copyReceipt },
   exportDelivery: { input: s.exportInput, output: s.exportStatus },
   getExportStatus: { input: s.exportStatusInput, output: s.exportStatus },
   recordDelivery: { input: s.recordDeliveryInput, output: s.mutationOutput },

@@ -7,13 +7,13 @@ import { runElectron,classifyFailure } from './electron-harness';
 import type { Evidence } from './electron-harness';
 import { discover } from './generate';
 import { foundationScenario } from '../tests/electron/foundation/scenario';
-import { subprocessStatus } from './verification-result';
+import { featureSuiteTimeoutMs, subprocessStatus } from './verification-result';
 export function exitCode(checks:Evidence[]):number {return checks.some(check=>check.status==='FAIL')?1:checks.some(check=>check.status==='UNAVAILABLE')?2:0;}
 export async function verify(args:string[]):Promise<{mode:string;checks:Evidence[];reportPath:string}> {
  const mode=args.find(arg=>!arg.startsWith('--'))??'doctor';const checks:Evidence[]=[];
  const output=path.resolve('artifacts',`verify-${mode}-${randomUUID()}`);await mkdir(output,{recursive:true});
  function command(name:string,argv:string[],runtime=false){
-  const result=spawnSync(process.execPath,argv,{encoding:'utf8',timeout:120000});
+  const result=spawnSync(process.execPath,argv,{encoding:'utf8',timeout:runtime?featureSuiteTimeoutMs:120000});
   const evidence=path.join(output,`${name.replace(/[^a-zA-Z0-9-]/g,'-')}.json`);
   const status=subprocessStatus(result);
   checks.push({name,status,detail:result.error?.message??`Command exit ${result.status}; ${runtime?'executed real Electron scenario':'static result only'}`,path:evidence});

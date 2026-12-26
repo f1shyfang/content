@@ -2,6 +2,14 @@
 
 Leaving the native Save dialog open no longer consumes the ten-second IPC deadline. Content displays a waiting or confirming status while tracking the export, then reports its result or an unknown outcome. Both the project Delivery view and Ready to share use the same status tracking. Export controls in the active view remain disabled while that operation is pending.
 
+## Preview and copy
+
+Before requesting a preview, you can copy or export the currently approved project package directly. **Preview project package** shows each included public revision, channel and text, followed by exclusions. The request applies to the whole project. Switching the selected publication piece leaves it in place.
+
+A pending, failed or outdated preview disables both actions. Use **Refresh preview** and inspect the new selection. Even unrelated changes, including a successful copy receipt, can advance the revision. Main checks the selected snapshot before opening Save and before writing. These checks cover the state Main has observed. A remote edit may still be in transit.
+
+An empty selection writes nothing. A cancelled action reports cancellation. Copy reports the confirmed count and any exclusions. If history could not be confirmed, the clipboard already acknowledged the write. If the outcome is unknown, inspect the clipboard independently. Use **Retry workspace read** if reconciliation failed. Reading again never repeats delivery. Neither a copy nor an export creates a publication.
+
 ## Cause and correction
 
 Previously, `exportDelivery` awaited the native dialog, file write and history commit in one IPC call. After ten seconds Preload returned `TIMEOUT`, although Main could still save the file successfully. Waiting for the dialog also blocked workspace commands behind the owner queue.
