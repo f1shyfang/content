@@ -1,0 +1,32 @@
+.project-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  align-items: center;
+  gap: 12px;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.content-page .project-entry button.project-row {
+  border: 0;
+  border-radius: 8px;
+}
+.content-page .project-entry button.project-row > span {
+  max-width: 100%;
+  color: var(--ink);
+}
+.content-page .project-entry button.project-suggestion {
+  text-align: left;
+  font-weight: 500;
+}
+@container page (max-width: 540px) {
+  .project-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 14px;
+  }
+  .project-entry .project-suggestion { justify-self: start; margin-left: 8px; max-width: calc(100% - 8px); }
+}
+.content-page [tabindex="-1"]:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

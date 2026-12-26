@@ -1,4 +1,6 @@
 import type { SpawnSyncReturns } from 'node:child_process';
+// A feature entry can run many separately bounded Electron scenarios and restarts.
+export const featureSuiteTimeoutMs = 15 * 60_000;
 export type Status = 'PASS' | 'FAIL' | 'UNAVAILABLE';
 /** Missing prerequisites need affirmative evidence. Executed defects never become skips. */
 export function classifyFailure(error: unknown): Status {

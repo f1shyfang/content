@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { runElectronSequence } from '../../../scripts/electron-harness';
 import { scenario as manualUiScenario } from './content-ui.check';
+import { scenario as multiwindowScenario } from './content-multiwindow.check';
 import { scenario as accountScenario } from './content-account.check';
 import { scenario as exportScenario } from './content-export.check';
 import { scenario as ideasScenario, reliabilityScenario as ideaReliabilityScenario } from './content-ideas.check';
@@ -52,7 +53,18 @@ const evidence = await runElectronSequence('Content manual release', async seque
   assert.equal(result.delivery.excluded[0]?.pieceId, result.unfinishedId);
   assert.deepEqual(result.delivery.pieces.find(piece => piece.pieceId === result.threadId)?.body.segments, ['Sample segment one. Ask what comes next.', 'Sample segment two. Record the next action.']);
   const copy = await page.evaluate(async id => window.desktop.content.copyDelivery({ projectId: null, pieceId: id }), result.linkedinId);
-  assert(copy.ok && copy.value.count === 1);
+  assert(copy.ok && copy.value.outcome === 'copied' && copy.value.count === 1);
+  // This unrelated receipt alone invalidates an observed package. No second copy or dialog.
+  const stale = await page.evaluate(async ({ projectId, delivery }) => {
+    const api = window.desktop.content;
+    const selector = { projectId, pieceId: null, expectation: {
+      projectId, expectedRevision: delivery.revision, expectedAccountEpoch: delivery.accountEpoch
+    } };
+    const retry = await api.copyDelivery(selector);
+    const start = await api.exportDelivery({ ...selector, exportId: crypto.randomUUID() });
+    return [retry.ok ? 'unexpected copy' : retry.error.code, start.ok ? 'unexpected export' : start.error.code];
+  }, result);
+  assert.deepEqual(stale, ['CONFLICT', 'CONFLICT']);
   const copied = await sequence.application.evaluate(({ clipboard }) => clipboard.readText());
   assert.equal(copied, result.delivery.pieces.find(piece => piece.pieceId === result.linkedinId)?.text);
   assert(!copied.includes('Internal sample note'));
@@ -63,7 +75,11 @@ const evidence = await runElectronSequence('Content manual release', async seque
     const exported = await page.evaluate(async id => {
       const api = window.desktop.content;
       const exportId = crypto.randomUUID();
-      let result = await api.exportDelivery({ exportId, projectId: id, pieceId: null });
+      const preview = await api.getDelivery({ projectId: id, pieceId: null });
+      if (!preview.ok) throw new Error('refresh failed');
+      let result = await api.exportDelivery({ exportId, projectId: id, pieceId: null, expectation: {
+        projectId: id, expectedRevision: preview.value.revision, expectedAccountEpoch: preview.value.accountEpoch
+      } });
       const deadline = Date.now() + 8000;
       while (result.ok && result.value.status === 'pending' && Date.now() < deadline) {
         await new Promise(resolve => setTimeout(resolve, 50));
@@ -113,6 +129,6 @@ const evidence = await runElectronSequence('Content manual release', async seque
   assert.equal(await sequence.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'small screen must not horizontally overflow');
   return ['UI project creation and draft editing', 'separate LinkedIn/X approval', 'native exact approved copy and JSON export', 'unfinished outputs excluded', 'edits and context changes remove readiness', 'publication snapshots immutable', 'learning retained', 'archive/restore', 'full process restart recovery', '420px layout without horizontal overflow'];
 });
-const checks = [evidence, await manualUiScenario(), await accountScenario(), await exportScenario(), await ideasScenario(), await ideaReliabilityScenario(), await importScenario(), await calendarScenario(), await chatScenario()];
+const checks = [evidence, await multiwindowScenario(), await manualUiScenario(), await accountScenario(), await exportScenario(), await ideasScenario(), await ideaReliabilityScenario(), await importScenario(), await calendarScenario(), await chatScenario()];
 for (const check of checks) console.log(JSON.stringify(check));
 process.exitCode = checks.some(check => check.status === 'FAIL') ? 1 : checks.some(check => check.status === 'UNAVAILABLE') ? 2 : 0;

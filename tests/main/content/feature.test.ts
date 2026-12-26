@@ -966,7 +966,7 @@ describe("content owner", () => {
     value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
     value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
     const exportId = randomUUID();
-    const input = { exportId, projectId, pieceId: null };
+    const input = { exportId, projectId, pieceId: null, expectation: { projectId, expectedRevision: 5, expectedAccountEpoch: 0 } };
     expect(value(await store.exportDelivery(input, allowed))).toEqual({ status: "pending" });
     expect(value(await store.exportDelivery(input, allowed))).toEqual({ status: "pending" });
     expect(code(await store.exportDelivery({ exportId, projectId: null, pieceId }, allowed))).toBe("CONFLICT");
@@ -979,6 +979,10 @@ describe("content owner", () => {
       status = value(await store.getExportStatus({ exportId }, allowed));
     }
     expect(status).toMatchObject({ status: "completed", receipt: { cancelled: false, count: 1 } });
+    expect(value(await store.exportDelivery(input, allowed))).toEqual(status);
+    expect(code(await store.exportDelivery({ ...input, expectation: { ...input.expectation, expectedRevision: 6 } }, allowed))).toBe("CONFLICT");
+    expect(code(await store.exportDelivery({ exportId, projectId, pieceId: null }, allowed))).toBe("CONFLICT");
+    expect(code(await store.saveOriginal({ exportId, sourceId: randomUUID() }, allowed))).toBe("CONFLICT");
     expect(writes).toBe(1);
     expect(value(await store.readWorkspace(null, allowed)).deliveries).toHaveLength(1);
     await store.dispose();
@@ -1085,6 +1089,52 @@ describe("content owner", () => {
     expect(saved.deliveries).toHaveLength(1);
     expect(saved.deliveries[0]).toMatchObject({ method: "export", pieceIds: [pieceId], revisionIds: [revisionId] });
   });
+  it.each(["receipt", "lost", "revoked", "afterCommit", "expired", "copied"] as const)("distinguishes %s after one clipboard attempt", async scenario => {
+    const f = fixture();
+    let authorized = true;
+    let epoch = 0;
+    const account = f.services.getAccount;
+    f.services.getAccount = () => ({ ...account(), epoch });
+    const effects: string[] = [];
+    const store = await createStore(f.handle, () => {}, f.services, async (_, text) => {
+      effects.push(text);
+      if (scenario === "lost") throw new Error("CONFLICT");
+      if (scenario === "revoked") authorized = false;
+      if (scenario === "expired") epoch++;
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Project" }, allowed)).id!;
+    const selector = { projectId, pieceId: null };
+    expect(value(await store.copyDelivery(selector, allowed))).toEqual({ outcome: "empty", cancelled: false, count: 0, excluded: [] });
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Only public text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "Private" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const preview = value(await store.getDelivery(selector, allowed));
+    expect(preview).toMatchObject({ revision: 5, accountEpoch: 0 });
+    const old = { projectId, expectedRevision: preview.revision, expectedAccountEpoch: preview.accountEpoch };
+    value(await store.createPiece({ expectedRevision: 5, projectId, name: "Unfinished", channel: "x" }, allowed));
+    for (const expectation of [old, { ...old, expectedRevision: 6, expectedAccountEpoch: 1 }]) {
+      expect(code(await store.copyDelivery({ ...selector, expectation }, allowed))).toBe("CONFLICT");
+      expect(code(await store.exportDelivery({ ...selector, expectation, exportId: randomUUID() }, allowed))).toBe("CONFLICT");
+    }
+    expect(effects).toEqual([]);
+    const replace = f.handle.replace;
+    f.handle.replace = async text => {
+      if (scenario === "receipt") throw new Error("disk");
+      await replace(text);
+      if (scenario === "afterCommit") authorized = false;
+    };
+    const result = await store.copyDelivery({ ...selector, expectation: { ...old, expectedRevision: 6 } }, { isAuthorized: () => authorized });
+    expect(effects).toEqual(["Only public text"]);
+    if (scenario === "receipt" || scenario === "copied") {
+      expect(value(result)).toMatchObject({ outcome: scenario === "receipt" ? "historyUnconfirmed" : "copied", count: 1, cancelled: false, excluded: [{ name: "Unfinished" }] });
+    } else expect(code(result)).toBe(scenario === "lost" ? "INTERNAL" : "FORBIDDEN");
+    const raw = JSON.parse((await f.handle.read())!);
+    expect(raw.publications).toHaveLength(0);
+    expect(raw.deliveries).toHaveLength(scenario === "copied" || scenario === "afterCommit" ? 1 : 0);
+    await store.dispose();
+  });
   it("does not record a copy when the delivery adapter returns false", async () => {
     const f = fixture();
     const store = await createStore(f.handle, () => {}, f.services, async () => false);
@@ -1093,7 +1143,7 @@ describe("content owner", () => {
     value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Text"] } }, allowed));
     value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
     value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
-    expect(value(await store.copyDelivery({ projectId, pieceId: null }, allowed))).toMatchObject({ cancelled: true, count: 0 });
+    expect(value(await store.copyDelivery({ projectId, pieceId: null }, allowed))).toMatchObject({ outcome: "cancelled", cancelled: true, count: 0 });
     expect(value(await store.readWorkspace(null, allowed)).deliveries).toHaveLength(0);
     await store.dispose();
   });

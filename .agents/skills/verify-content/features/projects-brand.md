@@ -29,6 +29,8 @@ Preconditions: fresh empty device workspace, build and doctor passed. The execut
 - **Search/reopen.** Fill `field('Search projects')` with `renamed`; require one `.project-row:visible`; click it and require **Verification renamed project**. Clear search to prove both active rows return.
 - **Prove persistence.** Read the Main-written `resources/content/workspace.json` only in the owned profile. The helper's project-only path has exactly two active projects and aggregate revision 5; compare to the named bridge read. Use `sequence.restart()`, require a new PID, both exact records, and reopen the renamed row visibly. Retain the copied JSON, actions, trace and screenshots after teardown.
 
+- **Suggested step.** Focus the name button in a visible project row, press Tab and activate the sibling suggestion with Enter. Verify focus reaches the indicated field, piece or history entry, and the workspace revision stays unchanged with autosaves idle. Open the name button separately to test normal resume. Archived suggestions should focus **Restore project**.
+
 ## Gotchas
 
 - The helper intentionally does not set brand defaults; its revision-5 assertion applies only to its own project-only sequence. Brand coverage remains separate.

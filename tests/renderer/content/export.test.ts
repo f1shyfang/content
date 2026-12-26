@@ -64,3 +64,43 @@ describe('export status reconciliation', () => {
     expect(exportDelivery).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('guarded project exports', () => {
+  const expectation = { projectId: 'project', expectedRevision: 4, expectedAccountEpoch: 7 };
+  const selector = { projectId: 'project', pieceId: null, expectation };
+
+  it('retains the expectation, invalidates on a rejected preview, and never retries the start', async () => {
+    const exportDelivery = vi.fn().mockResolvedValue({ ok: false, error: { code: 'CONFLICT', message: 'Changed' } });
+    const api = { exportDelivery, getExportStatus: vi.fn() };
+    const stale = vi.fn();
+    render(api).start(selector, stale);
+    await Promise.resolve();
+    expect(exportDelivery).toHaveBeenCalledExactlyOnceWith({ ...selector, exportId: expect.any(String) });
+    expect(api.getExportStatus).not.toHaveBeenCalled();
+    expect(stale).toHaveBeenCalledOnce();
+  });
+
+  it('expires a preview that changed during a save dialog', async () => {
+    vi.useFakeTimers();
+    const exportDelivery = vi.fn().mockResolvedValue({ ok: true, value: { status: 'pending' } });
+    const getExportStatus = vi.fn().mockResolvedValue({ ok: true, value: { status: 'failed', code: 'CONFLICT', fileSaved: false } });
+    const api = { exportDelivery, getExportStatus };
+    const stale = vi.fn();
+    render(api).start(selector, stale);
+    await vi.advanceTimersByTimeAsync(501);
+    expect(stale).toHaveBeenCalledOnce();
+    expect(exportDelivery).toHaveBeenCalledOnce();
+    expect(render(api).notice).not.toMatch(/Exported/);
+  });
+
+  it.each([
+    [false, 'Nothing eligible to export. No file was saved.'],
+    [true, 'Export cancelled.']
+  ] as const)('reports empty versus cancelled (%s) with no saved file claim', async (cancelled, message) => {
+    const receipt = { count: 0, cancelled, excluded: [] };
+    const api = { exportDelivery: vi.fn().mockResolvedValue({ ok: true, value: { status: 'completed', receipt } }), getExportStatus: vi.fn() };
+    render(api).start(selector);
+    await Promise.resolve();
+    expect(render(api).notice).toEqual(message);
+  });
+});

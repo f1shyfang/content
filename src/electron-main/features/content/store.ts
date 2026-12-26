@@ -428,10 +428,12 @@ export async function createStore(
     });
     return id;
   };
-  type DeliveryInput = {
-    projectId: string | null;
-    pieceId: string | null;
-  };
+  type DeliveryInput = s.CopyInput;
+  function checkPreview({ projectId, expectation }: DeliveryInput) {
+    if (expectation) conflict(expectation.projectId !== projectId ||
+      expectation.expectedRevision !== state.revision ||
+      expectation.expectedAccountEpoch !== accountEpoch);
+  }
   function selectDelivery(i: DeliveryInput) {
     if (i.pieceId) requireValue(state.pieces.find((p) => p.id === i.pieceId));
     if (i.projectId)
@@ -477,31 +479,47 @@ export async function createStore(
     return { pieces, excluded };
   }
   function deliverSelection(i: DeliveryInput, c: CommandContext) {
-    return enqueue(c, async () => {
-      const selection = selectDelivery(i);
-      if (selection.pieces.length === 0)
-        return ok({ cancelled: false, count: 0, excluded: selection.excluded });
+    return enqueue<s.CopyReceipt>(c, async () => {
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      const delivered = await deliver("copy", selection.pieces.map((piece) => piece.text).join("\n\n"));
+      checkPreview(i);
+      const { pieces, excluded } = selectDelivery(i);
+      if (!pieces.length) return ok({ outcome: "empty", cancelled: false, count: 0, excluded });
+      let delivered: boolean;
+      try {
+        delivered = await deliver("copy", pieces.map(piece => piece.text).join("\n\n"));
+      } catch {
+        // An adapter exception cannot tell us whether the clipboard already changed.
+        return fail(operationAuthorized() && c.isAuthorized() ? "INTERNAL" : "FORBIDDEN");
+      }
       if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
-      if (!delivered) return ok({ cancelled: true, count: 0, excluded: selection.excluded });
-      const next = structuredClone(state);
-      next.deliveries.push({ id: randomUUID(), pieceIds: selection.pieces.map(p => p.pieceId), revisionIds: selection.pieces.map(p => p.revisionId), method: "copy", createdAt: now() });
-      const saved = await commit(next);
-      return saved.ok ? ok({ cancelled: false, count: selection.pieces.length, excluded: selection.excluded }) : saved;
+      if (!delivered) return ok({ outcome: "cancelled", cancelled: true, count: 0, excluded });
+
+      // The clipboard has acknowledged the write. A receipt failure cannot undo it.
+      let recorded = false;
+      try {
+        const next = structuredClone(state);
+        next.deliveries.push({ id: randomUUID(), pieceIds: pieces.map(p => p.pieceId), revisionIds: pieces.map(p => p.revisionId), method: "copy", createdAt: now() });
+        recorded = (await commit(next)).ok;
+      } catch {
+        // A lost storage response leaves the receipt uncertain.
+      }
+      if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+      return ok({ outcome: recorded ? "copied" : "historyUnconfirmed", cancelled: false, count: pieces.length, excluded });
     });
   }
   function startExport(i: DeliveryInput & { exportId: string }, c: CommandContext) {
     return enqueue(c, () => {
-      const selector = { projectId: i.projectId, pieceId: i.pieceId };
+      if (!operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+      const selector = { projectId: i.projectId, pieceId: i.pieceId, expectation: i.expectation };
       const prior = exports.get(i.exportId);
       if (prior) return same(prior.selector, selector) ? ok(prior.status) : fail("CONFLICT");
+      checkPreview(selector);
       if (exportActive) return fail("BUSY");
+      const selection = selectDelivery(selector);
       if (exports.size >= 32) {
         const oldest = exports.keys().next().value;
         if (oldest !== undefined) exports.delete(oldest);
       }
-      const selection = selectDelivery(selector);
       const job: { selector: DeliveryInput; status: s.ExportStatus } = { selector, status: { status: "pending" } };
       exports.set(i.exportId, job);
       if (!selection.pieces.length) {
@@ -515,6 +533,7 @@ export async function createStore(
       void deliver("export", text, async write => {
         const result = await enqueue(c, async () => {
           if (accountEpoch !== scope.epoch || accountMode !== scope.mode || !operationAuthorized() || !c.isAuthorized()) return fail("FORBIDDEN");
+          checkPreview(selector);
           if (!same(selection, selectDelivery(selector))) return fail("CONFLICT");
           await write();
           fileSaved = true;
@@ -1210,7 +1229,7 @@ export async function createStore(
       });
       return id;
     }),
-    getDelivery: (i, c) => enqueue(c, () => ok(selectDelivery(i))),
+    getDelivery: (i, c) => enqueue(c, () => ok({ ...selectDelivery(i), revision: state.revision, accountEpoch })),
     copyDelivery: (i, c) => deliverSelection(i, c),
     exportDelivery: startExport,
     getExportStatus: (i, c) => enqueue(c, () => {

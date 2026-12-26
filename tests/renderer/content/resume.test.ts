@@ -63,3 +63,29 @@ describe('project resume', () => {
     expect(apply).not.toHaveBeenCalled(); expect(save).toHaveBeenCalledTimes(1);
   });
 });
+
+it('an archived suggestion suppresses a delayed restore and persists only a null cursor', async () => {
+  const read = deferred<ReturnType<typeof ok>>();
+  const apply = vi.fn();
+  const save = vi.fn(async () => ok(null));
+  const controller = createResume({ getResume: () => read.promise, saveResume:save }, 3, apply);
+  const restoring = controller.restore();
+  controller.navigate(null);
+  read.resolve(ok(first));
+  await restoring;
+  expect(apply).not.toHaveBeenCalled();
+  expect(save).toHaveBeenCalledExactlyOnceWith({ accountEpoch:3, cursor:null });
+});
+
+it('an epoch change discards an old activation even when both projects still exist', async () => {
+  const read = deferred<ReturnType<typeof ok>>();
+  const apply = vi.fn();
+  const old = createResume({ getResume: () => read.promise, saveResume:async () => ok(null) }, 3, apply);
+  const restoring = old.restore();
+  old.dispose();
+  const current = createResume({ getResume: async () => ok(second,4), saveResume:async () => ok(null,4) }, 4, apply);
+  await current.restore();
+  read.resolve(ok(first));
+  await restoring;
+  expect(apply).toHaveBeenCalledExactlyOnceWith(second);
+});

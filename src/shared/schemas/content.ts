@@ -127,7 +127,7 @@ export const restorePieceInput = z.strictObject({ expectedRevision: revision, pi
 export const saveReviewInput = z.strictObject({ expectedRevision: revision, pieceId: id, checks: reviewChecks, questions: z.array(question).max(100), notes: text, supportingPassages: z.array(passageReview).max(300).optional() });
 export const pieceInput = z.strictObject({ expectedRevision: revision, pieceId: id });
 export const deliveryInput = z.strictObject({ projectId: z.nullable(id), pieceId: z.nullable(id) }).refine(value => (value.projectId === null) !== (value.pieceId === null));
-export const deliveryOutput = z.strictObject({ pieces: z.array(z.strictObject({ pieceId: id, revisionId: id, name: shortText, body, text })).max(100), excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
+export const deliveryOutput = z.strictObject({ revision, accountEpoch: revision, pieces: z.array(z.strictObject({ pieceId: id, revisionId: id, name: shortText, body, text })).max(100), excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
 export const recordDeliveryInput = z.strictObject({ expectedRevision: revision, pieceIds: z.array(id).min(1).max(100), revisionIds: z.array(id).min(1).max(100), method: z.enum(['copy', 'export']) });
 export const recordPublicationInput = z.strictObject({ expectedRevision: revision, pieceId: id, revisionId: id, publishedAt: z.string().date(), reference, notes: text, plan: z.strictObject({ planId: id, expectedPlanVersionId: id }).nullable().optional() });
 export const saveLearningInput = z.strictObject({ expectedRevision: revision, value: learning });
@@ -140,8 +140,24 @@ export const signInInput = z.strictObject({ email: z.string().email().max(320), 
 export const emailInput = z.strictObject({ email: z.string().email().max(320) });
 export const accountActionOutput = z.strictObject({ status: z.enum(['signedIn', 'signedOut', 'checkEmail']) });
 
-export const deliveryReceipt = z.strictObject({ cancelled: z.boolean(), count: revision, excluded: z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100) });
-export const exportInput = z.strictObject({ exportId: id, projectId: z.nullable(id), pieceId: z.nullable(id) }).refine(value => (value.projectId === null) !== (value.pieceId === null));
+const exclusions = z.array(z.strictObject({ pieceId: id, name: shortText, reason: shortText })).max(100);
+export const deliveryReceipt = z.strictObject({ cancelled: z.boolean(), count: revision, excluded: exclusions });
+const expectation = z.optional(z.strictObject({ projectId: id, expectedRevision: revision, expectedAccountEpoch: revision }));
+function validDeliveryAction(value: { projectId: string | null; pieceId: string | null; expectation?: z.infer<typeof expectation> }) {
+  return (value.projectId === null) !== (value.pieceId === null) &&
+    (!value.expectation || value.expectation.projectId === value.projectId);
+}
+export const copyInput = z.strictObject({ projectId: z.nullable(id), pieceId: z.nullable(id), expectation }).refine(validDeliveryAction);
+export type CopyInput = z.infer<typeof copyInput>;
+export const exportInput = z.strictObject({ exportId: id, projectId: z.nullable(id), pieceId: z.nullable(id), expectation }).refine(validDeliveryAction);
+const positiveCount = z.number().int().min(1).max(100);
+export const copyReceipt = z.discriminatedUnion('outcome', [
+  z.strictObject({ outcome: z.literal('empty'), cancelled: z.literal(false), count: z.literal(0), excluded: exclusions }),
+  z.strictObject({ outcome: z.literal('cancelled'), cancelled: z.literal(true), count: z.literal(0), excluded: exclusions }),
+  z.strictObject({ outcome: z.literal('copied'), cancelled: z.literal(false), count: positiveCount, excluded: exclusions }),
+  z.strictObject({ outcome: z.literal('historyUnconfirmed'), cancelled: z.literal(false), count: positiveCount, excluded: exclusions })
+]);
+export type CopyReceipt = z.infer<typeof copyReceipt>;
 export const exportStatusInput = z.strictObject({ exportId: id });
 export const exportStatus = z.discriminatedUnion('status', [
   z.strictObject({ status: z.literal('pending') }),

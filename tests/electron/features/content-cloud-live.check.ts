@@ -223,7 +223,7 @@ const result = await runElectronSequence('Content cloud and live AI workflow', a
   await button('Preview project package').click();
   await studio().getByRole('heading', { name: 'Included', exact: true }).waitFor();
   assert(await studio().getByText(/Unfinished synthetic output: Not currently approved/).isVisible());
-  assert.equal(await studio().locator('pre').count(), 2);
+  assert.equal(await studio().getByRole('region', { name: 'Project package' }).locator('pre').count(), 2);
   await button('Copy approved').click();
   await studio().getByText('Copied 2 pieces.', { exact: true }).waitFor();
   const copied = await sequence.application.evaluate(({ clipboard }) => clipboard.readText());
@@ -231,6 +231,8 @@ const result = await runElectronSequence('Content cloud and live AI workflow', a
   assert(!copied.includes('Private synthetic review'));
   const exportPath = path.join(output, 'approved.json');
   await sequence.application.evaluate(({ dialog }, filePath) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath }); }, exportPath);
+  await button('Refresh preview').click();
+  await studio().getByRole('heading', { name: 'Included', exact: true }).waitFor();
   await button('Export approved').click();
   await studio().getByText('Exported 2 pieces.', { exact: true }).waitFor();
   const exported = JSON.parse(await readFile(exportPath, 'utf8'));

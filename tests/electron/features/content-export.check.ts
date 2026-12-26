@@ -160,7 +160,22 @@ export async function scenario() {
       assert.equal(completedWorkspace.deliveries.length, 2, 'A status timeout must not retry the export or duplicate its history');
       assert.deepEqual(completedWorkspace.deliveries[1]?.pieceIds, [sample.pieceId]);
       assert.equal(completedWorkspace.deliveries[1]?.method, 'export');
-      return ['Project export stays pending beyond the ten-second transport deadline', 'Workspace reads remain responsive while a native dialog is open', 'Both export surfaces disable duplicate clicks while pending', 'Successful delayed export writes exact public JSON and one delivery record', 'Ready export cancellation after eleven seconds writes no file or history', 'Failed destination write reports a safe failure without false success or history', 'An eleven-second filesystem write causes a status timeout that reconciles to success without duplicate export or history'];
+      await page.locator('.content-sidebar').getByRole('button', { name: 'Projects', exact: true }).click();
+      await page.getByRole('button', { name: 'Preview project package', exact: true }).click();
+      await page.getByRole('heading', { name: 'Included', exact: true }).waitFor();
+      await openDialog(projectExport);
+      const changed = await page.evaluate(({ expectedRevision, pieceId }) => window.desktop.content.savePiece({
+        expectedRevision, pieceId, body: { channel: 'x', segments: ['Unapproved replacement'] }
+      }), { expectedRevision: completedWorkspace.revision, pieceId: sample.pieceId });
+      assert(changed.ok);
+      await finishDialog(false, cancelledDestination);
+      const region = page.getByRole('region', { name: 'Project package' });
+      await region.getByText(/Export failed/).waitFor();
+      await region.getByText(/preview is out of date/).waitFor();
+      assert(await projectExport.isDisabled());
+      assert.deepEqual((await readdir(directory)).sort(), ['approved.json', 'slow-approved.json']);
+      assert.equal((await read()).deliveries.length, 2);
+      return ['Changed preview during controlled Save prevents writing and recording', 'Project export stays pending beyond the ten-second transport deadline', 'Workspace reads remain responsive while a native dialog is open', 'Both export surfaces disable duplicate clicks while pending', 'Successful delayed export writes exact public JSON and one delivery record', 'Ready export cancellation after eleven seconds writes no file or history', 'Failed destination write reports a safe failure without false success or history', 'An eleven-second filesystem write causes a status timeout that reconciles to success without duplicate export or history'];
     } finally {
       await sequence.application.evaluate(async ({ dialog }) => {
         const finish = Reflect.get(dialog, 'contentExportTestResolve');

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { discover } from './generate';
-import { classifyFailure, subprocessStatus } from './verification-result';
+import { classifyFailure, featureSuiteTimeoutMs, subprocessStatus } from './verification-result';
 export async function requiredScenarios(root=process.cwd()):Promise<{name:string;entry:string;extra:string[]}[]> {
  const features=await discover(root);
  return [
@@ -24,7 +24,7 @@ export async function runE2e(root=process.cwd()) {
   for(const {name,entry,extra} of scenarios){
    if(executed.has(entry))throw new Error(`Duplicate required scenario: ${entry}`);
    executed.add(entry);
-   const result=spawnSync(process.execPath,['--import','tsx',entry,...extra],{cwd:root,encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
+   const result=spawnSync(process.execPath,['--import','tsx',entry,...extra],{cwd:root,encoding:'utf8',timeout:name.startsWith('feature ')?featureSuiteTimeoutMs:180000,maxBuffer:8*1024*1024});
    const status=subprocessStatus(result);
    const evidence=path.join(output,`${checks.length+1}.json`);await writeFile(evidence,JSON.stringify({name,status,entry,exitCode:result.status,signal:result.signal,stdout:result.stdout,stderr:result.stderr,error:result.error?.message},null,2)+'\n');
    checks.push({name,status,evidence});console.log(`${status} ${name}: ${evidence}`);

@@ -40,3 +40,30 @@ describe('Content public contract', () => {
     expect(status.safeParse({ status: 'pending', path: '/tmp/export.json' }).success).toBe(false);
   });
 });
+
+describe('exact delivery contracts', () => {
+  const { getDelivery, copyDelivery, exportDelivery } = contract.commands;
+  const selector = { projectId: id, pieceId: null };
+  const expectation = { projectId: id, expectedRevision: 2, expectedAccountEpoch: 0 };
+  it('binds a complete expectation to its exclusive project selector', () => {
+    for (const [schema, extra] of [[copyDelivery.input, {}], [exportDelivery.input, { exportId: id }]] as const) {
+      const input = { ...selector, ...extra };
+      expect(schema.safeParse(input).success).toBe(true);
+      expect(schema.safeParse({ ...input, expectation }).success).toBe(true);
+      expect(schema.safeParse({ ...extra, projectId: null, pieceId: id, expectation }).success).toBe(false);
+      for (const invalid of [{ projectId: id }, { ...expectation, expectedRevision: -1 }, { ...expectation, expectedAccountEpoch: -1 }, { ...expectation, projectId: 'invalid' }, { ...expectation, projectId: id.replace(/1$/, '2') }, { ...expectation, path: 'x' }])
+        expect(schema.safeParse({ ...input, expectation: invalid }).success).toBe(false);
+    }
+    expect(getDelivery.input.safeParse({ ...selector, expectation }).success).toBe(false);
+    expect(getDelivery.output.safeParse({ pieces: [], excluded: [] }).success).toBe(false);
+    expect(getDelivery.output.safeParse({ pieces: [], excluded: [], revision: 1, accountEpoch: 0 }).success).toBe(true);
+  });
+  it('accepts only consistent native outcomes', () => {
+    for (const outcome of ['empty', 'cancelled', 'copied', 'historyUnconfirmed']) {
+      for (const cancelled of [true, false]) for (const count of [0, 1]) {
+        const valid = cancelled === (outcome === 'cancelled') && (count > 0) === ['copied', 'historyUnconfirmed'].includes(outcome);
+        expect(copyDelivery.output.safeParse({ outcome, cancelled, count, excluded: [] }).success).toBe(valid);
+      }
+    }
+  });
+});

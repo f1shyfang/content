@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ExportStatus } from '../../../shared/schemas/content';
+import type { CopyInput, ExportStatus } from '../../../shared/schemas/content';
 import type { ContentApi } from './session';
-
-type Selector = { projectId: string | null; pieceId: string | null };
 
 export function useExport(api: Pick<ContentApi, 'exportDelivery' | 'getExportStatus'>) {
   const [pending, setPending] = useState(false);
@@ -17,7 +15,7 @@ export function useExport(api: Pick<ContentApi, 'exportDelivery' | 'getExportSta
     return () => { active.current = false; if (timer.current !== null) clearTimeout(timer.current); };
   }, []);
 
-  const start = (selector: Selector) => {
+  const start = (selector: CopyInput, onConflict?: () => void) => {
     if (busy.current) return;
     busy.current = true;
     setNotice('');
@@ -42,8 +40,9 @@ export function useExport(api: Pick<ContentApi, 'exportDelivery' | 'getExportSta
         timer.current = setTimeout(() => { void readStatus(); }, 500);
       } else if (value.status === 'completed') {
         const receipt = value.receipt;
-        finish(receipt.cancelled ? 'Export cancelled.' : `Exported ${receipt.count} piece${receipt.count === 1 ? '' : 's'}.`);
+        finish(receipt.cancelled ? 'Export cancelled.' : receipt.count === 0 ? 'Nothing eligible to export. No file was saved.' : `Exported ${receipt.count} piece${receipt.count === 1 ? '' : 's'}.`);
       } else {
+        if (value.code === 'CONFLICT') onConflict?.();
         finish(value.fileSaved ? 'The file was saved, but export history could not be confirmed.' : 'Export failed. The file may or may not have been saved; check the destination before trying again.');
       }
     };
@@ -64,7 +63,10 @@ export function useExport(api: Pick<ContentApi, 'exportDelivery' | 'getExportSta
         if (!active.current) return;
         if (result.ok) handleStatus(result.value);
         else if (['TIMEOUT', 'UNAVAILABLE', 'INTERNAL', 'STORE_UNAVAILABLE'].includes(result.error.code)) { setConfirming(true); await readStatus(); }
-        else finish(result.error.message);
+        else {
+          if (result.error.code === 'CONFLICT') onConflict?.();
+          finish(result.error.message);
+        }
       } catch {
         if (!active.current) return;
         setConfirming(true);

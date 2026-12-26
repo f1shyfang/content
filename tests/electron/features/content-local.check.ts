@@ -73,7 +73,8 @@ try {
       windows: BrowserWindow.getAllWindows().map(win => ({ url: win.webContents.getURL(), persistent: win.webContents.session.isPersistent(), preferences: Reflect.get(win.webContents, 'getLastWebPreferences').call(win.webContents) })),
       sandboxDisabled: app.commandLine.hasSwitch('no-sandbox'),
     }));
-    assert.equal(runtime.profile, sequence.profile); assert.equal(runtime.sandboxDisabled, false);
+    assert(runtime.profile === sequence.profile || runtime.profile.startsWith(sequence.profile + path.sep),
+      'userData must be isolated in the owned profile'); assert.equal(runtime.sandboxDisabled, false);
     assert.equal(runtime.pid, sequence.application.process().pid);
     for (const win of runtime.windows) {
       assert.equal(win.url, 'app://desktop/index.html#/content'); assert.equal(win.persistent, false);
@@ -119,14 +120,16 @@ try {
       await sidebar('Projects'); await section('Sources');
       const linked = studio().getByRole('checkbox', { name: 'Local notes notes', exact: true });
       await linked.click(); await saved(w => w.projects[0]!.sourceIds.length === 0, 'project unlink');
+      await linked.and(page.locator('input:not(:checked)')).waitFor();
       assert.equal(await linked.isChecked(), false);
       await linked.click(); await saved(w => w.projects[0]!.sourceIds.length === 1, 'project checkbox link');
+      await linked.and(page.locator('input:checked')).waitFor();
       assert.equal(await linked.isChecked(), true);
       await screenshot('sources');
     });
     await step('Brief save, brand adoption and history loaded and saved as a new brief', async () => {
       await section('Brief'); await field('Audience').fill('Original audience'); await field('Purpose').fill('Share a synthetic practice');
-      await field('Main takeaway').fill('Ask for a next action'); await field('Source excerpt').fill('The team asked for clearer next actions.');
+      await field('Angle').fill('Make the next action explicit'); await field('Main takeaway').fill('Ask for a next action'); await field('Source excerpt').fill('The team asked for clearer next actions.');
       await button('Save brief').click(); await saved(w => w.briefs.some(b => b.value.audience === 'Original audience'), 'original brief');
       await sidebar('Brand & account'); await field('Default audience').fill('Adopted audience'); await field('Tone').fill('Plain and thoughtful');
       await button('Save brand').click(); await page.getByText('Brand saved.', { exact: true }).waitFor();
@@ -140,10 +143,10 @@ try {
     const linkedin = 'Synthetic post. Ask for a clear next action.';
     const segments = ['Synthetic first post.', 'Synthetic second post.'];
     await step('Independent pieces, downward and upward segment movement, and explicit draft saves', async () => {
-      await section('Write'); await field('New piece name').fill('Local LinkedIn'); await button('Add LinkedIn post').click();
+      await section('Write'); await field('New piece name').fill('Local post'); await button('Add LinkedIn post').click();
       await field('LinkedIn draft').fill(linkedin); await button('Save draft').click();
       await saved(w => w.pieceRevisions.some(r => r.body.segments[0] === linkedin), 'LinkedIn saved');
-      await field('New piece name').fill('Local X'); await button('Add X thread').click();
+      await field('New piece name').fill('Local post'); await button('Add X thread').click();
       await field('X segment 1').fill(segments[0]!); await button('Add segment').click(); await field('X segment 2').fill(segments[1]!);
       await studio().locator('.segment').nth(0).getByRole('button', { name: 'Move down', exact: true }).click();
       assert.equal(await field('X segment 1').inputValue(), segments[1]);
@@ -151,17 +154,19 @@ try {
       assert.equal(await field('X segment 1').inputValue(), segments[0]);
       await button('Save draft').click(); await saved(w => w.pieceRevisions.some(r => r.body.segments.join('|') === segments.join('|')), 'ordered X saved');
     });
+    const [first, second] = (await read()).pieces;
+    assert(first && second && first.name === second.name && first.id !== second.id);
     await step('Blocking question rejects approval, optional question permits it, and pieces approve separately', async () => {
-      for (const name of ['Local LinkedIn', 'Local X']) {
-        await field('Selected piece').selectOption({ label: name }); await section('Review');
+      for (const piece of [first, second]) {
+        await field('Selected piece').selectOption(piece.id); await section('Review');
         const review = studio().locator('section.writing-area:visible');
         for (const check of ['Accuracy', 'Source support', 'Clarity', 'Voice', 'Main takeaway', 'Desired action', 'Format']) await review.getByLabel(check, { exact: true }).check();
         await review.getByLabel('Internal notes', { exact: true }).fill('PRIVATE local verification notes');
-        if (name === 'Local LinkedIn') {
+        if (piece === first) {
           await field('Question').fill('Resolve this blocker'); await button('Add question').click();
           await button('Save review').click(); await review.getByText('Review saved', { exact: true }).waitFor();
           const before = await read(); await button('Approve revision').click();
-          await page.locator('.content-top').getByText('Conflict. Your draft is retained; review and save again.', { exact: true }).waitFor();
+          await page.locator('.content-top').getByText('Conflict. Your draft is retained. Review and save again.', { exact: true }).waitFor();
           assert.deepEqual(await read(), before, 'blocked approval must not change durable state');
           await screenshot('blocked-approval');
           await review.getByRole('checkbox', { name: /Resolve this blocker/ }).check();
@@ -169,22 +174,44 @@ try {
         }
         await button('Save review').click(); await review.getByText('Review saved', { exact: true }).waitFor();
         await button('Approve revision').click();
-        await saved(w => w.approvals.some(a => a.pieceId === w.pieces.find(p => p.name === name)?.id), `${name} approval`);
+        await saved(w => w.approvals.some(a => a.pieceId === piece.id), `${piece.id} approval`);
       }
     });
-    await step('Individual ready-queue copy and Open project', async () => {
-      await sidebar('Ready to share'); const row = page.locator('.ready-row:visible').filter({ hasText: 'Local X' });
-      assert.equal(await page.locator('.ready-row:visible').count(), 2);
+    await step('O4 keyboard and mouse open the second same-name Ready revision and return focus without writes', async () => {
+      // Start with the first piece selected so that the test catches early focus on an old panel.
+      await field('Selected piece').selectOption(first.id);
+      await sidebar('Ready to share');
+      const rows = page.locator('.ready-row:visible').filter({ hasText:'Local post' });
+      await rows.nth(1).waitFor();
+      assert.equal(await rows.count(), 2);
+      const row = rows.nth(1);
+      assert.match(await row.innerText(), new RegExp(second.revisionId));
       await row.getByRole('button', { name: 'Copy', exact: true }).click(); await page.getByText('Copied 1 piece.', { exact: true }).waitFor();
       assert.equal(await sequence.application.evaluate(({ clipboard }) => clipboard.readText()), segments.join('\n\n'));
-      await row.getByRole('button', { name: 'Open project', exact: true }).click();
-      await page.getByRole('heading', { name: 'Remaining local paths', exact: true }).waitFor();
+      const before = await saved(w => w.deliveries.length === 1, 'exactly one copy receipt');
+      const open = row.getByRole('button', { name:'Open in Delivery', exact:true });
+      for (const method of ['keyboard','mouse']) {
+        if (method === 'keyboard') await open.press('Enter');
+        else await open.click();
+        await page.getByRole('heading', { name: 'Remaining local paths', exact: true }).waitFor();
+        await studio().locator('[data-publication-heading]:focus').waitFor();
+        assert.equal(await field('Selected piece').inputValue(), second.id);
+        assert.equal(await field('Published revision').inputValue(), second.revisionId);
+        for (const text of segments) await studio().locator('.delivery').getByText(text,{exact:true}).waitFor();
+        await button('← Back to Ready').click();
+        await open.waitFor();
+        assert(await open.evaluate(element => document.activeElement === element));
+      }
+      assert.deepEqual(await read(), before);
+      // Retain the studio selection for the following independent package scenario.
+      await open.click();
+      await studio().locator('[data-publication-heading]:focus').waitFor();
     });
 
-    async function exportNative(entry: 'project' | 'individual', cancel: boolean, delay: boolean) {
+    const exportNative = async (entry: 'project' | 'individual', cancel: boolean, delay: boolean) => {
       if (entry === 'project') { await sidebar('Projects'); await section('Delivery'); }
       else await sidebar('Ready to share');
-      const trigger = entry === 'project' ? button('Export approved') : page.locator('.ready-row:visible').filter({ hasText: 'Local X' }).getByRole('button', { name: 'Export', exact: true });
+      const trigger = entry === 'project' ? button('Export approved') : page.locator('.ready-row:visible').filter({ hasText: second.revisionId }).getByRole('button', { name: 'Export', exact: true });
       const before = await read(); const label = `${entry}-${cancel ? 'cancel' : 'saved'}`;
       const destination = path.join(scratch, `${label}.json`);
       const ownerPid = sequence.application.process().pid;
@@ -233,7 +260,8 @@ try {
           const bytes = await readFile(destination, 'utf8'); const data = JSON.parse(bytes);
           assert.equal(data.pieces.length, count); assert(!bytes.includes('PRIVATE'));
           for (const piece of data.pieces) {
-            const current = after.pieces.find(p => p.name === piece.name)!;
+            const current = after.pieces.find(p => p.revisionId === piece.revisionId)!;
+            assert.equal(current.name, piece.name);
             const revision = after.pieceRevisions.find(r => r.id === current.revisionId)!;
             assert.equal(piece.revisionId, revision.id); assert.deepEqual(piece.segments, revision.body.segments);
           }
@@ -248,12 +276,36 @@ try {
         }
       }
     }
+
     await step('Real project Save dialog delayed beyond IPC deadline, then cancelled without side effects', () => exportNative('project', true, true));
     await step('Real project package Save delayed beyond IPC deadline and exact exported bytes', () => exportNative('project', false, true));
     await step('Real individual ready-queue Save and exact exported bytes', () => exportNative('individual', false, false));
 
+    await step('O5 the learning suggestion focuses the exact first publication without changing workspace revision', async () => {
+      await sidebar('Projects'); await section('Delivery');
+      for (const piece of [second, first]) {
+        await field('Selected piece').selectOption(piece.id);
+        await field('Published revision').selectOption(piece.revisionId);
+        await field('Publication date').fill('2026-03-02');
+        await button('Record publication').click();
+        await button('Record another').waitFor();
+        await saved(w => w.publications.some(item => item.pieceId === piece.id && item.revisionId === piece.revisionId), 'published current revision');
+      }
+      const before = await read();
+      const publication = before.publications[0]!;
+      assert.equal(publication.pieceId, second.id);
+      await button('← All projects').click();
+      await page.locator('.project-row:visible').focus();
+      await page.keyboard.press('Tab');
+      const suggestion = button('Add observations and a lesson');
+      assert(await suggestion.evaluate(element => document.activeElement === element));
+      await page.keyboard.press('Enter');
+      await studio().locator(`details[data-publication-id="${publication.id}"][open] > summary:focus`).waitFor();
+      assert.equal(await field('Selected piece').inputValue(), second.id);
+      assert.deepEqual(await read(), before);
+    });
     await step('Offline chat request, explicit retry, context controls, and retained manual writing', async () => {
-      await sidebar('Projects'); await section('Write'); await field('Selected piece').selectOption({ label: 'Local LinkedIn' });
+      await sidebar('Projects'); await section('Write'); await field('Selected piece').selectOption(first.id);
       await button('Open chat').click(); const chat = page.locator('.chat-panel:visible');
       await chat.getByText('Context for this request', { exact: true }).click();
       for (const name of ['Brief', 'Brand', 'Recent conversation and proposals', 'Review state', 'Local notes']) await chat.getByRole('checkbox', { name, exact: true }).uncheck();
@@ -270,14 +322,15 @@ try {
       await screenshot('offline-chat-manual');
     });
     const committed = await read();
-    const bytes = await readFile(path.join(sequence.profile, 'resources/content/workspace.json'), 'utf8');
+    const bytes = await readFile(path.join(runtime.profile, 'resources/content/workspace.json'), 'utf8');
     assert.deepEqual(JSON.parse(bytes), committed); await writeFile(path.join(output, 'workspace.json'), bytes);
     await step('Full process restart and exact durable state with failed requests and delivery history', async () => {
       const pid = sequence.application.process().pid; await sequence.restart(); assert.notEqual(sequence.application.process().pid, pid);
+      assert.equal(await sequence.application.evaluate(({ app }) => app.getPath('userData')), runtime.profile);
       page = sequence.page; page.setDefaultTimeout(8000); await page.evaluate(() => { location.hash = '#/content'; });
       await page.getByRole('heading', { name: 'Projects', exact: true }).waitFor(); assert.deepEqual(await read(), committed);
       await page.locator('.project-row:visible').filter({ hasText: 'Remaining local paths' }).click(); await section('Write');
-      await field('Selected piece').selectOption({ label: 'Local LinkedIn' }); assert.equal(await field('LinkedIn draft').inputValue(), 'Manual writing still works after unavailable assistance.');
+      await field('Selected piece').selectOption(first.id); assert.equal(await field('LinkedIn draft').inputValue(), 'Manual writing still works after unavailable assistance.');
       await button('Open chat').click(); assert.equal(await page.locator('.chat-panel:visible .request-row').count(), 2);
       await screenshot('reopened');
     });
