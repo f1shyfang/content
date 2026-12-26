@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { resourceHandleBrand } from "../../../src/electron-main/persistence/types";
 import type { ResourceHandle } from "../../../src/electron-main/persistence/public";
 import type { Result } from "../../../src/shared/types/ipc";
-import type { Change } from "../../../src/shared/schemas/content";
+import type { Change, Workspace } from "../../../src/shared/schemas/content";
 import type { ContentServices } from "../../../src/electron-main/features/content/services";
 vi.mock("../../../src/electron-main/startup/delivery", () => ({
   deliverApprovedText: async () => true,
@@ -1159,6 +1159,113 @@ describe("content owner", () => {
     expect(code(await store.getExportStatus({ exportId }, expiring))).toBe("FORBIDDEN");
     await store.dispose();
   });
+  it("keeps device delivery local, including the final export check", async () => {
+    const f = fixture();
+    const load = vi.spyOn(f.services, "loadWorkspace");
+    const store = await createStore(f.handle, () => {}, f.services, async (method, _text, perform) => {
+      if (method === "export") await perform!(async () => {});
+      return true;
+    });
+    const projectId = value(await store.createProject({ expectedRevision: 0, name: "Device" }, allowed)).id!;
+    const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+    value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Device text"] } }, allowed));
+    value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+    value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+    const selector = { projectId, pieceId: null };
+    expect(value(await store.getDelivery(selector, allowed)).pieces).toHaveLength(1);
+    expect(value(await store.copyDelivery(selector, allowed)).outcome).toBe("copied");
+    const exportId = randomUUID();
+    value(await store.exportDelivery({ ...selector, exportId }, allowed));
+    await vi.waitFor(async () => expect(value(await store.getExportStatus({ exportId }, allowed)).status).toBe("completed"));
+    expect(load).not.toHaveBeenCalled();
+    await store.dispose();
+  });
+  it.each(["preview", "copy", "export", "individual", "offline", "invalid", "epoch", "sender", "dialog", "dialogOffline", "dialogSender", "success"] as const)(
+    "revalidates remote approval before delivery (%s)", async scenario => {
+      const f = fixture();
+      let epoch = 1, authorized = true, reads = 0, saves = 0, writes = 0;
+      let remote: Workspace | null = null;
+      let onRead = () => {};
+      let offline = false;
+      f.services.getAccount = () => ({ epoch, configured: true, mode: "account", email: "owner@example.com", aiAvailable: false });
+      f.services.loadWorkspace = async () => {
+        reads++;
+        onRead();
+        if (offline) return { ok: false, error: { code: "UNAVAILABLE", message: "Offline", requestId: "test" } };
+        return { ok: true, value: structuredClone(remote) };
+      };
+      f.services.saveWorkspace = async next => {
+        saves++;
+        remote = structuredClone(next);
+        return { ok: true, value: null };
+      };
+      const effects: string[] = [];
+      let finish!: () => void;
+      const dialog = new Promise<void>(resolve => { finish = resolve; });
+      const store = await createStore(f.handle, () => {}, f.services, async (method, text, perform) => {
+        effects.push(method);
+        if (method === "export") {
+          await dialog;
+          await perform!(async () => { writes++; });
+        }
+        return true;
+      });
+      const projectId = value(await store.createProject({ expectedRevision: 0, name: "Account" }, allowed)).id!;
+      const pieceId = value(await store.createPiece({ expectedRevision: 1, projectId, name: "Post", channel: "linkedin" }, allowed)).id!;
+      value(await store.savePiece({ expectedRevision: 2, pieceId, body: { channel: "linkedin", segments: ["Approved"] } }, allowed));
+      value(await store.saveReview({ expectedRevision: 3, pieceId, checks, questions: [], notes: "" }, allowed));
+      value(await store.approvePiece({ expectedRevision: 4, pieceId }, allowed));
+      const selector = { projectId, pieceId: null };
+      const preview = value(await store.getDelivery(selector, allowed));
+      expect(preview.pieces).toHaveLength(1);
+      const input = { ...selector, expectation: { projectId, expectedRevision: preview.revision, expectedAccountEpoch: preview.accountEpoch } };
+      const job = { ...input, exportId: randomUUID() };
+      const revoke = () => { remote!.revision++; remote!.approvals = []; };
+      reads = 0;
+      if (scenario === "dialog" || scenario === "dialogOffline" || scenario === "dialogSender" || scenario === "success") {
+        expect(value(await store.exportDelivery(job, { isAuthorized: () => authorized })).status).toBe("pending");
+        if (scenario === "dialogSender") onRead = () => { authorized = false; };
+        if (scenario === "dialog") revoke();
+        offline = scenario === "dialogOffline";
+        finish();
+        await vi.waitFor(async () => {
+          const status = value(await store.getExportStatus({ exportId: job.exportId }, allowed));
+          expect(status).toMatchObject(scenario === "success" ? { status: "completed" } :
+            { status: "failed", fileSaved: false, code: offline ? "STORE_UNAVAILABLE" : scenario === "dialogSender" ? "FORBIDDEN" : "CONFLICT" });
+        });
+        offline = true;
+        expect(value(await store.exportDelivery(job, allowed)).status).toBe(scenario === "success" ? "completed" : "failed");
+        expect(reads).toBe(2);
+        expect(effects).toEqual(["export"]);
+      } else {
+        if (scenario === "offline") offline = true;
+        else if (scenario === "invalid") remote!.revision = -1;
+        else if (scenario === "epoch") onRead = () => { epoch++; };
+        else if (scenario === "sender") onRead = () => { authorized = false; };
+        else if (scenario === "individual") {
+          remote!.revision++;
+          remote!.pieceRevisions.find(revision => revision.id === preview.pieces[0]!.revisionId)!.body.segments[0] = "Different wording";
+        } else revoke();
+        if (scenario === "preview") expect(value(await store.getDelivery(selector, allowed))).toMatchObject({ revision: 6, pieces: [] });
+        else if (scenario === "export") expect(code(await store.exportDelivery(job, allowed))).toBe("CONFLICT");
+        else {
+          const result = await store.copyDelivery(scenario === "individual" ? { projectId: null, pieceId } : input, { isAuthorized: () => authorized });
+          expect(code(result)).toBe(scenario === "offline" ? "UNAVAILABLE" : scenario === "invalid" ? "STORE_UNAVAILABLE" :
+            scenario === "epoch" || scenario === "sender" ? "FORBIDDEN" : "CONFLICT");
+        }
+        expect(reads).toBe(1);
+        if (scenario === "individual") {
+          expect(code(await store.copyDelivery({ projectId: null, pieceId }, allowed))).toBe("CONFLICT");
+          expect(reads).toBe(2);
+        }
+        expect(effects).toEqual([]);
+      }
+      expect(writes).toBe(scenario === "success" ? 1 : 0);
+      expect(saves).toBe(scenario === "success" ? 6 : 5);
+      expect(f.bytes()).toBeNull();
+      await store.dispose();
+    },
+  );
   it("never writes account content to device storage when the session expires during export", async () => {
     const f = fixture();
     let mode: "account" | "signedOut" = "account";
