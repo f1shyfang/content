@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ContentApi } from '../../../src/electron-renderer/features/content/session';
+import { useExport } from '../../../src/electron-renderer/features/content/useExport';
 import { useSession } from '../../../src/electron-renderer/features/content/session';
 
 const hooks = vi.hoisted(() => ({ values: [] as unknown[], cursor: 0, cleanup: undefined as undefined | (() => void) }));
@@ -184,5 +185,49 @@ describe('normal acknowledged mutation reads', () => {
     await render().refresh();
     expect(render().blocked).toBe(false);
     expect(next).not.toHaveBeenCalled();
+  });
+});
+
+describe('export conflict recovery', () => {
+  it('refreshes Ready after a changed approval and exports again only on explicit request', async () => {
+    const { api, render } = await fixture();
+    const exportDelivery = vi.fn().mockResolvedValueOnce(failure('CONFLICT')).mockResolvedValueOnce(
+      ok({ status: 'completed', receipt: { cancelled: true, count: 0, excluded: [] } }));
+    const getExportStatus = vi.fn();
+    const ready = () => useExport({ exportDelivery, getExportStatus }, render().reconcileConflict);
+    api.readWorkspace.mockClear().mockResolvedValue(ok({ revision: 4, pieces: [{ id: 'one', revisionId: 'changed' }] }));
+    ready().start(piece);
+    await vi.waitFor(() => expect(render().workspace?.pieces?.[0]?.revisionId).toBe('changed'));
+    expect(render().blocked).toBe(false);
+    expect(api.readWorkspace).toHaveBeenCalledOnce();
+    expect(exportDelivery).toHaveBeenCalledOnce();
+    expect(getExportStatus).not.toHaveBeenCalled();
+    ready().start(piece);
+    await vi.waitFor(() => expect(ready().notice).toBe('Export cancelled.'));
+    expect(exportDelivery).toHaveBeenCalledTimes(2);
+  });
+
+  it('invalidates the package and stays blocked when the post-dialog read fails', async () => {
+    const { api, render } = await fixture();
+    const exportDelivery = vi.fn().mockResolvedValue(ok({ status: 'pending' }));
+    const getExportStatus = vi.fn().mockResolvedValue(ok({ status: 'failed', code: 'CONFLICT', fileSaved: false }));
+    const invalidate = vi.fn();
+    const earlier = Promise.withResolvers<unknown>();
+    api.readWorkspace.mockClear().mockReturnValueOnce(earlier.promise).mockResolvedValueOnce(failure('UNAVAILABLE'));
+    const reading = render().refresh();
+    await Promise.resolve();
+    useExport({ exportDelivery, getExportStatus }, render().reconcileConflict).start(project, invalidate);
+    await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+    earlier.resolve(ok({ revision: 3 }));
+    await reading;
+    expect(api.readWorkspace).toHaveBeenCalledTimes(2);
+    expect(render().blocked).toBe(true);
+    expect(render().status).toContain('Unable to load workspace');
+    api.readWorkspace.mockResolvedValueOnce(ok({ revision: 4 }));
+    await render().refresh();
+    expect(render().workspace?.revision).toBe(4);
+    expect(render().blocked).toBe(false);
+    expect(exportDelivery).toHaveBeenCalledOnce();
+    expect(getExportStatus).toHaveBeenCalledOnce();
   });
 });

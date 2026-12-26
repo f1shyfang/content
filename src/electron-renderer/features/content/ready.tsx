@@ -14,7 +14,7 @@ type Props = {
 };
 
 export function Ready({ workspace, api, session, onOpen, returnFocus }: Props) {
-  const { pending, notice, start } = useExport(api);
+  const { pending, notice, start } = useExport(api, session.reconcileConflict);
   const ready = readyPieces(workspace);
   const heading = useRef<HTMLHeadingElement>(null);
   const links = useRef(new Map<string, HTMLButtonElement>());

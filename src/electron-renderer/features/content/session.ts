@@ -112,6 +112,21 @@ export function useSession(api: Pick<Api, 'getAccount' | 'readWorkspace' | 'onCh
     return () => { active.current = false; generation.current++; unsubscribe(); window.removeEventListener('focus', focus); };
   }, [api, changeEpoch, observe, refresh]);
 
+  const refreshAfterAction = useCallback((block: boolean) => {
+    // A read already in flight cannot reconcile an action that just finished.
+    requiredRead.current = started.current + 1;
+    if (block) {
+      uncertain.current = true;
+      setBlocked(true);
+    }
+    return refresh();
+  }, [refresh]);
+
+  const reconcileConflict = useCallback(() => {
+    if (!active.current || accountEpoch === null || accountEpoch !== epoch.current) return;
+    void refreshAfterAction(true);
+  }, [accountEpoch, refreshAfterAction]);
+
   const submit = useCallback(<T extends Mutation | CopyReceipt>(action: Action<T>): Promise<Outcome<T>> => {
     const owner = generation.current;
     const authorized = () => active.current && accountEpoch !== null && accountEpoch === epoch.current && generation.current === owner;
@@ -137,17 +152,10 @@ export function useSession(api: Pick<Api, 'getAccount' | 'readWorkspace' | 'onCh
           return outcome;
         }
       }
-      // Even a current-looking read may have started before the effect was admitted.
-      // Only a new serialized snapshot can reconcile this submission.
-      requiredRead.current = started.current + 1;
       // A routine acknowledgement may still accept queued saves. They cannot dispatch
       // until this task completes, and must recheck the lock when they reach the front.
-      if (outcome.kind !== 'acknowledged' ||
-          ('outcome' in outcome.receipt && outcome.receipt.outcome === 'historyUnconfirmed')) {
-        uncertain.current = true;
-        setBlocked(true);
-      }
-      await refresh();
+      await refreshAfterAction(outcome.kind !== 'acknowledged' ||
+        ('outcome' in outcome.receipt && outcome.receipt.outcome === 'historyUnconfirmed'));
       if (!authorized()) return refused();
       if (requiredRead.current !== 0) {
         uncertain.current = true;
@@ -157,13 +165,13 @@ export function useSession(api: Pick<Api, 'getAccount' | 'readWorkspace' | 'onCh
     });
     queue.current = answer.then(() => {});
     return answer;
-  }, [accountEpoch, observe, refresh]);
+  }, [accountEpoch, observe, refreshAfterAction]);
   const mutateDetailed = useCallback((action: Action<Mutation>): Promise<MutationOutcome> => submit(action), [submit]);
   const mutate = useCallback(async (action: Action<Mutation>): Promise<Mutation | null> => {
     const result = await mutateDetailed(action);
     return result.kind === 'acknowledged' ? result.receipt : null;
   }, [mutateDetailed]);
-  return { workspace, status, refresh, mutate, mutateDetailed, blocked, acceptedRead, observedRevision, copy, accountEpoch, account, clearPrivateView };
+  return { workspace, status, refresh, reconcileConflict, mutate, mutateDetailed, blocked, acceptedRead, observedRevision, copy, accountEpoch, account, clearPrivateView };
 }
 export type Session = ReturnType<typeof useSession>;
 export type ContentApi = Api;

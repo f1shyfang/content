@@ -9,7 +9,7 @@ import { useExport } from './useExport';
 type Props = { api: ContentApi; session: Session; workspace: Workspace; projectId: string };
 
 export function DeliveryPackage({ api, session, workspace, projectId }: Props) {
-  const { pending, notice, setNotice, start } = useExport(api);
+  const { pending, notice, setNotice, start } = useExport(api, session.reconcileConflict);
   const [preview, setPreview] = useState<Preview | null>(null);
   const sequence = useRef(0);
   const revision = Math.max(workspace.revision, session.observedRevision);

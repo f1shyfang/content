@@ -21,7 +21,7 @@ import { useExport } from '../../../src/electron-renderer/features/content/useEx
 import type { ContentApi } from '../../../src/electron-renderer/features/content/session';
 
 const failure = (code: 'TIMEOUT' | 'NOT_FOUND') => ({ ok: false as const, error: { code, message: code, requestId: 'request' } });
-const render = (api: Pick<ContentApi, 'exportDelivery' | 'getExportStatus'>) => { hooks.cursor = 0; return useExport(api); };
+const render = (api: Pick<ContentApi, 'exportDelivery' | 'getExportStatus'>) => { hooks.cursor = 0; return useExport(api, vi.fn()); };
 afterEach(() => { hooks.cleanup?.(); hooks.cleanup = undefined; hooks.values = []; vi.useRealTimers(); });
 
 describe('export status reconciliation', () => {
