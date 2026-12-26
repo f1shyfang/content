@@ -51,7 +51,9 @@ export async function scenario() {
     await field('Tags, separated by commas').fill('metrics, questions');
     await button('Save idea').click();
     await saved(value => value.ideas?.find(idea => idea.id === ideaId)?.value.title === 'Metric questions');
-    assert(await page.getByText('Explain why we stopped measuring this metric.', { exact: true }).filter({ visible: true }).isVisible());
+    await page.locator('.project-row[aria-current="true"]:visible strong').filter({ hasText: /^★ Metric questions$/ }).waitFor();
+    const original = panels().filter({ has: page.getByRole('heading', { name: 'Original thought', exact: true }) });
+    await original.getByText('Explain why we stopped measuring this metric.', { exact: true }).waitFor();
 
     await sidebar('Sources');
     await field('Source title').fill('Original interview');
@@ -85,6 +87,7 @@ export async function scenario() {
     await button('Save source').click();
     await saved(value => value.sourceRevisions.length === 3);
     await sidebar('Ideas');
+    await projectPanel().getByText(/Saved idea or sources changed/).waitFor();
     assert(await projectPanel().getByRole('button', { name: 'Create project', exact: true }).isDisabled());
     const oldReference = page.locator('details:visible').filter({ has: page.locator('summary').filter({ hasText: /Original interview.*Updated/ }) }).first();
     await oldReference.locator('summary').first().click();
@@ -301,7 +304,9 @@ export async function reliabilityScenario() {
     await field('Notes').fill('A newer local decision.');
     await button('Save idea').click();
     await saved(value => value.ideaProposals?.length === 1);
-    assert(await button('Append note').isDisabled());
+    const stale = page.locator('.proposal:visible').filter({ has: page.getByText('Idea or source context changed. Request a fresh proposal.', { exact: true }) });
+    await stale.waitFor();
+    assert(await stale.getByRole('button', { name: 'Append note', exact: true }).isDisabled());
     await button('Dismiss').click();
     await button('Preview conversion').click();
     await field('Project name').fill('Recovered conversion');
